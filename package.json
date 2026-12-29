@@ -1,0 +1,16 @@
+{
+  "name": "data-index",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test lib/ web/",
+    "fetch-lists": "sh scripts/fetch-lists.sh",
+    "ingest": "node scripts/ingest.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "deploy": "yarn -s test && node scripts/ingest.mjs && node scripts/build.mjs && sh scripts/deploy-lambda.sh && sh scripts/deploy-site.sh",
+    "fetch-bug-reports": "node scripts/fetch-bug-reports.mjs",
+    "resolve-bug-report": "node scripts/resolve-bug-report.mjs"
+  }
+}

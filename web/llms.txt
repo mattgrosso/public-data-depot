@@ -1,0 +1,24 @@
+# Public Data Index
+
+A catalog of places to get public data (government statistics, weather, science, maps, books, film, sports and more), where every entry is checked each night. Data only: services that do things (send messages, take payments) are left out.
+
+## Files (plain JSON, no key)
+
+- [working.json](https://mattgrosso.com/data/v1/working.json): only the sources that answered a real request for data at the last check, each with that request in `sample`. Use this to pick a source that works now.
+- [sources.json](https://mattgrosso.com/data/v1/sources.json): every source with its standing.
+- [summary.json](https://mattgrosso.com/data/v1/summary.json): counts and the time of the last check (`checkedAt`).
+
+## Fields
+
+- `name`, `category`, `description`
+- `docs`: the documentation page
+- `key`: `none` (no key needed), `key` (a free key), `oauth` (sign-in), `unknown`
+- `sample`: a request that returned data, with `sampleFormat` (json, xml, csv)
+- `standing`: `working` (answered a real request), `reachable` (documentation loads; no request tested), `blocked` (turned the check away: bot wall, login or rate limit), `broken` (answers, but not with the data it used to), `dead` (no answer)
+- `why`: what went wrong, when failing; `since`: days in a row in this standing; `upPct`: share of checked days it was up
+- `notes`: limits, licence terms, and changes we found (a key now required, an address that moved)
+- `reviewed`: written and tested by hand
+
+## Use
+
+Prefer `standing: working` and `key: none` when you need data without setup. Respect each source's own limits and terms, noted in `notes` and on its `docs` page.
