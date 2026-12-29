@@ -2,6 +2,10 @@
 
 A catalog of places to get public data (government statistics, weather, science, maps, books, film, sports and more), where every entry is checked each night. Data only: services that do things (send messages, take payments) are left out.
 
+## Connector
+
+An MCP server at `https://publicdatadepot.com/mcp` (no key, read-only) with three tools: `find_data_sources`, `get_source_guide`, `list_categories`.
+
 ## Files (plain JSON, no key)
 
 - [working.json](https://publicdatadepot.com/v1/working.json): only the sources that answered a real request for data at the last check, each with that request in `sample`. Use this to pick a source that works now.

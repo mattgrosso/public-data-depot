@@ -73,6 +73,20 @@ already Working, then ones whose page loads. 4. Tests, commit, push, deploy (no 
 content). The 3am cloud check then tests it all. It runs once a day, skips itself when the repo has uncommitted
 work that isn't its own, and stops if `paused: true` is in config.json. Log `~/Library/Logs/data-index.log`.
 
+## The connector and the report (0.4.0), for getting the word out
+- **Connector:** `https://publicdatadepot.com/mcp` (CloudFront behaviour `/mcp` to this Lambda's function URL,
+  nothing cached, any origin). Open to anyone, read-only, no key. `lib/mcp.mjs` is apps-mcp's hand-written
+  protocol module; `lib/tools.mjs` has the three tools (`find_data_sources`, `get_source_guide`,
+  `list_categories`), which read the site's own published files (kept five minutes). Proven with a real headless
+  Claude session given the address by `--mcp-config` (it found the USGS river service, quoted a tested request,
+  and warned about its shutdown). Not yet listed in any connector directory: that is posting in Matt's name.
+- **Report:** `/report/`, "The state of public data sources". `lib/report.mjs` renders the whole page; the
+  Lambda rewrites it after every check, so the numbers are always last night's. `data/findings.json` is the
+  hand-kept list of changes we caught (verify each on the source's own page before adding one; guides' gotchas
+  are a good place to find them). This page is the story for a launch post.
+- Launch plan agreed 2026-12-29: quiet groundwork now (search engines, connector, public repo), a public post in
+  about two weeks when there are ~475 guides and a fortnight of nightly history. Matt posts; Claude drafts.
+
 ## Commands
 - `yarn test`
 - `yarn check` (every source from this laptop, into data/status.json; `--only` = just the reviewed ones). Results

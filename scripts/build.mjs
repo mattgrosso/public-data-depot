@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { homedir } from 'node:os';
 import { publishRows, summarize, standingsFile } from '../lib/catalog.mjs';
 import { guidePage, guideJson, sitemap } from '../lib/pages.mjs';
+import { reportPage } from '../lib/report.mjs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const pkg = JSON.parse(read('package.json'));
@@ -39,6 +40,8 @@ if (existsSync(new URL('data/status.json', root))) {
   writeFileSync(new URL('dist/v1/sources.json', root), JSON.stringify({ ...summary, sources: rows }));
   writeFileSync(new URL('dist/v1/working.json', root), JSON.stringify({ ...summary, sources: rows.filter((r) => r.standing === 'working') }));
   writeFileSync(new URL('dist/v1/summary.json', root), JSON.stringify(summary));
+  mkdirSync(new URL('dist/report', root), { recursive: true });
+  writeFileSync(new URL('dist/report/index.html', root), reportPage(rows, status.checkedAt, JSON.parse(read('data/findings.json')), stamp));
   writeFileSync(new URL('dist/v1/standings.json', root), JSON.stringify(standingsFile(JSON.parse(read('data/sources.json')), status, history)));
 }
 console.log(`built ${stamp}: ${guided.length} guide pages`);

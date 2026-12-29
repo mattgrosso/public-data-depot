@@ -1,0 +1,38 @@
+[
+ {
+  "id": "usgs-water-services",
+  "headline": "The US river-gauge service shuts down on February 22, 2027.",
+  "detail": "waterservices.usgs.gov, where most river-flow apps get their readings, is being slowed on purpose and then switched off for good. Its replacement is api.waterdata.usgs.gov, with different parameter names. The old one still answers today, so nothing looks wrong until it stops.",
+  "found": "December 29, 2026"
+ },
+ {
+  "id": "us-census-bureau",
+  "headline": "The US Census API now needs a key.",
+  "detail": "Requests without one used to work for light use. They are now sent to a “missing key” page, which arrives as a web page with a success code, so a program that doesn't check thinks it got data.",
+  "found": "December 29, 2026"
+ },
+ {
+  "id": "data-gov-catalog",
+  "headline": "data.gov's catalog moved, and its own documentation hasn't.",
+  "detail": "The developer page still describes the old CKAN address (/api/3/action/…). That address returns “not found”. The catalog now answers at /search.",
+  "found": "December 29, 2026"
+ },
+ {
+  "id": "rest-countries",
+  "headline": "REST Countries switched off the versions every tutorial uses.",
+  "detail": "The keyless v2 and v3.1 addresses now return a deprecation notice with a success code. The current version needs an account.",
+  "found": "December 29, 2026"
+ },
+ {
+  "id": "alternative-fuel-stations-nlr-formerly-nrel",
+  "headline": "The US EV-charger database moved with its lab's new name.",
+  "detail": "developer.nrel.gov no longer exists; the National Renewable Energy Laboratory was renamed and the API is at developer.nlr.gov.",
+  "found": "December 29, 2026"
+ },
+ {
+  "id": "discogs",
+  "headline": "Discogs refuses requests without a token.",
+  "detail": "Lists still mark it as usable without a key. A plain request for a release is now answered “You must authenticate”.",
+  "found": "December 29, 2026"
+ }
+]

@@ -38,6 +38,7 @@
   </main>
   <footer class="wrap foot">
     <p>Guides are written by Claude from each source’s own documentation, and every example that can be run without a key is run by us each night. Sources without a guide yet come from the community lists <a href="https://github.com/public-apis/public-apis">public-apis</a> and <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a> (MIT) and <a href="https://apis.guru/">APIs.guru</a> (CC0); for those we check each night that the documentation still loads.</p>
+    <p><a href="report/">The state of public data sources</a>: what last night’s check found.</p>
     <button id="stamp" class="stamp" type="button"></button>
   </footer>
 
@@ -45,6 +46,7 @@
     <div class="card">
       <h2>For AI and programs</h2>
       <p>The whole catalog is plain JSON, rebuilt after each night's check. No key, no limit beyond being reasonable.</p>
+      <p><b>Connector.</b> Add <code>https://publicdatadepot.com/mcp</code> to Claude, or any app that takes an MCP server, and your AI can search the directory and read the guides itself. No key.</p>
       <dl>
         <dt><a href="v1/working.json">v1/working.json</a></dt><dd>Only the sources that answered a real request for data at the last check, each with that request. Start here.</dd>
         <dt><a href="v1/sources.json">v1/sources.json</a></dt><dd>Every source with its standing: <code>working</code>, <code>reachable</code> (documentation loads, no request tested), <code>blocked</code>, <code>broken</code> or <code>dead</code>.</dd>

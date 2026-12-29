@@ -1,6 +1,7 @@
 // Public Data Depot's one Lambda (function URL).
 //   nightly, from EventBridge: ask every source, keep the result, publish the files the site reads
 //   POST /bug, GET /resolutions?reporter=, POST /resolutions/seen      the house bug button
+//   POST /mcp                                                           the connector for AI apps (lib/tools.mjs)
 //   worker token: GET /worker/bugs, POST /worker/bugs/resolve, POST /worker/check {only}, POST /worker/publish
 // State (status, history, bug reports) is in the private bucket; the published
 // files go to the site's bucket under v1/.
@@ -9,11 +10,34 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { checkAll } from '../lib/check.mjs';
 import { addDay, publishRows, summarize, standingsFile } from '../lib/catalog.mjs';
+import { handleBody } from '../lib/mcp.mjs';
+import { makeServer } from '../lib/tools.mjs';
+import { reportPage } from '../lib/report.mjs';
 
 const BUCKET = process.env.BUCKET;
 const SITE_BUCKET = process.env.SITE_BUCKET;
 const SITE_PREFIX = process.env.SITE_PREFIX || 'v1/';
 const s3 = new S3Client({});
+const SITE = process.env.SITE || 'https://publicdatadepot.com';
+const bundled = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
+const VERSION = bundled('package.json').version;
+
+// The connector reads what the site publishes, kept for five minutes.
+let cached = null;
+async function load() {
+  if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.data;
+  const r = await fetch(`${SITE}/v1/sources.json`);
+  if (!r.ok) throw new Error('The directory could not be read just now. Try again in a minute.');
+  cached = { at: Date.now(), data: await r.json() };
+  return cached.data;
+}
+async function guide(id) {
+  const r = await fetch(`${SITE}/guides/${id}.json`);
+  if (!r.ok) throw new Error('That guide could not be read just now.');
+  return r.json();
+}
+const mcp = makeServer({ load, guide, version: VERSION });
+
 const sources = () => JSON.parse(readFileSync(new URL('../data/sources.json', import.meta.url), 'utf8'));
 
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
@@ -50,6 +74,9 @@ async function publish() {
   await putJson(`${SITE_PREFIX}working.json`, { ...summary, sources: rows.filter((r) => r.standing === 'working') }, SITE_BUCKET, pub);
   await putJson(`${SITE_PREFIX}summary.json`, summary, SITE_BUCKET, pub);
   await putJson(`${SITE_PREFIX}standings.json`, standingsFile(all, status, history), SITE_BUCKET, pub);
+  // The report page is rewritten whole from tonight's rows.
+  if (status.checkedAt) await s3.send(new PutObjectCommand({ Bucket: SITE_BUCKET, Key: 'report/index.html', Body: reportPage(rows, status.checkedAt, bundled('data/findings.json'), VERSION), ContentType: 'text/html; charset=utf-8', CacheControl: 'no-cache' }));
+  cached = null;
   return summary;
 }
 
@@ -67,6 +94,7 @@ async function check({ only = false } = {}) {
 }
 
 async function route(event, method, path, body) {
+  if (path === '/health') return { ok: true, version: VERSION };
   if (path === '/bug' && method === 'POST') {
     const text = clean(body.text, 8000);
     if (!text) fail(400, 'Empty report');
@@ -113,6 +141,15 @@ export const handler = async (event) => {
   if (event?.job === 'publish') return publish();
   const method = event.requestContext?.http?.method || 'GET';
   const path = event.rawPath || '/';
+  // The connector: one JSON-RPC message in, one out. Open to anyone, read-only.
+  if (path === '/mcp' || path === '/mcp/') {
+    if (method !== 'POST') return { statusCode: 405, headers: { allow: 'POST', 'content-type': 'application/json' }, body: JSON.stringify({ error: 'POST only. This is an MCP server: add this address to an AI app as a connector.' }) };
+    let message;
+    try { message = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || ''); } catch { return json(400, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); }
+    if (Array.isArray(message) && message.length > 20) return json(400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Too many messages in one request' } });
+    const answer = await handleBody(message, mcp);
+    return answer === null ? { statusCode: 202, body: '' } : json(200, answer);
+  }
   let body = {};
   if (event.body) { try { body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, 'base64').toString() : event.body); } catch { return json(400, { error: 'Bad JSON' }); } }
   try { return json(200, await route(event, method, path, body)); } catch (e) {

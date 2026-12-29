@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 AWS="$HOME/aws-cli/aws --profile personal"
 F=data-index
 TOKEN=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(require("os").homedir()+"/.config/data-index/config.json","utf8")).workerToken)')
-rm -f lambda.zip && zip -q lambda.zip package.json lambda/index.mjs lib/catalog.mjs lib/check.mjs data/sources.json
+rm -f lambda.zip && zip -q lambda.zip package.json lambda/index.mjs lib/catalog.mjs lib/check.mjs lib/mcp.mjs lib/tools.mjs lib/report.mjs lib/pages.mjs lib/guide.mjs web/render.js data/sources.json data/findings.json
 $AWS lambda update-function-code --function-name $F --zip-file fileb://lambda.zip >/dev/null
 $AWS lambda wait function-updated --function-name $F
 $AWS lambda update-function-configuration --function-name $F --environment "Variables={BUCKET=data-index-mjg,SITE_BUCKET=publicdatadepot-com,SITE_PREFIX=v1/,WORKER_TOKEN=$TOKEN}" >/dev/null
