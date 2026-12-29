@@ -1,0 +1,58 @@
+{
+ "id": "launch-library",
+ "summary": "Launch Library 2 is a database of orbital and notable suborbital rocket launches, run by The Space Devs. It has about 8,200 launches, past and upcoming, each linked to its rocket, pad, provider, mission, status and webcast. It also covers agencies, pads, locations, astronauts, space stations, dockings and events. Current version is 2.3.0.",
+ "goodFor": [
+  "A countdown or 'is there a launch today?' widget from the upcoming launches list",
+  "A searchable history of past launches by rocket, provider or mission name",
+  "A launch-site map using pads and locations"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed for up to 15 requests an hour. Higher limits need a key, which is for Patreon supporters (sign in at thespacedevs.com/accounts/home). The docs pages I read do not show how to send it. A request with the header `Authorization: Token YOUR_KEY` is read as a key (a bad one returns \"Invalid token\"), but I could not test a real key.",
+  "signupUrl": "https://thespacedevs.com/accounts/home"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The site says \"the whole database is open to everyone, for free\", but I found no licence, attribution rule or commercial-use statement, and image credits vary (many are marked \"Unknown\" licence).",
+  "termsUrl": "https://thespacedevs.com/llapi"
+ },
+ "limits": "15 requests an hour without a key; with a key the limit is higher, but no number is published.",
+ "baseUrl": "https://ll.thespacedevs.com/2.3.0/",
+ "examples": [
+  {
+   "title": "The next upcoming launch",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "A count and one upcoming launch with name, status, net (launch time), window_start, window_end, rocket, mission, pad and webcast links.",
+   "tested": true,
+   "preview": "{\n  \"count\": 493,\n  \"next\": \"https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1&offset=1\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"id\": \"0825dab9-0f0f-4855-818e-3e88038d5799\",\n      \"url\": \"https://ll.thespacedevs.com/2.3.0/launches/0825dab9-0f0f-4855-818e-3e8…\",\n      \"name\": \"Falcon 9 Block 5 | USSF-494\",\n      \"response_mode\": \"normal\",\n      \"slug\": \"falcon-9-block-5-ussf-494\",\n      \"launch_designator\": null,\n      \"status\": {\n        \"id\": 1,\n        \"name\": \"Go for Launch\",\n        \"abbrev\": \"Go\",\n        \"description\": \"Current T-0 confirmed by official or reliable sources.\"\n      },\n      \"last_updated\": \"2026-12-29T16:54:25Z\",\n      \"net\": \"2026-12-30T01:28:11Z\",\n      \"net_precision\": {\n        \"id\": 0,\n        \"name\": \"Second\",\n        \"abbrev\": \"SEC\",\n        \"description\": \"The T-0 is accurate to the second.\"\n      },\n  …"
+  },
+  {
+   "title": "The latest past launch, short form",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=1&mode=list",
+   "format": "json",
+   "contains": "net",
+   "returns": "The most recent past launch in the compact 'list' form: id, name, status, net, provider and rocket, without the long mission text.",
+   "tested": true,
+   "preview": "{\n  \"count\": 7722,\n  \"next\": \"https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=1&mode=list…\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"id\": \"912a8aee-8fc2-47b4-81a5-040fa0e0a36f\",\n      \"url\": \"https://ll.thespacedevs.com/2.3.0/launches/912a8aee-8fc2-47b4-81a5-040…\",\n      \"name\": \"Vega-C | IRIDE 1\",\n      \"response_mode\": \"list\",\n      \"slug\": \"vega-c-iride-1\",\n      \"launch_designator\": \"2026-300\",\n      \"status\": {\n        \"id\": 3,\n        \"name\": \"Launch Successful\",\n        \"abbrev\": \"Success\",\n        \"description\": \"The launch vehicle successfully inserted its payload(s) into the targe…\"\n      },\n      \"last_updated\": \"2026-12-29T01:27:41Z\",\n      \"net\": \"2026-12-28T09:44:25Z\",\n      \"net_precision\": {\n        \"id\": 0,\n        \"name\": \"Second\",\n        \"abbrev\": \"SEC\",\n        \"description\": \"The T-0 is accurate to the second.\"\n      },\n  …"
+  },
+  {
+   "title": "Search launches by name",
+   "url": "https://ll.thespacedevs.com/2.3.0/launches/?search=Starship&limit=1&mode=list",
+   "format": "json",
+   "contains": "count",
+   "returns": "A count of matching launches (29 when checked) and the first match, in the compact form.",
+   "tested": true,
+   "preview": "{\n  \"count\": 29,\n  \"next\": \"https://ll.thespacedevs.com/2.3.0/launches/?limit=1&mode=list&offset=1…\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"id\": \"eae177d1-3de8-4a21-ad79-fe21afac4f04\",\n      \"url\": \"https://ll.thespacedevs.com/2.3.0/launches/eae177d1-3de8-4a21-ad79-fe2…\",\n      \"name\": \"Starship Hopper | 20m Hop\",\n      \"response_mode\": \"list\",\n      \"slug\": \"starship-hopper-20m-hop\",\n      \"launch_designator\": null,\n      \"status\": {\n        \"id\": 3,\n        \"name\": \"Launch Successful\",\n        \"abbrev\": \"Success\",\n        \"description\": \"The launch vehicle successfully inserted its payload(s) into the targe…\"\n      },\n      \"last_updated\": \"2024-03-05T18:12:51Z\",\n      \"net\": \"2019-07-26T03:45:00Z\",\n      \"net_precision\": null,\n      \"window_end\": \"2019-07-26T03:45:00Z\",\n      \"window_start\": \"2019-07-26T03:45:00Z\",\n      \"…\": \"2 more fields\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The 15-an-hour cap is tight. Every page of results counts as a request, so cache responses and keep limit small.",
+  "Always put the version (2.3.0) in the path. Responses are large by default. Add mode=list for a compact form. I tried fields=name and it did not shorten the output.",
+  "Results are paged: use limit and follow the 'next' URL in each response (it also costs a request).",
+  "The reference at ll.thespacedevs.com/docs/ is a JavaScript Swagger page, so parameters are hard to read without a browser. The launch and pad endpoints worked as shown, but I only confirmed limit, mode and search."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

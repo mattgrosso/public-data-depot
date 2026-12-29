@@ -1,1 +1,54 @@
-{}
+{
+ "noaa-climate-data-online": {
+  "at": "2026-12-29T16:57:16.896Z",
+  "reason": "no usable examples [dead answers 400] [dead answers 400] [dead answers 400]"
+ },
+ "openaq": {
+  "at": "2026-12-29T16:59:08.600Z",
+  "reason": "no usable examples [blocked answers 401] [blocked answers 401] [blocked answers 401]"
+ },
+ "google-books": {
+  "at": "2026-12-29T17:07:03.391Z",
+  "reason": "none of its 3 examples answered [blocked answers 429] [blocked answers 429] [blocked answers 429]"
+ },
+ "free-dictionary": {
+  "at": "2026-12-29T17:07:10.537Z",
+  "reason": "none of its 2 examples answered [blocked answers 403] [blocked answers 403]"
+ },
+ "project-gutenberg-gutendex": {
+  "at": "2026-12-29T17:07:30.852Z",
+  "reason": "none of its 3 examples answered [blocked answers 403] [blocked answers 403] [blocked answers 403]"
+ },
+ "nasa-exoplanet-archive": {
+  "at": "2026-12-29T17:14:08.604Z",
+  "reason": "none of its 3 examples answered [dead no answer in 15 seconds] [dead no answer in 15 seconds] [dead no answer in 15 seconds]"
+ },
+ "art-institute-of-chicago": {
+  "at": "2026-12-29T17:15:39.148Z",
+  "reason": "none of its 3 examples answered [blocked answers 403] [blocked answers 403] [blocked answers 403]"
+ },
+ "musicbrainz": {
+  "at": "2026-12-29T17:17:30.381Z",
+  "reason": "none of its 3 examples answered [dead server error 503] [dead server error 503] [dead server error 503]"
+ },
+ "boardgamegeek": {
+  "at": "2026-12-29T17:19:56.311Z",
+  "reason": "no usable examples [blocked answers 401] [blocked answers 401] [blocked answers 401]"
+ },
+ "jikan-myanimelist": {
+  "at": "2026-12-29T17:21:51.482Z",
+  "reason": "none of its 3 examples answered [dead UND_ERR_CONNECT_TIMEOUT] [dead UND_ERR_CONNECT_TIMEOUT] [dead UND_ERR_CONNECT_TIMEOUT]"
+ },
+ "mobility-database": {
+  "at": "2026-12-29T17:25:24.362Z",
+  "reason": "no usable examples [dead UND_ERR_INFO] [dead UND_ERR_INFO] [dead UND_ERR_INFO]"
+ },
+ "open-brewery-db": {
+  "at": "2026-12-29T17:27:34.445Z",
+  "reason": "none of its 3 examples answered [blocked answers 403] [blocked answers 403] [blocked answers 403]"
+ },
+ "usajobs": {
+  "at": "2026-12-29T17:28:44.340Z",
+  "reason": "no usable examples [blocked answers 401] [blocked answers 401] [blocked answers 401]"
+ }
+}

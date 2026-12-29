@@ -1,0 +1,58 @@
+{
+ "id": "national-park-service",
+ "summary": "The National Park Service API returns data on about 475 US park units: descriptions, locations, fees, hours, images, alerts and closures. The NPS lists campgrounds, visitor centres, events and more too, but I only tested parks and alerts. NPS publishes it. The reference page was last updated in 2017 and shows no endpoint list, so the guides and FAQ pages are the better source.",
+ "goodFor": [
+  "A park finder that lists parks in a state with descriptions and photos",
+  "A trip page that shows current closures and alerts for a park",
+  "A map of national park locations using latitude and longitude"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Request a free key with the form at the signup URL. It is a 40-character string and arrives by email, usually within an hour. Send it as the api_key query parameter or an X-Api-Key header. The shared key DEMO_KEY also worked in my test requests, and the examples below use it.",
+  "signupUrl": "https://www.nps.gov/subjects/developer/get-started.htm"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The developer guide only says to see the NPS Disclaimer page for how to use NPS data. That page returned a server error when I tried it, so I could not read any licence or credit rule.",
+  "termsUrl": "https://www.nps.gov/aboutus/disclaimer.htm"
+ },
+ "limits": "By default 1,000 requests per hour per key, counted across all developer.nps.gov requests; going over blocks the key for about an hour, and responses carry X-RateLimit-Limit and X-RateLimit-Remaining headers.",
+ "baseUrl": "https://developer.nps.gov/api/v1/",
+ "examples": [
+  {
+   "title": "One park",
+   "url": "https://developer.nps.gov/api/v1/parks?limit=1&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "fullName",
+   "returns": "An object with total, limit, start and a data array holding one park: fullName, parkCode, description, latitude, longitude, states, entranceFees, images.",
+   "tested": true,
+   "preview": "{\n  \"total\": \"475\",\n  \"limit\": \"1\",\n  \"start\": \"0\",\n  \"data\": [\n    {\n      \"id\": \"77E0D7F0-1942-494A-ACE2-9004D2BDC59E\",\n      \"url\": \"https://www.nps.gov/abli/index.htm\",\n      \"fullName\": \"Abraham Lincoln Birthplace National Historical Park\",\n      \"parkCode\": \"abli\",\n      \"description\": \"For over a century people from around the world have come to rural Cen…\",\n      \"latitude\": \"37.5858662\",\n      \"longitude\": \"-85.67330523\",\n      \"latLong\": \"lat:37.5858662, long:-85.67330523\",\n      \"pressEmail\": \"\",\n      \"superintendentName\": \"\",\n      \"activities\": [\n        \"…\",\n        \"…\",\n        \"… 13 more\"\n      ],\n      \"topics\": [\n        \"…\",\n        \"…\",\n        \"… 7 more\"\n      ],\n      \"…\": \"16 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Parks in one state",
+   "url": "https://developer.nps.gov/api/v1/parks?stateCode=me&limit=3&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "parkCode",
+   "returns": "Up to three parks in Maine, each with parkCode, fullName, description and images.",
+   "tested": true,
+   "preview": "{\n  \"total\": \"7\",\n  \"limit\": \"3\",\n  \"start\": \"0\",\n  \"data\": [\n    {\n      \"id\": \"6DA17C86-088E-4B4D-B862-7C1BD5CF236B\",\n      \"url\": \"https://www.nps.gov/acad/index.htm\",\n      \"fullName\": \"Acadia National Park\",\n      \"parkCode\": \"acad\",\n      \"description\": \"Acadia National Park protects the natural beauty of the highest rocky …\",\n      \"latitude\": \"44.409286\",\n      \"longitude\": \"-68.247501\",\n      \"latLong\": \"lat:44.409286, long:-68.247501\",\n      \"pressEmail\": \"\",\n      \"superintendentName\": \"\",\n      \"activities\": [\n        \"…\",\n        \"…\",\n        \"… 44 more\"\n      ],\n      \"topics\": [\n        \"…\",\n        \"…\",\n        \"… 29 more\"\n      ],\n      \"…\": \"16 more fields\"\n    },\n    {\n      \"id\": \"FAEF5684-83A4-4CF2-A701-60CF8D4014BD\",\n      \"url\": \"https://www.nps.gov/appa/index.htm\",\n      \"fullName\": \"Appalachian National Scenic Trail\",\n      \"parkCode\": \"appa\",\n  …"
+  },
+  {
+   "title": "Alerts for one park",
+   "url": "https://developer.nps.gov/api/v1/alerts?parkCode=yose&limit=1&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "category",
+   "returns": "One current alert for Yosemite with title, description, category (such as Park Closure) and parkCode.",
+   "tested": true,
+   "preview": "{\n  \"total\": \"3\",\n  \"limit\": \"1\",\n  \"start\": \"0\",\n  \"data\": [\n    {\n      \"id\": \"84A3E324-2998-450B-9E39-ED01C1730755\",\n      \"url\": \"\",\n      \"title\": \"Winter storm forecast: carry tire chains and be prepared for road clos…\",\n      \"parkCode\": \"yose\",\n      \"description\": \"Tire chain requirements and some road closures are likely through Dece…\",\n      \"category\": \"Park Closure\",\n      \"relatedRoadEvents\": [],\n      \"lastIndexedDate\": \"2026-12-28 00:00:00.0\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Numbers come back as JSON strings (\"total\":\"475\", latitude, longitude), so convert them yourself.",
+  "The FAQ says the key must go in a header and not the query string. The guides show both, and the query form worked for me, but use the X-Api-Key header in real apps so the key stays out of logs.",
+  "Alerts are refreshed about every 2 hours, so they can lag nps.gov. Some fields, such as an alert's url, can be empty.",
+  "The FAQ says images need fields=images, but the parks response I got included them without it. Check your own response. I did not verify the maximum limit value."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,66 @@
+{
+ "id": "postcodes-io",
+ "summary": "Postcodes.io is a free API for looking up UK postcodes. It returns coordinates, council (admin district), parliamentary constituency, ward, NHS areas, deprivation index and many other area codes. It also does reverse geocoding, partial search, autocomplete and outcode lookups. The data comes from the ONS Postcode Directory, OS Open Names and the Scottish Postcode Directory. It is run by Ideal Postcodes, and its code is open source (MIT).",
+ "goodFor": [
+  "Turn a postcode into latitude, longitude, council and constituency",
+  "Find the nearest postcodes to a map point",
+  "Autocomplete or validate postcodes in an address form"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. The overview page says no authentication is needed. Just send GET requests to api.postcodes.io."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The code is MIT licensed and the API is described as free, but I found no data licence or attribution wording on the site. The upstream ONS, Ordnance Survey and Royal Mail datasets carry their own licence and credit conditions, so check those before you republish the data.",
+  "termsUrl": "https://postcodes.io/docs/overview"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api.postcodes.io",
+ "examples": [
+  {
+   "title": "Look up one postcode",
+   "url": "https://api.postcodes.io/postcodes/SW1A2AA",
+   "format": "json",
+   "contains": "admin_district",
+   "returns": "One result with latitude, longitude, admin_district, parliamentary_constituency, region, country, nhs_ha and a codes object.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"result\": {\n    \"postcode\": \"SW1A 2AA\",\n    \"quality\": 1,\n    \"eastings\": 530047,\n    \"northings\": 179951,\n    \"country\": \"England\",\n    \"nhs_ha\": \"London\",\n    \"longitude\": -0.12767,\n    \"latitude\": 51.503541,\n    \"european_electoral_region\": \"London\",\n    \"primary_care_trust\": \"Westminster\",\n    \"region\": \"London\",\n    \"lsoa\": \"Westminster 018C\",\n    \"…\": \"34 more fields\"\n  }\n}"
+  },
+  {
+   "title": "Postcodes nearest a map point",
+   "url": "https://api.postcodes.io/postcodes?lon=-0.127&lat=51.507&limit=3",
+   "format": "json",
+   "contains": "distance",
+   "returns": "Up to 3 postcodes near the point, each with its full record and a distance in metres.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"result\": [\n    {\n      \"postcode\": \"SW1A 2DD\",\n      \"quality\": 1,\n      \"eastings\": 530075,\n      \"northings\": 180339,\n      \"country\": \"England\",\n      \"nhs_ha\": \"London\",\n      \"longitude\": -0.127124,\n      \"latitude\": 51.507021,\n      \"european_electoral_region\": \"London\",\n      \"primary_care_trust\": \"Westminster\",\n      \"region\": \"London\",\n      \"lsoa\": \"Westminster 018C\",\n      \"…\": \"35 more fields\"\n    },\n    {\n      \"postcode\": \"SW1A 2DR\",\n      \"quality\": 1,\n      \"eastings\": 530085,\n      \"northings\": 180358,\n      \"country\": \"England\",\n      \"nhs_ha\": \"London\",\n      \"longitude\": -0.126973,\n      \"latitude\": 51.50719,\n      \"european_electoral_region\": \"London\",\n      \"primary_care_trust\": \"Westminster\",\n      \"region\": \"London\",\n      \"lsoa\": \"Westminster 018C\",\n      \"…\": \"35 more fields\"\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "Search by partial postcode",
+   "url": "https://api.postcodes.io/postcodes?q=SW1A&limit=3",
+   "format": "json",
+   "contains": "postcode",
+   "returns": "Up to 3 postcode records whose postcode starts with SW1A, sorted.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"result\": [\n    {\n      \"postcode\": \"SW1A 0AA\",\n      \"quality\": 1,\n      \"eastings\": 530268,\n      \"northings\": 179545,\n      \"country\": \"England\",\n      \"nhs_ha\": \"London\",\n      \"longitude\": -0.124638,\n      \"latitude\": 51.499842,\n      \"european_electoral_region\": \"London\",\n      \"primary_care_trust\": \"Westminster\",\n      \"region\": \"London\",\n      \"lsoa\": \"Westminster 020C\",\n      \"…\": \"34 more fields\"\n    },\n    {\n      \"postcode\": \"SW1A 0PW\",\n      \"quality\": 1,\n      \"eastings\": 530268,\n      \"northings\": 179545,\n      \"country\": \"England\",\n      \"nhs_ha\": \"London\",\n      \"longitude\": -0.124638,\n      \"latitude\": 51.499842,\n      \"european_electoral_region\": \"London\",\n      \"primary_care_trust\": \"Westminster\",\n      \"region\": \"London\",\n      \"lsoa\": \"Westminster 020C\",\n      \"…\": \"34 more fields\"\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "Autocomplete a postcode",
+   "url": "https://api.postcodes.io/postcodes/BR87R/autocomplete?limit=3",
+   "format": "json",
+   "contains": "result",
+   "returns": "A short list of full postcode strings that start with BR8 7R.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"result\": [\n    \"BR8 7RA\",\n    \"BR8 7RB\",\n    \"… 1 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "No rate limit or fair-use policy is published. Cache results and do not hammer it. The homepage promotes the paid Ideal Postcodes service for support and heavier needs.",
+  "Bulk lookup is a POST to /postcodes with a JSON body like {\"postcodes\":[\"PR3 0SG\",\"M45 6GN\"]}, up to 100 per request. The bulk reverse-geocode payload shape is not shown in the docs I could read.",
+  "Each postcode gets a single point, so addresses near a boundary can be assigned to the wrong council or ward. Channel Islands and Isle of Man postcodes have null coordinates. Some codes use pseudo values (starting L, M, N or S) that mean not applicable.",
+  "Postcodes change. The overview lists ONSPD August 2026, so new postcodes may be missing and old ones may have ended. A 404 on lookup can include a terminated object, and /terminated_postcodes/:postcode looks up ended ones."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

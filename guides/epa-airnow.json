@@ -1,0 +1,55 @@
+{
+ "id": "epa-airnow",
+ "summary": "AirNow is the US EPA's air quality service. It gives the current Air Quality Index (AQI) and daily forecasts for about 2,500 monitoring stations and 500+ forecast cities. Observations update hourly and forecasts once a day. The docs say observation data is preliminary and not fully verified. The detailed docs pages now sit behind a login, so some parameters below are unconfirmed.",
+ "goodFor": [
+  "Show the current AQI and category for a zip code in a weather or health app",
+  "Show today's and tomorrow's forecast AQI for a city or coordinate",
+  "Send an alert when air quality goes above a set level"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free account (name, email, phone, user name, password; you must accept the Data Use Guidelines). Your key then shows in the top right of the Web Services page after login. Pass it as the API_KEY query parameter. There is no shared demo key; DEMO_KEY returns 'Invalid API key'.",
+  "signupUrl": "https://docs.airnowapi.org/account/request/"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The Data Use Guidelines require credit to the source (state, local and tribal air agencies and EPA AirNow), a label that observations are preliminary, no changes to the values, and no use for regulation.",
+  "termsUrl": "https://docs.airnowapi.org/account/request/"
+ },
+ "limits": "The FAQ says each service has an hourly cap per key, and no data comes back after you hit it until the next hour; the cap can't be raised. I did not find the number in the pages I could read. One third-party client says 500 requests per hour.",
+ "baseUrl": "https://www.airnowapi.org",
+ "examples": [
+  {
+   "title": "Current AQI for a zip code",
+   "url": "https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application/json&zipCode=20002&distance=25&API_KEY=YOUR_KEY",
+   "format": "json",
+   "contains": "AQI",
+   "returns": "Current observations for the reporting area near the zip code, with AQI value and category per pollutant. Parameter names other than API_KEY are unconfirmed because the docs are behind a login.",
+   "tested": false
+  },
+  {
+   "title": "Current AQI for a coordinate",
+   "url": "https://www.airnowapi.org/aq/observation/current/ziplatlong/?format=application/json&latitude=39.0509&longitude=-121.4453&distance=25&API_KEY=YOUR_KEY",
+   "format": "json",
+   "contains": "AQI",
+   "returns": "Same service, looked up by latitude and longitude. Parameter names are unconfirmed.",
+   "tested": false
+  },
+  {
+   "title": "Forecast for a zip code",
+   "url": "https://www.airnowapi.org/aq/forecast/current/?format=application/json&zipCode=20002&distance=25&API_KEY=YOUR_KEY",
+   "format": "json",
+   "contains": "AQI",
+   "returns": "Current and forecast AQI values and categories for the reporting area. Parameter names are unconfirmed.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The old endpoints (/aq/observation/zipCode/current/, /aq/observation/latLong/current/, /aq/forecast/zipCode/, /aq/forecast/latLong/) were retired on 30 September 2026, per AirNow's June 2026 notice. Many tutorials and wrappers still use them. Use /aq/observati",
+  "I could not read the per-endpoint docs (they redirect to a login) and had no key to test the new endpoints. Their paths come from AirNow's June 2026 notice. Parameter names other than API_KEY are carried over from the old services and may differ. A bad key ret",
+  "Observations update once an hour, about 10 to 30 minutes past it; forecasts once a day. Cache results. The FAQ says not to loop over every zip code to build a database; download https://files.airnowtech.org/airnow/today/cityzipcodes.csv instead.",
+  "The value is the highest AQI across stations in a reporting area, not at your exact point. Forecasts are not available for every area. Errors come back as an XML message."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

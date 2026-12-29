@@ -1,0 +1,48 @@
+{
+ "id": "usgs-earthquakes",
+ "summary": "The US Geological Survey publishes earthquakes recorded worldwide. Real-time GeoJSON feeds are refreshed every minute and cover the past hour, day, week or 30 days. A separate search service (the FDSN Event API) queries the full catalogue by time, place, magnitude and depth, and returns up to 20,000 events per request.",
+ "goodFor": [
+  "A live map or alert of recent significant earthquakes",
+  "Counting earthquakes above a given magnitude in a time window",
+  "Pulling a historical catalogue for a region as CSV or GeoJSON"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup. Send plain GET requests."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "USGS-produced data is in the US public domain; USGS asks for credit (\"Credit: U.S. Geological Survey\") but does not require it.",
+  "termsUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+ },
+ "limits": "No rate limit is published; each search returns at most 20,000 events (HTTP 400 above that), and USGS says automated apps should use the real-time feeds where they can.",
+ "baseUrl": "https://earthquake.usgs.gov/fdsnws/event/1/",
+ "examples": [
+  {
+   "title": "Significant earthquakes in the past 30 days",
+   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+   "format": "json",
+   "contains": "features",
+   "returns": "A GeoJSON FeatureCollection; each feature has properties (mag, place, time, url, sig) and a Point geometry of [longitude, latitude, depth].",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"metadata\": {\n    \"generated\": 1798563466000,\n    \"url\": \"https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_…\",\n    \"title\": \"USGS Significant Earthquakes, Past Month\",\n    \"status\": 200,\n    \"api\": \"2.8.2\",\n    \"count\": 12\n  },\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"properties\": {\n        \"mag\": 5.8,\n        \"place\": \"34 km ESE of Erciş, Turkey\",\n        \"time\": 1797716182332,\n        \"updated\": 1798049661731,\n        \"tz\": null,\n        \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn\",\n        \"detail\": \"https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u7bn.ge…\",\n        \"felt\": 16,\n        \"cdi\": 7.6,\n        \"mmi\": 7.97,\n        \"alert\": \"yellow\",\n        \"status\": \"reviewed\",\n        \"…\": \"14 more fields\"\n      },\n      \"geometry\": {\n        \"type\": \"Point\",\n  …"
+  },
+  {
+   "title": "Most recent quake of magnitude 6 or more",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=1&minmagnitude=6&starttime=2024-01-01",
+   "format": "json",
+   "contains": "mag",
+   "returns": "One GeoJSON feature (the newest M6+ event since 2024-01-01) with mag, place, time in epoch milliseconds, tsunami flag and coordinates.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"metadata\": {\n    \"generated\": 1798563449000,\n    \"url\": \"https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=…\",\n    \"title\": \"USGS Earthquakes\",\n    \"status\": 200,\n    \"api\": \"2.9.0\",\n    \"limit\": 1,\n    \"offset\": 1\n  },\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"properties\": {\n        \"mag\": 7.1,\n        \"place\": \"East of Hokkaido, Japan\",\n        \"time\": 1797598485853,\n        \"updated\": 1798539080867,\n        \"tz\": null,\n        \"url\": \"https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727\",\n        \"detail\": \"https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u727&fo…\",\n        \"felt\": 48,\n        \"cdi\": 6.7,\n        \"mmi\": 6.606,\n        \"alert\": \"yellow\",\n        \"status\": \"reviewed\",\n        \"…\": \"14 more fields\"\n      },\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n  …"
+  }
+ ],
+ "gotchas": [
+  "The query default format is QuakeML (XML). Add format=geojson or format=csv or you get XML.",
+  "Times in the results are epoch milliseconds, and geometry coordinates are longitude first, then latitude, then depth in km.",
+  "Results are sorted newest first by default. To get the biggest quakes use orderby=magnitude.",
+  "Without starttime, a search covers only the last 30 days. USGS says time and area limits (such as 731 days for a worldwide search) are not enforced yet but may be later."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

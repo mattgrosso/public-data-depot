@@ -1,0 +1,57 @@
+{
+ "id": "us-naval-observatory",
+ "summary": "The US Naval Observatory's Astronomical Applications API returns computed astronomy data as JSON. It covers sun and moon rise, set and transit times, moon phases, the fraction of the moon lit, solar eclipses, and equinoxes and solstices. Most services cover the years 1700 to 2100. It is published by the Astronomical Applications Department of the US Naval Observatory. The current version is 4.0.1, dated September 2022.",
+ "goodFor": [
+  "Showing sunrise, sunset, moonrise and moonset for a place and day",
+  "A moon phase calendar for any year",
+  "Looking up solstice and equinox dates, or the solar eclipses in a year"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. The docs mention an optional \"ID\" parameter of up to 8 letters or digits, which you can use to name your app."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The site's privacy notice says all information on it is public and may be copied or distributed unless marked otherwise, and it asks for a credit line.",
+  "termsUrl": "https://aa.usno.navy.mil/about/PrivacyNotice"
+ },
+ "limits": "No request rate limit is published. Each request is capped at 9999 computation iterations, so keep requests small and cache results.",
+ "baseUrl": "https://aa.usno.navy.mil/api",
+ "examples": [
+  {
+   "title": "Moon phases for a year",
+   "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+   "format": "json",
+   "contains": "phasedata",
+   "returns": "A list of every New Moon, First Quarter, Full Moon and Last Quarter in the year, each with day, month, year, phase and time in UT.",
+   "tested": true,
+   "preview": "{\n  \"apiversion\": \"4.0.1\",\n  \"numphases\": 50,\n  \"phasedata\": [\n    {\n      \"day\": 3,\n      \"month\": 1,\n      \"phase\": \"Full Moon\",\n      \"time\": \"10:03\",\n      \"year\": 2026\n    },\n    {\n      \"day\": 10,\n      \"month\": 1,\n      \"phase\": \"Last Quarter\",\n      \"time\": \"15:48\",\n      \"year\": 2026\n    },\n    \"… 48 more\"\n  ],\n  \"year\": 2026\n}"
+  },
+  {
+   "title": "Sun and moon times for one day and place",
+   "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-29&coords=38.89,-77.03&tz=-5",
+   "format": "json",
+   "contains": "sundata",
+   "returns": "GeoJSON with sundata and moondata (rise, set, transit and twilight times), the current moon phase, and the percent of the moon lit (fracillum).",
+   "tested": true,
+   "preview": "{\n  \"apiversion\": \"4.0.1\",\n  \"geometry\": {\n    \"coordinates\": [\n      -77.03,\n      38.89\n    ],\n    \"type\": \"Point\"\n  },\n  \"properties\": {\n    \"data\": {\n      \"closestphase\": {\n        \"day\": 30,\n        \"month\": 12,\n        \"phase\": \"Last Quarter\",\n        \"time\": \"13:59\",\n        \"year\": 2026\n      },\n      \"curphase\": \"Waning Gibbous\",\n      \"day\": 29,\n      \"day_of_week\": \"Tuesday\",\n      \"fracillum\": \"62%\",\n      \"isdst\": false,\n      \"label\": null,\n      \"month\": 12,\n      \"moondata\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ],\n      \"sundata\": [\n        \"…\",\n        \"…\",\n        \"… 3 more\"\n      ],\n      \"tz\": -5,\n      \"year\": 2026\n    }\n  },\n  \"type\": \"Feature\"\n}"
+  },
+  {
+   "title": "Equinoxes and solstices for a year",
+   "url": "https://aa.usno.navy.mil/api/seasons?year=2026",
+   "format": "json",
+   "contains": "data",
+   "returns": "Dates and times of the equinoxes, solstices, perihelion and aphelion for the year. Built from the documentation's own example URL form.",
+   "tested": true,
+   "preview": "{\n  \"apiversion\": \"4.0.1\",\n  \"data\": [\n    {\n      \"day\": 3,\n      \"month\": 1,\n      \"phenom\": \"Perihelion\",\n      \"time\": \"17:15\",\n      \"year\": 2026\n    },\n    {\n      \"day\": 20,\n      \"month\": 3,\n      \"phenom\": \"Equinox\",\n      \"time\": \"14:46\",\n      \"year\": 2026\n    },\n    \"… 4 more\"\n  ],\n  \"dst\": false,\n  \"tz\": 0,\n  \"year\": 2026\n}"
+  }
+ ],
+ "gotchas": [
+  "Dates must be YYYY-MM-DD. The old mm/dd/yyyy format and words like \"today\" or \"now\" were removed in versions 4.0 and 3.0, so work out the date yourself.",
+  "Coordinates are \"lat,lon\" in decimal degrees with a minus sign for south and west. The letters N, S, E and W no longer work.",
+  "Without tz, one-day times come back in UT1, not local time. Give tz as hours east of UTC (-5 for US Eastern winter), and add dst=true in summer. Moon phase times are always UT.",
+  "Eclipse by-date results with local circumstances only exist for 2017 to 2024. For other years use /eclipses/solar/year, which covers 1800 to 2050. The docs page also has a typo in its eclipse example: the text and the URL give different latitudes."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

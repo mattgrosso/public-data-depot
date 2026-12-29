@@ -1,0 +1,58 @@
+{
+ "id": "thecocktaildb",
+ "summary": "TheCocktailDB is a community-built database of cocktail recipes: names, ingredients, measures, instructions, glass type, category and photo links. It is run by a small independent site and has no published record count. The free JSON API uses a shared test key, \"1\".",
+ "goodFor": [
+  "A cocktail recipe lookup by name or ingredient",
+  "A 'what can I make with gin' browser",
+  "A random drink suggestion with a photo"
+ ],
+ "access": {
+  "key": "key",
+  "how": "A key is part of every URL path, but the free shared test key is 1, so you need no signup: use /api/json/v1/1/. A paid Premium key ($10 one-off) is for public app-store releases and unlocks extra endpoints.",
+  "signupUrl": "https://www.thecocktaildb.com/api.php"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The site's AI guide asks you to credit TheCocktailDB as the source of recipes and images, and says public or production apps need the paid key; the terms page appears to be copied from the sister site TheMealDB, and individual images may carry their own licence.",
+  "termsUrl": "https://www.thecocktaildb.com/AGENTS.md"
+ },
+ "limits": "The terms mention a rate limit but no number is published.",
+ "baseUrl": "https://www.thecocktaildb.com/api/json/v1/1/",
+ "examples": [
+  {
+   "title": "Search drinks by name",
+   "url": "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
+   "format": "json",
+   "contains": "strDrink",
+   "returns": "A 'drinks' array of full recipes whose names match, with strDrink, strCategory, strGlass, strInstructions, strIngredient1-15, strMeasure1-15 and strDrinkThumb.",
+   "tested": true,
+   "preview": "{\n  \"drinks\": [\n    {\n      \"idDrink\": \"11007\",\n      \"strDrink\": \"Margarita\",\n      \"strDrinkAlternate\": null,\n      \"strTags\": \"IBA,ContemporaryClassic\",\n      \"strVideo\": null,\n      \"strCategory\": \"Ordinary Drink\",\n      \"strIBA\": \"Contemporary Classics\",\n      \"strAlcoholic\": \"Alcoholic\",\n      \"strGlass\": \"Cocktail glass\",\n      \"strInstructions\": \"Rub the rim of the glass with the lime slice to make the salt stick to…\",\n      \"strInstructionsES\": \"Frota el borde del vaso con la rodaja de lima para que la sal se adhie…\",\n      \"strInstructionsDE\": \"Reiben Sie den Rand des Glases mit der Limettenscheibe, damit das Salz…\",\n      \"…\": \"39 more fields\"\n    },\n    {\n      \"idDrink\": \"11118\",\n      \"strDrink\": \"Blue Margarita\",\n      \"strDrinkAlternate\": null,\n      \"strTags\": null,\n      \"strVideo\": null,\n      \"strCategory\": \"Ordinary Drink\",\n      \"strIBA\": null,\n  …"
+  },
+  {
+   "title": "Look up one drink by id",
+   "url": "https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=11007",
+   "format": "json",
+   "contains": "idDrink",
+   "returns": "A 'drinks' array holding the one full Margarita record (about 4 KB).",
+   "tested": true,
+   "preview": "{\n  \"drinks\": [\n    {\n      \"idDrink\": \"11007\",\n      \"strDrink\": \"Margarita\",\n      \"strDrinkAlternate\": null,\n      \"strTags\": \"IBA,ContemporaryClassic\",\n      \"strVideo\": null,\n      \"strCategory\": \"Ordinary Drink\",\n      \"strIBA\": \"Contemporary Classics\",\n      \"strAlcoholic\": \"Alcoholic\",\n      \"strGlass\": \"Cocktail glass\",\n      \"strInstructions\": \"Rub the rim of the glass with the lime slice to make the salt stick to…\",\n      \"strInstructionsES\": \"Frota el borde del vaso con la rodaja de lima para que la sal se adhie…\",\n      \"strInstructionsDE\": \"Reiben Sie den Rand des Glases mit der Limettenscheibe, damit das Salz…\",\n      \"…\": \"39 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "List drinks that use an ingredient",
+   "url": "https://www.thecocktaildb.com/api/json/v1/1/filter.php?i=Gin",
+   "format": "json",
+   "contains": "idDrink",
+   "returns": "A 'drinks' array of short records with only strDrink, strDrinkThumb and idDrink; use lookup.php to get the full recipe.",
+   "tested": true,
+   "preview": "{\n  \"drinks\": [\n    {\n      \"strDrink\": \"3-Mile Long Island Iced Tea\",\n      \"strDrinkThumb\": \"https://www.thecocktaildb.com/images/media/drink/rrtssw1472668972.jpg\",\n      \"idDrink\": \"15300\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Ingredients and measures are 15 numbered fields (strIngredient1 to strIngredient15), and unused ones are null. You have to loop over them.",
+  "Filter answers hold only name, thumbnail and id. Call lookup.php?i=ID for each drink you want in full. In our check, filter.php?i=Gin returned just one drink on the free key, so do not assume you get the full list.",
+  "Several features are Premium only: filtering by more than one ingredient, popular and latest drinks, ten random drinks, and listing the whole database (free lists are capped at 100 items).",
+  "Free use is for development and education. The site says you cannot publish to an app store without a paid key, so budget for the $10 key before a public release."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

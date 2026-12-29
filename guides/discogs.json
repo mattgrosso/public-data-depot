@@ -1,0 +1,54 @@
+{
+ "id": "discogs",
+ "summary": "Discogs is a community-built database of music releases: artists, labels, pressings, track lists, credits, formats and barcodes. It also holds marketplace listings and suggested prices. Discogs publishes the API at api.discogs.com. I could not open the official developer pages (Cloudflare blocked automated fetches), so some details come from search snippets of the API Terms of Use and third-party client docs.",
+ "goodFor": [
+  "Look up a record by title, artist or barcode and get its full pressing details and track list",
+  "Build a collection or wantlist tool that shows credits, labels and suggested prices",
+  "Find every release by an artist or label"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign in to Discogs, open Settings > Developers and click \"Generate new token\". Send it as the query parameter token=YOUR_KEY or as the header \"Authorization: Discogs token=YOUR_KEY\". Also send a descriptive User-Agent, such as MyApp/1.0; default library User-Agents may be blocked. Without a token I got HTTP 401 \"You must authenticate to access this resource\", even on a single release.",
+  "signupUrl": "https://www.discogs.com/settings/developers"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API terms split content in two: core facts (titles, tracks, credits, barcodes) are CC0, but \"Restricted Data\" such as images and marketplace data may not be used commercially, and Discogs can refuse commercial use at its discretion; read the terms before launching anything.",
+  "termsUrl": "https://support.discogs.com/hc/en-us/articles/360009334593"
+ },
+ "limits": "25 requests per minute without a token and 60 per minute with one (I saw 25 in the response headers; 60 is from third-party docs), tracked in the X-Discogs-Ratelimit headers.",
+ "examples": [
+  {
+   "title": "Search for a release",
+   "url": "https://api.discogs.com/database/search?q=nevermind&type=release&per_page=3&token=YOUR_KEY",
+   "format": "json",
+   "contains": "results",
+   "returns": "A pagination block and up to 3 matching releases, each with id, title, year, label, format and a resource_url.",
+   "tested": false
+  },
+  {
+   "title": "One release in full",
+   "url": "https://api.discogs.com/releases/249504?token=YOUR_KEY",
+   "format": "json",
+   "contains": "tracklist",
+   "returns": "The release's title, artists, labels, year, genres, tracklist, credits and a community rating.",
+   "tested": false
+  },
+  {
+   "title": "An artist's profile",
+   "url": "https://api.discogs.com/artists/108713?token=YOUR_KEY",
+   "format": "json",
+   "contains": "profile",
+   "returns": "The artist's name, profile text, aliases, members, URLs and a link to their releases.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Even simple reads such as /releases/{id} now return 401 without a token.",
+  "Results are paged: use page and per_page (maximum 100). Search results carry only summary fields, so fetch each resource_url for the full record.",
+  "Suggested prices (/marketplace/price_suggestions/{id}) need a seller account with seller settings filled in, and are Restricted Data.",
+  "Send your own User-Agent. The developer and terms pages block scripted fetches, so read them in a browser."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

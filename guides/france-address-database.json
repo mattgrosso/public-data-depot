@@ -1,0 +1,57 @@
+{
+ "id": "france-address-database",
+ "summary": "The Base Adresse Nationale (BAN) is the French national address database. The geocoder turns a free-text address into coordinates, and turns coordinates into the nearest address. Results are GeoJSON with street, postcode, INSEE city code, department and a match score. The data comes from French municipalities, La Poste, IGN and others, and is published by ANCT and IGN. The service is being moved to IGN's Géoplateforme.",
+ "goodFor": [
+  "Turning typed addresses into latitude and longitude for a map or delivery form",
+  "Finding the nearest French address to a GPS point",
+  "Cleaning address lists: getting postcode, INSEE city code and department for each address"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up for search and reverse. Just send a GET request. Only the asynchronous bulk geocoding needs a Géoplateforme account and OAuth2 token."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The BAN data is free and published under the Licence Ouverte (Etalab 2.0), which requires you to credit the source.",
+  "termsUrl": "https://adresse.data.gouv.fr/cgu"
+ },
+ "limits": "50 requests per second per IP address; going over returns an HTTP 429 and a block of about 5 seconds (see the retry-after header).",
+ "baseUrl": "https://data.geopf.fr/geocodage",
+ "examples": [
+  {
+   "title": "Find an address and its coordinates",
+   "url": "https://data.geopf.fr/geocodage/search?q=8+bd+du+port&limit=1",
+   "format": "json",
+   "contains": "coordinates",
+   "returns": "A GeoJSON FeatureCollection with the best match: geometry.coordinates as [lon, lat], plus properties label, postcode, citycode, city and score.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"properties\": {\n        \"label\": \"8 Boulevard du Port 95000 Cergy\",\n        \"score\": 0.4924265550239234,\n        \"housenumber\": \"8\",\n        \"id\": \"95127_1448_00008\",\n        \"banId\": \"8e6b04d7-f6fd-48a1-80be-4ec984a286e8\",\n        \"name\": \"8 Boulevard du Port\",\n        \"postcode\": \"95000\",\n        \"citycode\": \"95127\",\n        \"x\": 631468.28,\n        \"y\": 6881710.34,\n        \"city\": \"Cergy\",\n        \"context\": \"95, Val-d'Oise, Île-de-France\",\n        \"…\": \"5 more fields\"\n      }\n    }\n  ],\n  \"query\": \"8 bd du port\"\n}"
+  },
+  {
+   "title": "Find the address nearest a point",
+   "url": "https://data.geopf.fr/geocodage/reverse?lon=2.37&lat=48.357&limit=1",
+   "format": "json",
+   "contains": "distance",
+   "returns": "The closest address as a GeoJSON feature, with label, postcode, city and distance in metres from the point.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"properties\": {\n        \"type\": \"housenumber\",\n        \"name\": \"23 Grande Rue\",\n        \"label\": \"23 Grande Rue 91720 Prunay-sur-Essonne\",\n        \"street\": \"Grande Rue\",\n        \"postcode\": \"91720\",\n        \"citycode\": \"91507\",\n        \"city\": \"Prunay-sur-Essonne\",\n        \"oldcitycode\": null,\n        \"oldcity\": null,\n        \"context\": \"91, Essonne, Île-de-France\",\n        \"importance\": 0.26922,\n        \"housenumber\": \"23\",\n        \"…\": \"7 more fields\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "title": "Look up a city only",
+   "url": "https://api-adresse.data.gouv.fr/search/?q=Paris&type=municipality&limit=1",
+   "format": "json",
+   "contains": "citycode",
+   "returns": "One feature for the municipality, with citycode 75056, postcode, population and context. This is the old host, which I tested; the same path should work on data.geopf.fr/geocodage.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"properties\": {\n        \"label\": \"Paris\",\n        \"score\": 0.9702754545454544,\n        \"id\": \"75056\",\n        \"type\": \"municipality\",\n        \"name\": \"Paris\",\n        \"postcode\": \"75001\",\n        \"citycode\": \"75056\",\n        \"x\": 652089.7,\n        \"y\": 6862305.26,\n        \"population\": 2103778,\n        \"city\": \"Paris\",\n        \"context\": \"75, Paris, Île-de-France\",\n        \"…\": \"4 more fields\"\n      }\n    }\n  ],\n  \"query\": \"Paris\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The old host api-adresse.data.gouv.fr is marked deprecated, and its page said it would be shut down at the end of January 2026. It still answered when I tested it, but use data.geopf.fr/geocodage in new code. The /search and /reverse paths and the response sha",
+  "Coordinates in geometry are [longitude, latitude], in that order. Reverse takes lon and lat as separate parameters.",
+  "Always check properties.score and properties.type. A vague query still returns a best guess, and the first example's score is only about 0.49.",
+  "The documentation page is thin: it gives no parameter list. The full reference is the OpenAPI page at https://data.geopf.fr/geocodage/openapi, which I did not read. The parameters in the examples (q, limit, type, lon, lat) worked in my tests."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

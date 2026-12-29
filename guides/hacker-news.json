@@ -1,0 +1,57 @@
+{
+ "id": "hacker-news",
+ "summary": "Stories, comments, jobs, polls and user profiles from Hacker News, run by Y Combinator through Firebase. Items go back to the first post in 2006, and new ones appear in near real time. The API is a raw dump of HN's internal data, so it is simple but awkward: you fetch one item at a time.",
+ "goodFor": [
+  "Show the current top, new, best, Ask or Show HN stories in your own reader",
+  "Walk a story's comment tree and analyse the discussion",
+  "Look up a user's karma, join date and submission history"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://hacker-news.firebaseio.com/v0/ and add .json to every path."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The documentation gives no licence or terms of use for the data, so check with Y Combinator (api@ycombinator.com) before reuse beyond display.",
+  "termsUrl": "https://github.com/HackerNews/API"
+ },
+ "limits": "The documentation says there is currently no rate limit.",
+ "baseUrl": "https://hacker-news.firebaseio.com/v0/",
+ "examples": [
+  {
+   "title": "The first three story IDs on the top list",
+   "url": "https://hacker-news.firebaseio.com/v0/topstories.json?limitToFirst=3&orderBy=%22%24key%22",
+   "format": "json",
+   "contains": "[",
+   "returns": "A JSON array of three item IDs from the top stories list. Without the query parameters you get up to 500 IDs.",
+   "tested": true,
+   "preview": "[\n  51104011,\n  51105330,\n  \"… 1 more\"\n]"
+  },
+  {
+   "title": "One story by ID",
+   "url": "https://hacker-news.firebaseio.com/v0/item/8863.json",
+   "format": "json",
+   "contains": "title",
+   "returns": "One item with by, score, time, title, url, type, descendants (comment count) and kids (IDs of top-level comments).",
+   "tested": true,
+   "preview": "{\n  \"by\": \"dhouston\",\n  \"descendants\": 71,\n  \"id\": 8863,\n  \"kids\": [\n    9224,\n    8917,\n    \"… 31 more\"\n  ],\n  \"score\": 104,\n  \"time\": 1175714200,\n  \"title\": \"My YC app: Dropbox - Throw away your USB drive\",\n  \"type\": \"story\",\n  \"url\": \"http://www.getdropbox.com/u/2/screencast.html\"\n}"
+  },
+  {
+   "title": "A user profile",
+   "url": "https://hacker-news.firebaseio.com/v0/user/jl.json",
+   "format": "json",
+   "contains": "karma",
+   "returns": "The user's id, created time, karma, optional about text and a submitted list of item IDs.",
+   "tested": true,
+   "preview": "{\n  \"about\": \"This is a test\",\n  \"created\": 1173923446,\n  \"id\": \"jl\",\n  \"karma\": 4522,\n  \"submitted\": [\n    44074017,\n    35686379,\n    \"… 849 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Lists such as topstories, newstories, beststories, askstories, showstories and jobstories return only IDs. You then fetch each item with a separate request.",
+  "There is no comment count or full thread in one call. Read an item's kids list and fetch each child to walk the tree.",
+  "Text and titles are HTML, and time is Unix seconds. Deleted or dead items can come back with deleted or dead set, or as null.",
+  "There is no search here. Only users with public activity are available. The documentation warns that v0 may change, so ignore fields you don't expect."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

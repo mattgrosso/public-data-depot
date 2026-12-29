@@ -1,0 +1,58 @@
+{
+ "id": "stack-exchange",
+ "summary": "The Stack Exchange API gives read access to questions, answers, comments, users and tags on Stack Overflow and its sister sites. Stack Overflow alone shows about 24 million questions and 36 million answers in the live stats. It is run by Stack Exchange, Inc. Every call needs a `site` parameter, such as `stackoverflow`.",
+ "goodFor": [
+  "Finding the most-voted questions for a topic or tag",
+  "Charting how popular programming tags are",
+  "Showing related Stack Overflow questions inside a developer tool"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed. Without one you get 300 requests a day. The `quota_max` and `quota_remaining` fields in each reply show your count. Stack Exchange offers a free key that raises the daily limit, passed as `key=YOUR_KEY`. I could not open the registration page, so check the authentication page in the docs.",
+  "signupUrl": "https://stackapps.com/apps/oauth/register"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Each question comes back with `content_license` set to \"CC BY-SA 4.0\", so you must credit the author, link back, and share adaptations under the same licence. I could not open the API terms page, so read it before commercial use.",
+  "termsUrl": "https://stackoverflow.com/legal/api-terms-of-use"
+ },
+ "limits": "300 requests a day per IP without a key (seen in live replies). The docs also describe a per-second cap and a `backoff` field telling you to wait; I could not open that page, so I have not checked the figures.",
+ "baseUrl": "https://api.stackexchange.com/2.3",
+ "examples": [
+  {
+   "title": "Site-wide totals for Stack Overflow",
+   "url": "https://api.stackexchange.com/2.3/info?site=stackoverflow",
+   "format": "json",
+   "contains": "total_questions",
+   "returns": "One item with total_questions, total_answers, total_users, questions_per_minute and api_revision, plus quota_max and quota_remaining.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"new_active_users\": 0,\n      \"total_users\": 31829255,\n      \"badges_per_minute\": 5.71,\n      \"total_badges\": 55293589,\n      \"total_votes\": 216355159,\n      \"total_comments\": 118556693,\n      \"answers_per_minute\": 3.73,\n      \"questions_per_minute\": 2.5,\n      \"total_answers\": 36101591,\n      \"total_accepted\": 12397115,\n      \"total_unanswered\": 7210442,\n      \"total_questions\": 24245727,\n      \"…\": \"1 more fields\"\n    }\n  ],\n  \"has_more\": false,\n  \"quota_max\": 300,\n  \"quota_remaining\": 293\n}"
+  },
+  {
+   "title": "The three most popular tags",
+   "url": "https://api.stackexchange.com/2.3/tags?order=desc&sort=popular&site=stackoverflow&pagesize=3",
+   "format": "json",
+   "contains": "count",
+   "returns": "Three tag objects with name and count (number of questions), for example javascript, java and c#.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"has_synonyms\": true,\n      \"is_moderator_only\": false,\n      \"is_required\": false,\n      \"count\": 1621668,\n      \"name\": \"c#\"\n    },\n    {\n      \"has_synonyms\": true,\n      \"is_moderator_only\": false,\n      \"is_required\": false,\n      \"count\": 1914179,\n      \"name\": \"java\"\n    },\n    \"… 1 more\"\n  ],\n  \"has_more\": true,\n  \"quota_max\": 300,\n  \"quota_remaining\": 292\n}"
+  },
+  {
+   "title": "Most-voted questions with pandas in the title",
+   "url": "https://api.stackexchange.com/2.3/search?order=desc&sort=votes&intitle=pandas&site=stackoverflow&pagesize=2",
+   "format": "json",
+   "contains": "question_id",
+   "returns": "Two question objects with title, link, score, view_count, answer_count, tags, owner and content_license.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"tags\": [\n        \"python\",\n        \"pandas\",\n        \"… 2 more\"\n      ],\n      \"owner\": {\n        \"account_id\": 88863,\n        \"reputation\": 132580,\n        \"user_id\": 245549,\n        \"user_type\": \"registered\",\n        \"accept_rate\": 66,\n        \"profile_image\": \"https://www.gravatar.com/avatar/eec7e09c7d0731a44e91b403dd0bc347?s=256…\",\n        \"display_name\": \"Roman\",\n        \"link\": \"https://stackoverflow.com/users/245549/roman\"\n      },\n      \"is_answered\": true,\n      \"view_count\": 8121981,\n      \"protected_date\": 1549951536,\n      \"accepted_answer_id\": 16476974,\n      \"answer_count\": 35,\n      \"score\": 4253,\n      \"last_activity_date\": 1794765411,\n      \"creation_date\": 1368169489,\n      \"last_edit_date\": 1710314490,\n      \"question_id\": 16476924,\n      \"…\": \"3 more fields\"\n    },\n    {\n      \"tags\": [\n        \"python\",\n        \"pandas\",\n        \"… 3 more\"\n  …"
+  }
+ ],
+ "gotchas": [
+  "The `site` parameter is required on almost every call. Use `stackoverflow`, or an ID from /2.3/sites for sister sites.",
+  "Replies are gzip-compressed. Most HTTP libraries handle this. With curl add `--compressed`.",
+  "Results are paged. Use `pagesize` (up to 100) and `page`, and check `has_more`. Question bodies are left out unless you ask for them with a `filter`.",
+  "Dates are Unix timestamps in seconds. The quota counts every request, including failed ones."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

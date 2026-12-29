@@ -1,0 +1,57 @@
+{
+ "id": "inaturalist",
+ "summary": "iNaturalist is a community site where people post photos of plants, animals and fungi with a place and date. The API gives read access to those observations, to the species tree (taxa), and to places, users and projects. It is run by iNaturalist, a joint initiative of the California Academy of Sciences and the National Geographic Society. The list says about 250 million observations. One query today matched about 420,000 observations of a single butterfly species in the US.",
+ "goodFor": [
+  "Find which species were seen in a place, such as a park or a bounding box",
+  "Look up a species by common or scientific name and get its place in the tree of life, with a photo",
+  "Pull dated, located sightings of one species to map where and when it appears"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for GET requests that read public data. Writing data, or reading private data, needs an OAuth login, which these examples don't use."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not read the terms page (it refused automated fetches), but each observation and photo carries its own licence code (for example cc-by-nc), so check that per record before reusing anything, especially commercially.",
+  "termsUrl": "https://www.inaturalist.org/pages/terms"
+ },
+ "limits": "The recommended limit is about 60 requests a minute, and going over it can get you throttled (HTTP 429) or blocked. Forum reports say you can hit 429 even at 60 a minute, so leave at least a second between requests. I could not read the official practices page",
+ "baseUrl": "https://api.inaturalist.org/v1",
+ "examples": [
+  {
+   "title": "Search the species tree by name",
+   "url": "https://api.inaturalist.org/v1/taxa?q=monarch&per_page=1",
+   "format": "json",
+   "contains": "total_results",
+   "returns": "A list of matching taxa. Each has id, name, rank, ancestor_ids and a default_photo with its licence and attribution. The first hit for 'monarch' is a subtribe, so check the rank.",
+   "tested": true,
+   "preview": "{\n  \"total_results\": 197,\n  \"page\": 1,\n  \"per_page\": 1,\n  \"results\": [\n    {\n      \"id\": 522900,\n      \"rank\": \"subtribe\",\n      \"rank_level\": 24,\n      \"iconic_taxon_id\": 47158,\n      \"ancestor_ids\": [\n        48460,\n        1,\n        \"… 10 more\"\n      ],\n      \"is_active\": true,\n      \"name\": \"Danaina\",\n      \"parent_id\": 134169,\n      \"ancestry\": \"48460/1/47120/372739/47158/184884/47157/47224/47922/61244/134169\",\n      \"extinct\": false,\n      \"provisional\": false,\n      \"default_photo\": {\n        \"id\": 222153446,\n        \"license_code\": \"cc-by-nc\",\n        \"attribution\": \"(c) kinbutterflies, some rights reserved (CC BY-NC)\",\n        \"url\": \"https://inaturalist-open-data.s3.amazonaws.com/photos/222153446/square…\",\n        \"original_dimensions\": \"…\",\n        \"flags\": [\n          \"…\"\n        ],\n        \"attribution_name\": \"kinbutterflies\",\n  …"
+  },
+  {
+   "title": "Observations of one species in one country",
+   "url": "https://api.inaturalist.org/v1/observations?taxon_id=48662&place_id=1&photos=true&per_page=1",
+   "format": "json",
+   "contains": "quality_grade",
+   "returns": "One observation of the monarch butterfly (taxon 48662) in the US (place 1) that has a photo, with date, location, licence and photo URLs. total_results gives the full match count.",
+   "tested": true,
+   "preview": "{\n  \"total_results\": 420694,\n  \"page\": 1,\n  \"per_page\": 1,\n  \"results\": [\n    {\n      \"quality_grade\": \"needs_id\",\n      \"time_observed_at\": \"2021-08-27T08:45:33-04:00\",\n      \"taxon_geoprivacy\": \"open\",\n      \"annotations\": [],\n      \"uuid\": \"9cc4b161-9c9b-4161-87a8-f77a70028202\",\n      \"observed_on_details\": {\n        \"date\": \"2021-08-27\",\n        \"day\": 27,\n        \"month\": 8,\n        \"year\": 2021,\n        \"hour\": 8,\n        \"week\": 34\n      },\n      \"id\": 422462586,\n      \"cached_votes_total\": 0,\n      \"identifications_most_agree\": false,\n      \"created_at_details\": {\n        \"date\": \"2026-12-29\",\n        \"day\": 29,\n        \"month\": 12,\n        \"year\": 2026,\n        \"hour\": 12,\n        \"week\": 53\n      },\n      \"species_guess\": null,\n      \"identifications_most_disagree\": false,\n      \"…\": \"55 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Find a place ID by name",
+   "url": "https://api.inaturalist.org/v1/places/autocomplete?q=yosemite&per_page=1",
+   "format": "json",
+   "contains": "display_name",
+   "returns": "Matching places with id, name and display_name (Yosemite National Park, id 68542). Use that id as place_id in observation queries. The reply includes the full boundary shape, so it can be large.",
+   "tested": true,
+   "preview": "{\n  \"total_results\": 8,\n  \"page\": 1,\n  \"per_page\": 1,\n  \"results\": [\n    {\n      \"id\": 68542,\n      \"uuid\": \"ee6016be-cb5c-4436-b84a-b46dc39bf949\",\n      \"slug\": \"yosemite-national-park-ca-us\",\n      \"name\": \"Yosemite National Park\",\n      \"display_name\": \"Yosemite National Park, US, CA\",\n      \"place_type\": 100,\n      \"admin_level\": 100,\n      \"bbox_area\": 0.47630637002023085,\n      \"ancestor_place_ids\": [\n        97394,\n        1,\n        \"… 2 more\"\n      ],\n      \"geometry_geojson\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"bounding_box_geojson\": {\n        \"type\": \"Polygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      },\n      \"location\": \"37.8483345604,-119.5569911426\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Results are paged. per_page defaults to 30 and has a cap (200 on most endpoints). Deep paging past 10,000 results is refused on observations, so narrow the query by date or place instead.",
+  "Observation locations can be blurred (obscured) by the observer or for threatened species, so coordinates are not always exact.",
+  "Each photo has its own licence, and some are all rights reserved. Read license_code and attribution on every record you reuse.",
+  "A name search matches any rank, so q=monarch returns a subtribe first. Check rank and name before using an id."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

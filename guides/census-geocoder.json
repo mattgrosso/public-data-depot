@@ -1,0 +1,58 @@
+{
+ "id": "census-geocoder",
+ "summary": "The Census Geocoder is a free web service from the US Census Bureau. It turns a US street address into longitude and latitude. It can also return the census geography for an address or a point: state, county, tract, block and congressional district. It covers the US, Puerto Rico and the Island Areas. It matches against Census address ranges (MAF/TIGER), and the docs page was last updated 02/2026.",
+ "goodFor": [
+  "Turn a customer's street address into coordinates for a map pin",
+  "Find the census tract and county for an address, to join with Census or ACS statistics",
+  "Look up the congressional district and state legislative districts for an address",
+  "Geocode a file of up to 10,000 addresses in one batch upload"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. Every request needs `benchmark` (use `Public_AR_Current`). Requests to a `geographies` endpoint also need `vintage` (use `Current_Current`)."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The documentation page states no terms, licence or attribution rule. The service is a US federal government product, so the output is normally public domain. I could not find a terms page specific to the geocoder.",
+  "termsUrl": "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html"
+ },
+ "limits": "None published. The documented cap is 10,000 records per batch file. Keep single-address calls modest, because no rate limit is stated.",
+ "baseUrl": "https://geocoding.geo.census.gov/geocoder",
+ "examples": [
+  {
+   "title": "Coordinates for an address",
+   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Pennsylvania+Ave+NW+Washington+DC&benchmark=Public_AR_Current&format=json",
+   "format": "json",
+   "contains": "addressMatches",
+   "returns": "One match with coordinates (x is longitude, y is latitude), matchedAddress, and the address split into addressComponents.",
+   "tested": true,
+   "preview": "{\n  \"result\": {\n    \"input\": {\n      \"address\": {\n        \"address\": \"1600 Pennsylvania Ave NW Washington DC\"\n      },\n      \"benchmark\": {\n        \"isDefault\": true,\n        \"benchmarkDescription\": \"Public Address Ranges - Current Benchmark\",\n        \"id\": \"4\",\n        \"benchmarkName\": \"Public_AR_Current\"\n      }\n    },\n    \"addressMatches\": [\n      {\n        \"tigerLine\": \"…\",\n        \"coordinates\": \"…\",\n        \"addressComponents\": \"…\",\n        \"matchedAddress\": \"1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "Census tract for an address",
+   "url": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=1600+Pennsylvania+Ave+NW+Washington+DC&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census+Tracts&format=json",
+   "format": "json",
+   "contains": "Census Tracts",
+   "returns": "The match with coordinates and only the Census Tracts layer (GEOID 11001980000, TRACT, COUNTY, STATE). Without `layers` you get every layer, which is a very large response.",
+   "tested": true,
+   "preview": "{\n  \"result\": {\n    \"input\": {\n      \"address\": {\n        \"address\": \"1600 Pennsylvania Ave NW Washington DC\"\n      },\n      \"vintage\": {\n        \"isDefault\": true,\n        \"id\": \"4\",\n        \"vintageName\": \"Current_Current\",\n        \"vintageDescription\": \"Current Vintage - Current Benchmark\"\n      },\n      \"benchmark\": {\n        \"isDefault\": true,\n        \"benchmarkDescription\": \"Public Address Ranges - Current Benchmark\",\n        \"id\": \"4\",\n        \"benchmarkName\": \"Public_AR_Current\"\n      }\n    },\n    \"addressMatches\": [\n      {\n        \"tigerLine\": \"…\",\n        \"geographies\": \"…\",\n        \"coordinates\": \"…\",\n        \"addressComponents\": \"…\",\n        \"matchedAddress\": \"1600 PENNSYLVANIA AVE NW, WASHINGTON, DC, 20500\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "County and tract for a longitude and latitude",
+   "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-77.0365&y=38.8977&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census+Tracts,Counties&format=json",
+   "format": "json",
+   "contains": "Counties",
+   "returns": "The county (GEOID 11001) and census tract (GEOID 11001980000) that contain the point. x is longitude and y is latitude.",
+   "tested": true,
+   "preview": "{\n  \"result\": {\n    \"geographies\": {\n      \"Counties\": [\n        \"…\"\n      ],\n      \"Census Tracts\": [\n        \"…\"\n      ]\n    },\n    \"input\": {\n      \"vintage\": {\n        \"isDefault\": true,\n        \"id\": \"4\",\n        \"vintageName\": \"Current_Current\",\n        \"vintageDescription\": \"Current Vintage - Current Benchmark\"\n      },\n      \"location\": {\n        \"x\": -77.0365,\n        \"y\": 38.8977\n      },\n      \"benchmark\": {\n        \"isDefault\": true,\n        \"benchmarkDescription\": \"Public Address Ranges - Current Benchmark\",\n        \"id\": \"4\",\n        \"benchmarkName\": \"Public_AR_Current\"\n      }\n    }\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "It only finds addresses with a street number. Place names and landmarks do not match. A bad address returns an empty `addressMatches` list, not an error.",
+  "The coordinates are interpolated along a street address range. They are not rooftop points. Treat them as approximate.",
+  "The `geographies` endpoints need `vintage` as well as `benchmark`, and the vintage must belong to the benchmark. Use `Current_Current` with `Public_AR_Current`. The full list is at /geocoder/vintages?benchmark=4.",
+  "Without `layers`, a geographies request returns dozens of layers and a large response. Add `layers=Census+Tracts,Counties` to cut it down. I confirmed those two names work. Layer names can differ by vintage, so check any others. The docs say the geocoder does "
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

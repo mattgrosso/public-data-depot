@@ -1,0 +1,57 @@
+{
+ "id": "open-topo-data",
+ "summary": "Open Topo Data is a free elevation API. Give it a latitude and longitude and it returns the height in metres from an open elevation dataset. Several datasets are available, from 8 m resolution (New Zealand) to global grids that include sea-floor depth. It is run by an open-source project, and you can also self-host it.",
+ "goodFor": [
+  "Adding an elevation value to map pins or GPS tracks",
+  "Drawing an elevation profile along a hiking or cycling route",
+  "Looking up sea-floor depth at a coordinate with a bathymetry dataset such as etopo1 or gebco2020"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to the dataset path with a locations parameter."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The docs give no terms of use or licence for the public API, only usage limits. Each dataset has its own licence. For example, GEBCO asks you to acknowledge its source, so check the dataset's page before you publish.",
+  "termsUrl": "https://www.opentopodata.org/"
+ },
+ "limits": "Max 1 call per second, 1,000 calls per day, and 100 locations per request, as stated on the homepage.",
+ "baseUrl": "https://api.opentopodata.org/v1",
+ "examples": [
+  {
+   "title": "Elevation at one point",
+   "url": "https://api.opentopodata.org/v1/srtm90m?locations=38.9,-77.0",
+   "format": "json",
+   "contains": "elevation",
+   "returns": "A results list with dataset, elevation (15.0 metres) and location {lat, lng}, plus status \"OK\".",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"dataset\": \"srtm90m\",\n      \"elevation\": 15,\n      \"location\": {\n        \"lat\": 38.9,\n        \"lng\": -77\n      }\n    }\n  ],\n  \"status\": \"OK\"\n}"
+  },
+  {
+   "title": "Sea-floor depth or land height from a global dataset",
+   "url": "https://api.opentopodata.org/v1/etopo1?locations=38.9,-77.0",
+   "format": "json",
+   "contains": "elevation",
+   "returns": "Same shape as above, with elevation 20.0 from the global ~1.8 km etopo1 grid. Negative values mean below sea level.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"dataset\": \"etopo1\",\n      \"elevation\": 20,\n      \"location\": {\n        \"lat\": 38.9,\n        \"lng\": -77\n      }\n    }\n  ],\n  \"status\": \"OK\"\n}"
+  },
+  {
+   "title": "Two points in one request, nearest-cell lookup",
+   "url": "https://api.opentopodata.org/v1/srtm30m?locations=38.9,-77.0|40.7,-74.0&interpolation=nearest",
+   "format": "json",
+   "contains": "results",
+   "returns": "One result per location, in the order given, using the ~30 m srtm30m grid without smoothing between cells.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"dataset\": \"srtm30m\",\n      \"elevation\": 15,\n      \"location\": {\n        \"lat\": 38.9,\n        \"lng\": -77\n      }\n    },\n    {\n      \"dataset\": \"srtm30m\",\n      \"elevation\": 0,\n      \"location\": {\n        \"lat\": 40.7,\n        \"lng\": -74\n      }\n    }\n  ],\n  \"status\": \"OK\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The dataset name is part of the path, and no single dataset covers everywhere. srtm30m and srtm90m only cover latitudes -60 to 60. ned10m covers the USA, eudem25m covers Europe, and nzdem8m covers New Zealand. mapzen, aster30m, etopo1 and gebco2020 are global.",
+  "elevation is null both for points outside the dataset and for points inside it with no data. You cannot tell the two apart unless you set nodata_value, for example nodata_value=-9999.",
+  "Separate several points with | in locations, and put latitude first. Over 100 points per request is refused. Use POST with the same arguments for lists too long for a URL.",
+  "Integer datasets return values rounded to whole metres. The default interpolation is bilinear. A failed request returns status INVALID_REQUEST or SERVER_ERROR with an error message, and the daily limit is small, so cache results."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

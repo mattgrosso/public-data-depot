@@ -1,0 +1,58 @@
+{
+ "id": "alpha-vantage",
+ "summary": "Alpha Vantage serves stock quotes and daily prices, currency exchange rates, commodity prices, company fundamentals and economic series through one HTTP endpoint. It is run by the company Alpha Vantage Inc. A free key gives 25 requests a day. Heavier use, full history and real-time US data need a paid plan.",
+ "goodFor": [
+  "A stock price lookup or small watchlist that fits in 25 calls a day",
+  "A currency converter that reads the current USD to JPY rate",
+  "A personal dashboard of daily closes or oil prices"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Claim a free key at the signup page, then add it to every request as the apikey query parameter. The docs publish apikey=demo in their examples, and the examples below use it. I could not run the requests myself, so I haven't confirmed which ones the demo key accepts for symbols other than IBM. Use your own key for real work.",
+  "signupUrl": "https://www.alphavantage.co/support/#api-key"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The Terms of Service grant the free key for personal, non-commercial use only. They define commercial use as work for a company or as part of a product that gives others access to the data, and they say to contact premium@alphavantage.co for that.",
+  "termsUrl": "https://www.alphavantage.co/terms_of_service/"
+ },
+ "limits": "The free key allows 25 requests per day. The docs don't state a free per-minute limit. Paid plans start at 75 requests per minute with no daily cap, and the support page says verified open-source or educational projects can get unlimited free requests.",
+ "baseUrl": "https://www.alphavantage.co/query",
+ "examples": [
+  {
+   "title": "The latest quote for one stock",
+   "url": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=IBM&apikey=demo",
+   "format": "json",
+   "contains": "Global Quote",
+   "returns": "One small object with the symbol's open, high, low, price, volume, latest trading day, previous close and change.",
+   "tested": true,
+   "preview": "{\n  \"Global Quote\": {\n    \"01. symbol\": \"IBM\",\n    \"02. open\": \"283.0100\",\n    \"03. high\": \"284.5900\",\n    \"04. low\": \"281.2100\",\n    \"05. price\": \"281.7900\",\n    \"06. volume\": \"2288818\",\n    \"07. latest trading day\": \"2026-12-28\",\n    \"08. previous close\": \"284.5300\",\n    \"09. change\": \"-2.7400\",\n    \"10. change percent\": \"-0.9630%\"\n  }\n}"
+  },
+  {
+   "title": "The USD to JPY exchange rate",
+   "url": "https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=USD&to_currency=JPY&apikey=demo",
+   "format": "json",
+   "contains": "Exchange Rate",
+   "returns": "One object with the from and to currency codes, the exchange rate, the last refresh time, and bid and ask prices.",
+   "tested": true,
+   "preview": "{\n  \"Realtime Currency Exchange Rate\": {\n    \"1. From_Currency Code\": \"USD\",\n    \"2. From_Currency Name\": \"United States Dollar\",\n    \"3. To_Currency Code\": \"JPY\",\n    \"4. To_Currency Name\": \"Japanese Yen\",\n    \"5. Exchange Rate\": \"162.71983835\",\n    \"6. Last Refreshed\": \"2026-12-29 17:25:39\",\n    \"7. Time Zone\": \"UTC\",\n    \"8. Bid Price\": \"162.71773926\",\n    \"9. Ask Price\": \"162.72677021\"\n  }\n}"
+  },
+  {
+   "title": "Find a ticker symbol by name",
+   "url": "https://www.alphavantage.co/query?function=SYMBOL_SEARCH&keywords=tesco&apikey=demo",
+   "format": "json",
+   "contains": "bestMatches",
+   "returns": "A list of matching instruments, each with symbol, name, type, region, currency and a match score.",
+   "tested": true,
+   "preview": "{\n  \"bestMatches\": [\n    {\n      \"1. symbol\": \"TSCO.LON\",\n      \"2. name\": \"Tesco PLC\",\n      \"3. type\": \"Equity\",\n      \"4. region\": \"United Kingdom\",\n      \"5. marketOpen\": \"08:00\",\n      \"6. marketClose\": \"16:30\",\n      \"7. timezone\": \"UTC+01\",\n      \"8. currency\": \"GBX\",\n      \"9. matchScore\": \"0.7273\"\n    },\n    {\n      \"1. symbol\": \"TSCDF\",\n      \"2. name\": \"Tesco plc\",\n      \"3. type\": \"Equity\",\n      \"4. region\": \"United States\",\n      \"5. marketOpen\": \"09:30\",\n      \"6. marketClose\": \"16:00\",\n      \"7. timezone\": \"UTC-04\",\n      \"8. currency\": \"USD\",\n      \"9. matchScore\": \"0.7143\"\n    },\n    \"… 3 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Every endpoint is a GET to /query, and the function parameter picks the dataset. SYMBOL_SEARCH takes keywords, not symbol.",
+  "TIME_SERIES_DAILY returns only the latest 100 days by default. outputsize=full (full history) needs a paid key, as do intraday data, the adjusted daily series and realtime or delayed US quotes (entitlement parameter). The docs also label OVERVIEW premium, but ",
+  "I couldn't confirm how errors look. Rate-limit and bad-key problems may come back as a normal 200 response with a message in the JSON instead of an error status, so check the body before parsing the data.",
+  "Responses are JSON by default. Add datatype=csv for CSV on most endpoints. Some calendar endpoints are CSV only."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,40 @@
+{
+ "id": "nasa-open-apis",
+ "summary": "NASA Open APIs is a set of web services run by NASA at api.nasa.gov. They return the Astronomy Picture of the Day, near-Earth asteroid lists, and daily photos of Earth from the DSCOVR satellite (EPIC). Two older services, Mars Rover Photos and the Earth imagery API, are archived. The old APOD service was due to be archived on 1 December 2026.",
+ "goodFor": [
+  "Showing today's astronomy picture and its caption in an app",
+  "Listing asteroids that pass near Earth on a given date, with size and miss distance",
+  "Showing recent full-disc photos of Earth from the EPIC camera"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Add api_key=YOUR_KEY to the query string. Get a free key at the signup page. For testing, use DEMO_KEY, which NASA publishes for shared use. It is limited to 30 requests per IP address per hour and 50 per day.",
+  "signupUrl": "https://api.nasa.gov/#signUp"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "NASA content is generally not copyrighted in the US, but NASA asks to be acknowledged as the source. Some images, including some APOD pictures, belong to third parties and carry a copyright field. NASA logos are not public domain.",
+  "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+ },
+ "limits": "A personal key gets 1,000 requests per hour across all api.nasa.gov APIs; DEMO_KEY gets 30 per hour and 50 per day per IP address, and going over blocks the key until the hour passes.",
+ "baseUrl": "https://api.nasa.gov",
+ "examples": [
+  {
+   "title": "Near-Earth asteroids for one day",
+   "url": "https://api.nasa.gov/neo/rest/v1/feed?start_date=2024-01-01&end_date=2024-01-01&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "near_earth_objects",
+   "returns": "element_count plus near_earth_objects keyed by date, each with name, absolute_magnitude_h and close_approach_data.",
+   "tested": true,
+   "preview": "{\n  \"element_count\": 3,\n  \"links\": {\n    \"next\": \"http://api.nasa.gov/neo/rest/v1/feed?start_date=2024-01-02&end_date=20…\",\n    \"prev\": \"http://api.nasa.gov/neo/rest/v1/feed?start_date=2023-12-31&end_date=20…\",\n    \"self\": \"http://api.nasa.gov/neo/rest/v1/feed?start_date=2024-01-01&end_date=20…\"\n  },\n  \"near_earth_objects\": {\n    \"2024-01-01\": [\n      {\n        \"absolute_magnitude_h\": 21.21,\n        \"close_approach_data\": [\n          \"…\"\n        ],\n        \"estimated_diameter\": \"…\",\n        \"id\": \"3724393\",\n        \"is_potentially_hazardous_asteroid\": false,\n        \"is_sentry_object\": false,\n        \"links\": \"…\",\n        \"name\": \"(2015 OD22)\",\n        \"nasa_jpl_url\": \"https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3724393\",\n        \"neo_reference_id\": \"3724393\"\n      },\n      {\n        \"absolute_magnitude_h\": 25,\n        \"close_approach_data\": [\n          \"…\"\n        ],\n  …"
+  }
+ ],
+ "gotchas": [
+  "The Mars Rover Photos API and the Earth imagery API are archived, according to the notice on the NASA site. Do not build on them, even though your list still names them.",
+  "APOD moved to a new backend (a NASA science site WordPress feed). The old service was due to be archived on 1 December 2026. One APOD request with a date returned a 503 error when we tried it, so handle errors and keep a fallback.",
+  "APOD parameters are date (YYYY-MM-DD, after 1995-06-16), start_date, end_date, and count (up to 25 random items). Do not mix count with date. These come from the project's GitHub readme, not the signup site.",
+  "DEMO_KEY is shared and the daily cap of 50 is easy to hit. Get your own key before you ship, and read the X-RateLimit-Remaining header to track use. The api.nasa.gov pages are built with JavaScript and the documentation is thin."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 1
+}

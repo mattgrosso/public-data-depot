@@ -1,0 +1,57 @@
+{
+ "id": "nhtsa-vehicle-api",
+ "summary": "The vehicle product information catalog (vPIC) from the US National Highway Traffic Safety Administration. It decodes a vehicle identification number (VIN) into make, model, year, trim, engine, body type and plant. It also lists makes, models, manufacturers and vehicle types. The data comes from manufacturer filings to NHTSA. The Vehicle API page shows version 4.10. Recalls and safety ratings are in separate NHTSA APIs.",
+ "goodFor": [
+  "Fill in make, model, year and trim from a VIN typed or scanned into a form",
+  "Build make, then model dropdowns for a given model year",
+  "Look up which manufacturer and country a VIN prefix belongs to"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. The FAQ says there is no need to register your application. Send plain GET requests and add format=json, because the default output is XML."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The FAQ calls the services \"free for use by the public\" under NHTSA's Open Data initiatives, but I found no licence or terms page for the API itself, and the NHTSA terms page refused my request, so check with NHTSA before relying on it commercially.",
+  "termsUrl": "https://vpic.nhtsa.dot.gov/api/home/index/faq"
+ },
+ "limits": "The FAQ says there is no daily cap, but an automated traffic rate control applies and no number is published; NHTSA asks for large batch jobs to run at night (Eastern time) or on weekends, and the batch VIN method is capped at 50 VINs per request.",
+ "baseUrl": "https://vpic.nhtsa.dot.gov/api",
+ "examples": [
+  {
+   "title": "Who owns a VIN prefix",
+   "url": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeWMI/1FD?format=json",
+   "format": "json",
+   "contains": "ManufacturerName",
+   "returns": "One result for the three-character world manufacturer code 1FD: Make FORD, ManufacturerName FORD MOTOR COMPANY, VehicleType.",
+   "tested": true,
+   "preview": "{\n  \"Count\": 1,\n  \"Message\": \"Results returned successfully\",\n  \"SearchCriteria\": \"WMI:1FD\",\n  \"Results\": [\n    {\n      \"CommonName\": \"Ford\",\n      \"CreatedOn\": \"2015-03-23\",\n      \"DateAvailableToPublic\": \"2015-01-01\",\n      \"Make\": \"FORD\",\n      \"ManufacturerName\": \"FORD MOTOR COMPANY\",\n      \"ParentCompanyName\": \"\",\n      \"URL\": \"http://www.ford.com/\",\n      \"UpdatedOn\": null,\n      \"VehicleType\": \"Incomplete Vehicle\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Decode a full VIN into one flat record",
+   "url": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/1HGCM82633A004352?format=json&modelyear=2003",
+   "format": "json",
+   "contains": "Model",
+   "returns": "One flat record with Make HONDA, Model Accord, ModelYear 2003, Trim EX-V6, BodyClass, EngineCylinders and plant location. Most of the fields are empty strings.",
+   "tested": true,
+   "preview": "{\n  \"Count\": 1,\n  \"Message\": \"Results returned successfully. NOTE: Any missing decoded values should…\",\n  \"SearchCriteria\": \"VIN(s): 1HGCM82633A004352\",\n  \"Results\": [\n    {\n      \"ABS\": \"\",\n      \"ActiveSafetySysNote\": \"\",\n      \"AdaptiveCruiseControl\": \"\",\n      \"AdaptiveDrivingBeam\": \"\",\n      \"AdaptiveHeadlights\": \"\",\n      \"AdditionalErrorText\": \"\",\n      \"AirBagLocCurtain\": \"1st and 2nd Rows\",\n      \"AirBagLocFront\": \"1st Row (Driver and Passenger)\",\n      \"AirBagLocKnee\": \"\",\n      \"AirBagLocSeatCushion\": \"\",\n      \"AirBagLocSide\": \"1st Row (Driver and Passenger)\",\n      \"AutoReverseSystem\": \"\",\n      \"…\": \"142 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Models for a make in a model year",
+   "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/honda/modelyear/2020?format=json",
+   "format": "json",
+   "contains": "Model_Name",
+   "returns": "About 81 results, each with Make_ID, Make_Name, Model_ID and Model_Name.",
+   "tested": true,
+   "preview": "{\n  \"Count\": 81,\n  \"Message\": \"Results returned successfully\",\n  \"SearchCriteria\": \"Make:honda | ModelYear:2020\",\n  \"Results\": [\n    {\n      \"Make_ID\": 474,\n      \"Make_Name\": \"HONDA\",\n      \"Model_ID\": 1861,\n      \"Model_Name\": \"Accord\"\n    },\n    {\n      \"Make_ID\": 474,\n      \"Make_Name\": \"HONDA\",\n      \"Model_ID\": 1863,\n      \"Model_Name\": \"Civic\"\n    },\n    \"… 79 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "getallmakes returns every make in one response (about 12,500 rows), so it is not a small request. Fetch it once and cache it.",
+  "Empty fields in a decode are not a statement that the car lacks the feature. NHTSA only means it has no data for that field. Check ErrorCode too: \"0\" means a clean decode, and other codes mean a partial or failed one.",
+  "Always send modelyear when you decode a VIN. The docs recommend it, and it matters for pre-1980 and ambiguous years. Partial VINs work if you put * for unknown characters.",
+  "Make names are inconsistent across methods. Some return uppercase (HONDA) and some title case (Honda), and a name like mercedes matches by prefix. Use the numeric make ID when you need an exact match."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

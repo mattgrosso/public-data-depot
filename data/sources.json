@@ -680,14 +680,28 @@
   "category": "Food & drink",
   "auth": "key",
   "notes": "Free key from api.data.gov; DEMO_KEY for a few requests.",
-  "sample": {
-   "url": "https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=1&api_key=DEMO_KEY",
-   "format": "json",
-   "contains": "foods"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=1&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "foods"
+   },
+   {
+    "url": "https://api.nal.usda.gov/fdc/v1/food/454004?format=abridged&nutrients=208&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "fdcId"
+   },
+   {
+    "url": "https://api.nal.usda.gov/fdc/v1/foods/list?pageSize=1&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "fdcId"
+   }
   ]
  },
  {
@@ -701,6 +715,25 @@
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&school.name=Stanford%20University&fields=id,school.name,latest.cost.tuition.in_state,latest.completion.rate_suppressed.overall,latest.aid.median_debt.completers.overall,latest.earnings.10_yrs_after_entry.median",
+    "format": "json",
+    "contains": "latest.earnings.10_yrs_after_entry.median"
+   },
+   {
+    "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&id=243744&fields=id,school.name,latest.programs.cip_4_digit",
+    "format": "json",
+    "contains": "latest.programs.cip_4_digit"
+   },
+   {
+    "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&school.state=RI&fields=id,school.name,latest.student.size&sort=latest.student.size:desc&per_page=3",
+    "format": "json",
+    "contains": "latest.student.size"
+   }
   ]
  },
  {
@@ -710,14 +743,28 @@
   "description": "US schools, districts and colleges in one consistent shape: enrolment, staff, finance, test results, drawn from the federal education surveys.",
   "category": "Education",
   "auth": "none",
-  "sample": {
-   "url": "https://educationdata.urban.org/api/v1/schools/ccd/directory/2020/?fips=11",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://educationdata.urban.org/api/v1/schools/ccd/directory/2020/?fips=11",
+    "format": "json",
+    "contains": "school_name"
+   },
+   {
+    "url": "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2020/grade-9/?fips=11",
+    "format": "json",
+    "contains": "enrollment"
+   },
+   {
+    "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2020/?fips=11",
+    "format": "json",
+    "contains": "inst_name"
+   }
   ]
  },
  {
@@ -727,16 +774,30 @@
   "description": "Decode any vehicle identification number, and list makes, models and manufacturers. Recalls and safety ratings are in sister APIs.",
   "category": "Transport",
   "auth": "none",
-  "sample": {
-   "url": "https://vpic.nhtsa.dot.gov/api/vehicles/getallmakes?format=json",
-   "format": "json",
-   "contains": "Make_Name"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeWMI/1FD?format=json",
+    "format": "json",
+    "contains": "ManufacturerName"
+   },
+   {
+    "url": "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/1HGCM82633A004352?format=json&modelyear=2003",
+    "format": "json",
+    "contains": "Model"
+   },
+   {
+    "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetModelsForMakeYear/make/honda/modelyear/2020?format=json",
+    "format": "json",
+    "contains": "Model_Name"
+   }
   ]
  },
  {
@@ -750,6 +811,25 @@
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://developer.nps.gov/api/v1/parks?limit=1&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "fullName"
+   },
+   {
+    "url": "https://developer.nps.gov/api/v1/parks?stateCode=me&limit=3&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "parkCode"
+   },
+   {
+    "url": "https://developer.nps.gov/api/v1/alerts?parkCode=yose&limit=1&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "category"
+   }
   ]
  },
  {
@@ -759,14 +839,28 @@
   "description": "The Library's digitised collections: photographs, maps, newspapers, manuscripts, recordings, with their catalogue records.",
   "category": "Books & words",
   "auth": "none",
-  "sample": {
-   "url": "https://www.loc.gov/collections/?fo=json&c=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://www.loc.gov/collections/?fo=json&c=1",
+    "format": "json",
+    "contains": "pagination"
+   },
+   {
+    "url": "https://www.loc.gov/photos/?q=lincoln&fo=json&c=2",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://www.loc.gov/item/2016800101/?fo=json",
+    "format": "json",
+    "contains": "item"
+   }
   ]
  },
  {
@@ -781,6 +875,25 @@
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.si.edu/openaccess/api/v1.0/search?q=cats&rows=1&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "rowCount"
+   },
+   {
+    "url": "https://api.si.edu/openaccess/api/v1.0/content/edanmdm:siris_sil_1145158?api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "title"
+   },
+   {
+    "url": "https://api.si.edu/openaccess/api/v1.0/terms/online_media_type?api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "terms"
+   }
   ]
  },
  {
@@ -790,14 +903,28 @@
   "description": "Sun and moon rise and set, moon phases, eclipses and seasons for any date and place.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
-   "format": "json",
-   "contains": "phasedata"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://aa.usno.navy.mil/api/moon/phases/year?year=2026",
+    "format": "json",
+    "contains": "phasedata"
+   },
+   {
+    "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2026-12-29&coords=38.89,-77.03&tz=-5",
+    "format": "json",
+    "contains": "sundata"
+   },
+   {
+    "url": "https://aa.usno.navy.mil/api/seasons?year=2026",
+    "format": "json",
+    "contains": "data"
+   }
   ]
  },
  {
@@ -807,14 +934,28 @@
   "description": "Turn a US street address into coordinates and its census tract, county and district. Free, no key, US only.",
   "category": "Maps & places",
   "auth": "none",
-  "sample": {
-   "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Pennsylvania+Ave+NW+Washington+DC&benchmark=Public_AR_Current&format=json",
-   "format": "json",
-   "contains": "addressMatches"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1600+Pennsylvania+Ave+NW+Washington+DC&benchmark=Public_AR_Current&format=json",
+    "format": "json",
+    "contains": "addressMatches"
+   },
+   {
+    "url": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=1600+Pennsylvania+Ave+NW+Washington+DC&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census+Tracts&format=json",
+    "format": "json",
+    "contains": "Census Tracts"
+   },
+   {
+    "url": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-77.0365&y=38.8977&benchmark=Public_AR_Current&vintage=Current_Current&layers=Census+Tracts,Counties&format=json",
+    "format": "json",
+    "contains": "Counties"
+   }
   ]
  },
  {
@@ -859,16 +1000,30 @@
   "category": "Weather & environment",
   "auth": "none",
   "notes": "Free without a key for non-commercial use.",
-  "sample": {
-   "url": "https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.0&current=temperature_2m",
-   "format": "json",
-   "contains": "temperature_2m"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.0&current=temperature_2m",
+    "format": "json",
+    "contains": "current"
+   },
+   {
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9&longitude=-77.0&start_date=2024-01-01&end_date=2024-01-03&daily=temperature_2m_max&timezone=auto",
+    "format": "json",
+    "contains": "temperature_2m_max"
+   },
+   {
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=52.52&longitude=13.41&current=pm2_5",
+    "format": "json",
+    "contains": "pm2_5"
+   }
   ]
  },
  {
@@ -884,7 +1039,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "noaa-tides-and-currents",
@@ -893,15 +1050,29 @@
   "description": "Water levels, tide predictions, currents and coastal weather from US tide stations.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8594900&product=water_level&datum=MLLW&units=english&time_zone=gmt&format=json",
-   "format": "json",
-   "contains": "metadata"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8594900&product=water_level&datum=MLLW&units=english&time_zone=gmt&format=json",
+    "format": "json",
+    "contains": "data"
+   },
+   {
+    "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261229&range=48&station=8594900&product=predictions&datum=MLLW&interval=hilo&units=english&time_zone=lst_ldt&format=json",
+    "format": "json",
+    "contains": "predictions"
+   },
+   {
+    "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8594900.json",
+    "format": "json",
+    "contains": "stations"
+   }
   ]
  },
  {
@@ -915,7 +1086,9 @@
   "curated": true,
   "origins": [
    "curated"
-  ]
+  ],
+  "guide": true,
+  "use": "anything"
  },
  {
   "id": "noaa-space-weather",
@@ -924,14 +1097,28 @@
   "description": "Solar wind, geomagnetic storms and aurora forecasts, as plain JSON files updated through the day.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
-   "format": "json",
-   "contains": "time_tag"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+    "format": "json",
+    "contains": "Kp"
+   },
+   {
+    "url": "https://services.swpc.noaa.gov/products/noaa-scales.json",
+    "format": "json",
+    "contains": "DateStamp"
+   },
+   {
+    "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
+    "format": "json",
+    "contains": "observed"
+   }
   ]
  },
  {
@@ -941,14 +1128,28 @@
   "description": "Airport weather reports and forecasts (METAR, TAF), pilot reports and aviation hazards.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://aviationweather.gov/api/data/metar?ids=KDCA&format=json",
-   "format": "json",
-   "contains": "KDCA"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://aviationweather.gov/api/data/metar?ids=KDCA&format=json",
+    "format": "json",
+    "contains": "rawOb"
+   },
+   {
+    "url": "https://aviationweather.gov/api/data/taf?ids=KDCA&format=json",
+    "format": "json",
+    "contains": "rawTAF"
+   },
+   {
+    "url": "https://aviationweather.gov/api/data/airport?ids=KDCA&format=json",
+    "format": "json",
+    "contains": "icaoId"
+   }
   ]
  },
  {
@@ -958,16 +1159,25 @@
   "description": "Every earthquake the US Geological Survey records worldwide, minutes after it happens, plus a searchable catalogue back decades.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
-   "format": "json",
-   "contains": "features"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+    "format": "json",
+    "contains": "features"
+   },
+   {
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&limit=1&minmagnitude=6&starttime=2024-01-01",
+    "format": "json",
+    "contains": "mag"
+   }
   ]
  },
  {
@@ -977,16 +1187,25 @@
   "description": "Live and historical river flow, water level and groundwater readings from thousands of US gauges.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060",
-   "format": "json",
-   "contains": "timeSeries"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060",
+    "format": "json",
+    "contains": "timeSeries"
+   },
+   {
+    "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parameterCd=00060&startDT=2026-12-01&endDT=2026-12-03",
+    "format": "json",
+    "contains": "timeSeries"
+   }
   ]
  },
  {
@@ -1001,7 +1220,9 @@
   "origins": [
    "curated",
    "public-apis"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "openaq",
@@ -1016,7 +1237,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "energy-information-administration",
@@ -1030,7 +1253,9 @@
   "origins": [
    "curated",
    "public-apis"
-  ]
+  ],
+  "guide": true,
+  "use": "anything"
  },
  {
   "id": "carbon-intensity-great-britain",
@@ -1039,16 +1264,30 @@
   "description": "How clean Great Britain's electricity is right now and for the next two days, nationally and by region.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://api.carbonintensity.org.uk/intensity",
-   "format": "json",
-   "contains": "intensity"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.carbonintensity.org.uk/intensity",
+    "format": "json",
+    "contains": "forecast"
+   },
+   {
+    "url": "https://api.carbonintensity.org.uk/regional/regionid/13",
+    "format": "json",
+    "contains": "generationmix"
+   },
+   {
+    "url": "https://api.carbonintensity.org.uk/intensity/date/2026-12-28",
+    "format": "json",
+    "contains": "actual"
+   }
   ]
  },
  {
@@ -1058,16 +1297,30 @@
   "description": "Sunrise, sunset and twilight times for any coordinate and date.",
   "category": "Weather & environment",
   "auth": "none",
-  "sample": {
-   "url": "https://api.sunrise-sunset.org/json?lat=38.9&lng=-77.0",
-   "format": "json",
-   "contains": "sunrise"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.sunrise-sunset.org/json?lat=38.9&lng=-77.0",
+    "format": "json",
+    "contains": "sunrise"
+   },
+   {
+    "url": "https://api.sunrise-sunset.org/v2?lat=38.9&lng=-77.0&date=2026-06-21",
+    "format": "json",
+    "contains": "sunrise"
+   },
+   {
+    "url": "https://api.sunrise-sunset.org/v2?lat=51.5074&lng=-0.1278&date=2026-12-25&time_format=unix",
+    "format": "json",
+    "contains": "sunrise"
+   }
   ]
  },
  {
@@ -1078,15 +1331,29 @@
   "category": "Maps & places",
   "auth": "none",
   "notes": "1 request a second, 1,000 a day.",
-  "sample": {
-   "url": "https://api.opentopodata.org/v1/srtm90m?locations=38.9,-77.0",
-   "format": "json",
-   "contains": "elevation"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.opentopodata.org/v1/srtm90m?locations=38.9,-77.0",
+    "format": "json",
+    "contains": "elevation"
+   },
+   {
+    "url": "https://api.opentopodata.org/v1/etopo1?locations=38.9,-77.0",
+    "format": "json",
+    "contains": "elevation"
+   },
+   {
+    "url": "https://api.opentopodata.org/v1/srtm30m?locations=38.9,-77.0|40.7,-74.0&interpolation=nearest",
+    "format": "json",
+    "contains": "results"
+   }
   ]
  },
  {
@@ -1134,14 +1401,28 @@
   "description": "Official statistics for the European Union and its member states.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=FR&lang=EN",
-   "format": "json",
-   "contains": "value"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=FR&lang=EN",
+    "format": "json",
+    "contains": "value"
+   },
+   {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=DE&time=2023&lang=EN",
+    "format": "json",
+    "contains": "value"
+   },
+   {
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=FR&geo=DE&lastTimePeriod=1&lang=EN",
+    "format": "json",
+    "contains": "dimension"
+   }
   ]
  },
  {
@@ -1151,14 +1432,28 @@
   "description": "The WHO's Global Health Observatory: life expectancy, causes of death, disease rates and health systems, by country.",
   "category": "Health",
   "auth": "none",
-  "sample": {
-   "url": "https://ghoapi.azureedge.net/api/Indicator?$top=1",
-   "format": "json",
-   "contains": "value"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://ghoapi.azureedge.net/api/Indicator?$filter=contains(IndicatorName,'Life expectancy')",
+    "format": "json",
+    "contains": "IndicatorCode"
+   },
+   {
+    "url": "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=SpatialDim eq 'FRA' and TimeDim eq 2019",
+    "format": "json",
+    "contains": "NumericValue"
+   },
+   {
+    "url": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
+    "format": "json",
+    "contains": "Title"
+   }
   ]
  },
  {
@@ -1168,14 +1463,28 @@
   "description": "The United Nations' indicators for the 17 development goals, by country and year.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://unstats.un.org/sdgapi/v1/sdg/Goal/List",
-   "format": "json",
-   "contains": "title"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://unstats.un.org/sdgapi/v1/sdg/Goal/List",
+    "format": "json",
+    "contains": "title"
+   },
+   {
+    "url": "https://unstats.un.org/sdgapi/v1/sdg/Indicator/Data?indicator=3.2.1&areaCode=4&pageSize=2",
+    "format": "json",
+    "contains": "totalElements"
+   },
+   {
+    "url": "https://unstats.un.org/sdgapi/v1/sdg/Goal/Data?goal=3&areaCode=4&timePeriodStart=2015&timePeriodEnd=2015&pageSize=2",
+    "format": "json",
+    "contains": "geoAreaName"
+   }
   ]
  },
  {
@@ -1185,14 +1494,28 @@
   "description": "The data behind every Our World in Data chart, as a CSV per chart: long-run series on health, energy, population, poverty and more.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&country=~USA",
-   "format": "csv",
-   "contains": "Entity"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&country=~USA",
+    "format": "csv",
+    "contains": "Life expectancy"
+   },
+   {
+    "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&time=1980..2000&country=~ITA",
+    "format": "csv",
+    "contains": "Entity"
+   },
+   {
+    "url": "https://ourworldindata.org/grapher/life-expectancy.metadata.json",
+    "format": "json",
+    "contains": "columns"
+   }
   ]
  },
  {
@@ -1206,7 +1529,9 @@
   "curated": true,
   "origins": [
    "curated"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "rest-countries",
@@ -1221,7 +1546,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "nager-date",
@@ -1230,16 +1557,35 @@
   "description": "Public holidays for more than 100 countries, by year.",
   "category": "Calendar & holidays",
   "auth": "none",
-  "sample": {
-   "url": "https://date.nager.at/api/v3/PublicHolidays/2026/US",
-   "format": "json",
-   "contains": "Christmas"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://date.nager.at/api/v3/PublicHolidays/2026/US",
+    "format": "json",
+    "contains": "localName"
+   },
+   {
+    "url": "https://nagerholidays.com/api/v4/Holidays/US/2026",
+    "format": "json",
+    "contains": "nationalHoliday"
+   },
+   {
+    "url": "https://date.nager.at/api/v3/NextPublicHolidays/US",
+    "format": "json",
+    "contains": "date"
+   },
+   {
+    "url": "https://date.nager.at/api/v3/LongWeekend/2026/US",
+    "format": "json",
+    "contains": "bridgeDays"
+   }
   ]
  },
  {
@@ -1249,14 +1595,28 @@
   "description": "Street-level crime, outcomes and police force details for England, Wales and Northern Ireland.",
   "category": "Government",
   "auth": "none",
-  "sample": {
-   "url": "https://data.police.uk/api/forces",
-   "format": "json",
-   "contains": "name"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://data.police.uk/api/forces",
+    "format": "json",
+    "contains": "id"
+   },
+   {
+    "url": "https://data.police.uk/api/crime-categories?date=2024-01",
+    "format": "json",
+    "contains": "url"
+   },
+   {
+    "url": "https://data.police.uk/api/crimes-street/all-crime?lat=52.629729&lng=-1.131592&date=2024-01",
+    "format": "json",
+    "contains": "category"
+   }
   ]
  },
  {
@@ -1266,14 +1626,28 @@
   "description": "The catalog of datasets UK government bodies publish.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?rows=1",
-   "format": "json",
-   "contains": "success"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?rows=1",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q=cycling&rows=2&fl=name,title",
+    "format": "json",
+    "contains": "count"
+   },
+   {
+    "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_show?id=cycling",
+    "format": "json",
+    "contains": "resources"
+   }
   ]
  },
  {
@@ -1283,16 +1657,35 @@
   "description": "UK postcodes to coordinates, councils, constituencies and health areas.",
   "category": "Maps & places",
   "auth": "none",
-  "sample": {
-   "url": "https://api.postcodes.io/postcodes/SW1A2AA",
-   "format": "json",
-   "contains": "Westminster"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.postcodes.io/postcodes/SW1A2AA",
+    "format": "json",
+    "contains": "admin_district"
+   },
+   {
+    "url": "https://api.postcodes.io/postcodes?lon=-0.127&lat=51.507&limit=3",
+    "format": "json",
+    "contains": "distance"
+   },
+   {
+    "url": "https://api.postcodes.io/postcodes?q=SW1A&limit=3",
+    "format": "json",
+    "contains": "postcode"
+   },
+   {
+    "url": "https://api.postcodes.io/postcodes/BR87R/autocomplete?limit=3",
+    "format": "json",
+    "contains": "result"
+   }
   ]
  },
  {
@@ -1303,15 +1696,29 @@
   "category": "Transport",
   "auth": "none",
   "notes": "Works without a key at low volume.",
-  "sample": {
-   "url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
-   "format": "json",
-   "contains": "lineStatuses"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+    "format": "json",
+    "contains": "lineStatuses"
+   },
+   {
+    "url": "https://api.tfl.gov.uk/BikePoint/BikePoints_1",
+    "format": "json",
+    "contains": "additionalProperties"
+   },
+   {
+    "url": "https://api.tfl.gov.uk/StopPoint/Search?query=waterloo",
+    "format": "json",
+    "contains": "matches"
+   }
   ]
  },
  {
@@ -1321,14 +1728,28 @@
   "description": "The French national address database: search an address, get coordinates, and the reverse.",
   "category": "Maps & places",
   "auth": "none",
-  "sample": {
-   "url": "https://api-adresse.data.gouv.fr/search/?q=8+bd+du+port&limit=1",
-   "format": "json",
-   "contains": "features"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://data.geopf.fr/geocodage/search?q=8+bd+du+port&limit=1",
+    "format": "json",
+    "contains": "coordinates"
+   },
+   {
+    "url": "https://data.geopf.fr/geocodage/reverse?lon=2.37&lat=48.357&limit=1",
+    "format": "json",
+    "contains": "distance"
+   },
+   {
+    "url": "https://api-adresse.data.gouv.fr/search/?q=Paris&type=municipality&limit=1",
+    "format": "json",
+    "contains": "citycode"
+   }
   ]
  },
  {
@@ -1339,14 +1760,28 @@
   "category": "Books & words",
   "auth": "none",
   "notes": "Asks for a User-Agent that says who you are.",
-  "sample": {
-   "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
-   "format": "json",
-   "contains": "extract"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
+    "format": "json",
+    "contains": "extract"
+   },
+   {
+    "url": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=volcano&srlimit=2&format=json",
+    "format": "json",
+    "contains": "search"
+   },
+   {
+    "url": "https://en.wikipedia.org/api/rest_v1/page/media-list/Earth",
+    "format": "json",
+    "contains": "items"
+   }
   ]
  },
  {
@@ -1356,16 +1791,30 @@
   "description": "100 million structured facts about people, places, works and things, linked to each other and to other databases' ids. Also answers SPARQL queries.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42&props=labels&languages=en&format=json",
-   "format": "json",
-   "contains": "Douglas Adams"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42&props=labels&languages=en&format=json",
+    "format": "json",
+    "contains": "Douglas Adams"
+   },
+   {
+    "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Douglas%20Adams&language=en&limit=2&format=json",
+    "format": "json",
+    "contains": "concepturi"
+   },
+   {
+    "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3FitemLabel%20WHERE%20%7B%3Fitem%20wdt%3AP31%20wd%3AQ146.%20SERVICE%20wikibase%3Alabel%20%7Bbd%3AserviceParam%20wikibase%3Alanguage%20%22en%22%7D%7D%20LIMIT%203",
+    "format": "json",
+    "contains": "bindings"
+   }
   ]
  },
  {
@@ -1375,14 +1824,28 @@
   "description": "How many times each Wikipedia article was read, by day, since 2015. A good measure of what the world is curious about.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/01/01",
-   "format": "json",
-   "contains": "articles"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/01/01",
+    "format": "json",
+    "contains": "articles"
+   },
+   {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Albert_Einstein/daily/20261201/20261203",
+    "format": "json",
+    "contains": "views"
+   },
+   {
+    "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/20261201/20261203",
+    "format": "json",
+    "contains": "views"
+   }
   ]
  },
  {
@@ -1392,14 +1855,28 @@
   "description": "Search and metadata for the Archive's millions of books, films, recordings, software and saved web pages.",
   "category": "Books & words",
   "auth": "none",
-  "sample": {
-   "url": "https://archive.org/advancedsearch.php?q=collection%3Aprelinger&fl%5B%5D=identifier&rows=1&output=json",
-   "format": "json",
-   "contains": "response"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://archive.org/advancedsearch.php?q=collection%3Aprelinger&fl%5B%5D=identifier&rows=1&output=json",
+    "format": "json",
+    "contains": "numFound"
+   },
+   {
+    "url": "https://archive.org/metadata/11095_hm_our_first_200_feet/metadata",
+    "format": "json",
+    "contains": "title"
+   },
+   {
+    "url": "https://archive.org/services/search/v1/scrape?q=collection:prelinger&fields=identifier,title&count=100",
+    "format": "json",
+    "contains": "items"
+   }
   ]
  },
  {
@@ -1409,14 +1886,28 @@
   "description": "Ask whether a web page has been saved, and get the address of the copy nearest a date.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://archive.org/wayback/available?url=example.com",
-   "format": "json",
-   "contains": "archived_snapshots"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://archive.org/wayback/available?url=example.com",
+    "format": "json",
+    "contains": "archived_snapshots"
+   },
+   {
+    "url": "https://archive.org/wayback/available?url=example.com&timestamp=20200101",
+    "format": "json",
+    "contains": "timestamp"
+   },
+   {
+    "url": "https://web.archive.org/cdx/search/cdx?url=example.com&limit=5&output=json",
+    "format": "json",
+    "contains": "timestamp"
+   }
   ]
  },
  {
@@ -1516,14 +2007,28 @@
   "category": "Books & words",
   "auth": "none",
   "notes": "100,000 requests a day without a key.",
-  "sample": {
-   "url": "https://api.datamuse.com/words?rel_rhy=orange&max=3",
-   "format": "json",
-   "contains": "word"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.datamuse.com/words?rel_rhy=orange&max=3",
+    "format": "json",
+    "contains": "word"
+   },
+   {
+    "url": "https://api.datamuse.com/words?ml=ringing+in+the+ears&max=4",
+    "format": "json",
+    "contains": "tinnitus"
+   },
+   {
+    "url": "https://api.datamuse.com/words?sp=t??k&md=f&max=5",
+    "format": "json",
+    "contains": "tags"
+   }
   ]
  },
  {
@@ -1533,15 +2038,29 @@
   "description": "Public-domain English poems by author, title or line.",
   "category": "Books & words",
   "auth": "none",
-  "sample": {
-   "url": "https://poetrydb.org/title/Ozymandias/author,title.json",
-   "format": "json",
-   "contains": "Shelley"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://poetrydb.org/title/Ozymandias/author,title.json",
+    "format": "json",
+    "contains": "author"
+   },
+   {
+    "url": "https://poetrydb.org/lines/Shall%20I%20compare/title,author",
+    "format": "json",
+    "contains": "title"
+   },
+   {
+    "url": "https://poetrydb.org/random/1/title,author",
+    "format": "json",
+    "contains": "author"
+   }
   ]
  },
  {
@@ -1551,14 +2070,33 @@
   "description": "The record for 150 million scholarly papers, books and datasets: authors, journal, dates, references, DOI.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://api.crossref.org/works?rows=1",
-   "format": "json",
-   "contains": "message"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.crossref.org/works?rows=1",
+    "format": "json",
+    "contains": "total-results"
+   },
+   {
+    "url": "https://api.crossref.org/works/10.1037/0003-066x.59.1.29",
+    "format": "json",
+    "contains": "is-referenced-by-count"
+   },
+   {
+    "url": "https://api.crossref.org/works?query.bibliographic=attention+is+all+you+need&rows=1&select=DOI,title,issued",
+    "format": "json",
+    "contains": "DOI"
+   },
+   {
+    "url": "https://api.crossref.org/journals/0028-0836",
+    "format": "json",
+    "contains": "total-dois"
+   }
   ]
  },
  {
@@ -1568,15 +2106,29 @@
   "description": "An open index of the world's research: 250 million works with their authors, institutions, topics and citations.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://api.openalex.org/works?per-page=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.openalex.org/works?per-page=1",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://api.openalex.org/works?search=CRISPR&select=id,display_name,publication_year,cited_by_count&per_page=3",
+    "format": "json",
+    "contains": "display_name"
+   },
+   {
+    "url": "https://api.openalex.org/works?filter=publication_year:2020-2024,open_access.is_oa:true&group_by=publication_year",
+    "format": "json",
+    "contains": "group_by"
+   }
   ]
  },
  {
@@ -1586,15 +2138,29 @@
   "description": "Physics, maths and computer-science preprints: search, abstracts, authors and links to the PDFs.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://export.arxiv.org/api/query?search_query=all:electron&max_results=1",
-   "format": "xml",
-   "contains": "<entry>"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://export.arxiv.org/api/query?search_query=all:electron&max_results=1",
+    "format": "xml",
+    "contains": "entry"
+   },
+   {
+    "url": "https://export.arxiv.org/api/query?id_list=1706.03762",
+    "format": "xml",
+    "contains": "Attention Is All You Need"
+   },
+   {
+    "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=2",
+    "format": "xml",
+    "contains": "published"
+   }
   ]
  },
  {
@@ -1604,15 +2170,29 @@
   "description": "Every Nobel prize and laureate since 1901.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://api.nobelprize.org/2.1/laureates?limit=1",
-   "format": "json",
-   "contains": "laureates"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.nobelprize.org/2.1/laureates?limit=1",
+    "format": "json",
+    "contains": "laureates"
+   },
+   {
+    "url": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2020&nobelPrizeCategory=phy",
+    "format": "json",
+    "contains": "nobelPrizes"
+   },
+   {
+    "url": "https://api.nobelprize.org/2.1/laureates?gender=female&nobelPrizeCategory=che&limit=3",
+    "format": "json",
+    "contains": "fullName"
+   }
   ]
  },
  {
@@ -1622,14 +2202,33 @@
   "description": "A catalogue of several hundred thousand datasets people have published for machine learning, most downloadable directly.",
   "category": "Open data",
   "auth": "none",
-  "sample": {
-   "url": "https://huggingface.co/api/datasets?limit=1",
-   "format": "json",
-   "contains": "id"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://huggingface.co/api/datasets?limit=1",
+    "format": "json",
+    "contains": "id"
+   },
+   {
+    "url": "https://huggingface.co/api/datasets?search=squad&sort=downloads&direction=-1&limit=2",
+    "format": "json",
+    "contains": "downloads"
+   },
+   {
+    "url": "https://huggingface.co/api/datasets/rajpurkar/squad",
+    "format": "json",
+    "contains": "cardData"
+   },
+   {
+    "url": "https://datasets-server.huggingface.co/rows?dataset=stanfordnlp/imdb&config=plain_text&split=train&offset=0&length=1",
+    "format": "json",
+    "contains": "rows"
+   }
   ]
  },
  {
@@ -1639,16 +2238,30 @@
   "description": "Universities around the world with their country and web domain.",
   "category": "Education",
   "auth": "none",
-  "sample": {
-   "url": "http://universities.hipolabs.com/search?name=georgetown",
-   "format": "json",
-   "contains": "Georgetown"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "http://universities.hipolabs.com/search?name=georgetown",
+    "format": "json",
+    "contains": "domains"
+   },
+   {
+    "url": "http://universities.hipolabs.com/search?country=Japan&name=tokyo",
+    "format": "json",
+    "contains": "web_pages"
+   },
+   {
+    "url": "http://universities.hipolabs.com/search?country=Turkiye&name=sabanci",
+    "format": "json",
+    "contains": "alpha_two_code"
+   }
   ]
  },
  {
@@ -1659,15 +2272,29 @@
   "category": "Animals & nature",
   "auth": "none",
   "notes": "About 60 requests a minute; photos carry their own licences.",
-  "sample": {
-   "url": "https://api.inaturalist.org/v1/taxa?q=monarch&per_page=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.inaturalist.org/v1/taxa?q=monarch&per_page=1",
+    "format": "json",
+    "contains": "total_results"
+   },
+   {
+    "url": "https://api.inaturalist.org/v1/observations?taxon_id=48662&place_id=1&photos=true&per_page=1",
+    "format": "json",
+    "contains": "quality_grade"
+   },
+   {
+    "url": "https://api.inaturalist.org/v1/places/autocomplete?q=yosemite&per_page=1",
+    "format": "json",
+    "contains": "display_name"
+   }
   ]
  },
  {
@@ -1677,14 +2304,28 @@
   "description": "Three billion records of where species have been found, pooled from museums, surveys and citizen science worldwide.",
   "category": "Animals & nature",
   "auth": "none",
-  "sample": {
-   "url": "https://api.gbif.org/v1/species/match?name=Danaus%20plexippus",
-   "format": "json",
-   "contains": "usageKey"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.gbif.org/v1/species/match?name=Danaus%20plexippus",
+    "format": "json",
+    "contains": "usageKey"
+   },
+   {
+    "url": "https://api.gbif.org/v1/occurrence/count?taxonKey=5133088&country=US",
+    "format": "json",
+    "contains": "694633"
+   },
+   {
+    "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Danaus%20plexippus&country=US&limit=1",
+    "format": "json",
+    "contains": "results"
+   }
   ]
  },
  {
@@ -1699,7 +2340,9 @@
   "origins": [
    "curated",
    "public-apis"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "dog-ceo",
@@ -1708,16 +2351,35 @@
   "description": "Dog breeds and 20,000 photos of them.",
   "category": "Animals & nature",
   "auth": "none",
-  "sample": {
-   "url": "https://dog.ceo/api/breeds/list/all",
-   "format": "json",
-   "contains": "retriever"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://dog.ceo/api/breeds/list/all",
+    "format": "json",
+    "contains": "message"
+   },
+   {
+    "url": "https://dog.ceo/api/breeds/image/random",
+    "format": "json",
+    "contains": "message"
+   },
+   {
+    "url": "https://dog.ceo/api/breed/hound/images/random",
+    "format": "json",
+    "contains": "message"
+   },
+   {
+    "url": "https://dog.ceo/api/breed/hound/list",
+    "format": "json",
+    "contains": "afghan"
+   }
   ]
  },
  {
@@ -1728,16 +2390,20 @@
   "category": "Science & space",
   "auth": "key",
   "notes": "Free key; DEMO_KEY allows 30 requests an hour.",
-  "sample": {
-   "url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
-   "format": "json",
-   "contains": "url"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.nasa.gov/neo/rest/v1/feed?start_date=2024-01-01&end_date=2024-01-01&api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "near_earth_objects"
+   }
   ]
  },
  {
@@ -1747,14 +2413,28 @@
   "description": "NASA's photo, video and audio archive, searchable, public domain.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://images-api.nasa.gov/search?q=apollo%2011&media_type=image",
-   "format": "json",
-   "contains": "collection"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://images-api.nasa.gov/search?q=apollo%2011&media_type=image&page_size=1",
+    "format": "json",
+    "contains": "nasa_id"
+   },
+   {
+    "url": "https://images-api.nasa.gov/search?nasa_id=as11-40-5874",
+    "format": "json",
+    "contains": "as11-40-5874"
+   },
+   {
+    "url": "https://images-api.nasa.gov/asset/as11-40-5874",
+    "format": "json",
+    "contains": "~orig.jpg"
+   }
   ]
  },
  {
@@ -1781,14 +2461,28 @@
   "description": "Orbits and facts for asteroids and comets, close approaches to Earth, and positions of solar-system bodies.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres",
-   "format": "json",
-   "contains": "Ceres"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres",
+    "format": "json",
+    "contains": "orbit"
+   },
+   {
+    "url": "https://ssd-api.jpl.nasa.gov/cad.api?dist-max=0.05&date-min=2027-01-01&date-max=2027-03-01&limit=3",
+    "format": "json",
+    "contains": "fields"
+   },
+   {
+    "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='VECTORS'&CENTER='500@0'&START_TIME='2027-01-01'&STOP_TIME='2027-01-02'&STEP_SIZE='1d'",
+    "format": "json",
+    "contains": "result"
+   }
   ]
  },
  {
@@ -1799,16 +2493,30 @@
   "category": "Science & space",
   "auth": "none",
   "notes": "15 requests an hour without a key.",
-  "sample": {
-   "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=1",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://ll.thespacedevs.com/2.3.0/launches/previous/?limit=1&mode=list",
+    "format": "json",
+    "contains": "net"
+   },
+   {
+    "url": "https://ll.thespacedevs.com/2.3.0/launches/?search=Starship&limit=1&mode=list",
+    "format": "json",
+    "contains": "count"
+   }
   ]
  },
  {
@@ -1818,16 +2526,20 @@
   "description": "Where the International Space Station is right now, and who is in space.",
   "category": "Science & space",
   "auth": "none",
-  "sample": {
-   "url": "http://api.open-notify.org/iss-now.json",
-   "format": "json",
-   "contains": "iss_position"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "http://api.open-notify.org/astros.json",
+    "format": "json",
+    "contains": "people"
+   }
   ]
  },
  {
@@ -1838,15 +2550,29 @@
   "category": "Maps & places",
   "auth": "none",
   "notes": "1 request a second, with a User-Agent that says who you are.",
-  "sample": {
-   "url": "https://nominatim.openstreetmap.org/search?q=Washington+DC&format=json&limit=1",
-   "format": "json",
-   "contains": "display_name"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://nominatim.openstreetmap.org/search?q=Washington+DC&format=json&limit=1",
+    "format": "json",
+    "contains": "display_name"
+   },
+   {
+    "url": "https://nominatim.openstreetmap.org/reverse?lat=38.8977&lon=-77.0365&format=jsonv2&zoom=10",
+    "format": "json",
+    "contains": "display_name"
+   },
+   {
+    "url": "https://nominatim.openstreetmap.org/search?city=Paris&country=France&format=jsonv2&addressdetails=1&limit=1",
+    "format": "json",
+    "contains": "address"
+   }
   ]
  },
  {
@@ -1856,14 +2582,23 @@
   "description": "Query everything mapped in OpenStreetMap: every cafe, bench, trail or building in an area, with its tags.",
   "category": "Maps & places",
   "auth": "none",
-  "sample": {
-   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnode%281%29%3Bout%3B",
-   "format": "json",
-   "contains": "elements"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnode%281%29%3Bout%3B",
+    "format": "json",
+    "contains": "elements"
+   },
+   {
+    "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnode%5B%22amenity%22%3D%22cafe%22%5D%28around%3A300%2C48.8584%2C2.2945%29%3Bout%202%3B",
+    "format": "json",
+    "contains": "elements"
+   }
   ]
  },
  {
@@ -1873,16 +2608,30 @@
   "description": "Postal codes to place names and coordinates, for 60 countries.",
   "category": "Maps & places",
   "auth": "none",
-  "sample": {
-   "url": "https://api.zippopotam.us/us/20017",
-   "format": "json",
-   "contains": "Washington"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.zippopotam.us/us/20017",
+    "format": "json",
+    "contains": "places"
+   },
+   {
+    "url": "https://api.zippopotam.us/us/ca/beverly%20hills",
+    "format": "json",
+    "contains": "post code"
+   },
+   {
+    "url": "https://api.zippopotam.us/gb/EC1A",
+    "format": "json",
+    "contains": "place name"
+   }
   ]
  },
  {
@@ -1897,7 +2646,9 @@
   "origins": [
    "curated",
    "public-apis"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "the-metropolitan-museum-of-art",
@@ -1906,16 +2657,30 @@
   "description": "470,000 works in the Met's collection, with images of the public-domain ones.",
   "category": "Art & museums",
   "auth": "none",
-  "sample": {
-   "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
-   "format": "json",
-   "contains": "title"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+    "format": "json",
+    "contains": "primaryImage"
+   },
+   {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=sunflowers&hasImages=true&limit=3",
+    "format": "json",
+    "contains": "objectIDs"
+   },
+   {
+    "url": "https://collectionapi.metmuseum.org/public/collection/v1/departments",
+    "format": "json",
+    "contains": "departmentId"
+   }
   ]
  },
  {
@@ -1943,14 +2708,28 @@
   "description": "60,000 works, with images and data released to the public domain.",
   "category": "Art & museums",
   "auth": "none",
-  "sample": {
-   "url": "https://openaccess-api.clevelandart.org/api/artworks/?limit=1",
-   "format": "json",
-   "contains": "data"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://openaccess-api.clevelandart.org/api/artworks/?limit=1",
+    "format": "json",
+    "contains": "share_license_status"
+   },
+   {
+    "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=song%20xu&skip=2&limit=1&indent=1",
+    "format": "json",
+    "contains": "data"
+   },
+   {
+    "url": "https://openaccess-api.clevelandart.org/api/creators/7978?indent=1",
+    "format": "json",
+    "contains": "biography"
+   }
   ]
  },
  {
@@ -1965,6 +2744,25 @@
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://data.rijksmuseum.nl/search/collection?type=painting&material=oil%20paint",
+    "format": "json",
+    "contains": "orderedItems"
+   },
+   {
+    "url": "https://id.rijksmuseum.nl/200107928?_profile=la-framed",
+    "format": "json",
+    "contains": "identified_by"
+   },
+   {
+    "url": "https://data.rijksmuseum.nl/oai?verb=Identify",
+    "format": "xml",
+    "contains": "repositoryName"
+   }
   ]
  },
  {
@@ -1980,7 +2778,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "the-movie-database-tmdb",
@@ -2011,7 +2811,9 @@
    "public-apis",
    "public-api-lists",
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "box-office-history",
@@ -2020,13 +2822,28 @@
   "description": "Weekend and daily US box office for films back to the 1970s, saved from the old Box Office Mojo, as plain JSON files.",
   "category": "Film, TV & anime",
   "auth": "none",
-  "sample": {
-   "url": "https://boxofficehistory.com/api/v1/movies/darkknight.json",
-   "format": "json"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://boxofficehistory.com/api/v1/movies/darkknight.json",
+    "format": "json",
+    "contains": "weekends"
+   },
+   {
+    "url": "https://boxofficehistory.com/api/v1/weekends/2008-29.json",
+    "format": "json",
+    "contains": "rows"
+   },
+   {
+    "url": "https://boxofficehistory.com/api/v1/days/2008-07-18.json",
+    "format": "json",
+    "contains": "rows"
+   }
   ]
  },
  {
@@ -2112,15 +2929,34 @@
   "description": "Search Apple's catalogue of music, films, podcasts, books and apps, with artwork and previews.",
   "category": "Music",
   "auth": "none",
-  "sample": {
-   "url": "https://itunes.apple.com/search?term=radiohead&limit=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://itunes.apple.com/search?term=radiohead&limit=1",
+    "format": "json",
+    "contains": "resultCount"
+   },
+   {
+    "url": "https://itunes.apple.com/search?term=radiohead&media=music&entity=album&limit=1",
+    "format": "json",
+    "contains": "collectionName"
+   },
+   {
+    "url": "https://itunes.apple.com/search?term=jack+johnson&media=podcast&limit=1",
+    "format": "json",
+    "contains": "feedUrl"
+   },
+   {
+    "url": "https://itunes.apple.com/lookup?id=909253",
+    "format": "json",
+    "contains": "artistName"
+   }
   ]
  },
  {
@@ -2130,16 +2966,35 @@
   "description": "Artists, albums, tracks and charts, with 30-second previews.",
   "category": "Music",
   "auth": "none",
-  "sample": {
-   "url": "https://api.deezer.com/artist/27",
-   "format": "json",
-   "contains": "Daft Punk"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://api.deezer.com/artist/27",
+    "format": "json",
+    "contains": "nb_fan"
+   },
+   {
+    "url": "https://api.deezer.com/search?q=daft%20punk&limit=2",
+    "format": "json",
+    "contains": "preview"
+   },
+   {
+    "url": "https://api.deezer.com/chart/0/tracks?limit=1",
+    "format": "json",
+    "contains": "position"
+   },
+   {
+    "url": "https://api.deezer.com/album/302127",
+    "format": "json",
+    "contains": "title"
+   }
   ]
  },
  {
@@ -2155,7 +3010,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "radio-browser",
@@ -2164,15 +3021,29 @@
   "description": "50,000 internet radio stations worldwide with their stream addresses.",
   "category": "Music",
   "auth": "none",
-  "sample": {
-   "url": "https://de1.api.radio-browser.info/json/stations/topvote/1",
-   "format": "json",
-   "contains": "name"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://de1.api.radio-browser.info/json/stations/topvote/1",
+    "format": "json",
+    "contains": "url_resolved"
+   },
+   {
+    "url": "https://de1.api.radio-browser.info/json/stations/search?tag=jazz&countrycode=FR&hidebroken=true&limit=3",
+    "format": "json",
+    "contains": "stationuuid"
+   },
+   {
+    "url": "https://de1.api.radio-browser.info/json/countries?order=stationcount&reverse=true&limit=5",
+    "format": "json",
+    "contains": "stationcount"
+   }
   ]
  },
  {
@@ -2186,7 +3057,9 @@
   "curated": true,
   "origins": [
    "curated"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "scryfall",
@@ -2195,16 +3068,25 @@
   "description": "Every Magic: The Gathering card: text, images, prices, rulings.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://api.scryfall.com/cards/named?exact=Black+Lotus",
-   "format": "json",
-   "contains": "Black Lotus"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.scryfall.com/cards/named?exact=Black+Lotus",
+    "format": "json",
+    "contains": "oracle_text"
+   },
+   {
+    "url": "https://api.scryfall.com/cards/search?q=c%3Ared+t%3Adragon&unique=cards",
+    "format": "json",
+    "contains": "data"
+   }
   ]
  },
  {
@@ -2214,16 +3096,35 @@
   "description": "Everything about Pokémon: species, moves, types, games.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://pokeapi.co/api/v2/pokemon/ditto",
-   "format": "json",
-   "contains": "ditto"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://pokeapi.co/api/v2/pokemon/ditto",
+    "format": "json",
+    "contains": "abilities"
+   },
+   {
+    "url": "https://pokeapi.co/api/v2/pokemon?limit=2",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://pokeapi.co/api/v2/type/electric",
+    "format": "json",
+    "contains": "damage_relations"
+   },
+   {
+    "url": "https://pokeapi.co/api/v2/pokemon-species/25",
+    "format": "json",
+    "contains": "capture_rate"
+   }
   ]
  },
  {
@@ -2233,16 +3134,25 @@
   "description": "4,000 trivia questions by category and difficulty.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://opentdb.com/api.php?amount=1",
-   "format": "json",
-   "contains": "results"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://opentdb.com/api.php?amount=1",
+    "format": "json",
+    "contains": "correct_answer"
+   },
+   {
+    "url": "https://opentdb.com/api_category.php",
+    "format": "json",
+    "contains": "trivia_categories"
+   }
   ]
  },
  {
@@ -2252,15 +3162,34 @@
   "description": "Chess games, players, puzzles, openings and live broadcasts from Lichess.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://lichess.org/api/puzzle/daily",
-   "format": "json",
-   "contains": "puzzle"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://lichess.org/api/puzzle/daily",
+    "format": "json",
+    "contains": "puzzle"
+   },
+   {
+    "url": "https://lichess.org/api/user/DrNykterstein",
+    "format": "json",
+    "contains": "perfs"
+   },
+   {
+    "url": "https://lichess.org/api/player/top/3/blitz",
+    "format": "json",
+    "contains": "users"
+   },
+   {
+    "url": "https://lichess.org/api/tv/channels",
+    "format": "json",
+    "contains": "gameId"
+   }
   ]
  },
  {
@@ -2270,15 +3199,29 @@
   "description": "Public player profiles, ratings, games and tournaments from Chess.com.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://api.chess.com/pub/player/hikaru",
-   "format": "json",
-   "contains": "username"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.chess.com/pub/player/hikaru",
+    "format": "json",
+    "contains": "player_id"
+   },
+   {
+    "url": "https://api.chess.com/pub/player/hikaru/stats",
+    "format": "json",
+    "contains": "chess_blitz"
+   },
+   {
+    "url": "https://api.chess.com/pub/country/US",
+    "format": "json",
+    "contains": "name"
+   }
   ]
  },
  {
@@ -2288,16 +3231,30 @@
   "description": "Every xkcd comic with its title, image and hover text.",
   "category": "Games & comics",
   "auth": "none",
-  "sample": {
-   "url": "https://xkcd.com/info.0.json",
-   "format": "json",
-   "contains": "img"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://xkcd.com/info.0.json",
+    "format": "json",
+    "contains": "alt"
+   },
+   {
+    "url": "https://xkcd.com/614/info.0.json",
+    "format": "json",
+    "contains": "Woodpecker"
+   },
+   {
+    "url": "https://xkcd.com/1/info.0.json",
+    "format": "json",
+    "contains": "img"
+   }
   ]
  },
  {
@@ -2311,7 +3268,9 @@
   "curated": true,
   "origins": [
    "curated"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "mlb-stats",
@@ -2321,14 +3280,28 @@
   "category": "Sports",
   "auth": "none",
   "notes": "Unofficial documentation; MLB's terms allow personal, non-commercial use.",
-  "sample": {
-   "url": "https://statsapi.mlb.com/api/v1/teams?sportId=1",
-   "format": "json",
-   "contains": "teams"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://statsapi.mlb.com/api/v1/teams?sportId=1",
+    "format": "json",
+    "contains": "teams"
+   },
+   {
+    "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=2026-07-04",
+    "format": "json",
+    "contains": "gamePk"
+   },
+   {
+    "url": "https://statsapi.mlb.com/api/v1/teams/147/roster",
+    "format": "json",
+    "contains": "roster"
+   }
   ]
  },
  {
@@ -2339,14 +3312,33 @@
   "category": "Sports",
   "auth": "none",
   "notes": "Undocumented by the league; the reference is a community one.",
-  "sample": {
-   "url": "https://api-web.nhle.com/v1/standings/now",
-   "format": "json",
-   "contains": "standings"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api-web.nhle.com/v1/standings/now",
+    "format": "json",
+    "contains": "standings"
+   },
+   {
+    "url": "https://api-web.nhle.com/v1/roster/TOR/current",
+    "format": "json",
+    "contains": "forwards"
+   },
+   {
+    "url": "https://api-web.nhle.com/v1/score/2026-12-28",
+    "format": "json",
+    "contains": "games"
+   },
+   {
+    "url": "https://api.nhle.com/stats/rest/en/team",
+    "format": "json",
+    "contains": "triCode"
+   }
   ]
  },
  {
@@ -2356,14 +3348,33 @@
   "description": "Formula 1 results, standings, drivers and circuits back to 1950. The successor to the Ergast API.",
   "category": "Sports",
   "auth": "none",
-  "sample": {
-   "url": "https://api.jolpi.ca/ergast/f1/current.json",
-   "format": "json",
-   "contains": "MRData"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://api.jolpi.ca/ergast/f1/current.json",
+    "format": "json",
+    "contains": "Races"
+   },
+   {
+    "url": "https://api.jolpi.ca/ergast/f1/2024/drivers.json?limit=2",
+    "format": "json",
+    "contains": "driverId"
+   },
+   {
+    "url": "https://api.jolpi.ca/ergast/f1/2024/1/results.json?limit=1",
+    "format": "json",
+    "contains": "Results"
+   },
+   {
+    "url": "https://api.jolpi.ca/ergast/f1/current/driverStandings.json",
+    "format": "json",
+    "contains": "DriverStandings"
+   }
   ]
  },
  {
@@ -2372,18 +3383,32 @@
   "url": "https://www.thesportsdb.com/documentation",
   "description": "Teams, players, fixtures, results and artwork across many sports and leagues.",
   "category": "Sports",
-  "auth": "none",
+  "auth": "key",
   "notes": "Free shared key for testing.",
-  "sample": {
-   "url": "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Arsenal",
-   "format": "json",
-   "contains": "teams"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Arsenal",
+    "format": "json",
+    "contains": "strTeam"
+   },
+   {
+    "url": "https://www.thesportsdb.com/api/v1/json/123/lookupteam.php?id=133604",
+    "format": "json",
+    "contains": "idTeam"
+   },
+   {
+    "url": "https://www.thesportsdb.com/api/v1/json/123/lookupleague.php?id=4328",
+    "format": "json",
+    "contains": "strLeague"
+   }
   ]
  },
  {
@@ -2393,16 +3418,35 @@
   "description": "Daily currency exchange rates from the European Central Bank, back to 1999.",
   "category": "Money & markets",
   "auth": "none",
-  "sample": {
-   "url": "https://api.frankfurter.dev/v1/latest?base=USD",
-   "format": "json",
-   "contains": "rates"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://api.frankfurter.dev/v1/latest?base=USD",
+    "format": "json",
+    "contains": "rates"
+   },
+   {
+    "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP",
+    "format": "json",
+    "contains": "rates"
+   },
+   {
+    "url": "https://api.frankfurter.dev/v1/2024-01-02?base=EUR&symbols=USD",
+    "format": "json",
+    "contains": "date"
+   },
+   {
+    "url": "https://api.frankfurter.dev/v1/2024-01-01..2024-01-10?base=EUR&symbols=USD",
+    "format": "json",
+    "contains": "start_date"
+   }
   ]
  },
  {
@@ -2413,16 +3457,30 @@
   "category": "Money & markets",
   "auth": "none",
   "notes": "Limited use without a key.",
-  "sample": {
-   "url": "https://api.coingecko.com/api/v3/ping",
-   "format": "json",
-   "contains": "gecko"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.coingecko.com/api/v3/ping",
+    "format": "json",
+    "contains": "gecko_says"
+   },
+   {
+    "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_market_cap=true&include_24hr_change=true",
+    "format": "json",
+    "contains": "usd_market_cap"
+   },
+   {
+    "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=2&page=1",
+    "format": "json",
+    "contains": "market_cap_rank"
+   }
   ]
  },
  {
@@ -2438,6 +3496,25 @@
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol=IBM&apikey=demo",
+    "format": "json",
+    "contains": "Global Quote"
+   },
+   {
+    "url": "https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=USD&to_currency=JPY&apikey=demo",
+    "format": "json",
+    "contains": "Exchange Rate"
+   },
+   {
+    "url": "https://www.alphavantage.co/query?function=SYMBOL_SEARCH&keywords=tesco&apikey=demo",
+    "format": "json",
+    "contains": "bestMatches"
+   }
   ]
  },
  {
@@ -2453,7 +3530,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "mobility-database",
@@ -2466,7 +3545,9 @@
   "curated": true,
   "origins": [
    "curated"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "opensky-network",
@@ -2476,15 +3557,24 @@
   "category": "Transport",
   "auth": "none",
   "notes": "For research and non-commercial use.",
-  "sample": {
-   "url": "https://opensky-network.org/api/states/all?lamin=38.8&lomin=-77.1&lamax=39.0&lomax=-76.9",
-   "format": "json",
-   "contains": "states"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://opensky-network.org/api/states/all?lamin=38.8&lomin=-77.1&lamax=39.0&lomax=-76.9",
+    "format": "json",
+    "contains": "states"
+   },
+   {
+    "url": "https://opensky-network.org/api/states/all?lamin=38.8&lomin=-77.1&lamax=39.0&lomax=-76.9&extended=1",
+    "format": "json",
+    "contains": "states"
+   }
   ]
  },
  {
@@ -2494,16 +3584,30 @@
   "description": "Bike-share stations and how many bikes each has right now, for 700 cities.",
   "category": "Transport",
   "auth": "none",
-  "sample": {
-   "url": "https://api.citybik.es/v2/networks/capital-bikeshare",
-   "format": "json",
-   "contains": "stations"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.citybik.es/v2/networks?fields=id,name,href",
+    "format": "json",
+    "contains": "networks"
+   },
+   {
+    "url": "https://api.citybik.es/v2/networks?fields=id,name,location",
+    "format": "json",
+    "contains": "location"
+   },
+   {
+    "url": "https://api.citybik.es/v2/networks/capital-bikeshare",
+    "format": "json",
+    "contains": "free_bikes"
+   }
   ]
  },
  {
@@ -2514,14 +3618,28 @@
   "category": "Transport",
   "auth": "key",
   "notes": "Free key from api.data.gov; DEMO_KEY for a few requests. The lab was renamed and developer.nrel.gov no longer exists.",
-  "sample": {
-   "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&limit=1",
-   "format": "json",
-   "contains": "fuel_stations"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&limit=1",
+    "format": "json",
+    "contains": "fuel_stations"
+   },
+   {
+    "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1/nearest.json?api_key=DEMO_KEY&latitude=39.74&longitude=-104.99&radius=2&fuel_type=ELEC&limit=1",
+    "format": "json",
+    "contains": "fuel_stations"
+   },
+   {
+    "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1/last-updated.json?api_key=DEMO_KEY",
+    "format": "json",
+    "contains": "last_updated"
+   }
   ]
  },
  {
@@ -2537,7 +3655,9 @@
    "curated",
    "public-apis",
    "public-api-lists"
-  ]
+  ],
+  "guide": true,
+  "use": "credit"
  },
  {
   "id": "open-food-facts",
@@ -2546,16 +3666,25 @@
   "description": "Three million packaged foods by barcode: ingredients, nutrition, allergens.",
   "category": "Food & drink",
   "auth": "none",
-  "sample": {
-   "url": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name",
-   "format": "json",
-   "contains": "product_name"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name",
+    "format": "json",
+    "contains": "product_name"
+   },
+   {
+    "url": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name,brands,allergens_tags",
+    "format": "json",
+    "contains": "allergens_tags"
+   }
   ]
  },
  {
@@ -2564,18 +3693,32 @@
   "url": "https://www.themealdb.com/api.php",
   "description": "Recipes with ingredients, steps and photos.",
   "category": "Food & drink",
-  "auth": "none",
+  "auth": "key",
   "notes": "Free shared key for testing.",
-  "sample": {
-   "url": "https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata",
-   "format": "json",
-   "contains": "meals"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata",
+    "format": "json",
+    "contains": "strMeal"
+   },
+   {
+    "url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772",
+    "format": "json",
+    "contains": "strInstructions"
+   },
+   {
+    "url": "https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian",
+    "format": "json",
+    "contains": "idMeal"
+   }
   ]
  },
  {
@@ -2584,18 +3727,32 @@
   "url": "https://www.thecocktaildb.com/api.php",
   "description": "Cocktail recipes with ingredients and photos.",
   "category": "Food & drink",
-  "auth": "none",
+  "auth": "key",
   "notes": "Free shared key for testing.",
-  "sample": {
-   "url": "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
-   "format": "json",
-   "contains": "drinks"
-  },
   "curated": true,
   "origins": [
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.thecocktaildb.com/api/json/v1/1/search.php?s=margarita",
+    "format": "json",
+    "contains": "strDrink"
+   },
+   {
+    "url": "https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i=11007",
+    "format": "json",
+    "contains": "idDrink"
+   },
+   {
+    "url": "https://www.thecocktaildb.com/api/json/v1/1/filter.php?i=Gin",
+    "format": "json",
+    "contains": "idDrink"
+   }
   ]
  },
  {
@@ -2624,13 +3781,28 @@
   "description": "Stories, comments and votes from Hacker News, live.",
   "category": "News",
   "auth": "none",
-  "sample": {
-   "url": "https://hacker-news.firebaseio.com/v0/topstories.json?limitToFirst=3&orderBy=%22%24key%22",
-   "format": "json"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://hacker-news.firebaseio.com/v0/topstories.json?limitToFirst=3&orderBy=%22%24key%22",
+    "format": "json",
+    "contains": "["
+   },
+   {
+    "url": "https://hacker-news.firebaseio.com/v0/item/8863.json",
+    "format": "json",
+    "contains": "title"
+   },
+   {
+    "url": "https://hacker-news.firebaseio.com/v0/user/jl.json",
+    "format": "json",
+    "contains": "karma"
+   }
   ]
  },
  {
@@ -2640,14 +3812,18 @@
   "description": "A running index of world news in 65 languages: search what was reported, where and in what tone.",
   "category": "News",
   "auth": "none",
-  "sample": {
-   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=climate&mode=artlist&maxrecords=1&format=json",
-   "format": "json",
-   "contains": "articles"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22climate%20change%22&mode=artlist&maxrecords=5&timespan=1d&sort=datedesc&format=json",
+    "format": "json",
+    "contains": "articles"
+   }
   ]
  },
  {
@@ -2658,14 +3834,28 @@
   "category": "Open data",
   "auth": "none",
   "notes": "300 requests a day without a key.",
-  "sample": {
-   "url": "https://api.stackexchange.com/2.3/info?site=stackoverflow",
-   "format": "json",
-   "contains": "items"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.stackexchange.com/2.3/info?site=stackoverflow",
+    "format": "json",
+    "contains": "total_questions"
+   },
+   {
+    "url": "https://api.stackexchange.com/2.3/tags?order=desc&sort=popular&site=stackoverflow&pagesize=3",
+    "format": "json",
+    "contains": "count"
+   },
+   {
+    "url": "https://api.stackexchange.com/2.3/search?order=desc&sort=votes&intitle=pandas&site=stackoverflow&pagesize=2",
+    "format": "json",
+    "contains": "question_id"
+   }
   ]
  },
  {
@@ -2676,14 +3866,33 @@
   "category": "Open data",
   "auth": "none",
   "notes": "60 requests an hour without a key.",
-  "sample": {
-   "url": "https://api.github.com/repos/public-apis/public-apis",
-   "format": "json",
-   "contains": "stargazers_count"
-  },
   "curated": true,
   "origins": [
    "curated"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.github.com/repos/public-apis/public-apis",
+    "format": "json",
+    "contains": "stargazers_count"
+   },
+   {
+    "url": "https://api.github.com/repos/cli/cli/releases?per_page=1",
+    "format": "json",
+    "contains": "tag_name"
+   },
+   {
+    "url": "https://api.github.com/repos/public-apis/public-apis/contributors?per_page=2",
+    "format": "json",
+    "contains": "contributions"
+   },
+   {
+    "url": "https://api.github.com/search/repositories?q=language:rust&sort=stars&per_page=1",
+    "format": "json",
+    "contains": "total_count"
+   }
   ]
  },
  {
@@ -2699,6 +3908,15 @@
    "curated",
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://data.usajobs.gov/api/codelist/agencysubelements",
+    "format": "json",
+    "contains": "ValidValue"
+   }
   ]
  },
  {

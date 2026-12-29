@@ -1,0 +1,57 @@
+{
+ "id": "sunrise-sunset",
+ "summary": "Sunrise Sunset gives sun and moon times for any latitude and longitude on any date: sunrise, sunset, solar noon, day length, three kinds of twilight, golden and blue hour, sun azimuth, moonrise, moonset and moon phase. It is run by sunrise-sunset.org. Version 2 (April 2026) is the current API, and the older v1 (/json) still works but is superseded.",
+ "goodFor": [
+  "Showing today's sunrise and sunset for a user's location in a weather or garden app",
+  "Planning photography around golden hour, blue hour and twilight",
+  "Triggering lights or home automation at sunset, or looking up a year of daylight hours in one request"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request with lat and lng. You must show a visible link to sunrise-sunset.org where you use the data."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API page says it is free to use but requires a visible link to sunrise-sunset.org (for example \"Sun data by Sunrise-Sunset.org\"); the separate site terms say \"personal use only\" and do not address commercial API use, so check with the provider before commercial use.",
+  "termsUrl": "https://sunrise-sunset.org/api"
+ },
+ "limits": "No number is published; the API is free for \\\"reasonable request volumes\\\" and returns HTTP 429 with a Retry-After header when you go too fast. A date range counts as one request.",
+ "baseUrl": "https://api.sunrise-sunset.org/v2",
+ "examples": [
+  {
+   "title": "Sun times for Washington DC today (older v1 endpoint)",
+   "url": "https://api.sunrise-sunset.org/json?lat=38.9&lng=-77.0",
+   "format": "json",
+   "contains": "sunrise",
+   "returns": "v1 format: a results object with sunrise, sunset, solar_noon, day_length and twilight times as 12-hour strings in UTC, plus status and tzid.",
+   "tested": true,
+   "preview": "{\n  \"results\": {\n    \"sunrise\": \"12:25:57 PM\",\n    \"sunset\": \"9:54:16 PM\",\n    \"solar_noon\": \"5:10:07 PM\",\n    \"day_length\": \"09:28:19\",\n    \"civil_twilight_begin\": \"11:56:10 AM\",\n    \"civil_twilight_end\": \"10:24:03 PM\",\n    \"nautical_twilight_begin\": \"11:22:45 AM\",\n    \"nautical_twilight_end\": \"10:57:29 PM\",\n    \"astronomical_twilight_begin\": \"10:50:19 AM\",\n    \"astronomical_twilight_end\": \"11:29:54 PM\"\n  },\n  \"status\": \"OK\",\n  \"tzid\": \"UTC\"\n}"
+  },
+  {
+   "title": "Full sun and moon data for one date (v2)",
+   "url": "https://api.sunrise-sunset.org/v2?lat=38.9&lng=-77.0&date=2026-06-21",
+   "format": "json",
+   "contains": "sunrise",
+   "returns": "One object with date, tzid, utc_offset, ISO 8601 sunrise, sunset, solar_noon, day_length in seconds, sun_status, twilights, golden_hour, blue_hour, solar_position, moonrise, moonset, moon_phase and moon_illumination, in the place's local time.",
+   "tested": true,
+   "preview": "{\n  \"date\": \"2026-06-21\",\n  \"tzid\": \"America/New_York\",\n  \"utc_offset\": \"-04:00\",\n  \"lat\": 38.9,\n  \"lng\": -77,\n  \"sunrise\": \"2026-06-21T05:42:54-04:00\",\n  \"sunset\": \"2026-06-21T20:36:50-04:00\",\n  \"solar_noon\": \"2026-06-21T13:09:52-04:00\",\n  \"day_length\": 53636,\n  \"sun_status\": \"normal\",\n  \"civil_twilight_begin\": \"2026-06-21T05:10:48-04:00\",\n  \"civil_twilight_end\": \"2026-06-21T21:08:56-04:00\",\n  \"…\": \"15 more fields\"\n}"
+  },
+  {
+   "title": "Times as Unix timestamps for a London date",
+   "url": "https://api.sunrise-sunset.org/v2?lat=51.5074&lng=-0.1278&date=2026-12-25&time_format=unix",
+   "format": "json",
+   "contains": "sunrise",
+   "returns": "The same fields as v2, with times as integer epoch seconds (UTC); tzid and utc_offset still say the local zone.",
+   "tested": true,
+   "preview": "{\n  \"date\": \"2026-12-25\",\n  \"tzid\": \"Europe/London\",\n  \"utc_offset\": \"+00:00\",\n  \"lat\": 51.5074,\n  \"lng\": -0.1278,\n  \"sunrise\": 1798185925,\n  \"sunset\": 1798214148,\n  \"solar_noon\": 1798200034,\n  \"day_length\": 28223,\n  \"sun_status\": \"normal\",\n  \"civil_twilight_begin\": 1798183507,\n  \"civil_twilight_end\": 1798216566,\n  \"…\": \"15 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Use v2 (/v2) for new work. The v1 /json endpoint returns 12-hour strings like \"12:25:57 PM\" in UTC by default, with a status field. v2 returns ISO 8601 times in the place's local zone and has no status field.",
+  "v2 parameters are lat, lng, date (YYYY-MM-DD, today or tomorrow), date_start and date_end (up to 366 days, used together), tz (an IANA name like Europe/Madrid, not PST) and time_format (iso8601 or unix). The v1 parameters formatted and tzid do not work in v2.",
+  "In v2 every event can be null on its own. Near the polar circles, sunrise can exist while sunset is null, and moonrise or moonset is null about one day a month. Do not work out one event from another. Check sun_status for midnight_sun or polar_night.",
+  "v1 returns placeholder times like 1970-01-01T01:00:01 when an event does not happen, for example astronomical twilight in London in June. Treat that as \"no value\"."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

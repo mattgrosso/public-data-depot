@@ -1,0 +1,57 @@
+{
+ "id": "openstreetmap-nominatim",
+ "summary": "Nominatim is the geocoder for OpenStreetMap data. It turns a place name or address into coordinates (search), and coordinates into an address (reverse). It covers the whole world and is run by the OpenStreetMap Foundation. The public server is free but meant for light use only.",
+ "goodFor": [
+  "Turn a typed city or street address into latitude and longitude to place a map pin",
+  "Find the town, county or country for a GPS point",
+  "Look up a handful of addresses once and cache the results"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a User-Agent (or Referer) header that names your app. Default library User-Agents are not accepted."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The data is under the ODbL, so you must show \"© OpenStreetMap contributors\" and share-alike applies to databases you build from it. The public server also has a usage policy: at most 1 request a second, with caching.",
+  "termsUrl": "https://operations.osmfoundation.org/policies/nominatim/"
+ },
+ "limits": "An absolute maximum of 1 request per second for your whole app, summed across all its users; bulk jobs that run over a day or repeat on a schedule are held to 4 requests a minute.",
+ "baseUrl": "https://nominatim.openstreetmap.org",
+ "examples": [
+  {
+   "title": "Find coordinates for a place name",
+   "url": "https://nominatim.openstreetmap.org/search?q=Washington+DC&format=json&limit=1",
+   "format": "json",
+   "contains": "display_name",
+   "returns": "A list with one match: lat and lon (as strings), display_name, boundingbox, osm_type, osm_id and importance.",
+   "tested": true,
+   "preview": "[\n  {\n    \"place_id\": 348287270,\n    \"licence\": \"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\n    \"osm_type\": \"relation\",\n    \"osm_id\": 5396194,\n    \"lat\": \"38.8950982\",\n    \"lon\": \"-77.0363849\",\n    \"class\": \"place\",\n    \"type\": \"city\",\n    \"place_rank\": 15,\n    \"importance\": 0.8147699678478604,\n    \"addresstype\": \"city\",\n    \"name\": \"Washington\",\n    \"…\": \"2 more fields\"\n  }\n]"
+  },
+  {
+   "title": "Find the address for a point",
+   "url": "https://nominatim.openstreetmap.org/reverse?lat=38.8977&lon=-77.0365&format=jsonv2&zoom=10",
+   "format": "json",
+   "contains": "display_name",
+   "returns": "One object with display_name, an address object (city, state, country and so on) and lat and lon; zoom=10 stops at city level.",
+   "tested": true,
+   "preview": "{\n  \"place_id\": 349523488,\n  \"licence\": \"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\n  \"osm_type\": \"relation\",\n  \"osm_id\": 5396194,\n  \"lat\": \"38.8950982\",\n  \"lon\": \"-77.0363849\",\n  \"category\": \"place\",\n  \"type\": \"city\",\n  \"place_rank\": 15,\n  \"importance\": 0.8147699678478604,\n  \"addresstype\": \"city\",\n  \"name\": \"Washington\",\n  \"…\": \"3 more fields\"\n}"
+  },
+  {
+   "title": "Search by parts of an address, with address breakdown",
+   "url": "https://nominatim.openstreetmap.org/search?city=Paris&country=France&format=jsonv2&addressdetails=1&limit=1",
+   "format": "json",
+   "contains": "address",
+   "returns": "The best match for Paris, France, with lat, lon, display_name and an address object split into parts.",
+   "tested": true,
+   "preview": "[\n  {\n    \"place_id\": 98228179,\n    \"licence\": \"Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright\",\n    \"osm_type\": \"relation\",\n    \"osm_id\": 71525,\n    \"lat\": \"48.8534951\",\n    \"lon\": \"2.3483915\",\n    \"category\": \"boundary\",\n    \"type\": \"administrative\",\n    \"place_rank\": 12,\n    \"importance\": 0.897098092136026,\n    \"addresstype\": \"city\",\n    \"name\": \"Paris\",\n    \"…\": \"3 more fields\"\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "Always set a User-Agent that names your app. Browser fetch cannot change it, so it sends a Referer instead; stock library User-Agents may be blocked.",
+  "On search, leave out format and the public server sends you its web page, not data. Set format=json or jsonv2. On reverse, the default is xml.",
+  "lat and lon come back as strings, not numbers. In geojson output, coordinates are ordered [lon, lat].",
+  "Autocomplete (searching as the user types) is forbidden on the public server. Bulk or repeating jobs are discouraged and need caching. Heavy use needs your own Nominatim server or a paid host. The policy also says the public API should not be offered as a gene"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

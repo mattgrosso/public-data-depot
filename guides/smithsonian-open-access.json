@@ -1,0 +1,58 @@
+{
+ "id": "smithsonian-open-access",
+ "summary": "Metadata and images for about 4.5 million or more CC0 records from Smithsonian museums, libraries and archives (the stats call lists counts per unit). Records cover art, natural history specimens, books and more, and many have public-domain images. Published by the Smithsonian through its EDAN system, behind api.data.gov.",
+ "goodFor": [
+  "Searching museum objects by keyword and showing their public-domain images",
+  "Looking up one object's full record by its ID",
+  "Counting CC0 records per Smithsonian unit or listing values such as media types"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Every request needs an api_key query parameter. Get a free key at api.data.gov/signup; it is emailed to you. The shared DEMO_KEY worked in my tests, but it is heavily limited, so get your own key.",
+  "signupUrl": "https://api.data.gov/signup/"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Open Access records and images are released under CC0, which is public domain; the Smithsonian asks for credit as a courtesy, not as a condition. I could not read the docs page itself, and this comes from the Smithsonian's Open Access pages and the API's own stats, which count CC0 records.",
+  "termsUrl": "https://www.si.edu/openaccess"
+ },
+ "limits": "api.data.gov applies per-key hourly limits (commonly 1,000 requests per hour for a signed-up key). DEMO_KEY is far tighter; its response headers showed a limit of 10.",
+ "baseUrl": "https://api.si.edu/openaccess/api/v1.0",
+ "examples": [
+  {
+   "title": "Search for objects",
+   "url": "https://api.si.edu/openaccess/api/v1.0/search?q=cats&rows=1&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "rowCount",
+   "returns": "One matching record under response.rows (id, title, unitCode, content), plus response.rowCount, the total number of matches.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"responseCode\": 1,\n  \"response\": {\n    \"rows\": [\n      {\n        \"id\": \"ld1-1646149545906-1646150288581-0\",\n        \"title\": \"Kaibyō the supernatural cats of Japan by Zack Davisson\",\n        \"unitCode\": \"SIL\",\n        \"type\": \"edanmdm\",\n        \"url\": \"edanmdm:siris_sil_1145158\",\n        \"content\": \"…\",\n        \"hash\": \"f225e97399c8313a0ebf130ea6829599c02f9d47\",\n        \"docSignature\": \"3a5c9af1484340e5141b03d8822e1b8c\",\n        \"timestamp\": \"1663782166\",\n        \"lastTimeUpdated\": \"1666732454\",\n        \"version\": \"1666732036\"\n      }\n    ],\n    \"facets\": {},\n    \"rowCount\": 15066,\n    \"message\": \"content found\"\n  }\n}"
+  },
+  {
+   "title": "Fetch one record by ID",
+   "url": "https://api.si.edu/openaccess/api/v1.0/content/edanmdm:siris_sil_1145158?api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "title",
+   "returns": "The full record for one object: title, unitCode, and content with freetext and descriptive metadata.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"responseCode\": 1,\n  \"response\": {\n    \"id\": \"ld1-1646149545906-1646150288581-0\",\n    \"title\": \"Kaibyō the supernatural cats of Japan by Zack Davisson\",\n    \"unitCode\": \"SIL\",\n    \"type\": \"edanmdm\",\n    \"url\": \"edanmdm:siris_sil_1145158\",\n    \"content\": {\n      \"freetext\": {\n        \"date\": [\n          \"…\"\n        ],\n        \"name\": [\n          \"…\"\n        ],\n        \"notes\": [\n          \"…\"\n        ],\n        \"place\": [\n          \"…\"\n        ],\n        \"topic\": [\n          \"…\"\n        ],\n        \"dataSource\": [\n          \"…\"\n        ],\n        \"identifier\": [\n          \"…\"\n        ],\n        \"objectType\": [\n          \"…\"\n        ],\n        \"physicalDescription\": [\n          \"…\"\n        ]\n      },\n      \"indexedStructured\": {\n        \"date\": [\n          \"…\"\n        ],\n        \"name\": [\n          \"…\"\n        ],\n        \"place\": [\n          \"…\"\n        ],\n  …"
+  },
+  {
+   "title": "List values of a term category",
+   "url": "https://api.si.edu/openaccess/api/v1.0/terms/online_media_type?api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "terms",
+   "returns": "A short list of media types such as Images, 3D Models and Sound recordings, useful for filtering searches.",
+   "tested": true,
+   "preview": "{\n  \"status\": 200,\n  \"responseCode\": 1,\n  \"response\": {\n    \"terms\": [\n      \"3D Models\",\n      \"Catalog cards\",\n      \"… 8 more\"\n    ],\n    \"message\": \"content found\"\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "The docs page at edan.si.edu/openaccess/apidocs/ loads its content with JavaScript, so scripts and simple fetch tools see only an empty page. The older docs link at edan.si.edu/openaccess/docs/ may work better.",
+  "The path is /openaccess/api/v1.0/, not the older api.smithsonian.com host some guides mention.",
+  "Search results are paged: use start and rows to move through them. Keep rows small while testing, because records are large.",
+  "CC0 covers the record, but not every record has CC0 media. The stats endpoint shows many units where only a fraction of records have images, so check the media fields before assuming an image exists."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

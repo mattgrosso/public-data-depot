@@ -1,0 +1,55 @@
+{
+ "id": "open-charge-map",
+ "summary": "Open Charge Map is a community registry of EV charging sites worldwide: location, address, connector types, operator, status and usage type. It is run by a non-profit and has a JSON API (version 3). Some records are user-contributed, and others are imported from third-party data providers.",
+ "goodFor": [
+  "A 'chargers near me' map or search, using latitude, longitude and distance",
+  "Counting or listing charging sites in a country, filtered by connector type or operator",
+  "Looking up connector, operator and status codes to build filters"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign in at openchargemap.org, open your profile's Applications page and choose Register An Application to get a free key. Send it as the `key` query parameter or an `X-API-Key` header. Without one the API returns 403 (\"You must specify an API key\"). There is no shared demo key.",
+  "signupUrl": "https://openchargemap.org/profile/applications"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "User-contributed data is CC BY 4.0, but data imported from third-party providers keeps the provider's own copyright and licence, and you must show the provider attribution to end users; add opendata=true to get only openly licensed records.",
+  "termsUrl": "https://openchargemap.org/about/terms"
+ },
+ "limits": "No fixed number is published; the fair-usage policy says to avoid repeated duplicate queries, to throttle requests, and that abusive callers can be banned, and heavy users should clone the GitHub data or run a mirror.",
+ "baseUrl": "https://api.openchargemap.io/v3",
+ "examples": [
+  {
+   "title": "Ten charging sites in the US",
+   "url": "https://api.openchargemap.io/v3/poi/?output=json&countrycode=US&maxresults=10&compact=true&verbose=false&key=YOUR_KEY",
+   "format": "json",
+   "contains": "AddressInfo",
+   "returns": "A JSON array of up to 10 sites, each with ID, AddressInfo (title, address, latitude, longitude) and connection details as numeric IDs.",
+   "tested": false
+  },
+  {
+   "title": "Chargers within 5 km of a point (central London)",
+   "url": "https://api.openchargemap.io/v3/poi/?output=json&latitude=51.5074&longitude=-0.1278&distance=5&distanceunit=km&maxresults=5&compact=true&verbose=false&key=YOUR_KEY",
+   "format": "json",
+   "contains": "AddressInfo",
+   "returns": "Up to 5 nearby sites; AddressInfo includes Distance in the chosen unit.",
+   "tested": false
+  },
+  {
+   "title": "Reference data (connector types, operators, countries)",
+   "url": "https://api.openchargemap.io/v3/referencedata/?key=YOUR_KEY",
+   "format": "json",
+   "contains": "ConnectionTypes",
+   "returns": "Lookup tables that map the numeric IDs in site records to names, such as connection types, operators, status types and countries.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "A key is required for every request; calls without one fail with 403.",
+  "Use compact=true&verbose=false to shrink responses; then connector and operator fields are IDs, so look them up via /referencedata.",
+  "The default maxresults is 100 and the default distance unit is miles, so pass distanceunit=km if you want kilometres.",
+  "Records have mixed licences. Show each record's Data Provider attribution, and use opendata=true if you need only open-licensed data."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

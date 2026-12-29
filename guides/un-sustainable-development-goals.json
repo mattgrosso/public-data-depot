@@ -1,0 +1,56 @@
+{
+ "id": "un-sustainable-development-goals",
+ "summary": "The UN Statistics Division runs a JSON API for the official data behind the 17 Sustainable Development Goals. It lists goals, targets, indicators and data series. It also serves observations by country or region and year, as reported by the UN agencies that look after each indicator. The data is refreshed in releases (the current series list shows release 2026.Q4.G.01).",
+ "goodFor": [
+  "A dashboard of one indicator (for example infant deaths) for one country over time",
+  "A browser for the 17 goals, their targets, indicators and series",
+  "Comparing a goal's indicators across countries or regions"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to the base URL. The documentation page is a Swagger interface; the machine-readable spec is at https://unstats.un.org/sdgapi/swagger/v1/swagger.json."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The SDG site footer points to the UN Terms of Use and copyright pages, but both returned 403 when I tried to read them, so I could not confirm the reuse or attribution rules; credit UNSD and the source agencies to be safe."
+ },
+ "limits": "None published.",
+ "baseUrl": "https://unstats.un.org/sdgapi",
+ "examples": [
+  {
+   "title": "List the 17 goals",
+   "url": "https://unstats.un.org/sdgapi/v1/sdg/Goal/List",
+   "format": "json",
+   "contains": "title",
+   "returns": "An array of 17 goals, each with code, title, description and uri.",
+   "tested": true,
+   "preview": "[\n  {\n    \"code\": \"1\",\n    \"title\": \"End poverty in all its forms everywhere\",\n    \"description\": \"Goal 1 calls for an end to poverty in all its manifestations, includin…\",\n    \"uri\": \"/v1/sdg/Goal/1\"\n  },\n  {\n    \"code\": \"2\",\n    \"title\": \"End hunger, achieve food security and improved nutrition and promote s…\",\n    \"description\": \"Goal 2 seeks to end hunger and all forms of malnutrition and to achiev…\",\n    \"uri\": \"/v1/sdg/Goal/2\"\n  },\n  \"… 15 more\"\n]"
+  },
+  {
+   "title": "Data for one indicator in one country",
+   "url": "https://unstats.un.org/sdgapi/v1/sdg/Indicator/Data?indicator=3.2.1&areaCode=4&pageSize=2",
+   "format": "json",
+   "contains": "totalElements",
+   "returns": "A page of 2 rows for indicator 3.2.1 in Afghanistan (area code 4), out of 300. Each row has series, seriesDescription, geoAreaName, timePeriodStart and value, and the units are in attributes.",
+   "tested": true,
+   "preview": "{\n  \"size\": 2,\n  \"totalElements\": 300,\n  \"totalPages\": 150,\n  \"pageNumber\": 1,\n  \"attributes\": [\n    {\n      \"id\": \"Nature\",\n      \"codes\": [\n        \"…\",\n        \"…\",\n        \"… 5 more\"\n      ]\n    },\n    {\n      \"id\": \"Units\",\n      \"codes\": [\n        \"…\",\n        \"…\"\n      ]\n    }\n  ],\n  \"dimensions\": [\n    {\n      \"id\": \"Age\",\n      \"codes\": [\n        \"…\",\n        \"…\"\n      ]\n    },\n    {\n      \"id\": \"Reporting Type\",\n      \"codes\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ]\n    },\n    \"… 1 more\"\n  ],\n  \"data\": [\n    {\n      \"goal\": [\n        \"3\"\n      ],\n      \"target\": [\n        \"3.2\"\n      ],\n      \"indicator\": [\n        \"3.2.1\"\n      ],\n      \"series\": \"SH_DYN_IMRTN\",\n      \"seriesDescription\": \"Infant deaths (number)\",\n      \"seriesCount\": \"16575\",\n      \"geoAreaCode\": \"4\",\n      \"geoAreaName\": \"Afghanistan\",\n      \"timePeriodStart\": 2000,\n      \"value\": \"111260\",\n  …"
+  },
+  {
+   "title": "All goal 3 data for a country and year",
+   "url": "https://unstats.un.org/sdgapi/v1/sdg/Goal/Data?goal=3&areaCode=4&timePeriodStart=2015&timePeriodEnd=2015&pageSize=2",
+   "format": "json",
+   "contains": "geoAreaName",
+   "returns": "A page of 2 rows out of 76 for goal 3 in Afghanistan in 2015, such as the maternal mortality ratio, with the same row fields as above.",
+   "tested": true,
+   "preview": "{\n  \"size\": 2,\n  \"totalElements\": 76,\n  \"totalPages\": 38,\n  \"pageNumber\": 1,\n  \"attributes\": [\n    {\n      \"id\": \"Nature\",\n      \"codes\": [\n        \"…\",\n        \"…\",\n        \"… 5 more\"\n      ]\n    },\n    {\n      \"id\": \"Observation Status\",\n      \"codes\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ]\n    },\n    \"… 2 more\"\n  ],\n  \"dimensions\": [\n    {\n      \"id\": \"Age\",\n      \"codes\": [\n        \"…\",\n        \"…\",\n        \"… 138 more\"\n      ]\n    },\n    {\n      \"id\": \"Freq\",\n      \"codes\": [\n        \"…\"\n      ]\n    },\n    \"… 9 more\"\n  ],\n  \"data\": [\n    {\n      \"goal\": [\n        \"3\"\n      ],\n      \"target\": [\n        \"3.1\"\n      ],\n      \"indicator\": [\n        \"3.1.1\"\n      ],\n      \"series\": \"SH_STA_MORT\",\n      \"seriesDescription\": \"Maternal mortality ratio\",\n      \"seriesCount\": \"5640\",\n      \"geoAreaCode\": \"4\",\n      \"geoAreaName\": \"Afghanistan\",\n      \"timePeriodStart\": 2015,\n  …"
+  }
+ ],
+ "gotchas": [
+  "An empty answer is not an error. Some combinations return HTTP 200 with totalElements 0 and an empty data array. Indicator 1.1.1 for Afghanistan did this in my tests; use indicator 3.2.1 or Goal/Data to see rows.",
+  "Look up area codes first with /v1/sdg/GeoArea/List. Codes are UN M49 numbers sent as text (4 is Afghanistan, 1 is World), and the list includes regions and aggregates as well as countries.",
+  "Use page and pageSize on the data endpoints and read totalElements to know how many pages there are. The list endpoints (Indicator/List, Series/List, Target/List) are large, from about 85 KB to over 250 KB, and have no paging.",
+  "The swagger page also lists POST endpoints (CompareTrends, DataAvailability, GlobalAndRegional and downloads). The simple GET endpoints are Goal, Target, Indicator, Series and GeoArea; start with those. Goal/List and Goal/{goalCode}/Target/List list includechi"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

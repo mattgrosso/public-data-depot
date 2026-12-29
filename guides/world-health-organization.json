@@ -1,0 +1,57 @@
+{
+ "id": "world-health-organization",
+ "summary": "The WHO Global Health Observatory (GHO) OData API serves WHO health statistics by country and year. It covers life expectancy, mortality and causes of death, disease rates, risk factors and health systems, across thousands of indicators. WHO publishes it and updates it as new estimates are released.",
+ "goodFor": [
+  "Charting life expectancy for one country over time",
+  "Comparing a health indicator across countries or WHO regions",
+  "Searching the indicator list by keyword to find the right code"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to the base URL. Each indicator has a code (such as WHOSIS_000001) that you use as the path."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "WHO's data terms require attribution (WHO, dataset title, year, date accessed) and say datasets may not be used to promote a commercial enterprise or its products or services.",
+  "termsUrl": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://ghoapi.azureedge.net/api",
+ "examples": [
+  {
+   "title": "Look up an indicator by name",
+   "url": "https://ghoapi.azureedge.net/api/Indicator?$filter=contains(IndicatorName,'Life expectancy')",
+   "format": "json",
+   "contains": "IndicatorCode",
+   "returns": "Indicators whose names contain 'Life expectancy', each with IndicatorCode and IndicatorName (for example WHOSIS_000001, Life expectancy at birth).",
+   "tested": true,
+   "preview": "{\n  \"@odata.context\": \"https://ghoapi.azureedge.net/api/$metadata#Indicator\",\n  \"value\": [\n    {\n      \"IndicatorCode\": \"WHOSIS_000015\",\n      \"IndicatorName\": \"Life expectancy at age 60 (years)\",\n      \"Language\": \"EN\"\n    },\n    {\n      \"IndicatorCode\": \"WHOSIS_000001\",\n      \"IndicatorName\": \"Life expectancy at birth (years)\",\n      \"Language\": \"EN\"\n    },\n    \"… 2 more\"\n  ]\n}"
+  },
+  {
+   "title": "Life expectancy at birth for France in 2019",
+   "url": "https://ghoapi.azureedge.net/api/WHOSIS_000001?$filter=SpatialDim eq 'FRA' and TimeDim eq 2019",
+   "format": "json",
+   "contains": "NumericValue",
+   "returns": "Three records (both sexes, female, male) with SpatialDim, TimeDim, Dim1 (sex), Value and NumericValue.",
+   "tested": true,
+   "preview": "{\n  \"@odata.context\": \"https://ghoapi.azureedge.net/api/$metadata#WHOSIS_000001\",\n  \"value\": [\n    {\n      \"Id\": 2625133,\n      \"IndicatorCode\": \"WHOSIS_000001\",\n      \"SpatialDimType\": \"COUNTRY\",\n      \"SpatialDim\": \"FRA\",\n      \"TimeDimType\": \"YEAR\",\n      \"ParentLocationCode\": \"EUR\",\n      \"ParentLocation\": \"Europe\",\n      \"Dim1Type\": \"SEX\",\n      \"Dim1\": \"SEX_FMLE\",\n      \"TimeDim\": 2019,\n      \"Dim2Type\": null,\n      \"Dim2\": null,\n      \"…\": \"13 more fields\"\n    },\n    {\n      \"Id\": 2832255,\n      \"IndicatorCode\": \"WHOSIS_000001\",\n      \"SpatialDimType\": \"COUNTRY\",\n      \"SpatialDim\": \"FRA\",\n      \"TimeDimType\": \"YEAR\",\n      \"ParentLocationCode\": \"EUR\",\n      \"ParentLocation\": \"Europe\",\n      \"Dim1Type\": \"SEX\",\n      \"Dim1\": \"SEX_BTSX\",\n      \"TimeDim\": 2019,\n      \"Dim2Type\": null,\n      \"Dim2\": null,\n      \"…\": \"13 more fields\"\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "List country codes",
+   "url": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
+   "format": "json",
+   "contains": "Title",
+   "returns": "Country codes (Code) with names (Title) and WHO region (ParentTitle), for use in SpatialDim filters.",
+   "tested": true,
+   "preview": "{\n  \"@odata.context\": \"https://ghoapi.azureedge.net/api/$metadata#Collection(Default.DIMENSIO…\",\n  \"value\": [\n    {\n      \"Code\": \"ABW\",\n      \"Title\": \"Aruba\",\n      \"ParentDimension\": \"REGION\",\n      \"Dimension\": \"COUNTRY\",\n      \"ParentCode\": \"AMR\",\n      \"ParentTitle\": \"Americas\"\n    },\n    {\n      \"Code\": \"AFG\",\n      \"Title\": \"Afghanistan\",\n      \"ParentDimension\": \"REGION\",\n      \"Dimension\": \"COUNTRY\",\n      \"ParentCode\": \"EMR\",\n      \"ParentTitle\": \"Eastern Mediterranean\"\n    },\n    \"… 232 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Filters use OData syntax. Percent-encode spaces and quotes (%20 and %27) if your client does not do it for you; the examples are unencoded for readability.",
+  "One country-year can return several rows, because Dim1 splits by sex or other breakdowns (SEX_BTSX, SEX_MLE, SEX_FMLE). Filter on Dim1 if you want one.",
+  "The docs page shows $filter but not $top. $top=1 works in practice. The docs give no rate limits or response size limits, and unfiltered indicator queries can be very large.",
+  "WHO's terms restrict use tied to commercial promotion. Read them before building a paid product."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,58 @@
+{
+ "id": "thesportsdb",
+ "summary": "TheSportsDB is a community-built database of sports teams, players, venues, fixtures, results, league tables and artwork across many sports and leagues. The v1 API is JSON over GET. A shared free key, 123, works for testing but returns very little data per request. Full results, v2 and app publishing need a paid key ($9 a month and up).",
+ "goodFor": [
+  "Looking up a team, player or league badge and artwork while prototyping",
+  "Showing a league's recent or upcoming fixtures in a demo",
+  "Building a sports reference page that is later moved to a paid key"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Put the key in the URL path after /json/. The shared free key 123 needs no signup and is published in the docs, so the examples use it. A personal Premium key comes with a paid supporter account; find it on your profile. The v2 API is premium only and sends the key in a header.",
+  "signupUrl": "https://www.thesportsdb.com/user_register.php"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The free key may be used \"to look up data and artwork while developing and testing\"; publishing an app on an app store needs a paid plan, attribution is welcome but not required, and artwork is Creative Commons only where the record says so.",
+  "termsUrl": "https://www.thesportsdb.com/docs_terms_of_use.php"
+ },
+ "limits": "Free key: 30 requests per minute, and a 429 means wait a minute. Premium is 100 per minute and Business is 120.",
+ "baseUrl": "https://www.thesportsdb.com/api/v1/json/123",
+ "examples": [
+  {
+   "title": "Search for a team by name",
+   "url": "https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=Arsenal",
+   "format": "json",
+   "contains": "strTeam",
+   "returns": "A teams array with one entry for Arsenal: idTeam, strTeam, strLeague, strStadium, strBadge and more. Known to work.",
+   "tested": true,
+   "preview": "{\n  \"teams\": [\n    {\n      \"idTeam\": \"133604\",\n      \"idESPN\": \"359\",\n      \"idAPIfootball\": \"42\",\n      \"intLoved\": \"10\",\n      \"strTeam\": \"Arsenal\",\n      \"strTeamAlternate\": \"Arsenal Football Club, AFC, Arsenal FC, Άρσεναλ\",\n      \"strTeamShort\": \"ARS\",\n      \"intFormedYear\": \"1892\",\n      \"strSport\": \"Soccer\",\n      \"strLeague\": \"English Premier League\",\n      \"idLeague\": \"4328\",\n      \"strLeague2\": \"FA Cup\",\n      \"…\": \"52 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Look up a team by its ID",
+   "url": "https://www.thesportsdb.com/api/v1/json/123/lookupteam.php?id=133604",
+   "format": "json",
+   "contains": "idTeam",
+   "returns": "The same team record fetched by ID (133604 is Arsenal, the ID used in the docs). Taken from the docs; I could not run it.",
+   "tested": true,
+   "preview": "{\n  \"teams\": [\n    {\n      \"idTeam\": \"133604\",\n      \"idESPN\": \"359\",\n      \"idAPIfootball\": \"42\",\n      \"intLoved\": \"10\",\n      \"strTeam\": \"Arsenal\",\n      \"strTeamAlternate\": \"Arsenal Football Club, AFC, Arsenal FC, Άρσεναλ\",\n      \"strTeamShort\": \"ARS\",\n      \"intFormedYear\": \"1892\",\n      \"strSport\": \"Soccer\",\n      \"strLeague\": \"English Premier League\",\n      \"idLeague\": \"4328\",\n      \"strLeague2\": \"FA Cup\",\n      \"…\": \"52 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Look up a league by its ID",
+   "url": "https://www.thesportsdb.com/api/v1/json/123/lookupleague.php?id=4328",
+   "format": "json",
+   "contains": "strLeague",
+   "returns": "A leagues array with one entry for the English Premier League (4328 is the ID used in the docs). Taken from the docs; I could not run it.",
+   "tested": true,
+   "preview": "{\n  \"leagues\": [\n    {\n      \"idLeague\": \"4328\",\n      \"idAPIfootball\": \"8346\",\n      \"idAPIfootballv3\": \"39\",\n      \"strSport\": \"Soccer\",\n      \"strLeague\": \"English Premier League\",\n      \"strLeagueAlternate\": \"Premier League, EPL, England\",\n      \"intDivision\": \"0\",\n      \"idCup\": \"0\",\n      \"strCurrentSeason\": \"2026-2027\",\n      \"intFormedYear\": \"1992\",\n      \"dateFirstEvent\": \"1992-08-15\",\n      \"strGender\": \"Male\",\n      \"…\": \"36 more fields\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The free key returns very little. The docs say searchteams is limited to \"Arsenal\" on the free tier. Most endpoints return 1 to 10 rows. Eventsnext and eventslast show home games only.",
+  "The key sits in the URL, so anyone can see it in your web requests. Do not treat a paid key as secret in browser code.",
+  "v2 is premium only, and the docs say it is the only version being developed from now on. v1 is not marked as deprecated.",
+  "Check each artwork record's strCreativeCommons field. If it is empty or unknown, do not use that image in a published app. Logos must not be altered."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,65 @@
+{
+ "id": "pokeapi",
+ "summary": "PokéAPI is a free, read-only REST API about the Pokémon games. It covers about 1,350 Pokémon plus species, moves, abilities, types, items, berries, evolution chains, locations, and game versions and generations. It is run by the PokéAPI community project, and the data is served as static JSON.",
+ "goodFor": [
+  "A Pokédex app that shows a Pokémon's types, stats, abilities and sprites",
+  "A type-matchup or damage calculator built from type relations and move data",
+  "Quiz or team-builder games that use species, evolution chains and move lists"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://pokeapi.co/api/v2/. Only GET, HEAD and OPTIONS are allowed."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The project code is under a BSD-style licence that requires keeping the copyright notice. The docs ask you to follow a fair use policy, and \"Pokémon and Pokémon character names are trademarks of Nintendo.\" No separate data licence is stated.",
+  "termsUrl": "https://github.com/PokeAPI/pokeapi/blob/master/LICENSE.md"
+ },
+ "limits": "No numeric limit since the move to static hosting in 2018, but the docs say to cache responses locally and keep requests infrequent, and they say abusers get their IP permanently banned.",
+ "examples": [
+  {
+   "title": "One Pokémon by name",
+   "url": "https://pokeapi.co/api/v2/pokemon/ditto",
+   "format": "json",
+   "contains": "abilities",
+   "returns": "Ditto's id, height, weight, abilities, types, stats, moves and sprite links.",
+   "tested": true,
+   "preview": "{\n  \"id\": 132,\n  \"name\": \"ditto\",\n  \"base_experience\": 101,\n  \"height\": 3,\n  \"is_default\": true,\n  \"order\": 214,\n  \"weight\": 40,\n  \"abilities\": [\n    {\n      \"is_hidden\": false,\n      \"slot\": 1,\n      \"ability\": {\n        \"name\": \"limber\",\n        \"url\": \"https://pokeapi.co/api/v2/ability/7/\"\n      }\n    },\n    {\n      \"is_hidden\": true,\n      \"slot\": 3,\n      \"ability\": {\n        \"name\": \"imposter\",\n        \"url\": \"https://pokeapi.co/api/v2/ability/150/\"\n      }\n    }\n  ],\n  \"past_abilities\": [\n    {\n      \"generation\": {\n        \"name\": \"generation-iv\",\n        \"url\": \"https://pokeapi.co/api/v2/generation/4/\"\n      },\n      \"abilities\": [\n        \"…\"\n      ]\n    }\n  ],\n  \"forms\": [\n    {\n      \"name\": \"ditto\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon-form/132/\"\n    }\n  ],\n  \"game_indices\": [\n    {\n      \"game_index\": 76,\n      \"version\": {\n        \"name\": \"red\",\n  …"
+  },
+  {
+   "title": "A short list of Pokémon",
+   "url": "https://pokeapi.co/api/v2/pokemon?limit=2",
+   "format": "json",
+   "contains": "results",
+   "returns": "count (about 1,351), next and previous links, and results as name and url pairs. Use limit and offset to page.",
+   "tested": true,
+   "preview": "{\n  \"count\": 1351,\n  \"next\": \"https://pokeapi.co/api/v2/pokemon?offset=2&limit=2\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"name\": \"bulbasaur\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon/1/\"\n    },\n    {\n      \"name\": \"ivysaur\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon/2/\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "A type and what it beats",
+   "url": "https://pokeapi.co/api/v2/type/electric",
+   "format": "json",
+   "contains": "damage_relations",
+   "returns": "The electric type's damage_relations (double, half and no damage to or from other types), plus the Pokémon and moves of that type.",
+   "tested": true,
+   "preview": "{\n  \"id\": 13,\n  \"name\": \"electric\",\n  \"damage_relations\": {\n    \"no_damage_to\": [\n      {\n        \"name\": \"ground\",\n        \"url\": \"https://pokeapi.co/api/v2/type/5/\"\n      }\n    ],\n    \"half_damage_to\": [\n      {\n        \"name\": \"grass\",\n        \"url\": \"https://pokeapi.co/api/v2/type/12/\"\n      },\n      {\n        \"name\": \"electric\",\n        \"url\": \"https://pokeapi.co/api/v2/type/13/\"\n      },\n      \"… 1 more\"\n    ],\n    \"double_damage_to\": [\n      {\n        \"name\": \"flying\",\n        \"url\": \"https://pokeapi.co/api/v2/type/3/\"\n      },\n      {\n        \"name\": \"water\",\n        \"url\": \"https://pokeapi.co/api/v2/type/11/\"\n      }\n    ],\n    \"no_damage_from\": [],\n    \"half_damage_from\": [\n      {\n        \"name\": \"flying\",\n        \"url\": \"https://pokeapi.co/api/v2/type/3/\"\n      },\n      {\n        \"name\": \"steel\",\n        \"url\": \"https://pokeapi.co/api/v2/type/9/\"\n      },\n      \"… 1 more\"\n  …"
+  },
+  {
+   "title": "Species details for Pikachu",
+   "url": "https://pokeapi.co/api/v2/pokemon-species/25",
+   "format": "json",
+   "contains": "capture_rate",
+   "returns": "Species data: capture_rate, base_happiness, is_legendary, egg groups, flavor text and a link to the evolution chain.",
+   "tested": true,
+   "preview": "{\n  \"id\": 25,\n  \"name\": \"pikachu\",\n  \"order\": 26,\n  \"gender_rate\": 4,\n  \"capture_rate\": 190,\n  \"base_happiness\": 70,\n  \"is_baby\": false,\n  \"is_legendary\": false,\n  \"is_mythical\": false,\n  \"hatch_counter\": 10,\n  \"has_gender_differences\": true,\n  \"forms_switchable\": false,\n  \"…\": \"15 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The documentation moved. The old address https://pokeapi.co/docs/v2 now returns 404, and the docs are at https://pokeapi.co/v2.",
+  "Only the limit and offset query parameters are allowed. Other parameters are rejected, and URLs with characters like . , * % ; : ' ! @ + [ are blocked. There is no search or filter, so look up by exact lowercase name or id.",
+  "List endpoints return only name and url pairs, 20 per page by default. You must follow each url to get details, so cache responses rather than re-requesting.",
+  "Detail responses are large (the moves list alone is long). Pokémon variants such as forms and regional versions are separate entries, e.g. pokemon/pikachu versus pokemon-species/pikachu."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

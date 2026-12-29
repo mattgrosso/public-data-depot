@@ -1,0 +1,55 @@
+{
+ "id": "wmata-washington-metro",
+ "summary": "WMATA publishes Washington, DC Metrorail and Metrobus data through a free REST API. It covers live train arrivals, bus predictions and positions, service alerts, stations, routes and schedules. WMATA also publishes GTFS and GTFS-Realtime feeds. The developer portal is a JavaScript app, so I could not read the endpoint pages myself. The endpoints and limits below come from WMATA's known API paths and third-party documentation, and I did not test the requests.",
+ "goodFor": [
+  "A station board showing the next trains at a Metro stop",
+  "A service-alert tracker for rail and bus incidents and outages",
+  "A trip tool built on station lists, lines and bus route schedules"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up at the developer portal, subscribe to the free Default Tier product and copy your primary key from your profile. Send it as an `api_key` header, or as an `api_key` query parameter. There is no shared demo key.",
+  "signupUrl": "https://developer.wmata.com/signup"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "Use is free of charge under WMATA's Developer License Agreement, but I could not read the agreement text, so check it before commercial use or redistribution.",
+  "termsUrl": "https://developer.wmata.com/license"
+ },
+ "limits": "Third-party sources say the default tier allows 10 calls per second and 50,000 calls per day. I could not confirm this on WMATA's portal.",
+ "baseUrl": "https://api.wmata.com",
+ "examples": [
+  {
+   "title": "Metro rail lines",
+   "url": "https://api.wmata.com/Rail.svc/json/jLines?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "LineCode",
+   "returns": "The six rail lines (RD, BL, YL, OR, GR, SV) with LineCode, DisplayName, StartStationCode and EndStationCode.",
+   "tested": false
+  },
+  {
+   "title": "Next trains at Metro Center (A01)",
+   "url": "https://api.wmata.com/StationPrediction.svc/json/GetPrediction/A01?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "Trains",
+   "returns": "A Trains list with Line, Destination, Group, Car and Min (minutes to arrival) for station A01.",
+   "tested": false
+  },
+  {
+   "title": "Current rail incidents and alerts",
+   "url": "https://api.wmata.com/Incidents.svc/json/Incidents?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "Incidents",
+   "returns": "An Incidents list with Description, IncidentType, LinesAffected and DateUpdated. The list may be empty when service is normal.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The portal pages need JavaScript, so a plain fetch of the docs shows almost nothing. Read the API reference in a browser.",
+  "Station codes are not names. Metro Center is A01 on the red line level and C01 on the lower level, so one station can have two codes. Use Rail.svc/json/jStations to look them up.",
+  "Rail and bus data are separate. Bus endpoints use different paths (Bus.svc) and different IDs, and bus GTFS stop_id values change when WMATA publishes a new dataset. The home page warns of such a change on December 9, 2026.",
+  "Some method names have a j prefix (jLines, jStations) and others do not (GetPrediction). Copy the exact path from the portal."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

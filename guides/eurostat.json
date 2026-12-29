@@ -1,0 +1,57 @@
+{
+ "id": "eurostat",
+ "summary": "Eurostat is the statistics office of the European Union. Its Statistics API serves thousands of datasets (population, GDP, prices, trade, jobs, energy and more) for EU countries and regions, as JSON-stat 2.0. Data is refreshed twice a day, and many series go back decades.",
+ "goodFor": [
+  "Charting population or economic indicators for EU countries over time",
+  "Comparing countries or regions on one indicator",
+  "Tracking when Eurostat datasets are updated, using the catalogue and RSS feed"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to the Statistics API with a dataset code and filters."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Data may be reused, including commercially, if you acknowledge Eurostat as the source. Data for non-European countries (such as the USA, Japan, China) cannot be used commercially.",
+  "termsUrl": "https://ec.europa.eu/eurostat/help/copyright-notice"
+ },
+ "limits": "No numeric rate limit is published, but Eurostat asks for one request at a time. Requests over 500,000 cells are handled asynchronously, and over 5,000,000 cells they fail.",
+ "baseUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/",
+ "examples": [
+  {
+   "title": "Population of France, all years",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=FR&lang=EN",
+   "format": "json",
+   "contains": "value",
+   "returns": "JSON-stat for 'Population on 1 January': one value per year, 2015 to 2026, with a status flag for provisional years.",
+   "tested": true,
+   "preview": "{\n  \"version\": \"2.0\",\n  \"class\": \"dataset\",\n  \"label\": \"Population on 1 January\",\n  \"source\": \"ESTAT\",\n  \"updated\": \"2026-11-26T11:00:00+0100\",\n  \"value\": {\n    \"0\": 66458153,\n    \"1\": 66638391,\n    \"2\": 66809816,\n    \"3\": 67026224,\n    \"4\": 67290471,\n    \"5\": 67473651,\n    \"6\": 67728568,\n    \"7\": 68091703,\n    \"8\": 68436003,\n    \"9\": 68669303,\n    \"10\": 68882600,\n    \"11\": 69112309\n  },\n  \"status\": {\n    \"9\": \"p\",\n    \"10\": \"p\",\n    \"11\": \"p\"\n  },\n  \"id\": [\n    \"freq\",\n    \"indic_de\",\n    \"… 2 more\"\n  ],\n  \"size\": [\n    1,\n    1,\n    \"… 2 more\"\n  ],\n  \"dimension\": {\n    \"freq\": {\n      \"label\": \"Time frequency\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"indic_de\": {\n      \"label\": \"Demographic indicator\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"geo\": {\n      \"label\": \"Geopolitical entity (reporting)\",\n  …"
+  },
+  {
+   "title": "Population of Germany in one year",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=DE&time=2023&lang=EN",
+   "format": "json",
+   "contains": "value",
+   "returns": "A single value for 2023 (about 83.1 million), flagged as a break in the time series.",
+   "tested": true,
+   "preview": "{\n  \"version\": \"2.0\",\n  \"class\": \"dataset\",\n  \"label\": \"Population on 1 January\",\n  \"source\": \"ESTAT\",\n  \"updated\": \"2026-11-26T11:00:00+0100\",\n  \"value\": {\n    \"0\": 83118501\n  },\n  \"status\": {\n    \"0\": \"b\"\n  },\n  \"id\": [\n    \"freq\",\n    \"indic_de\",\n    \"… 2 more\"\n  ],\n  \"size\": [\n    1,\n    1,\n    \"… 2 more\"\n  ],\n  \"dimension\": {\n    \"freq\": {\n      \"label\": \"Time frequency\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"indic_de\": {\n      \"label\": \"Demographic indicator\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"geo\": {\n      \"label\": \"Geopolitical entity (reporting)\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"time\": {\n      \"label\": \"Time\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    }\n  },\n  \"extension\": {\n    \"lang\": \"EN\",\n  …"
+  },
+  {
+   "title": "Latest population for France and Germany",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tps00001?format=JSON&geo=FR&geo=DE&lastTimePeriod=1&lang=EN",
+   "format": "json",
+   "contains": "dimension",
+   "returns": "The most recent year only, for both countries. Repeating geo selects several values. Built from the documented parameters; not run.",
+   "tested": true,
+   "preview": "{\n  \"version\": \"2.0\",\n  \"class\": \"dataset\",\n  \"label\": \"Population on 1 January\",\n  \"source\": \"ESTAT\",\n  \"updated\": \"2026-11-26T11:00:00+0100\",\n  \"value\": {\n    \"0\": 83467117,\n    \"1\": 69112309\n  },\n  \"status\": {\n    \"1\": \"p\"\n  },\n  \"id\": [\n    \"freq\",\n    \"indic_de\",\n    \"… 2 more\"\n  ],\n  \"size\": [\n    1,\n    1,\n    \"… 2 more\"\n  ],\n  \"dimension\": {\n    \"freq\": {\n      \"label\": \"Time frequency\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"indic_de\": {\n      \"label\": \"Demographic indicator\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"geo\": {\n      \"label\": \"Geopolitical entity (reporting)\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    },\n    \"time\": {\n      \"label\": \"Time\",\n      \"category\": {\n        \"index\": \"…\",\n        \"label\": \"…\"\n      }\n    }\n  },\n  \"extension\": {\n  …"
+  }
+ ],
+ "gotchas": [
+  "The answer is JSON-stat: values sit in a flat 'value' object keyed by position, and you decode the keys with 'dimension' and 'size'. It is not a simple list of rows.",
+  "format=JSON is the only format the Statistics API page lists. For CSV or TSV you need the bulk download files or the SDMX endpoints.",
+  "To find dataset codes, use the catalogue table of contents at https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=en. It is about 2 MB. Dimension names and codes (geo, unit, time) differ by dataset.",
+  "Latest values are often provisional (flag 'p'), and breaks in series are flagged ('b'). Check the status object before comparing years."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

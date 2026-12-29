@@ -1,0 +1,58 @@
+{
+ "id": "themealdb",
+ "summary": "TheMealDB is a recipe database run by TheDataDB Ltd. Each meal has a name, category, region, step-by-step instructions, up to 20 ingredients with measures, a photo, and often a YouTube link. You can search by name or first letter, look up by ID, get a random meal, or filter by category, region or main ingredient.",
+ "goodFor": [
+  "A recipe search box that shows ingredients, steps and a photo",
+  "A 'what can I cook with chicken' filter by main ingredient",
+  "A random meal of the day widget"
+ ],
+ "access": {
+  "key": "key",
+  "how": "The key goes in the URL path, not a query parameter. The free test key is \"1\" (as in /api/json/v1/1/search.php). It is meant for development and learning. Public release needs a paid key, which you get by becoming a supporter (lifetime payment via PayPal) and emailing thedatadb (at) gmail.com.",
+  "signupUrl": "https://www.themealdb.com/api.php"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "You may copy and modify content from the official endpoints, but you must not scrape the website, resell the API, or publish an app to an app store on the free key. Paid users must name TheMealDB as the source, and much artwork is user-made, so link back and check each image's strCreativeCommons tag",
+  "termsUrl": "https://www.themealdb.com/terms_of_use.php"
+ },
+ "limits": "None published for the free key; the terms mention a rate limit for paid users but give no number, and the free key returns at most 100 items in lists.",
+ "baseUrl": "https://www.themealdb.com/api/json/v1/1",
+ "examples": [
+  {
+   "title": "Search meals by name",
+   "url": "https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata",
+   "format": "json",
+   "contains": "strMeal",
+   "returns": "A \"meals\" array with the matching recipe: strMeal, strCategory, strArea, strInstructions, strMealThumb, and strIngredient1..20 with strMeasure1..20.",
+   "tested": true,
+   "preview": "{\n  \"meals\": [\n    {\n      \"idMeal\": \"52771\",\n      \"strMeal\": \"Spicy Arrabiata Penne\",\n      \"strMealAlternate\": null,\n      \"strCategory\": \"Vegetarian\",\n      \"strArea\": \"Italian\",\n      \"strCountry\": \"Italy\",\n      \"strInstructions\": \"Bring a large pot of water to a boil. Add kosher salt to the boiling w…\",\n      \"strMealThumb\": \"https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg\",\n      \"strTags\": \"Pasta,Curry\",\n      \"strYoutube\": \"https://www.youtube.com/watch?v=1IszT_guI08\",\n      \"strIngredient1\": \"penne rigate\",\n      \"strIngredient2\": \"olive oil\",\n      \"…\": \"42 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Full details for one meal by ID",
+   "url": "https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772",
+   "format": "json",
+   "contains": "strInstructions",
+   "returns": "One meal in a \"meals\" array, with the same fields as a search result.",
+   "tested": true,
+   "preview": "{\n  \"meals\": [\n    {\n      \"idMeal\": \"52772\",\n      \"strMeal\": \"Teriyaki Chicken Casserole\",\n      \"strMealAlternate\": null,\n      \"strCategory\": \"Chicken\",\n      \"strArea\": \"Japanese\",\n      \"strCountry\": \"Japan\",\n      \"strInstructions\": \"Preheat oven to 350° F. Spray a 9x13-inch baking pan with non-stick sp…\",\n      \"strMealThumb\": \"https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg\",\n      \"strTags\": \"Meat,Casserole\",\n      \"strYoutube\": \"https://www.youtube.com/watch?v=4aZr5hZXP_s\",\n      \"strIngredient1\": \"soy sauce\",\n      \"strIngredient2\": \"water\",\n      \"…\": \"42 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "List meals from one region",
+   "url": "https://www.themealdb.com/api/json/v1/1/filter.php?a=Canadian",
+   "format": "json",
+   "contains": "idMeal",
+   "returns": "A \"meals\" array of short records (strMeal, strMealThumb, idMeal); use idMeal with lookup.php for full details.",
+   "tested": true,
+   "preview": "{\n  \"meals\": [\n    {\n      \"strMeal\": \"BeaverTails\",\n      \"strMealThumb\": \"https://www.themealdb.com/images/media/meals/ryppsv1511815505.jpg\",\n      \"idMeal\": \"52928\",\n      \"strArea\": \"Canadian\",\n      \"strCountry\": \"Canada\"\n    },\n    {\n      \"strMeal\": \"Breakfast Potatoes\",\n      \"strMealThumb\": \"https://www.themealdb.com/images/media/meals/1550441882.jpg\",\n      \"idMeal\": \"52965\",\n      \"strArea\": \"Canadian\",\n      \"strCountry\": \"Canada\"\n    },\n    \"… 20 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Ingredients are not a list. They are 20 numbered fields (strIngredient1 to strIngredient20, with strMeasure1 to strMeasure20), and unused ones come back empty or null.",
+  "Filter results are short records with no ingredients or steps. Call lookup.php?i=ID for each meal you want in full.",
+  "A search with no match returns {\"meals\":null}, not an empty array.",
+  "Multi-ingredient filter, latest meals, and ten random meals are on the paid v2 API only. The free key lists at most 100 items. I only re-ran the first example today; the other two come straight from the documentation page."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

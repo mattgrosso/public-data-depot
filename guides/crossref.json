@@ -1,0 +1,66 @@
+{
+ "id": "crossref",
+ "summary": "Crossref holds bibliographic records for about 190 million scholarly works: journal articles, books, reports, datasets and more. Each record has the DOI, title, authors, journal, dates, publisher, reference list and citation count. Crossref, the DOI registration agency for most publishers, runs the API. New records usually appear within about 20 minutes of the publisher depositing them.",
+ "goodFor": [
+  "Look up a paper's title, authors, journal and references from its DOI",
+  "Match a messy citation string to a DOI",
+  "List recent articles in a journal or from a publisher, funder or date range"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Add your email as ?mailto=you@example.org (or put mailto: in the User-Agent header) to join the \"polite\" pool, which has higher limits. A paid Metadata Plus plan uses a key sent as the header crossref-api-key: Bearer YOUR_KEY, but you don't need it for normal use."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Crossref says almost none of the metadata is subject to copyright and you may use it for any purpose, but some abstracts may be copyrighted by publishers or authors.",
+  "termsUrl": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"
+ },
+ "limits": "Public pool: 5 requests/second and 1 at a time for DOI lookups, 1 request/second and 1 at a time for searches and filters. Polite pool (with mailto): 10/second and 3 at a time for DOI lookups, 3/second and 3 at a time for searches and filters. Over the limit y",
+ "baseUrl": "https://api.crossref.org",
+ "examples": [
+  {
+   "title": "One work, any work",
+   "url": "https://api.crossref.org/works?rows=1",
+   "format": "json",
+   "contains": "total-results",
+   "returns": "A work-list with total-results (about 190 million) and one item with DOI, type, title and publisher.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"message-type\": \"work-list\",\n  \"message-version\": \"1.0.0\",\n  \"message\": {\n    \"facets\": {},\n    \"total-results\": 190457016,\n    \"items\": [\n      {\n        \"institution\": [\n          \"…\"\n        ],\n        \"indexed\": \"…\",\n        \"reference-count\": 0,\n        \"publisher\": \"Portland State University Library\",\n        \"content-domain\": \"…\",\n        \"DOI\": \"10.15760/etd.6294\",\n        \"type\": \"report\",\n        \"created\": \"…\",\n        \"source\": \"Crossref\",\n        \"is-referenced-by-count\": 0,\n        \"title\": [\n          \"…\"\n        ],\n        \"prefix\": \"10.15760\",\n        \"…\": \"10 more fields\"\n      }\n    ],\n    \"items-per-page\": 1,\n    \"query\": {\n      \"start-index\": 0,\n      \"search-terms\": null\n    }\n  }\n}"
+  },
+  {
+   "title": "One paper by DOI",
+   "url": "https://api.crossref.org/works/10.1037/0003-066x.59.1.29",
+   "format": "json",
+   "contains": "is-referenced-by-count",
+   "returns": "A single work: title, journal (container-title), publisher, issued date, reference list and is-referenced-by-count.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"message-type\": \"work\",\n  \"message-version\": \"1.0.0\",\n  \"message\": {\n    \"indexed\": {\n      \"date-parts\": [\n        [\n          \"…\"\n        ]\n      ],\n      \"date-time\": \"2026-09-21T04:47:17Z\",\n      \"timestamp\": 1789966037292,\n      \"version\": \"4.0.1\"\n    },\n    \"reference-count\": 105,\n    \"publisher\": \"American Psychological Association (APA)\",\n    \"issue\": \"1\",\n    \"content-domain\": {\n      \"domain\": [],\n      \"crossmark-restriction\": false\n    },\n    \"short-container-title\": [\n      \"American Psychologist\"\n    ],\n    \"DOI\": \"10.1037/0003-066x.59.1.29\",\n    \"type\": \"journal-article\",\n    \"created\": {\n      \"date-parts\": [\n        [\n          \"…\"\n        ]\n      ],\n      \"date-time\": \"2004-01-21T14:31:19Z\",\n      \"timestamp\": 1074695479000\n    },\n    \"page\": \"29-40\",\n    \"source\": \"Crossref\",\n    \"is-referenced-by-count\": 113,\n    \"…\": \"26 more fields\"\n  }\n}"
+  },
+  {
+   "title": "Find a DOI from a citation, with only three fields back",
+   "url": "https://api.crossref.org/works?query.bibliographic=attention+is+all+you+need&rows=1&select=DOI,title,issued",
+   "format": "json",
+   "contains": "DOI",
+   "returns": "The best match as a short item with only DOI, title and issued. The top hit is a book chapter, not the original Transformer paper.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"message-type\": \"work-list\",\n  \"message-version\": \"1.0.0\",\n  \"message\": {\n    \"facets\": {},\n    \"total-results\": 1270822,\n    \"items\": [\n      {\n        \"DOI\": \"10.1007/978-3-031-84300-6_13\",\n        \"title\": [\n          \"…\"\n        ],\n        \"issued\": \"…\"\n      }\n    ],\n    \"items-per-page\": 1,\n    \"query\": {\n      \"start-index\": 0,\n      \"search-terms\": null\n    }\n  }\n}"
+  },
+  {
+   "title": "A journal by ISSN",
+   "url": "https://api.crossref.org/journals/0028-0836",
+   "format": "json",
+   "contains": "total-dois",
+   "returns": "Journal record for Nature: title, publisher, ISSNs, and counts of current and back-file DOIs.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"message-type\": \"journal\",\n  \"message-version\": \"1.0.0\",\n  \"message\": {\n    \"last-status-check-time\": 1798502162075,\n    \"counts\": {\n      \"current-dois\": 13434,\n      \"backfile-dois\": 435112,\n      \"total-dois\": 448546\n    },\n    \"breakdowns\": {\n      \"dois-by-issued-year\": [\n        [\n          \"…\"\n        ],\n        [\n          \"…\"\n        ],\n        \"… 156 more\"\n      ]\n    },\n    \"publisher\": \"Springer Science and Business Media LLC\",\n    \"coverage\": {\n      \"affiliations-current\": 0,\n      \"affiliation-ror-ids-backfile\": 0,\n      \"similarity-checking-current\": 1,\n      \"descriptions-current\": 0,\n      \"ror-ids-current\": 0,\n      \"funders-backfile\": 0.00002068432955193146,\n      \"licenses-backfile\": 0.9926754490797772,\n      \"funders-current\": 0,\n      \"affiliations-backfile\": 0,\n      \"resource-links-backfile\": 0.9926754490797772,\n  …"
+  }
+ ],
+ "gotchas": [
+  "The public pool is strict: searches and filters get 1 request per second, one at a time. Parallel requests return 429. Add mailto and send requests one after another.",
+  "Search ranks by text match, so the top result is often not the paper you want. Use query.bibliographic with the full citation and check the DOI and title yourself. query.title no longer works.",
+  "Use select=DOI,title,issued to cut the response size. Full records, with their reference lists, can be large.",
+  "rows goes up to 1000 and offset is capped at 10,000. For deeper paging send cursor=* and then pass back the URL-encoded next-cursor value each time. Filters use name:value pairs joined by commas, for example filter=from-pub-date:2024-01-01,type:journal-article"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

@@ -1,0 +1,57 @@
+{
+ "id": "data-gov-uk-catalog",
+ "summary": "The catalog behind data.gov.uk lists about 62,000 datasets published by UK central government, councils and other public bodies. It holds metadata only: titles, descriptions, publishers, licences and links to the files. The files stay on the publishers' own sites. It is a CKAN API run by the UK government.",
+ "goodFor": [
+  "Search for UK public datasets by keyword, publisher or tag",
+  "List a publisher's datasets and get download links for their files",
+  "Track which datasets were added or changed recently"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send plain GET requests. The docs name data.gov.uk/api/action as the base. The older ckan.publishing.service.gov.uk/api/3/action host also answers, and the examples use it."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The guidance site's own content is under the Open Government Licence v3.0, which requires attribution. It states no licence for the catalog or the datasets, and each dataset sets its own licence, which is sometimes missing.",
+  "termsUrl": "https://guidance.data.gov.uk/get_data/api_documentation/"
+ },
+ "limits": "The documentation says there are no rate limits.",
+ "baseUrl": "https://ckan.publishing.service.gov.uk/api/3/action",
+ "examples": [
+  {
+   "title": "One dataset record",
+   "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?rows=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "The total count of datasets and one full dataset record with title, notes, organization, license_id and resources.",
+   "tested": true,
+   "preview": "{\n  \"help\": \"https://ckan.publishing.service.gov.uk/api/3/action/help_show?name=pac…\",\n  \"success\": true,\n  \"result\": {\n    \"count\": 62183,\n    \"facets\": {},\n    \"results\": [\n      {\n        \"creator_user_id\": \"60e687bf-a6d8-43e2-a50e-efab84b27952\",\n        \"id\": \"7b5c69f8-4154-4d76-99e4-bdb7cfa7b8a9\",\n        \"isopen\": false,\n        \"license_id\": null,\n        \"license_title\": null,\n        \"metadata_created\": \"2025-10-21T15:01:15.496640\",\n        \"metadata_modified\": \"2026-12-29T16:01:54.432341\",\n        \"name\": \"petrolfillingstations_open\",\n        \"notes\": \"Pollution Prevention and Control Act 1999/Regulations 2000 Petrol Fill…\",\n        \"num_resources\": 7,\n        \"num_tags\": 4,\n        \"organization\": \"…\",\n        \"…\": \"13 more fields\"\n      }\n    ],\n    \"sort\": \"score desc, metadata_modified desc\",\n    \"search_facets\": {}\n  }\n}"
+  },
+  {
+   "title": "Search for cycling datasets, names and titles only",
+   "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_search?q=cycling&rows=2&fl=name,title",
+   "format": "json",
+   "contains": "count",
+   "returns": "The number of matches and two results with just name and title.",
+   "tested": true,
+   "preview": "{\n  \"help\": \"https://ckan.publishing.service.gov.uk/api/3/action/help_show?name=pac…\",\n  \"success\": true,\n  \"result\": {\n    \"count\": 892,\n    \"facets\": {},\n    \"results\": [\n      {\n        \"name\": \"cycling\",\n        \"title\": \"Cycling\"\n      },\n      {\n        \"name\": \"belfast-cycling-infrastructure\",\n        \"title\": \"Belfast Cycle Map\"\n      }\n    ],\n    \"sort\": \"score desc, metadata_modified desc\",\n    \"search_facets\": {}\n  }\n}"
+  },
+  {
+   "title": "Details of one dataset by its name",
+   "url": "https://ckan.publishing.service.gov.uk/api/3/action/package_show?id=cycling",
+   "format": "json",
+   "contains": "resources",
+   "returns": "The full record for the dataset named cycling, including its resources list with download URLs and formats.",
+   "tested": true,
+   "preview": "{\n  \"help\": \"https://ckan.publishing.service.gov.uk/api/3/action/help_show?name=pac…\",\n  \"success\": true,\n  \"result\": {\n    \"creator_user_id\": \"60e687bf-a6d8-43e2-a50e-efab84b27952\",\n    \"id\": \"4895a782-0ee4-48fe-8dbb-299eb5cff41f\",\n    \"isopen\": false,\n    \"license_id\": null,\n    \"license_title\": null,\n    \"metadata_created\": \"2019-08-07T12:57:03.796638\",\n    \"metadata_modified\": \"2026-07-08T13:30:23.096485\",\n    \"name\": \"cycling\",\n    \"notes\": \"shows location of cycle routes and cycle hire stations in lambeth\",\n    \"num_resources\": 1,\n    \"num_tags\": 2,\n    \"organization\": {\n      \"id\": \"e2f0e3e8-ce81-41c1-a9ab-16d65c6f92c9\",\n      \"name\": \"london-borough-of-lambeth\",\n      \"title\": \"London Borough of Lambeth\",\n      \"type\": \"organization\",\n      \"description\": \"\",\n      \"image_url\": \"\",\n      \"created\": \"2012-06-27T14:50:50.690510\",\n      \"is_organization\": true,\n  …"
+  }
+ ],
+ "gotchas": [
+  "Every reply is wrapped as {success, result}. The data is under result, and package_search puts the datasets in result.results.",
+  "Searches return 10 datasets unless you set rows, and each record is large. Use rows and fl (a field list) to keep replies small.",
+  "Many datasets have a null license_id and isopen false. Check the licence on each dataset before reuse.",
+  "This is a catalog of links. The actual files are on publishers' sites, and those links can be dead or slow."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,55 @@
+{
+ "id": "openaq",
+ "summary": "OpenAQ collects air quality readings (PM2.5, PM10, ozone, NO2 and others) from government monitors and other sensors in over 100 countries. It gathers data from many providers and serves it through one API, version 3. It has current and historical readings, and it is run by the nonprofit OpenAQ.",
+ "goodFor": [
+  "Show current PM2.5 near a user's location",
+  "Chart a sensor's hourly readings over a day or week",
+  "List which countries and monitoring stations report a given pollutant"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Register for a free account, then copy your key from the account page. Send it in an HTTP header named X-API-Key. Requests without it get a 401 error. There is no shared demo key. Use one key per person; the terms forbid passing keys on.",
+  "signupUrl": "https://explore.openaq.org/register"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "There is no single licence: each location lists its own licence and attribution in the response, and the terms require you to credit the original data source and OpenAQ; scraping, bulk downloading and building a copy of OpenAQ's own service are not allowed.",
+  "termsUrl": "https://docs.openaq.org/about/terms"
+ },
+ "limits": "Free keys get 60 requests per minute and 2,000 per hour; going over returns HTTP 429, and repeated overruns can get you banned.",
+ "baseUrl": "https://api.openaq.org/v3",
+ "examples": [
+  {
+   "title": "Countries that report data",
+   "url": "https://api.openaq.org/v3/countries?limit=5",
+   "format": "json",
+   "contains": "results",
+   "returns": "A short list of countries with id, code, name and the parameters each one reports.",
+   "tested": false
+  },
+  {
+   "title": "Stations near a point that measure PM2.5",
+   "url": "https://api.openaq.org/v3/locations?coordinates=28.6358,77.2245&radius=5000&parameters_id=2&limit=5",
+   "format": "json",
+   "contains": "sensors",
+   "returns": "Up to 5 monitoring locations within 5 km of central Delhi that have a PM2.5 sensor, with id, name, coordinates and sensors.",
+   "tested": false
+  },
+  {
+   "title": "Latest readings at one location",
+   "url": "https://api.openaq.org/v3/locations/8118/latest?limit=5",
+   "format": "json",
+   "contains": "value",
+   "returns": "The newest value per sensor at location 8118 (New Delhi), with datetime, sensorsId and coordinates.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Every request needs the X-API-Key header, including the examples here. With curl: -H \"X-API-Key: YOUR_KEY\". Replace YOUR_KEY with your own key.",
+  "The coordinates parameter is latitude,longitude, but bbox is longitude first (minX,minY,maxX,maxY). The radius is in metres and capped at 25,000.",
+  "Filters like parameters_id and countries_id are numeric IDs, not names. Look them up first: parameter 2 is PM2.5 and country 9 is India. For the US, use iso=US on /v3/locations, because the US country id is not in the docs.",
+  "Readings sit on sensors, not locations. To get a time series, find a sensor id in a location's sensors list, then call /v3/sensors/{id}/measurements with datetime_from and datetime_to."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

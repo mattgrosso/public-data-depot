@@ -1,0 +1,56 @@
+{
+ "id": "uk-police",
+ "summary": "Street-level crime and anti-social behaviour records for England, Wales and Northern Ireland, published monthly by the UK police at data.police.uk. The About page lists coverage from November 2023 to October 2026. It also has stop-and-search records (from December 2014, only some forces), force and neighbourhood team details, and outcomes for crimes. Crime locations are anonymised to map points.",
+ "goodFor": [
+  "Map the crimes reported within one mile of any point in England, Wales or Northern Ireland for a given month",
+  "Compare crime categories (burglary, vehicle crime, anti-social behaviour) between two areas or months",
+  "List police forces and their neighbourhood teams for a directory or lookup tool"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. The Authentication page says the API no longer requires authentication. Send plain GET requests."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The About page says the data is under the Open Government Licence v3.0, which allows commercial use if you credit the source. I did not find separate attribution wording.",
+  "termsUrl": "https://data.police.uk/about/"
+ },
+ "limits": "15 requests per second with a burst of 30; going over returns HTTP 429. No daily quota is published.",
+ "baseUrl": "https://data.police.uk/api/",
+ "examples": [
+  {
+   "title": "List all police forces",
+   "url": "https://data.police.uk/api/forces",
+   "format": "json",
+   "contains": "id",
+   "returns": "An array of forces, each with an id such as avon-and-somerset and a name.",
+   "tested": true,
+   "preview": "[\n  {\n    \"id\": \"avon-and-somerset\",\n    \"name\": \"Avon and Somerset Constabulary\"\n  },\n  {\n    \"id\": \"bedfordshire\",\n    \"name\": \"Bedfordshire Police\"\n  },\n  \"… 42 more\"\n]"
+  },
+  {
+   "title": "Crime categories for a month",
+   "url": "https://data.police.uk/api/crime-categories?date=2024-01",
+   "format": "json",
+   "contains": "url",
+   "returns": "An array of categories, each with a url slug (such as burglary) and a display name.",
+   "tested": true,
+   "preview": "[\n  {\n    \"url\": \"all-crime\",\n    \"name\": \"All crime\"\n  },\n  {\n    \"url\": \"anti-social-behaviour\",\n    \"name\": \"Anti-social behaviour\"\n  },\n  \"… 13 more\"\n]"
+  },
+  {
+   "title": "Crimes within one mile of a point (Leicester)",
+   "url": "https://data.police.uk/api/crimes-street/all-crime?lat=52.629729&lng=-1.131592&date=2024-01",
+   "format": "json",
+   "contains": "category",
+   "returns": "An array of crimes for that month, each with category, month, location (latitude, longitude, street name) and outcome_status.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "Dates are YYYY-MM. If you leave date out, you get the latest month. Check /api/crime-last-updated for what that is.",
+  "A custom area (poly) with more than 10,000 crimes returns HTTP 503. Use a smaller area. GET URLs over 4094 characters return 400.",
+  "Outcome data is not available for Northern Ireland (PSNI) or British Transport Police. Scotland is covered only by BTP, so counts there look far too low.",
+  "Locations are snapped to anonymous map points, so a crime is not at its exact address. Crime ids are not stable. Use persistent_id where it is set, and note it is often empty. Recent months can be revised later."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

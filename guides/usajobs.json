@@ -1,0 +1,56 @@
+{
+ "id": "usajobs",
+ "summary": "USAJOBS is the US federal government's official job board. Its API returns current public job announcements: title, agency, location, pay range, duties, requirements and an apply link. The US Office of Personnel Management (OPM) publishes it. A separate Historic JOA endpoint returns past announcements.",
+ "goodFor": [
+  "A job board or alert tool for federal jobs in one city, agency or occupation",
+  "Tracking pay ranges and openings by occupational series, such as IT (2210)",
+  "Research on past federal hiring, using the historic announcements endpoint"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Fill in the request form at developer.usajobs.gov/apirequest/. It asks for your name, email, phone, organisation, a short description of your use, and agreement to the terms. The key is sent to your email. Send it in a header, not the URL: `Authorization-Key: YOUR_KEY`. Also send `Host: data.usajobs.gov` and a `User-Agent` header set to the email you registered with. No shared demo key is publishe",
+  "signupUrl": "https://developer.usajobs.gov/apirequest/"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The terms say public data is under an open licence for lawful commercial or noncommercial use, with no OPM approval needed. Naming USAJOBS as the source is encouraged, not required. You must not imply OPM endorses your product, and you must not share your key.",
+  "termsUrl": "https://developer.usajobs.gov/guides/terms-of-service"
+ },
+ "limits": "No request quota is published. A search returns at most 500 rows per page and 10,000 rows per query, and OPM may add limits without notice.",
+ "baseUrl": "https://data.usajobs.gov",
+ "examples": [
+  {
+   "title": "Software jobs, five results",
+   "url": "https://data.usajobs.gov/api/search?Keyword=software&ResultsPerPage=5",
+   "format": "json",
+   "contains": "SearchResultItems",
+   "returns": "Five matching jobs under SearchResult.SearchResultItems. Each has MatchedObjectDescriptor with PositionTitle, OrganizationName, PositionLocationDisplay, PositionRemuneration and ApplyURI. SearchResultCountAll gives the total matches. Needs the three headers (H",
+   "tested": false
+  },
+  {
+   "title": "Jobs in one place, within a radius",
+   "url": "https://data.usajobs.gov/api/search?LocationName=Atlanta,%20Georgia&Radius=25&ResultsPerPage=10&SortField=opendate&SortDirection=desc",
+   "format": "json",
+   "contains": "PositionTitle",
+   "returns": "The ten newest jobs within 25 miles of Atlanta. Needs the same three headers, with your key as YOUR_KEY.",
+   "tested": false
+  },
+  {
+   "title": "Look up agency codes (no key)",
+   "url": "https://data.usajobs.gov/api/codelist/agencysubelements",
+   "format": "json",
+   "contains": "ValidValue",
+   "returns": "A list of agency codes and names. Use the codes in the Organization parameter of a search. The docs say code lists need no authentication.",
+   "tested": true,
+   "preview": "{\n  \"CodeList\": [\n    {\n      \"ValidValue\": [\n        \"…\",\n        \"…\",\n        \"… 1070 more\"\n      ],\n      \"id\": \"AgencySubElement\"\n    }\n  ],\n  \"DateGenerated\": \"2026-12-29T17:30:48.1221826Z\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The User-Agent header must be the email you registered with, not an app name. The key goes in the Authorization-Key header and will not work as a query parameter.",
+  "The Quick Start curl example is wrong. Only its first header has -H. Give each header its own -H, or the key is never sent.",
+  "Search returns public jobs only by default. Status (internal) jobs need special authorisation.",
+  "Multiple values in one parameter are separated by semicolons. The historic endpoint at /api/historicjoa uses different parameter names (PageSize, PageNumber, PositionSeries) and a different response shape. Its docs do not say whether it needs a key, and I did "
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 1
+}

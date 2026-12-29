@@ -1,0 +1,57 @@
+{
+ "id": "noaa-tides-and-currents",
+ "summary": "NOAA's Center for Operational Oceanographic Products and Services (CO-OPS) publishes water levels, tide predictions, currents and meteorological readings (air and water temperature, wind, pressure and others) from US coastal and Great Lakes stations. Real-time data is preliminary. Verified data and predictions go back many years, and the range depends on the station. A separate metadata API lists stations and their details.",
+ "goodFor": [
+  "Show the next high and low tides for a harbour or beach",
+  "Chart current water level against the prediction for a station",
+  "Find tide stations and read their location and datums"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. The docs show every example without one. You can add an optional application=YourAppName parameter, which only identifies your app in their logs."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "NOAA's disclaimer page says material on government servers is public domain and may be used freely, and asks for attribution when NOS material is republished. Data is provided as is, and raw data is preliminary.",
+  "termsUrl": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+ },
+ "limits": "No number is published; NOAA says it throttles heavy users, so pause between calls and ask only for the data you need.",
+ "baseUrl": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter",
+ "examples": [
+  {
+   "title": "The latest water level at a station",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=latest&station=8594900&product=water_level&datum=MLLW&units=english&time_zone=gmt&format=json",
+   "format": "json",
+   "contains": "data",
+   "returns": "The newest 6-minute water level reading for Washington, DC (station 8594900), with time t and value v in feet above MLLW.",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"id\": \"8594900\",\n    \"name\": \"Washington\",\n    \"lat\": \"38.8733\",\n    \"lon\": \"-77.0217\"\n  },\n  \"data\": [\n    {\n      \"t\": \"2026-12-29 16:48\",\n      \"v\": \"3.322\",\n      \"s\": \"0.01\",\n      \"f\": \"1,0,0,0\",\n      \"q\": \"p\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "High and low tide predictions for 48 hours",
+   "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261229&range=48&station=8594900&product=predictions&datum=MLLW&interval=hilo&units=english&time_zone=lst_ldt&format=json",
+   "format": "json",
+   "contains": "predictions",
+   "returns": "A predictions list of each high and low tide, with time t, height v, and type (H or L), in local time.",
+   "tested": true,
+   "preview": "{\n  \"predictions\": [\n    {\n      \"t\": \"2026-12-29 06:54\",\n      \"v\": \"-0.382\",\n      \"type\": \"L\"\n    },\n    {\n      \"t\": \"2026-12-29 12:18\",\n      \"v\": \"2.416\",\n      \"type\": \"H\"\n    },\n    \"… 5 more\"\n  ]\n}"
+  },
+  {
+   "title": "Details for one station",
+   "url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/8594900.json",
+   "format": "json",
+   "contains": "stations",
+   "returns": "Station name, state, latitude and longitude, and whether it is tidal or on the Great Lakes. This is the separate metadata API.",
+   "tested": true,
+   "preview": "{\n  \"count\": 1,\n  \"units\": null,\n  \"stations\": [\n    {\n      \"tidal\": true,\n      \"greatlakes\": false,\n      \"shefcode\": \"WASD2\",\n      \"details\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"sensors\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"floodlevels\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"datums\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"supersededdatums\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"harmonicConstituents\": {\n        \"self\": \"https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations/85949…\"\n      },\n      \"benchmarks\": {\n  …"
+  }
+ ],
+ "gotchas": [
+  "Every request needs a station, a product, and a date choice: date=latest/today/recent, begin_date with end_date or range (in hours), or end_date with range.",
+  "Water level and prediction products require datum (MLLW is the usual choice). Subordinate prediction stations accept only MLLW and interval=hilo. Great Lakes stations have no predictions.",
+  "Errors come back as a JSON or XML body in the format you asked for, such as {\"error\":{\"message\":...}}. The docs don't state the HTTP status, so check the body for an error field.",
+  "Range limits apply: 6-minute data is capped at 1 month per request, hourly at 1 year, 1-minute at 4 days. The docs disagree on high/low limits (1 year in one place, 10 years in another). Real-time data is preliminary, and verified data appears monthly."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

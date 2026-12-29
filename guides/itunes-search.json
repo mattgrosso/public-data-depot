@@ -1,0 +1,66 @@
+{
+ "id": "itunes-search",
+ "summary": "The iTunes Search API searches Apple's store catalogue: music, films, TV, podcasts, audiobooks, ebooks and apps. Each result has a name, artist, price, store link and artwork URL. Tracks and videos also have a preview URL. A second endpoint, lookup, fetches items by ID. Apple publishes it, and the documentation page sits under its Performance Partners programme. That page is thin and dated 2022.",
+ "goodFor": [
+  "Show album art, track lists and 30-second previews for an artist",
+  "Find a podcast and get its RSS feed URL (feedUrl)",
+  "Look up an app or an artist by store ID and link to its store page"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Artwork and previews may be used only to promote the store content, next to a store badge, with \"provided courtesy of iTunes\" for previews, and previews must be streamed, not saved or cached.",
+  "termsUrl": "https://performance-partners.apple.com/search-api"
+ },
+ "limits": "About 20 calls per minute, \\\"subject to change\\\"; Apple suggests its Enterprise Partner Feed for heavier use.",
+ "baseUrl": "https://itunes.apple.com",
+ "examples": [
+  {
+   "title": "Search everything for a word",
+   "url": "https://itunes.apple.com/search?term=radiohead&limit=1",
+   "format": "json",
+   "contains": "resultCount",
+   "returns": "One result across all media. Today it was a film called Coachella, not the band. Fields include wrapperType, kind, trackName, artistName, artworkUrl100 and previewUrl.",
+   "tested": true,
+   "preview": "{\n  \"resultCount\": 1,\n  \"results\": [\n    {\n      \"wrapperType\": \"track\",\n      \"kind\": \"feature-movie\",\n      \"trackId\": 1678172381,\n      \"artistName\": \"Drew Thomas\",\n      \"trackName\": \"Coachella\",\n      \"trackCensoredName\": \"Coachella\",\n      \"trackViewUrl\": \"https://itunes.apple.com/us/movie/coachella/id1678172381?uo=4\",\n      \"previewUrl\": \"https://video-ssl.itunes.apple.com/itunes-assets/Video126/v4/07/e0/0c/…\",\n      \"artworkUrl30\": \"https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/5e/bc/2a/5ebc2afe…\",\n      \"artworkUrl60\": \"https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/5e/bc/2a/5ebc2afe…\",\n      \"artworkUrl100\": \"https://is1-ssl.mzstatic.com/image/thumb/Video126/v4/5e/bc/2a/5ebc2afe…\",\n      \"collectionPrice\": 11.99,\n      \"…\": \"15 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Albums by an artist",
+   "url": "https://itunes.apple.com/search?term=radiohead&media=music&entity=album&limit=1",
+   "format": "json",
+   "contains": "collectionName",
+   "returns": "One album (OK Computer) with artistId, collectionId, collectionViewUrl and artwork URLs.",
+   "tested": true,
+   "preview": "{\n  \"resultCount\": 1,\n  \"results\": [\n    {\n      \"wrapperType\": \"collection\",\n      \"collectionType\": \"Album\",\n      \"artistId\": 657515,\n      \"collectionId\": 1097861387,\n      \"amgArtistId\": 41092,\n      \"artistName\": \"Radiohead\",\n      \"collectionName\": \"OK Computer\",\n      \"collectionCensoredName\": \"OK Computer\",\n      \"artistViewUrl\": \"https://music.apple.com/us/artist/radiohead/657515?uo=4\",\n      \"collectionViewUrl\": \"https://music.apple.com/us/album/ok-computer/1097861387?uo=4\",\n      \"artworkUrl60\": \"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f…\",\n      \"artworkUrl100\": \"https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/07/60/ba/0760ba0f…\",\n      \"…\": \"8 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Find a podcast",
+   "url": "https://itunes.apple.com/search?term=jack+johnson&media=podcast&limit=1",
+   "format": "json",
+   "contains": "feedUrl",
+   "returns": "One podcast with collectionName, feedUrl (the RSS feed), trackViewUrl and artwork URLs.",
+   "tested": true,
+   "preview": "{\n  \"resultCount\": 1,\n  \"results\": [\n    {\n      \"wrapperType\": \"track\",\n      \"kind\": \"podcast\",\n      \"collectionId\": 1534528784,\n      \"trackId\": 1534528784,\n      \"artistName\": \"Jack Johnson\",\n      \"collectionName\": \"Trail Mix Podcast with Jack Johnson\",\n      \"trackName\": \"Trail Mix Podcast with Jack Johnson\",\n      \"collectionCensoredName\": \"Trail Mix Podcast with Jack Johnson\",\n      \"trackCensoredName\": \"Trail Mix Podcast with Jack Johnson\",\n      \"collectionViewUrl\": \"https://podcasts.apple.com/us/podcast/trail-mix-podcast-with-jack-john…\",\n      \"feedUrl\": \"https://anchor.fm/s/3a0c3804/podcast/rss\",\n      \"trackViewUrl\": \"https://podcasts.apple.com/us/podcast/trail-mix-podcast-with-jack-john…\",\n      \"…\": \"18 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Look up an artist by ID",
+   "url": "https://itunes.apple.com/lookup?id=909253",
+   "format": "json",
+   "contains": "artistName",
+   "returns": "The artist record for Jack Johnson, with artistLinkUrl, amgArtistId and primaryGenreName.",
+   "tested": true,
+   "preview": "{\n  \"resultCount\": 1,\n  \"results\": [\n    {\n      \"wrapperType\": \"artist\",\n      \"artistType\": \"Artist\",\n      \"artistName\": \"Jack Johnson\",\n      \"artistLinkUrl\": \"https://music.apple.com/us/artist/jack-johnson/909253?uo=4\",\n      \"artistId\": 909253,\n      \"amgArtistId\": 468749,\n      \"primaryGenreName\": \"Rock\",\n      \"primaryGenreId\": 21\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Without media and entity, a search covers everything. The first hit for \"radiohead\" was a film. Set media (music, podcast, software, ebook, movie, tvShow) and often entity (album, song, musicArtist) to get what you meant.",
+  "The rate limit is about 20 calls a minute. Use limit (1 to 200, default 50), cache responses, and use lookup by ID when you already have one.",
+  "The page documents only 60 and 100 pixel artwork. Results may also have a 30 pixel size. Apple's terms limit how you may use artwork and previews: promotion only, next to a store badge. Previews must not be saved or cached.",
+  "Encode spaces in term as + and set country (two-letter code, default US) to search another storefront. The page has no parameter table for lookup, only examples (id, amgArtistId, upc, isbn, entity, limit)."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

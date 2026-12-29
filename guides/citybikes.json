@@ -1,0 +1,56 @@
+{
+ "id": "citybikes",
+ "summary": "CityBikes lists bike-share systems around the world, called networks. For each network it gives every station with its location, free bikes and empty slots, updated close to live. Some networks also list loose bikes or scooters. It is run by the CityBikes project, which gathers the data from each operator's own feeds (via the open-source PyBikes library). There is no history, only current state.",
+ "goodFor": [
+  "Show a map of nearby stations with bikes available right now",
+  "Build a list of bike-share cities and operators worldwide",
+  "Compare free bikes against empty docks across one city's network"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. Responses are JSON and allow requests from any website (CORS is open)."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API is free, but you must say clearly in your app or site that you use CityBikes and link to the project; the authors say it is not exactly open data.",
+  "termsUrl": "https://api.citybik.es/v2/"
+ },
+ "limits": "The server's response headers show 300 requests per hour (ratelimit-limit and x-ratelimit-limit-hour); the documentation page does not state a limit.",
+ "baseUrl": "https://api.citybik.es/v2",
+ "examples": [
+  {
+   "title": "A short list of all networks",
+   "url": "https://api.citybik.es/v2/networks?fields=id,name,href",
+   "format": "json",
+   "contains": "networks",
+   "returns": "One entry per network with id, name and href. Use the id in the next request.",
+   "tested": true,
+   "preview": "{\n  \"networks\": [\n    {\n      \"id\": \"abu-dhabi-careem-bike\",\n      \"name\": \"Abu Dhabi Careem BIKE\",\n      \"href\": \"/v2/networks/abu-dhabi-careem-bike\"\n    },\n    {\n      \"id\": \"acces-velo-saguenay\",\n      \"name\": \"Accès Vélo\",\n      \"href\": \"/v2/networks/acces-velo-saguenay\"\n    },\n    \"… 751 more\"\n  ]\n}"
+  },
+  {
+   "title": "Networks with their city and country",
+   "url": "https://api.citybik.es/v2/networks?fields=id,name,location",
+   "format": "json",
+   "contains": "location",
+   "returns": "Each network's id, name and location (city, country, latitude, longitude), so you can find the one for a city.",
+   "tested": true,
+   "preview": "{\n  \"networks\": [\n    {\n      \"id\": \"abu-dhabi-careem-bike\",\n      \"name\": \"Abu Dhabi Careem BIKE\",\n      \"location\": {\n        \"latitude\": 24.4866,\n        \"longitude\": 54.3728,\n        \"city\": \"Abu Dhabi\",\n        \"country\": \"AE\"\n      }\n    },\n    {\n      \"id\": \"acces-velo-saguenay\",\n      \"name\": \"Accès Vélo\",\n      \"location\": {\n        \"latitude\": 48.433333,\n        \"longitude\": -71.083333,\n        \"city\": \"Saguenay\",\n        \"country\": \"CA\"\n      }\n    },\n    \"… 751 more\"\n  ]\n}"
+  },
+  {
+   "title": "All stations for one network, live",
+   "url": "https://api.citybik.es/v2/networks/capital-bikeshare",
+   "format": "json",
+   "contains": "free_bikes",
+   "returns": "The Washington, DC network with a stations array. Each station has name, latitude, longitude, timestamp, free_bikes, empty_slots and an extra object.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "Only the networks list is small once you add ?fields=. A single network with all its stations can still be large, and the docs say field filtering applies to the first level only.",
+  "Find the network id first from /networks, then request /networks/ID. Ids are text slugs like capital-bikeshare, not city names.",
+  "Station fields vary by operator. free_bikes and empty_slots can be null, and the extra object holds things like ebikes and slots only when the operator provides them.",
+  "The 300 per hour limit counts every request, so cache results and do not poll often. The docs page shows http:// URLs; use https://."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

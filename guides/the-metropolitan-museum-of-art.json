@@ -1,0 +1,57 @@
+{
+ "id": "the-metropolitan-museum-of-art",
+ "summary": "The Met's collection API gives records for about 470,000 artworks: title, artist, date, medium, department, and image links. Images come back only for works the museum has released as public domain (Open Access). The Met publishes it. It is free and needs no key.",
+ "goodFor": [
+  "Look up one artwork by ID and show its title, artist and image",
+  "Search the collection by keyword, department or date range and list matching works with images",
+  "Build a gallery or random-artwork page from public-domain images"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://collectionapi.metmuseum.org/public/collection/v1."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The Met says the open-access dataset is CC0, free for commercial and noncommercial use in any media. Works still under copyright have no open image, and their records carry a rightsAndReproduction note.",
+  "termsUrl": "https://metmuseum.github.io/"
+ },
+ "limits": "The docs ask users to stay under 80 requests per second.",
+ "baseUrl": "https://collectionapi.metmuseum.org/public/collection/v1",
+ "examples": [
+  {
+   "title": "One artwork by ID",
+   "url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436535",
+   "format": "json",
+   "contains": "primaryImage",
+   "returns": "One record with title, artistDisplayName, objectDate, medium, department, isPublicDomain, primaryImage and primaryImageSmall (image URLs, empty if no open image) and objectURL.",
+   "tested": true,
+   "preview": "{\n  \"objectID\": 436535,\n  \"isHighlight\": true,\n  \"accessionNumber\": \"1993.132\",\n  \"accessionYear\": \"1993\",\n  \"isPublicDomain\": true,\n  \"primaryImage\": \"https://images.metmuseum.org/CRDImages/ep/original/DP-42549-001.jpg\",\n  \"primaryImageSmall\": \"https://images.metmuseum.org/CRDImages/ep/web-large/DP-42549-001.jpg\",\n  \"additionalImages\": [\n    \"https://images.metmuseum.org/CRDImages/ep/original/LC-EP_1993_132_supp…\",\n    \"https://images.metmuseum.org/CRDImages/ep/original/LC-EP_1993_132_supp…\",\n    \"… 2 more\"\n  ],\n  \"constituents\": [\n    {\n      \"constituentID\": 161947,\n      \"role\": \"Artist\",\n      \"name\": \"Vincent van Gogh\",\n      \"constituentULAN_URL\": \"http://vocab.getty.edu/page/ulan/500115588\",\n      \"constituentWikidata_URL\": \"https://www.wikidata.org/wiki/Q5582\",\n      \"gender\": \"\"\n    }\n  ],\n  \"department\": \"European Paintings\",\n  \"objectName\": \"Painting\",\n  …"
+  },
+  {
+   "title": "Search for works with images",
+   "url": "https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=sunflowers&hasImages=true&limit=3",
+   "format": "json",
+   "contains": "objectIDs",
+   "returns": "An object with total (the full match count) and objectIDs (up to 3 IDs). Pass each ID to /objects/{id} for the full record.",
+   "tested": true,
+   "preview": "{\n  \"total\": 153,\n  \"objectIDs\": [\n    436524,\n    480725,\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "List the departments",
+   "url": "https://collectionapi.metmuseum.org/public/collection/v1/departments",
+   "format": "json",
+   "contains": "departmentId",
+   "returns": "A departments array of 19 entries, each with departmentId and displayName. Use the IDs as the departmentId filter in search.",
+   "tested": true,
+   "preview": "{\n  \"departments\": [\n    {\n      \"departmentId\": 1,\n      \"displayName\": \"American Decorative Arts\"\n    },\n    {\n      \"departmentId\": 3,\n      \"displayName\": \"Ancient West Asian Art\"\n    },\n    \"… 17 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Search is /v1.1/search. The old /v1/search was retired on 1 October 2026 and now returns 410 Gone. Older tutorials still use it.",
+  "Search returns only IDs. You need one more request per work to get its title or image, so keep limit small and stay under the rate limit.",
+  "/v1.1/search returns 100 IDs by default (limit goes up to 500), and offset plus limit may not pass 10,000. For the whole collection, use the /objects ID list or the CSV at github.com/metmuseum/openaccess.",
+  "Many records have an empty primaryImage, because only Open Access works get images. Check isPublicDomain and test for an empty string before showing an image. Many other fields are blank too."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

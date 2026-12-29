@@ -1,0 +1,57 @@
+{
+ "id": "college-scorecard",
+ "summary": "College Scorecard is the US Department of Education's public dataset on colleges. It covers cost, admissions, graduation rates, student debt and earnings after leaving, with program-level (field of study) figures nested inside each school. One JSON endpoint serves it through api.data.gov. The data is refreshed several times a year, and the latest changelog entries are from late 2026.",
+ "goodFor": [
+  "A college lookup page showing tuition, graduation rate and median debt for a named school",
+  "Ranking schools in a state by size, cost or earnings",
+  "Comparing earnings and debt for degree programs at one school"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Add api_key=YOUR_KEY to every request. Register for a free key on the documentation page (the key is emailed to you). The shared DEMO_KEY also works for testing, but its rate limit is very low (the response header showed 10).",
+  "signupUrl": "https://collegescorecard.ed.gov/data/api-documentation/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API page states no licence or attribution rule; the data is published by a US federal agency, but I could not confirm terms, so check the Department of Education notices before commercial use.",
+  "termsUrl": "https://www.ed.gov/about/ed-overview/required-notices"
+ },
+ "limits": "1,000 requests per IP address per hour with a real key (over that you get 429); DEMO_KEY is far lower; email scorecarddata@rti.org to ask for more.",
+ "baseUrl": "https://api.data.gov/ed/collegescorecard/v1/schools",
+ "examples": [
+  {
+   "title": "One school by name: cost, completion, debt, earnings",
+   "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&school.name=Stanford%20University&fields=id,school.name,latest.cost.tuition.in_state,latest.completion.rate_suppressed.overall,latest.aid.median_debt.completers.overall,latest.earnings.10_yrs_after_entry.median",
+   "format": "json",
+   "contains": "latest.earnings.10_yrs_after_entry.median",
+   "returns": "One result for Stanford with id 243744, in-state tuition, completion rate, median debt of completers and median earnings 10 years after entry (tested).",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"page\": 0,\n    \"total\": 1,\n    \"per_page\": 20\n  },\n  \"results\": [\n    {\n      \"latest.cost.tuition.in_state\": 68544,\n      \"latest.completion.rate_suppressed.overall\": 0.9178,\n      \"latest.aid.median_debt.completers.overall\": 10750,\n      \"latest.earnings.10_yrs_after_entry.median\": 125340,\n      \"school.name\": \"Stanford University\",\n      \"id\": 243744\n    }\n  ]\n}"
+  },
+  {
+   "title": "Program-level data (field of study) for one school",
+   "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&id=243744&fields=id,school.name,latest.programs.cip_4_digit",
+   "format": "json",
+   "contains": "latest.programs.cip_4_digit",
+   "returns": "An array with one entry per program and credential level, each with a CIP code, title, credential level, and nested debt, earnings and repayment figures (many null). The response is long.",
+   "tested": true
+  },
+  {
+   "title": "The three largest schools in a state",
+   "url": "https://api.data.gov/ed/collegescorecard/v1/schools?api_key=DEMO_KEY&school.state=RI&fields=id,school.name,latest.student.size&sort=latest.student.size:desc&per_page=3",
+   "format": "json",
+   "contains": "latest.student.size",
+   "returns": "Three Rhode Island schools sorted by enrolment, with id, name and student size. Built from the documented filter, sort and paging syntax; not run.",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"page\": 0,\n    \"total\": 23,\n    \"per_page\": 3\n  },\n  \"results\": [\n    {\n      \"latest.student.size\": 13381,\n      \"school.name\": \"University of Rhode Island\",\n      \"id\": 217484\n    },\n    {\n      \"latest.student.size\": 11171,\n      \"school.name\": \"Community College of Rhode Island\",\n      \"id\": 217475\n    },\n    \"… 1 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Field names are long dotted paths such as latest.earnings.10_yrs_after_entry.median. The documentation page does not list them. They are in a data dictionary spreadsheet linked from the data page, so look names up there.",
+  "Responses cover the latest year only by default. Add all_years=true for earlier years, or prefix a field with a year, like 2018.earnings.",
+  "Missing or privacy-suppressed numbers come back as null (since January 2025). Many program-level values are null. Text values use PS and NA.",
+  "Paging uses page (starting at 0) and per_page (maximum 100), not _page or _per_page. You can only filter and sort on indexed fields. Write spaces in names as %20."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

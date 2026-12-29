@@ -1,0 +1,55 @@
+{
+ "id": "rest-countries",
+ "summary": "REST Countries is a read-only JSON API for country reference data: names, ISO codes, capitals, currencies, languages, borders, population, flags, calling codes and time zones. It is run by ONC Inc. The current version is v5. The old keyless versions (v1 to v4, served from restcountries.com) are deprecated and support has ended, so most tutorials no longer work.",
+ "goodFor": [
+  "A country picker or lookup table with ISO codes, flags and capitals",
+  "Showing a country's neighbours, currencies and languages in an app",
+  "Filling in country details from a two- or three-letter code"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free account, create a key, and send it as the header \"Authorization: Bearer YOUR_KEY\". An \"api-key\" query parameter also works, but the docs warn it can leak into logs. The shared demo key rc_live_demo needs no account, but it only returns one sample object (Canada), not real query results. The terms say a human must do the signup and dashboard steps, not an AI agent.",
+  "signupUrl": "https://restcountries.com/sign-up"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "You may use responses inside your own product if you credit \"REST Countries\" with a link to restcountries.com. You may not resell or redistribute the dataset, cache it for more than 3 days, or use it for AI training for resale. The Free plan is for prototyping and non-commercial use, and revenue-gen",
+  "termsUrl": "https://restcountries.com/legal/terms-of-service"
+ },
+ "limits": "The Free plan allows 1,000 requests a month, up to 100 results per request, and no more than 20 requests per 10 seconds (429 beyond that); paid plans run from 50,000 to 1,000,000 requests a month.",
+ "baseUrl": "https://api.restcountries.com/countries/v5",
+ "examples": [
+  {
+   "title": "One country by two-letter code",
+   "url": "https://api.restcountries.com/countries/v5/codes.alpha_2/CA?response_fields=names.common,capitals,population,currencies,languages&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "objects",
+   "returns": "A data.objects array holding Canada with its common name, capitals, population, currencies and languages, plus a meta block.",
+   "tested": false
+  },
+  {
+   "title": "Countries that border Canada",
+   "url": "https://api.restcountries.com/countries/v5/borders/CAN?response_fields=names.common,codes.alpha_3&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "names",
+   "returns": "The countries whose borders list includes CAN, each with its common name and three-letter code.",
+   "tested": false
+  },
+  {
+   "title": "Search names for a fragment",
+   "url": "https://api.restcountries.com/countries/v5/name?q=germ&response_fields=names.common,flag.emoji&limit=5&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "flag",
+   "returns": "Up to 5 countries whose name matches 'germ', each with its common name and flag emoji.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Old tutorials use https://restcountries.com/v2 or /v3.1 with no key. Those versions are deprecated and no longer supported. Use api.restcountries.com/countries/v5 with a key.",
+  "The demo key rc_live_demo returns a single sample object (Canada) and a _demo notice whatever you ask for. Use it to see the response shape, not to test your queries.",
+  "Responses are nested: names.common, codes.alpha_2, flag.emoji. Everything sits under data.objects, and all fields are returned unless you set response_fields.",
+  "Browser requests are blocked unless you add the page's hostname to the key on the API Keys page. Call the API from a server instead, so the key does not sit in your front-end code."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

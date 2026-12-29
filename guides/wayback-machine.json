@@ -1,0 +1,57 @@
+{
+ "id": "wayback-machine",
+ "summary": "The Wayback Machine is the Internet Archive's collection of saved copies of web pages, going back to the mid-1990s. The availability API takes a page address and, optionally, a date. It returns the address of the saved copy closest to that date, or an empty answer if none exists. A separate CDX server lists every saved copy of a page. The Internet Archive runs both.",
+ "goodFor": [
+  "Check whether a web page was ever saved, and link to the saved copy",
+  "Replace dead links in a list with the nearest saved copy",
+  "List every capture of a page over time (CDX server) to see when it changed"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. The documentation mentions no authentication for the availability API."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API page states no licence or terms, and I could not read the Internet Archive terms page. The saved pages belong to their original owners, so check the terms before reusing the content.",
+  "termsUrl": "https://archive.org/about/terms.php"
+ },
+ "limits": "None published. The docs state no rate limit. The CDX server caps a single response at 150000 rows and advises pagination for large queries.",
+ "baseUrl": "https://archive.org/wayback/available",
+ "examples": [
+  {
+   "title": "Is this page saved? (most recent copy)",
+   "url": "https://archive.org/wayback/available?url=example.com",
+   "format": "json",
+   "contains": "archived_snapshots",
+   "returns": "JSON with archived_snapshots.closest, which holds available, url (the saved copy), timestamp (YYYYMMDDhhmmss) and status. If nothing is saved, archived_snapshots is empty.",
+   "tested": true,
+   "preview": "{\n  \"url\": \"example.com\",\n  \"archived_snapshots\": {\n    \"closest\": {\n      \"status\": \"200\",\n      \"available\": true,\n      \"url\": \"http://web.archive.org/web/20261229022927/https://example.com/\",\n      \"timestamp\": \"20261229022927\"\n    }\n  }\n}"
+  },
+  {
+   "title": "The copy closest to a date",
+   "url": "https://archive.org/wayback/available?url=example.com&timestamp=20200101",
+   "format": "json",
+   "contains": "timestamp",
+   "returns": "The same shape, but closest is the saved copy nearest 1 January 2020. The timestamp parameter takes 1 to 14 digits (YYYYMMDDhhmmss).",
+   "tested": true,
+   "preview": "{\n  \"url\": \"example.com\",\n  \"archived_snapshots\": {\n    \"closest\": {\n      \"status\": \"200\",\n      \"available\": true,\n      \"url\": \"http://web.archive.org/web/20200101231047/https://example.com/\",\n      \"timestamp\": \"20200101231047\"\n    }\n  },\n  \"timestamp\": \"20200101\"\n}"
+  },
+  {
+   "title": "List saved copies of a page (CDX server)",
+   "url": "https://web.archive.org/cdx/search/cdx?url=example.com&limit=5&output=json",
+   "format": "json",
+   "contains": "timestamp",
+   "returns": "A JSON array of rows. The first row names the fields: urlkey, timestamp, original, mimetype, statuscode, digest, length. The next rows are captures, limited to 5.",
+   "tested": true,
+   "preview": "[\n  [\n    \"urlkey\",\n    \"timestamp\",\n    \"… 5 more\"\n  ],\n  [\n    \"com,example)/\",\n    \"20020120142510\",\n    \"… 5 more\"\n  ],\n  \"… 4 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "The availability API returns only one snapshot, the closest one. For a list of captures, use the CDX server.",
+  "A page with no saved copy gets 200 OK with an empty archived_snapshots object, not an error. Check for closest before you read it.",
+  "The availability docs page was last updated in September 2013 and is thin. It does not describe status codes or limits.",
+  "The returned url often starts with http://, not https://. Change it if your app needs HTTPS."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

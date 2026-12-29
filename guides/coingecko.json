@@ -1,0 +1,58 @@
+{
+ "id": "coingecko",
+ "summary": "CoinGecko publishes prices, market caps, trading volumes and price history for thousands of cryptocurrencies. The REST API is at api.coingecko.com/api/v3. Free access works without a key but is heavily limited. A free Demo key gives more room. History on the free plans goes back one year.",
+ "goodFor": [
+  "Show the current price of a coin in any currency",
+  "List the top coins by market cap with volume and 24-hour change",
+  "Draw a price chart for the past few weeks or months"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for the keyless public API, but it allows only about 5 calls a minute. For more, sign up for a free Demo key and send it in the x-cg-demo-api-key header (or the x_cg_demo_api_key query parameter). The Demo key uses the same host.",
+  "signupUrl": "https://www.coingecko.com/en/api/pricing"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The terms require a visible \"Powered by Coingecko\" notice; commercial use is not clearly granted on the free Demo plan, you may not resell or redistribute API access, and CoinGecko discourages storing the data.",
+  "termsUrl": "https://www.coingecko.com/en/api_terms"
+ },
+ "limits": "Keyless: about 5 calls per minute, shared and variable; Demo key: 100 calls per minute and 10,000 calls per month; CoinGecko may change these without notice.",
+ "baseUrl": "https://api.coingecko.com/api/v3",
+ "examples": [
+  {
+   "title": "Check that the API is up",
+   "url": "https://api.coingecko.com/api/v3/ping",
+   "format": "json",
+   "contains": "gecko_says",
+   "returns": "A one-line status message in the field gecko_says.",
+   "tested": true,
+   "preview": "{\n  \"gecko_says\": \"(V3) To the Moon!\"\n}"
+  },
+  {
+   "title": "The price of Bitcoin in US dollars",
+   "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_market_cap=true&include_24hr_change=true",
+   "format": "json",
+   "contains": "usd_market_cap",
+   "returns": "An object keyed by coin id (bitcoin) with usd, usd_market_cap and usd_24h_change.",
+   "tested": true,
+   "preview": "{\n  \"bitcoin\": {\n    \"usd\": 48261,\n    \"usd_market_cap\": 971226564262.0593,\n    \"usd_24h_change\": -0.7441272925400906\n  }\n}"
+  },
+  {
+   "title": "The top two coins by market cap",
+   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=2&page=1",
+   "format": "json",
+   "contains": "market_cap_rank",
+   "returns": "An array of two coins with id, symbol, name, current_price, market_cap, market_cap_rank, total_volume and price_change_percentage_24h.",
+   "tested": true,
+   "preview": "[\n  {\n    \"id\": \"bitcoin\",\n    \"symbol\": \"btc\",\n    \"name\": \"Bitcoin\",\n    \"image\": \"https://coin-images.coingecko.com/coins/images/1/large/bitcoin.png?169…\",\n    \"current_price\": 48244,\n    \"market_cap\": 970882866424,\n    \"market_cap_rank\": 1,\n    \"fully_diluted_valuation\": 970882866424,\n    \"total_volume\": 21250474550,\n    \"high_24h\": 49237,\n    \"low_24h\": 47933,\n    \"price_change_24h\": -380.56250344092405,\n    \"…\": \"14 more fields\"\n  },\n  {\n    \"id\": \"ethereum\",\n    \"symbol\": \"eth\",\n    \"name\": \"Ethereum\",\n    \"image\": \"https://coin-images.coingecko.com/coins/images/279/large/ethereum.png?…\",\n    \"current_price\": 1546.56,\n    \"market_cap\": 189216526165,\n    \"market_cap_rank\": 2,\n    \"fully_diluted_valuation\": 189216526165,\n    \"total_volume\": 6704765349,\n    \"high_24h\": 1584.39,\n    \"low_24h\": 1535.65,\n    \"price_change_24h\": 0.156771,\n    \"…\": \"14 more fields\"\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "Keyless calls share a pool and run at about 5 per minute. Expect HTTP 429 errors and back off before retrying.",
+  "Free plans only reach back 365 days. The history and market_chart endpoints carry this limit, so older dates will fail.",
+  "The history endpoint wants the date as dd-mm-yyyy (for example 30-12-2025), not yyyy-mm-dd. Coins are named by CoinGecko id (bitcoin), not by ticker (BTC).",
+  "Do not send a key header to the keyless endpoints; the docs say it is not needed. Demo keys count 1 credit per successful call against the 10,000 monthly cap."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,55 @@
+{
+ "id": "geonames",
+ "summary": "GeoNames is a free gazetteer of about 11 million place names worldwide. It has coordinates, population, elevation, time zones, postal codes and country facts. It is run by GeoNames and served through web services at api.geonames.org that return JSON or XML.",
+ "goodFor": [
+  "Turn a latitude and longitude into the nearest place name or a time zone",
+  "Search for places by name and get coordinates, country and population",
+  "Look up postal codes or country facts such as capital, area and currencies"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Create a free account at geonames.org and send your account name as the `username` query parameter on every request. The docs show a `demo` username, but they say not to use it in your own apps or tests. If you get an authorization error after signing up, check your account page for a setting that enables free web services.",
+  "signupUrl": "https://www.geonames.org/login"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The data and web services are under a Creative Commons Attribution licence, so you must credit GeoNames with a link or reference; commercial use is allowed and the service comes with no warranty.",
+  "termsUrl": "https://www.geonames.org/export/"
+ },
+ "limits": "Free accounts get 10,000 credits per day and 1,000 per hour, plus a weekly limit with no published figure; most calls cost 1 credit but findNearbyPlaceName costs 3.",
+ "baseUrl": "http://api.geonames.org/",
+ "examples": [
+  {
+   "title": "Search places by name",
+   "url": "http://api.geonames.org/searchJSON?q=london&maxRows=3&username=YOUR_KEY",
+   "format": "json",
+   "contains": "geonames",
+   "returns": "A `geonames` array of up to 3 matches, each with name, lat, lng, countryName, population and geonameId.",
+   "tested": false
+  },
+  {
+   "title": "Time zone for a point",
+   "url": "http://api.geonames.org/timezoneJSON?lat=47.01&lng=10.2&username=YOUR_KEY",
+   "format": "json",
+   "contains": "timezoneId",
+   "returns": "One object with timezoneId, countryCode, gmtOffset, sunrise and sunset for that point.",
+   "tested": false
+  },
+  {
+   "title": "Country facts",
+   "url": "http://api.geonames.org/countryInfoJSON?country=DE&username=YOUR_KEY",
+   "format": "json",
+   "contains": "capital",
+   "returns": "A `geonames` array with one entry for Germany: capital, population, areaInSqKm, languages and currencyCode.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The documentation uses plain http://. Your username goes in the URL, so try https://api.geonames.org/ first; this was not confirmed in the docs I read.",
+  "Errors come back as JSON with a `status` object, often with HTTP 200. Check for it: code 10 is an authorization problem, 18, 19 and 20 mean the daily, hourly or weekly limit is used up.",
+  "Credit costs differ by service. findNearbyPlaceName costs 3 credits, so the 1,000 per hour cap goes faster than with search.",
+  "Postal code data is uneven. Canada, Ireland and Malta return only the first part of the code, and Brazil returns only codes ending in -000."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

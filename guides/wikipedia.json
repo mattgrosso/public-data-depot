@@ -1,0 +1,57 @@
+{
+ "id": "wikipedia",
+ "summary": "Wikipedia holds the text, summaries, images and links of every article in over 300 language editions, run by the Wikimedia Foundation. You can read it through the REST API (short, simple endpoints) or the older Action API at /w/api.php (search and many other queries). Content is current, and each page has its edit history.",
+ "goodFor": [
+  "Showing a short summary and thumbnail for a topic in an app or chatbot",
+  "Searching Wikipedia for article titles that match a term",
+  "Listing the images used on a page, or pulling full article HTML"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a User-Agent header that names your app and gives a contact, such as MyApp/1.0 (https://example.org; you@example.org). Empty or generic values (curl, Python-urllib) can get a 403."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Article text is CC BY-SA 4.0 (and GFDL): credit the page by link or URL, say if you changed it, and share changes under the same licence; facts alone can be reused freely, and some images carry other licences.",
+  "termsUrl": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+ },
+ "limits": "I could not read a current published number for anonymous use, so keep to a modest request rate, cache results, and expect HTTP 429 if you go too fast.",
+ "baseUrl": "https://en.wikipedia.org/api/rest_v1",
+ "examples": [
+  {
+   "title": "Summary of an article",
+   "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Earth",
+   "format": "json",
+   "contains": "extract",
+   "returns": "JSON with the title, a short plain-text extract, a description, a thumbnail and links to the page.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"standard\",\n  \"title\": \"Earth\",\n  \"displaytitle\": \"<span lang=\\\"en\\\" dir=\\\"ltr\\\"><span class=\\\"mw-page-title-main\\\">Earth</span…\",\n  \"namespace\": {\n    \"id\": 0,\n    \"text\": \"\"\n  },\n  \"wikibase_item\": \"Q2\",\n  \"titles\": {\n    \"canonical\": \"Earth\",\n    \"normalized\": \"Earth\",\n    \"display\": \"<span lang=\\\"en\\\" dir=\\\"ltr\\\"><span class=\\\"mw-page-title-main\\\">Earth</span…\"\n  },\n  \"pageid\": 9228,\n  \"thumbnail\": {\n    \"source\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-f…\",\n    \"width\": 330,\n    \"height\": 330\n  },\n  \"originalimage\": {\n    \"source\": \"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Meteosat-12-f…\",\n    \"width\": 12261,\n    \"height\": 12261\n  },\n  \"lang\": \"en\",\n  \"dir\": \"ltr\",\n  \"revision\": \"1393442971\",\n  \"…\": \"7 more fields\"\n}"
+  },
+  {
+   "title": "Search article titles",
+   "url": "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=volcano&srlimit=2&format=json",
+   "format": "json",
+   "contains": "search",
+   "returns": "Up to 2 matches under query.search, each with title, pageid, snippet and wordcount.",
+   "tested": true,
+   "preview": "{\n  \"batchcomplete\": \"\",\n  \"continue\": {\n    \"sroffset\": 2,\n    \"continue\": \"-||\"\n  },\n  \"query\": {\n    \"searchinfo\": {\n      \"totalhits\": 29933,\n      \"suggestion\": \"volcanoes\",\n      \"suggestionsnippet\": \"volcanoes\"\n    },\n    \"search\": [\n      {\n        \"ns\": 0,\n        \"title\": \"Volcano\",\n        \"pageid\": 32571,\n        \"size\": 99887,\n        \"wordcount\": 10971,\n        \"snippet\": \"A <span class=\\\"searchmatch\\\">volcano</span> is a vent or fissure in the…\",\n        \"timestamp\": \"2026-12-23T03:15:56Z\"\n      },\n      {\n        \"ns\": 0,\n        \"title\": \"Volcano (1997 film)\",\n        \"pageid\": 545187,\n        \"size\": 30341,\n        \"wordcount\": 3160,\n        \"snippet\": \"<span class=\\\"searchmatch\\\">Volcano</span> is a 1997 American disaster f…\",\n        \"timestamp\": \"2026-12-21T06:51:11Z\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "Images on a page",
+   "url": "https://en.wikipedia.org/api/rest_v1/page/media-list/Earth",
+   "format": "json",
+   "contains": "items",
+   "returns": "JSON list of the images, audio and video used on the Earth article, with titles and file links.",
+   "tested": true,
+   "preview": "{\n  \"revision\": \"1393442971\",\n  \"tid\": \"760c5993-017c-11f2-8931-fea7b1f79c09\",\n  \"items\": [\n    {\n      \"title\": \"File:Meteosat-12-fci-march-equinox-2025-noon.jpg\",\n      \"leadImage\": true,\n      \"section_id\": 0,\n      \"type\": \"image\",\n      \"showInGallery\": true,\n      \"srcset\": [\n        \"…\",\n        \"…\"\n      ]\n    },\n    {\n      \"title\": \"File:The_Mysterious_Case_of_the_Disappearing_Dust.jpg\",\n      \"leadImage\": false,\n      \"section_id\": 3,\n      \"type\": \"image\",\n      \"caption\": {\n        \"html\": \"A depiction of the early <a rel=\\\"mw:WikiLink\\\" href=\\\"./Solar_System\\\" ti…\",\n        \"text\": \"A depiction of the early Solar System's protoplanetary disk from which…\"\n      },\n      \"showInGallery\": true,\n      \"srcset\": [\n        \"…\",\n        \"…\"\n      ]\n    },\n    \"… 31 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The User-Agent rule is real. Requests with no User-Agent or a generic one may be refused with 403. Browser JavaScript should set Api-User-Agent instead.",
+  "The REST page at /api/rest_v1/ is a sandbox UI, not a full reference. I confirmed the summary endpoint and the Action API search form from the policy pages and live responses. The media-list path comes from the REST API's usual layout, and I did not see it wor",
+  "Titles go in the URL with underscores for spaces and must be URL-encoded (for example Albert_Einstein, or Caf%C3%A9). Redirects are followed for you in most cases.",
+  "Search can return a 'too busy' error as normal JSON with HTTP 200, so check for an error field in the body. Change the language by changing the host, for example fr.wikipedia.org."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

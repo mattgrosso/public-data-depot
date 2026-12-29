@@ -1,0 +1,67 @@
+{
+ "id": "deezer",
+ "summary": "Deezer's public API returns JSON about artists, albums, tracks, playlists, genres and charts from the Deezer music catalogue. Each track has a 30-second MP3 preview link. Deezer publishes it. The official docs and API explorer now sit behind a developer login, so the reference is thin for anyone not signed in.",
+ "goodFor": [
+  "Look up an artist, album or track and show its cover art, fan count and rank",
+  "Build a search box that finds artists or songs and plays a 30-second preview",
+  "Show the current top tracks chart"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or header is needed for the read-only catalogue requests below. They answered without one on 2026-12-29. Deezer's terms say API access is for developers it approves, and the docs only show the app-ID signup behind a login. Plan for that rule.",
+  "signupUrl": "https://developers.deezer.com/"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The developer terms limit use to private, personal, non-commercial purposes. They bar making a local copy or separate database of the content, bar AI training and data mining, and forbid storing audio.",
+  "termsUrl": "https://developers.deezer.com/termsofuse"
+ },
+ "limits": "The terms mention quotas and rate limits but give no number on the pages I could read. Keep requests modest and handle errors and retries.",
+ "baseUrl": "https://api.deezer.com",
+ "examples": [
+  {
+   "title": "An artist by ID",
+   "url": "https://api.deezer.com/artist/27",
+   "format": "json",
+   "contains": "nb_fan",
+   "returns": "Daft Punk: id, name, link, picture URLs, nb_album, nb_fan and a tracklist URL for their top tracks.",
+   "tested": true,
+   "preview": "{\n  \"id\": 27,\n  \"name\": \"Daft Punk\",\n  \"link\": \"https://www.deezer.com/artist/27\",\n  \"share\": \"https://www.deezer.com/artist/27?utm_source=deezer&utm_content=artist-…\",\n  \"picture\": \"https://api.deezer.com/artist/27/image\",\n  \"picture_small\": \"https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea…\",\n  \"picture_medium\": \"https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea…\",\n  \"picture_big\": \"https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea…\",\n  \"picture_xl\": \"https://cdn-images.dzcdn.net/images/artist/638e69b9caaf9f9f3f8826febea…\",\n  \"nb_album\": 38,\n  \"nb_fan\": 5268508,\n  \"radio\": true,\n  \"…\": \"2 more fields\"\n}"
+  },
+  {
+   "title": "Search for tracks",
+   "url": "https://api.deezer.com/search?q=daft%20punk&limit=2",
+   "format": "json",
+   "contains": "preview",
+   "returns": "A data list of matching tracks, each with title, duration, rank, a 30-second preview MP3 URL, and artist and album objects.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": 136889400,\n      \"readable\": true,\n      \"title\": \"Starboy\",\n      \"title_short\": \"Starboy\",\n      \"title_version\": \"\",\n      \"isrc\": \"USUG11600976\",\n      \"link\": \"https://www.deezer.com/track/136889400\",\n      \"duration\": 230,\n      \"rank\": 939720,\n      \"explicit_lyrics\": true,\n      \"explicit_content_lyrics\": 1,\n      \"explicit_content_cover\": 1,\n      \"…\": \"5 more fields\"\n    },\n    {\n      \"id\": 136889434,\n      \"readable\": true,\n      \"title\": \"I Feel It Coming\",\n      \"title_short\": \"I Feel It Coming\",\n      \"title_version\": \"\",\n      \"isrc\": \"USUG11601012\",\n      \"link\": \"https://www.deezer.com/track/136889434\",\n      \"duration\": 269,\n      \"rank\": 941816,\n      \"explicit_lyrics\": false,\n      \"explicit_content_lyrics\": 0,\n      \"explicit_content_cover\": 1,\n      \"…\": \"5 more fields\"\n    }\n  ],\n  \"total\": 300,\n  …"
+  },
+  {
+   "title": "The current top tracks chart",
+   "url": "https://api.deezer.com/chart/0/tracks?limit=1",
+   "format": "json",
+   "contains": "position",
+   "returns": "The top chart track with its position, title, preview URL, artist and album.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": 3818963601,\n      \"title\": \"Dracula (with JENNIE)\",\n      \"title_short\": \"Dracula (with JENNIE)\",\n      \"title_version\": \"\",\n      \"link\": \"https://www.deezer.com/track/3818963601\",\n      \"duration\": 209,\n      \"rank\": 982905,\n      \"explicit_lyrics\": true,\n      \"explicit_content_lyrics\": 0,\n      \"explicit_content_cover\": 0,\n      \"preview\": \"https://cdnt-preview.dzcdn.net/api/1/1/6/2/5/0/6254df268039f4200674df6…\",\n      \"md5_image\": \"b868399da682f34dcd7d98af1c0de80b\",\n      \"…\": \"4 more fields\"\n    }\n  ],\n  \"total\": 1\n}"
+  },
+  {
+   "title": "An album by ID",
+   "url": "https://api.deezer.com/album/302127",
+   "format": "json",
+   "contains": "title",
+   "returns": "The album Discovery: title, upc, cover image URLs and more album fields.",
+   "tested": true,
+   "preview": "{\n  \"id\": 302127,\n  \"title\": \"Discovery\",\n  \"upc\": \"724384960650\",\n  \"link\": \"https://www.deezer.com/album/302127\",\n  \"share\": \"https://www.deezer.com/album/302127?utm_source=deezer&utm_content=albu…\",\n  \"cover\": \"https://api.deezer.com/album/302127/image\",\n  \"cover_small\": \"https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c4522…\",\n  \"cover_medium\": \"https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c4522…\",\n  \"cover_big\": \"https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c4522…\",\n  \"cover_xl\": \"https://cdn-images.dzcdn.net/images/cover/5718f7c81c27e0b2417e2a4c4522…\",\n  \"md5_image\": \"5718f7c81c27e0b2417e2a4c45224f8a\",\n  \"genre_id\": 106,\n  \"…\": \"16 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The documentation and API explorer require a Deezer login, so the reference is hard to read without one. The example URLs above were tested, but other endpoints are not covered here.",
+  "The terms are stricter than the open access suggests. No commercial use, no local copies or databases of the content, and no storing of audio.",
+  "Preview URLs are signed and carry an expiry time (the hdnea parameter). Fetch them fresh instead of saving them.",
+  "Lists come back inside a data field. Use limit to keep answers small. I could not read the pagination docs, so check the response for a next link before relying on paging."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

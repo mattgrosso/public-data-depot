@@ -1,0 +1,56 @@
+{
+ "id": "noaa-space-weather",
+ "summary": "NOAA's Space Weather Prediction Center publishes space weather data as plain JSON files on services.swpc.noaa.gov. These include the planetary Kp index (3-hourly, about the last week), the Kp forecast, NOAA storm scales, and the Ovation aurora grid. Files are overwritten as new data arrives. Only the current window is kept. For history, use NOAA's NCEI archive.",
+ "goodFor": [
+  "Show the current geomagnetic storm level (Kp and G-scale) in an app or alert",
+  "Chart the last week of Kp plus the next few days of forecast",
+  "Draw an aurora probability map from the Ovation grid"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to services.swpc.noaa.gov."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "SWPC pages carry no terms of their own. NOAA's weather.gov disclaimer says its pages are public domain and free for any lawful purpose. Do not imply NOAA endorses you, and do not edit the data and call it official.",
+  "termsUrl": "http://www.weather.gov/disclaimer"
+ },
+ "limits": "No numeric limit is published. NOAA asks you to fetch only what you need, retry a failed service no more than about once a minute, and wait for the file's refresh interval before asking again.",
+ "examples": [
+  {
+   "title": "Recent planetary Kp index",
+   "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json",
+   "format": "json",
+   "contains": "Kp",
+   "returns": "About 60 objects with time_tag, Kp, a_running and station_count, one every 3 hours, covering roughly the last week.",
+   "tested": true,
+   "preview": "[\n  {\n    \"time_tag\": \"2026-12-22T00:00:00\",\n    \"Kp\": 0.33,\n    \"a_running\": 2,\n    \"station_count\": 8\n  },\n  {\n    \"time_tag\": \"2026-12-22T03:00:00\",\n    \"Kp\": 1,\n    \"a_running\": 4,\n    \"station_count\": 8\n  },\n  \"… 59 more\"\n]"
+  },
+  {
+   "title": "Current NOAA space weather scales",
+   "url": "https://services.swpc.noaa.gov/products/noaa-scales.json",
+   "format": "json",
+   "contains": "DateStamp",
+   "returns": "One small object keyed by day offset (\"-1\" to \"3\"). Each day has R (radio blackout), S (radiation storm) and G (geomagnetic storm) entries. Key \"0\" is the current observed status.",
+   "tested": true,
+   "preview": "{\n  \"0\": {\n    \"DateStamp\": \"2026-12-29\",\n    \"TimeStamp\": \"16:56:00\",\n    \"R\": {\n      \"Scale\": \"0\",\n      \"Text\": \"none\",\n      \"MinorProb\": null,\n      \"MajorProb\": null\n    },\n    \"S\": {\n      \"Scale\": \"0\",\n      \"Text\": \"none\",\n      \"Prob\": null\n    },\n    \"G\": {\n      \"Scale\": \"0\",\n      \"Text\": \"none\"\n    }\n  },\n  \"1\": {\n    \"DateStamp\": \"2026-12-29\",\n    \"TimeStamp\": \"16:56:00\",\n    \"R\": {\n      \"Scale\": null,\n      \"Text\": null,\n      \"MinorProb\": \"15\",\n      \"MajorProb\": \"1\"\n    },\n    \"S\": {\n      \"Scale\": null,\n      \"Text\": null,\n      \"Prob\": \"1\"\n    },\n    \"G\": {\n      \"Scale\": \"0\",\n      \"Text\": \"none\"\n    }\n  },\n  \"2\": {\n    \"DateStamp\": \"2026-12-30\",\n    \"TimeStamp\": \"00:00:00\",\n    \"R\": {\n      \"Scale\": null,\n      \"Text\": null,\n      \"MinorProb\": \"15\",\n      \"MajorProb\": \"1\"\n    },\n    \"S\": {\n      \"Scale\": null,\n      \"Text\": null,\n      \"Prob\": \"1\"\n    },\n  …"
+  },
+  {
+   "title": "Kp observed, estimated and predicted",
+   "url": "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json",
+   "format": "json",
+   "contains": "observed",
+   "returns": "About 7 KB array of objects with time_tag, kp, observed (observed, estimated or predicted) and noaa_scale, running into the next few days.",
+   "tested": true,
+   "preview": "[\n  {\n    \"time_tag\": \"2026-12-22T00:00:00\",\n    \"kp\": 0.33,\n    \"observed\": \"observed\",\n    \"noaa_scale\": null\n  },\n  {\n    \"time_tag\": \"2026-12-22T03:00:00\",\n    \"kp\": 1,\n    \"observed\": \"observed\",\n    \"noaa_scale\": null\n  },\n  \"… 79 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "The docs page has moved. www.swpc.noaa.gov/products-and-data now redirects to www.spaceweather.gov/products-and-data. The data host is still services.swpc.noaa.gov.",
+  "The folder listing at services.swpc.noaa.gov/ returns 403, so you cannot browse for files. Use the links on the docs pages. Some older paths are gone: /products/solar-wind/plasma-5-minute.json, plasma-2-hour.json and mag-2-hour.json all returned 404. NOAA says",
+  "Types are not uniform. In noaa-scales.json, Scale values and probabilities are strings or null. Kp is a number in thirds (0.33, 0.67, 1.00). The key is Kp in the observed file but kp in the forecast file. time_tag has no Z suffix but is UTC, while the Ovation ",
+  "ovation_aurora_latest.json (under /json/) is about 900 KB, a grid of [longitude, latitude, aurora] triples. It is not a small answer, so cache it and fetch it no more than every few minutes."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

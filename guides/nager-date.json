@@ -1,0 +1,66 @@
+{
+ "id": "nager-date",
+ "summary": "Nager.Date lists public holidays by country and year, for 200+ countries according to its own site. It is run by nager.at. The site has moved to nagerholidays.com, and the old date.nager.at addresses still answer. The older v3 API is due to end on 2027-01-31, and v4 is the replacement.",
+ "goodFor": [
+  "Show public holidays in a calendar or scheduling app",
+  "Check whether a date is a working day in a given country",
+  "Find long weekends and bridge days for trip planning (v3)"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. Commercial use needs sponsorship (see terms)."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The terms say the API is free for private or non-profit projects, commercial use needs active sponsorship, and you may not use it to run your own holiday portal. The code is MIT, but no separate data licence was found.",
+  "termsUrl": "https://nagerholidays.com/legal/termsofservice"
+ },
+ "limits": "The site says \"No Rate Limits\", but the terms set no formal limit or fair-use policy, so keep requests modest and cache results.",
+ "baseUrl": "https://nagerholidays.com/api/v4",
+ "examples": [
+  {
+   "title": "Public holidays for a country and year (v3)",
+   "url": "https://date.nager.at/api/v3/PublicHolidays/2026/US",
+   "format": "json",
+   "contains": "localName",
+   "returns": "A list of US holidays for 2026, each with date, localName, name, countryCode, global, counties and types.",
+   "tested": true,
+   "preview": "[\n  {\n    \"date\": \"2026-01-01\",\n    \"localName\": \"New Year's Day\",\n    \"name\": \"New Year's Day\",\n    \"countryCode\": \"US\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  {\n    \"date\": \"2026-01-19\",\n    \"localName\": \"Martin Luther King, Jr. Day\",\n    \"name\": \"Martin Luther King, Jr. Day\",\n    \"countryCode\": \"US\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  \"… 15 more\"\n]"
+  },
+  {
+   "title": "Public holidays for a country and year (v4)",
+   "url": "https://nagerholidays.com/api/v4/Holidays/US/2026",
+   "format": "json",
+   "contains": "nationalHoliday",
+   "returns": "The same US 2026 holidays in the newer shape: date, name, countryCode, nationalHoliday, subdivisionCodes, holidayTypes.",
+   "tested": true,
+   "preview": "[\n  {\n    \"date\": \"2026-01-01\",\n    \"name\": \"New Year's Day\",\n    \"countryCode\": \"US\",\n    \"nationalHoliday\": true,\n    \"subdivisionCodes\": null,\n    \"holidayTypes\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  {\n    \"date\": \"2026-01-19\",\n    \"name\": \"Martin Luther King, Jr. Day\",\n    \"countryCode\": \"US\",\n    \"nationalHoliday\": true,\n    \"subdivisionCodes\": null,\n    \"holidayTypes\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  \"… 15 more\"\n]"
+  },
+  {
+   "title": "Next holidays for a country (v3)",
+   "url": "https://date.nager.at/api/v3/NextPublicHolidays/US",
+   "format": "json",
+   "contains": "date",
+   "returns": "The upcoming holidays for the US, starting with the next one, in the same fields as the yearly list.",
+   "tested": true,
+   "preview": "[\n  {\n    \"date\": \"2027-01-01\",\n    \"localName\": \"New Year's Day\",\n    \"name\": \"New Year's Day\",\n    \"countryCode\": \"US\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  {\n    \"date\": \"2027-01-18\",\n    \"localName\": \"Martin Luther King, Jr. Day\",\n    \"name\": \"Martin Luther King, Jr. Day\",\n    \"countryCode\": \"US\",\n    \"fixed\": false,\n    \"global\": true,\n    \"counties\": null,\n    \"launchYear\": null,\n    \"types\": [\n      \"Public\",\n      \"Bank\"\n    ]\n  },\n  \"… 11 more\"\n]"
+  },
+  {
+   "title": "Long weekends in a year (v3)",
+   "url": "https://date.nager.at/api/v3/LongWeekend/2026/US",
+   "format": "json",
+   "contains": "bridgeDays",
+   "returns": "Each long weekend with startDate, endDate, dayCount, needBridgeDay and bridgeDays.",
+   "tested": true,
+   "preview": "[\n  {\n    \"startDate\": \"2026-01-01\",\n    \"endDate\": \"2026-01-04\",\n    \"dayCount\": 4,\n    \"needBridgeDay\": true,\n    \"bridgeDays\": [\n      \"2026-01-02\"\n    ]\n  },\n  {\n    \"startDate\": \"2026-01-17\",\n    \"endDate\": \"2026-01-19\",\n    \"dayCount\": 3,\n    \"needBridgeDay\": false,\n    \"bridgeDays\": []\n  },\n  \"… 7 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "v3 reaches end of life on 2027-01-31. Build new work on v4 (/api/v4/Holidays/{countryCode}/{year}). Note that v4 puts the country before the year, and v3 puts the year first.",
+  "v4 field names differ from v3: global becomes nationalHoliday, counties becomes subdivisionCodes, types becomes holidayTypes, and localName is gone. I confirmed the v3 endpoints above and the v4 holidays endpoint. I could not read a v4 reference page for the o",
+  "date.nager.at and its /Api page now redirect to nagerholidays.com. Follow redirects in your HTTP client.",
+  "Some holidays apply only in certain regions (global false, or nationalHoliday false), so check that field. Holidays that follow moon sighting, such as Eid, are left out, and some dates are marked tentative or may shift a day or two."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

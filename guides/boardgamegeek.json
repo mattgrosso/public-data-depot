@@ -1,0 +1,55 @@
+{
+ "id": "boardgamegeek",
+ "summary": "BoardGameGeek (BGG) is the largest board game database. Its XML API (xmlapi2) returns game details, ratings, rankings, mechanics, designers, user collections, plays, forums and the \"hot\" list, all as XML. Since 2025 every request needs a registered application token. I could not fetch BGG's own documentation page (it returned 403 to automated fetches), so details come from BGG wiki mirrors and third-party sources.",
+ "goodFor": [
+  "Show a game's rating, rank, mechanics and designers in a personal app",
+  "Display a user's collection or wishlist on a hobby site",
+  "List the current BGG hot games"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Register an application at boardgamegeek.com/applications to get a token (BGG may need to approve it). Send it on every request as the header Authorization: Bearer YOUR_KEY. Without it you get 401 Unauthorized. There is no shared demo key.",
+  "signupUrl": "https://boardgamegeek.com/applications"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The terms allow only strictly non-commercial use, require crediting BoardGameGeek by name (public apps also show the Powered by BGG logo), forbid modifying the data and forbid using it to train AI or LLMs; commercial use needs a paid licence from BGG.",
+  "termsUrl": "https://boardgamegeek.com/wiki/page/XML_API_Terms_of_Use"
+ },
+ "limits": "No published numbers; BGG throttles with 500/503 errors when you go too fast, and about 5 seconds between requests is the community rule of thumb.",
+ "baseUrl": "https://boardgamegeek.com/xmlapi2",
+ "examples": [
+  {
+   "title": "One game's details",
+   "url": "https://boardgamegeek.com/xmlapi2/thing?id=13&stats=1",
+   "format": "xml",
+   "contains": "averagerating",
+   "returns": "XML for game id 13 (Catan): name, year, players, mechanics, designers and, with stats=1, ratings and ranks.",
+   "tested": false
+  },
+  {
+   "title": "Search games by name",
+   "url": "https://boardgamegeek.com/xmlapi2/search?query=catan&type=boardgame",
+   "format": "xml",
+   "contains": "item",
+   "returns": "A list of item elements with id, name and year published for matching board games.",
+   "tested": false
+  },
+  {
+   "title": "Current hot games",
+   "url": "https://boardgamegeek.com/xmlapi2/hot?type=boardgame",
+   "format": "xml",
+   "contains": "rank",
+   "returns": "The hot list: each item has rank, id, name, thumbnail and year published.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Responses are XML only; the API has no JSON output.",
+  "The collection endpoint (/xmlapi2/collection?username=NAME) often replies 202 Accepted while BGG builds the data. Wait and repeat the request until you get 200.",
+  "Too many requests bring 500 or 503 errors. Space requests out and batch ids in /thing (comma-separated, limited batch size).",
+  "Commercial use needs a licence from BGG, and training AI on the data is banned, so check the terms before building anything beyond a hobby project."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

@@ -1,0 +1,57 @@
+{
+ "id": "universities-list",
+ "summary": "A list of universities around the world. Each record has the name, country, two-letter country code, web pages and email domains. It is kept in a GitHub repository by Hipo, and anyone can fix it with a pull request. Hipo also runs a free hosted search API on top of the JSON file.",
+ "goodFor": [
+  "Check whether an email domain belongs to a university",
+  "Guess a user's university and country from their email address",
+  "Build a university name autocomplete or a country filter"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to the hosted API. You can also download the whole JSON file from the GitHub repository."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The repository is under the MIT License, which allows any use as long as the licence notice is kept; the README says the hosted API is free but asks big projects to host their own copy.",
+  "termsUrl": "https://github.com/Hipo/university-domains-list"
+ },
+ "limits": "None published. The README asks big projects to host their own copy instead of using the free hosted API.",
+ "baseUrl": "http://universities.hipolabs.com",
+ "examples": [
+  {
+   "title": "Find a university by name",
+   "url": "http://universities.hipolabs.com/search?name=georgetown",
+   "format": "json",
+   "contains": "domains",
+   "returns": "A JSON array with one match, Georgetown University, with name, country, alpha_two_code, domains and web_pages.",
+   "tested": true,
+   "preview": "[\n  {\n    \"web_pages\": [\n      \"http://www.georgetown.edu/\"\n    ],\n    \"name\": \"Georgetown University\",\n    \"alpha_two_code\": \"US\",\n    \"state-province\": null,\n    \"domains\": [\n      \"georgetown.edu\"\n    ],\n    \"country\": \"United States\"\n  }\n]"
+  },
+  {
+   "title": "Search by name within one country",
+   "url": "http://universities.hipolabs.com/search?country=Japan&name=tokyo",
+   "format": "json",
+   "contains": "web_pages",
+   "returns": "A short array of Japanese universities with 'tokyo' in the name, such as University of Tokyo (u-tokyo.ac.jp).",
+   "tested": true,
+   "preview": "[\n  {\n    \"web_pages\": [\n      \"http://www.sut.ac.jp/\"\n    ],\n    \"name\": \"Science University of Tokyo\",\n    \"alpha_two_code\": \"JP\",\n    \"state-province\": null,\n    \"domains\": [\n      \"sut.ac.jp\"\n    ],\n    \"country\": \"Japan\"\n  },\n  {\n    \"web_pages\": [\n      \"http://www.u-sacred-heart.ac.jp/\"\n    ],\n    \"name\": \"University of the Sacred Heart Tokyo\",\n    \"alpha_two_code\": \"JP\",\n    \"state-province\": null,\n    \"domains\": [\n      \"u-sacred-heart.ac.jp\"\n    ],\n    \"country\": \"Japan\"\n  },\n  \"… 29 more\"\n]"
+  },
+  {
+   "title": "Search by name and country as the list spells it",
+   "url": "http://universities.hipolabs.com/search?country=Turkiye&name=sabanci",
+   "format": "json",
+   "contains": "alpha_two_code",
+   "returns": "One record for Sabanci University with its domain sabanciuniv.edu.",
+   "tested": true,
+   "preview": "[\n  {\n    \"web_pages\": [\n      \"https://www.sabanciuniv.edu/\"\n    ],\n    \"name\": \"Sabanci University\",\n    \"alpha_two_code\": \"TR\",\n    \"state-province\": null,\n    \"domains\": [\n      \"sabanciuniv.edu\"\n    ],\n    \"country\": \"Turkiye\"\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "The API is plain http and the README only documents the name and country parameters. Searching a whole country with no name returns a very large answer (about 400 KB for the United States). Always add a name.",
+  "Country names follow the list's spelling, for example 'Turkiye' rather than 'Turkey'. Check the spelling if you get an empty array.",
+  "Name search matches part of the name. 'middle' finds anything with that text in it.",
+  "The domains field only holds the main domain. An address like student@cs.usc.edu is listed as usc.edu, so match on the domain's end, not the whole host."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

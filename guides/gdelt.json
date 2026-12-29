@@ -1,0 +1,39 @@
+{
+ "id": "gdelt",
+ "summary": "GDELT's DOC 2.0 API searches news articles from around the world, machine-translated from 65 languages. You can list matching articles, chart how much coverage a topic gets over time, or chart the tone of that coverage. It covers a rolling window of about the last 3 months. GDELT Project publishes it.",
+ "goodFor": [
+  "Pull the latest articles on a topic, filtered by language or country",
+  "Chart how much news coverage a topic gets over days or weeks",
+  "Compare the tone of coverage across topics, countries or outlets"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a GET request to the base URL. The default format is HTML, so add format=json (or csv) when you want data."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "I could not read a terms page: the documented about page redirected to a page with no terms text. GDELT is widely stated to be free for any use, including commercial, if you cite it. Confirm that before you ship, and cite GDELT either way.",
+  "termsUrl": "https://www.gdeltproject.org/about.html"
+ },
+ "limits": "None published. Heavy use may be throttled, so keep requests modest and cache results.",
+ "baseUrl": "https://api.gdeltproject.org/api/v2/doc/doc",
+ "examples": [
+  {
+   "title": "Latest articles for an exact phrase",
+   "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22climate%20change%22&mode=artlist&maxrecords=5&timespan=1d&sort=datedesc&format=json",
+   "format": "json",
+   "contains": "articles",
+   "returns": "Up to 5 articles from the last day that contain the phrase, newest first. Built from the documented parameters. I could not run it myself.",
+   "tested": true,
+   "preview": "{\n  \"articles\": [\n    {\n      \"url\": \"https://www.lanoticia1.com/noticia/alerta-por-el-nino-kicillof-pone-en…\",\n      \"url_mobile\": \"\",\n      \"title\": \"Alerta por El Niño : Kicillof pone en marcha un plan de obras millonar…\",\n      \"seendate\": \"20261229T170000Z\",\n      \"socialimage\": \"https://cdnartic.ar/BvUCwTNpAv79DGrGycdLdy8MQDs=/1200x630/smart/filter…\",\n      \"domain\": \"lanoticia1.com\",\n      \"language\": \"Spanish\",\n      \"sourcecountry\": \"Argentina\"\n    },\n    {\n      \"url\": \"https://dentonrc.com/news/state/gina-hinojosa-keeping-texas-longtime-d…\",\n      \"url_mobile\": \"\",\n      \"title\": \"Gina Hinojosa keeping Texa longtime disaster chief as she confronts ri…\",\n      \"seendate\": \"20261229T170000Z\",\n      \"socialimage\": \"https://bloximages.newyork1.vip.townnews.com/dentonrc.com/content/tncm…\",\n      \"domain\": \"dentonrc.com\",\n      \"language\": \"English\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Operators such as sourcelang:, sourcecountry:, domain:, theme: and tone>5 go inside the query value, not as separate URL parameters.",
+  "Only about the last 3 months are searchable. startdatetime and enddatetime (YYYYMMDDHHMMSS) must fall inside that window. The shortest timespan is 15 minutes.",
+  "maxrecords works only for article and image list modes. The default is 75 and the maximum is 250. OR must be capitalised and in parentheses, as in (a OR b), and cannot be nested. Quote exact phrases.",
+  "The documentation is a 2017 blog post, with no separate reference or error documentation. GDELT's own Data & Tools page mentions API errors during a back-end move, so expect occasional failures and handle empty or non-JSON replies."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 1
+}

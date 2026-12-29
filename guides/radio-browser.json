@@ -1,0 +1,57 @@
+{
+ "id": "radio-browser",
+ "summary": "Radio Browser is a community database of internet radio stations. It has about 70,000 stations (70,754 on 2026-12-29), each with a stream address, country, language, tags, codec, bitrate, votes and click counts. It is run as a free open source project, with several mirror servers. The list says 50,000 stations, but the live count is higher.",
+ "goodFor": [
+  "Build a radio player that finds stations by country, tag or language and plays the resolved stream URL",
+  "Show a map of stations near a point using the geo search",
+  "Make charts of station counts by country, tag or codec"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a descriptive User-Agent such as myapp/1.0. Use a mirror like de1.api.radio-browser.info, or list all mirrors at https://all.api.radio-browser.info/json/servers and pick one at random."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The site says the collected station data (names, tags, stream and homepage links, language, country, state) is public domain and you may use it in your works; the API code is open source and offered without guarantee.",
+  "termsUrl": "https://api.radio-browser.info/"
+ },
+ "limits": "No numeric limit is published; answers are cached for up to 10 minutes, and you should not download the full station list more often than needed.",
+ "baseUrl": "https://de1.api.radio-browser.info",
+ "examples": [
+  {
+   "title": "The most voted station",
+   "url": "https://de1.api.radio-browser.info/json/stations/topvote/1",
+   "format": "json",
+   "contains": "url_resolved",
+   "returns": "A one-item array with the top voted station: name, url_resolved (the stream address), countrycode, tags, codec, bitrate, votes.",
+   "tested": true,
+   "preview": "[\n  {\n    \"changeuuid\": \"da1c9234-840b-8d1f-9515-500c97d58e66\",\n    \"stationuuid\": \"b1201e74-2979-44d8-866e-02f74347a8d0\",\n    \"serveruuid\": null,\n    \"name\": \"Radio Armisa\",\n    \"url\": \"https://onair.armisa.it/listen/armisa/radio.mp3\",\n    \"url_resolved\": \"https://onair.armisa.it/listen/armisa/radio.mp3\",\n    \"homepage\": \"https://armisa.it/\",\n    \"favicon\": \"https://armisa.it/assets/favicon/android-chrome-512x512.png\",\n    \"tags\": \"1980s,1990s,balera,dance,folk,italiana,liscio,oldies,pop,popolare,trad…\",\n    \"country\": \"Italy\",\n    \"countrycode\": \"IT\",\n    \"iso_3166_2\": \"IT-SO\",\n    \"…\": \"26 more fields\"\n  }\n]"
+  },
+  {
+   "title": "Search stations by tag and country",
+   "url": "https://de1.api.radio-browser.info/json/stations/search?tag=jazz&countrycode=FR&hidebroken=true&limit=3",
+   "format": "json",
+   "contains": "stationuuid",
+   "returns": "Up to 3 working jazz stations in France, each with stationuuid, name, url_resolved, codec and bitrate.",
+   "tested": true,
+   "preview": "[\n  {\n    \"changeuuid\": \"d05ce7a4-7ee2-4274-9c3f-395a90cebf5c\",\n    \"stationuuid\": \"378e44cb-c6be-445e-bcd9-dd6c4fdbd0eb\",\n    \"serveruuid\": null,\n    \"name\": \"#1 Splash Jazz\",\n    \"url\": \"https://ais-sa2.cdnstream1.com/2346_128.mp3\",\n    \"url_resolved\": \"https://ais-sa2.cdnstream1.com/2346_128.mp3\",\n    \"homepage\": \"https://www.splashradio.eu/\",\n    \"favicon\": \"\",\n    \"tags\": \"big band,classic jazz,cool jazz,free jazz,jazz,jazz fusion,latin jazz,…\",\n    \"country\": \"France\",\n    \"countrycode\": \"FR\",\n    \"iso_3166_2\": \"\",\n    \"…\": \"26 more fields\"\n  },\n  {\n    \"changeuuid\": \"269308ad-9f52-4895-abf0-1772c2fca623\",\n    \"stationuuid\": \"8df1b71c-85fb-4798-8a68-75f9683a22f7\",\n    \"serveruuid\": null,\n    \"name\": \"4U Smooth Jazz\",\n    \"url\": \"https://live.4uradios.com/4usmoothjazz.mp3?provider=radiobrowser\",\n    \"url_resolved\": \"https://live.4uradios.com/4usmoothjazz.mp3?provider=radiobrowser\",\n  …"
+  },
+  {
+   "title": "Countries by station count",
+   "url": "https://de1.api.radio-browser.info/json/countries?order=stationcount&reverse=true&limit=5",
+   "format": "json",
+   "contains": "stationcount",
+   "returns": "The 5 countries with the most stations: name, iso_3166_1 and stationcount.",
+   "tested": true,
+   "preview": "[\n  {\n    \"name\": \"The United States Of America\",\n    \"iso_3166_1\": \"US\",\n    \"stationcount\": 12699\n  },\n  {\n    \"name\": \"Germany\",\n    \"iso_3166_1\": \"DE\",\n    \"stationcount\": 6923\n  },\n  \"… 3 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "Do not hard-code one server. Mirrors can go down, so fetch the list from https://all.api.radio-browser.info/json/servers and retry on the next one if a request fails. The docs say the service has no guarantee to work.",
+  "Play the url_resolved field, not url. The url field is what the submitter typed and may be a playlist or redirect.",
+  "The default limit is 1000 rows, and the search returns broken stations unless you add hidebroken=true. Always set limit and hidebroken.",
+  "Votes, clicks and new stations can differ between servers and take up to 10 minutes to show because of caching. The docs also ask apps to call /json/url/{stationuuid} when a user starts playback, so clicks are counted."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

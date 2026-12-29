@@ -1,0 +1,66 @@
+{
+ "id": "formula-1-jolpica",
+ "summary": "Formula 1 results, standings, drivers, constructors, circuits, qualifying, laps and pit stops, from the 1950 season to the current one. Jolpica is a volunteer-run, open-source successor to the Ergast API and keeps Ergast-style URLs and JSON. The data is also available as database dumps.",
+ "goodFor": [
+  "A standings or race-results page for any season",
+  "Driver and constructor career stats across seasons",
+  "Lap time or pit stop charts for a single race"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. The docs ask you to send a custom User-Agent such as AppName/1.0. Token access is planned but not yet available."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The API is free for non-commercial use and the data is CC BY-NC-SA 4.0. Commercial use needs a licence from the maintainers, and reselling the data is prohibited.",
+  "termsUrl": "https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md"
+ },
+ "limits": "4 requests per second burst and 500 requests per hour sustained, per IP. The docs say these will decrease in future.",
+ "baseUrl": "https://api.jolpi.ca/ergast/f1/",
+ "examples": [
+  {
+   "title": "The current season's race calendar",
+   "url": "https://api.jolpi.ca/ergast/f1/current.json",
+   "format": "json",
+   "contains": "Races",
+   "returns": "The races of the current season under MRData.RaceTable.Races, with round, raceName, circuit and date.",
+   "tested": true,
+   "preview": "{\n  \"MRData\": {\n    \"xmlns\": \"\",\n    \"series\": \"f1\",\n    \"url\": \"https://api.jolpi.ca/ergast/f1/current.json\",\n    \"limit\": \"30\",\n    \"offset\": \"0\",\n    \"total\": \"23\",\n    \"RaceTable\": {\n      \"season\": \"2026\",\n      \"Races\": [\n        \"…\",\n        \"…\",\n        \"… 21 more\"\n      ]\n    }\n  }\n}"
+  },
+  {
+   "title": "Drivers in a season",
+   "url": "https://api.jolpi.ca/ergast/f1/2024/drivers.json?limit=2",
+   "format": "json",
+   "contains": "driverId",
+   "returns": "Two drivers from 2024 under MRData.DriverTable.Drivers, with driverId, name, nationality and birth date.",
+   "tested": true,
+   "preview": "{\n  \"MRData\": {\n    \"xmlns\": \"\",\n    \"series\": \"f1\",\n    \"url\": \"https://api.jolpi.ca/ergast/f1/2024/drivers.json\",\n    \"limit\": \"2\",\n    \"offset\": \"0\",\n    \"total\": \"25\",\n    \"DriverTable\": {\n      \"season\": \"2024\",\n      \"Drivers\": [\n        \"…\",\n        \"…\"\n      ]\n    }\n  }\n}"
+  },
+  {
+   "title": "Results of one race",
+   "url": "https://api.jolpi.ca/ergast/f1/2024/1/results.json?limit=1",
+   "format": "json",
+   "contains": "Results",
+   "returns": "The first result of round 1 in 2024 (Bahrain GP), with position, driver, constructor, grid, points and status.",
+   "tested": true,
+   "preview": "{\n  \"MRData\": {\n    \"xmlns\": \"\",\n    \"series\": \"f1\",\n    \"url\": \"https://api.jolpi.ca/ergast/f1/2024/1/results.json\",\n    \"limit\": \"1\",\n    \"offset\": \"0\",\n    \"total\": \"20\",\n    \"RaceTable\": {\n      \"season\": \"2024\",\n      \"round\": \"1\",\n      \"Races\": [\n        \"…\"\n      ]\n    }\n  }\n}"
+  },
+  {
+   "title": "Current driver standings",
+   "url": "https://api.jolpi.ca/ergast/f1/current/driverStandings.json",
+   "format": "json",
+   "contains": "DriverStandings",
+   "returns": "The championship table for the current season with position, points, wins, driver and constructor.",
+   "tested": true,
+   "preview": "{\n  \"MRData\": {\n    \"xmlns\": \"\",\n    \"series\": \"f1\",\n    \"url\": \"https://api.jolpi.ca/ergast/f1/current/driverstandings.json\",\n    \"limit\": \"30\",\n    \"offset\": \"0\",\n    \"total\": \"25\",\n    \"StandingsTable\": {\n      \"season\": \"2026\",\n      \"round\": \"23\",\n      \"StandingsLists\": [\n        \"…\"\n      ]\n    }\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Send a custom User-Agent (AppName/1.0). The docs require one, although requests without one worked in testing.",
+  "Default page size is 30 and the maximum is 100. Check MRData.total and page with limit and offset, or large lists will be cut off.",
+  "Every number in the JSON is a string, for example total, round and points. Convert them yourself.",
+  "Use season and round in the path (/2024/1/results.json) and end the path with / or .json. Use 'current' for the latest season."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

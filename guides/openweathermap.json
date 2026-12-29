@@ -1,0 +1,55 @@
+{
+ "id": "openweathermap",
+ "summary": "OpenWeather (openweathermap.org) publishes current weather, 5-day forecasts, air pollution, geocoding and map layers for any point on Earth. History back to 1979 exists but is mostly paid. The free tier gives current weather and a 5-day, 3-hour forecast.",
+ "goodFor": [
+  "Show current temperature and conditions for a city or coordinates",
+  "Build a 5-day forecast widget with 3-hour steps",
+  "Turn a place name into latitude and longitude with the geocoding API"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Create a free account, verify your email, then copy the key from home.openweathermap.org/api_keys. Send it as the `appid` query parameter. A new key can take up to two hours to start working.",
+  "signupUrl": "https://home.openweathermap.org/users/sign_up"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Commercial use is allowed under the Open Database Licence (ODbL), but attribution is required on the free plan: \"Weather data provided by OpenWeather\" with a link to openweathermap.org.",
+  "termsUrl": "https://openweathermap.org/faq"
+ },
+ "limits": "Free plan: 60 calls per minute and 1,000,000 calls per month; going over returns HTTP 429.",
+ "baseUrl": "https://api.openweathermap.org",
+ "examples": [
+  {
+   "title": "Current weather at a point",
+   "url": "https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&units=metric&appid=YOUR_KEY",
+   "format": "json",
+   "contains": "main",
+   "returns": "One JSON object with `weather` (conditions), `main` (temp, humidity, pressure), `wind`, `name` and `dt`. Temperature is in Celsius because of units=metric.",
+   "tested": false
+  },
+  {
+   "title": "Find coordinates for a place name",
+   "url": "https://api.openweathermap.org/geo/1.0/direct?q=London&limit=1&appid=YOUR_KEY",
+   "format": "json",
+   "contains": "lat",
+   "returns": "A JSON array with up to `limit` matches, each with `name`, `lat`, `lon`, `country` and `state`.",
+   "tested": false
+  },
+  {
+   "title": "Five-day forecast, first three steps",
+   "url": "https://api.openweathermap.org/data/2.5/forecast?lat=44.34&lon=10.99&cnt=3&units=metric&appid=YOUR_KEY",
+   "format": "json",
+   "contains": "list",
+   "returns": "A `list` of 3 forecast steps, 3 hours apart, each with `dt`, `main` and `weather`, plus a `city` object.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "One Call 3.0 (/data/3.0/onecall, which also holds the history and day-summary calls) needs a separate One Call subscription with payment details, even though it has 1,000 free calls a day. The default daily cap is 2,000, so set it to 1,000 to avoid charges. It",
+  "The free plan has no history, no hourly forecast and no 16-day forecast. These need a paid plan, or the student offer.",
+  "Looking up by city name (`q=`), zip or city ID on the weather and forecast endpoints is deprecated. It still works but gets no fixes. Use the geocoding API to get lat and lon instead.",
+  "A fresh key can return 401 for up to two hours. Units default to Kelvin unless you add units=metric or units=imperial."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

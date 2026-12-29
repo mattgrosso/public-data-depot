@@ -1,0 +1,39 @@
+{
+ "id": "open-notify",
+ "summary": "Open Notify is a small free API about the International Space Station. It returns where the station is right now (latitude, longitude, timestamp) and who is in space (a count, plus each person's name and spacecraft). It is run by an independent volunteer project, not a space agency. I could not load the official docs from my tools, so details come from the endpoint you gave and third-party listings.",
+ "goodFor": [
+  "Show a live map marker for the ISS",
+  "Display a list of people currently in space",
+  "Build a small space-facts widget that polls the station position"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request over HTTP."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not reach the official docs and found no stated licence or terms, so check open-notify.org before commercial use.",
+  "termsUrl": "http://open-notify.org/Open-Notify-API/"
+ },
+ "limits": "None published that I could find; the service is best-effort, so poll gently (every few seconds at most).",
+ "baseUrl": "http://api.open-notify.org",
+ "examples": [
+  {
+   "title": "Who is in space now",
+   "url": "http://api.open-notify.org/astros.json",
+   "format": "json",
+   "contains": "people",
+   "returns": "A count in number, and a people list where each entry has a name and the craft they are on.",
+   "tested": true,
+   "preview": "{\n  \"people\": [\n    {\n      \"craft\": \"ISS\",\n      \"name\": \"Oleg Kononenko\"\n    },\n    {\n      \"craft\": \"ISS\",\n      \"name\": \"Nikolai Chub\"\n    },\n    \"… 10 more\"\n  ],\n  \"number\": 12,\n  \"message\": \"success\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The API is served over plain HTTP. Calling it from an HTTPS web page will be blocked as mixed content, so call it from a server or proxy.",
+  "From my tools, api.open-notify.org refused HTTPS connections and open-notify.org presented a github.com certificate, so I could not read the docs or confirm the examples live. Use http:// and test before relying on them.",
+  "Latitude and longitude come back as strings, not numbers. Convert them before using them on a map.",
+  "The pass-time endpoint (iss-pass.json) is reported as unreliable and possibly retired. I left it out because I could not verify it."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 1
+}

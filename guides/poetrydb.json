@@ -1,0 +1,57 @@
+{
+ "id": "poetrydb",
+ "summary": "PoetryDB is a free API of public-domain English poems, searchable by author, title or line. It has been online since 2014 and is run as an open-source project (thundercomb/poetrydb on GitHub). Each poem has an author, title, lines, and line count. Some also have a source edition. There is also a short biography lookup for authors.",
+ "goodFor": [
+  "A poem-of-the-day or random poem widget",
+  "Finding which poem a remembered line comes from",
+  "Listing all poems by a classic author, or sonnet-length poems by line count"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to the URL."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The poem texts are public domain, but the curated database is licensed CC BY 4.0, which asks for credit such as \"Poetry data from PoetryDB (https://poetrydb.org), licensed under CC BY 4.0.\"",
+  "termsUrl": "https://github.com/thundercomb/poetrydb/blob/main/DATA_LICENSE.md"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://poetrydb.org",
+ "examples": [
+  {
+   "title": "A poem by its title",
+   "url": "https://poetrydb.org/title/Ozymandias/author,title.json",
+   "format": "json",
+   "contains": "author",
+   "returns": "A list with one entry holding the title \"Ozymandias\" and its author, Percy Bysshe Shelley.",
+   "tested": true,
+   "preview": "[\n  {\n    \"title\": \"Ozymandias\",\n    \"author\": \"Percy Bysshe Shelley\"\n  }\n]"
+  },
+  {
+   "title": "Find a poem from a phrase in its lines",
+   "url": "https://poetrydb.org/lines/Shall%20I%20compare/title,author",
+   "format": "json",
+   "contains": "title",
+   "returns": "A list of matching poems with title and author; here Shakespeare's Sonnet 18.",
+   "tested": true,
+   "preview": "[\n  {\n    \"title\": \"Sonnet 18: Shall I compare thee to a summer's day?\",\n    \"author\": \"William Shakespeare\"\n  }\n]"
+  },
+  {
+   "title": "One random poem, title and author only",
+   "url": "https://poetrydb.org/random/1/title,author",
+   "format": "json",
+   "contains": "author",
+   "returns": "A list with one random poem's title and author. The poem differs on each call.",
+   "tested": true,
+   "preview": "[\n  {\n    \"title\": \"In a Gondola\",\n    \"author\": \"Robert Browning\"\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "Matching is partial and ignores case by default, so a short term can match many poems. Add :abs after the term for an exact match, for example /title/Ozymandias:abs.",
+  "Without an output field you get every field, including the full text of each poem. Name the fields you want (such as /author,title) to keep answers small.",
+  "The linecount field comes back as a number in some results and as a string in others. Convert it before you compare or sort.",
+  "random and poemcount cannot be used together. Semicolons separate search terms, so they cannot appear inside a term."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

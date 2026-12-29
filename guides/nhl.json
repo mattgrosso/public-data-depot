@@ -1,0 +1,66 @@
+{
+ "id": "nhl",
+ "summary": "Live and historical National Hockey League data: standings, schedules, daily scores, box scores, play-by-play, rosters and player and team statistics, plus some tracking data (NHL Edge). It comes from the league's own web servers, but the league does not document or support it. The only reference is a community-written GitHub repo (Zmalski/NHL-API-Reference), which can lag behind changes.",
+ "goodFor": [
+  "A live standings table or scoreboard for today's games",
+  "A team page with its roster and full-season schedule",
+  "Player profiles with career and season stats"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests. There are two hosts: api-web.nhle.com (paths start /v1/) and api.nhle.com/stats/rest (paths start /en/)."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The league publishes no terms for these endpoints that I could find, and the community reference (MIT-licensed) covers only its own text; NHL marks and data are the league's, so check with the NHL before commercial use.",
+  "termsUrl": "https://github.com/Zmalski/NHL-API-Reference"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api-web.nhle.com/v1",
+ "examples": [
+  {
+   "title": "Current league standings",
+   "url": "https://api-web.nhle.com/v1/standings/now",
+   "format": "json",
+   "contains": "standings",
+   "returns": "A standings array with one entry per team, including team name, points, wins, losses and division.",
+   "tested": true,
+   "preview": "{\n  \"wildCardIndicator\": true,\n  \"standingsDateTimeUtc\": \"2026-12-29T17:23:30Z\",\n  \"standings\": [\n    {\n      \"conferenceAbbrev\": \"E\",\n      \"conferenceHomeSequence\": 1,\n      \"conferenceL10Sequence\": 2,\n      \"conferenceName\": \"Eastern\",\n      \"conferenceRoadSequence\": 1,\n      \"conferenceSequence\": 1,\n      \"date\": \"2026-12-29\",\n      \"divisionAbbrev\": \"M\",\n      \"divisionHomeSequence\": 1,\n      \"divisionL10Sequence\": 2,\n      \"divisionName\": \"Metropolitan\",\n      \"divisionRoadSequence\": 1,\n      \"…\": \"69 more fields\"\n    },\n    {\n      \"conferenceAbbrev\": \"W\",\n      \"conferenceHomeSequence\": 4,\n      \"conferenceL10Sequence\": 2,\n      \"conferenceName\": \"Western\",\n      \"conferenceRoadSequence\": 1,\n      \"conferenceSequence\": 1,\n      \"date\": \"2026-12-29\",\n      \"divisionAbbrev\": \"P\",\n      \"divisionHomeSequence\": 2,\n      \"divisionL10Sequence\": 2,\n      \"divisionName\": \"Pacific\",\n  …"
+  },
+  {
+   "title": "Toronto's current roster",
+   "url": "https://api-web.nhle.com/v1/roster/TOR/current",
+   "format": "json",
+   "contains": "forwards",
+   "returns": "Three lists (forwards, defensemen, goalies); each player has id, firstName, lastName, sweaterNumber and positionCode.",
+   "tested": true,
+   "preview": "{\n  \"forwards\": [\n    {\n      \"id\": 8476927,\n      \"headshot\": \"https://assets.nhle.com/mugs/nhl/20262027/TOR/8476927.png\",\n      \"firstName\": {\n        \"default\": \"Teddy\",\n        \"cs\": \"Theodors\",\n        \"sk\": \"Theodors\"\n      },\n      \"lastName\": {\n        \"default\": \"Blueger\",\n        \"cs\": \"Blugers\",\n        \"sk\": \"Blugers\"\n      },\n      \"sweaterNumber\": 73,\n      \"positionCode\": \"C\",\n      \"shootsCatches\": \"L\",\n      \"heightInInches\": 72,\n      \"weightInPounds\": 185,\n      \"heightInCentimeters\": 183,\n      \"weightInKilograms\": 84,\n      \"birthDate\": \"1994-08-15\",\n      \"…\": \"2 more fields\"\n    },\n    {\n      \"id\": 8484158,\n      \"headshot\": \"https://assets.nhle.com/mugs/nhl/20262027/TOR/8484158.png\",\n      \"firstName\": {\n        \"default\": \"Easton\"\n      },\n      \"lastName\": {\n        \"default\": \"Cowan\"\n      },\n      \"sweaterNumber\": 53,\n      \"positionCode\": \"R\",\n  …"
+  },
+  {
+   "title": "Scores for one day",
+   "url": "https://api-web.nhle.com/v1/score/2026-12-28",
+   "format": "json",
+   "contains": "games",
+   "returns": "The games played that day with teams, scores and game state, plus prevDate and nextDate for paging.",
+   "tested": true,
+   "preview": "{\n  \"prevDate\": \"2026-12-27\",\n  \"currentDate\": \"2026-12-28\",\n  \"nextDate\": \"2026-12-29\",\n  \"gameWeek\": [\n    {\n      \"date\": \"2026-12-25\",\n      \"dayAbbrev\": \"FRI\",\n      \"numberOfGames\": 0\n    },\n    {\n      \"date\": \"2026-12-26\",\n      \"dayAbbrev\": \"SAT\",\n      \"numberOfGames\": 11\n    },\n    \"… 5 more\"\n  ],\n  \"oddsPartners\": [\n    {\n      \"partnerId\": 2,\n      \"country\": \"SE\",\n      \"name\": \"Unibet\",\n      \"imageUrl\": \"https://assets.nhle.com/betting_partner/unibet.svg\",\n      \"siteUrl\": \"https://www.unibet.se/betting/sports/filter/ice_hockey/nhl/all/matches\",\n      \"bgColor\": \"#14805E\",\n      \"textColor\": \"#FFFFFF\",\n      \"accentColor\": \"#3AAA35\"\n    },\n    {\n      \"partnerId\": 3,\n      \"country\": \"CZ\",\n      \"name\": \"Tipsport\",\n      \"imageUrl\": \"https://assets.nhle.com/betting_partner/tipsport.svg\",\n  …"
+  },
+  {
+   "title": "List of teams and their codes",
+   "url": "https://api.nhle.com/stats/rest/en/team",
+   "format": "json",
+   "contains": "triCode",
+   "returns": "A data array of 62 team records (current and historical) with id, fullName and triCode, and a total count.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": 32,\n      \"franchiseId\": 27,\n      \"fullName\": \"Quebec Nordiques\",\n      \"leagueId\": 133,\n      \"rawTricode\": \"QUE\",\n      \"triCode\": \"QUE\"\n    },\n    {\n      \"id\": 8,\n      \"franchiseId\": 1,\n      \"fullName\": \"Montréal Canadiens\",\n      \"leagueId\": 133,\n      \"rawTricode\": \"MTL\",\n      \"triCode\": \"MTL\"\n    },\n    \"… 60 more\"\n  ],\n  \"total\": 62\n}"
+  }
+ ],
+ "gotchas": [
+  "The API is unofficial and undocumented by the NHL. Paths and fields can change without notice, and the community reference can be wrong or out of date in places.",
+  "Team codes are three letters (TOR, NYR). The /en/team list includes defunct teams and two Utah entries (UTA for both the Hockey Club and the Mammoth), so check the id before relying on a code.",
+  "Seasons are eight digits, start year then end year, such as 20232024. Game type 2 is the regular season and 3 is the playoffs. Many paths also accept 'now' or 'current' in place of a date or season.",
+  "The two hosts use different styles. The stats host (api.nhle.com/stats/rest) takes query parameters such as cayenneExp, which the reference marks as required for skater and goalie reports. I did not test those report endpoints."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

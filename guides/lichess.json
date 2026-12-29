@@ -1,0 +1,67 @@
+{
+ "id": "lichess",
+ "summary": "Lichess is a free chess site. Its public API returns player profiles and ratings, the daily puzzle, live TV games, top-player lists and opening statistics. It is run by the Lichess non-profit, and the data goes back to the site's start in 2010.",
+ "goodFor": [
+  "Show the daily chess puzzle in an app or widget",
+  "Build a player profile page with ratings by game type",
+  "Show a leaderboard of the top blitz or bullet players"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed for public data. Send plain GET requests. Private data and some endpoints need a personal API token or OAuth, sent as an Authorization: Bearer header.",
+  "signupUrl": "https://lichess.org/account/oauth/token"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Lichess publishes its game and puzzle databases under CC0 (public domain). I could not read the API page itself, because it sat behind a bot check, so I found no separate API terms.",
+  "termsUrl": "https://database.lichess.org/"
+ },
+ "limits": "Not read from the docs page; as I recall it, send one request at a time, and after an HTTP 429 wait a full minute before trying again.",
+ "baseUrl": "https://lichess.org/api",
+ "examples": [
+  {
+   "title": "Today's puzzle",
+   "url": "https://lichess.org/api/puzzle/daily",
+   "format": "json",
+   "contains": "puzzle",
+   "returns": "One object with the source game (players, moves) and the puzzle: id, rating, themes, start position as FEN, and the solution as a list of moves.",
+   "tested": true,
+   "preview": "{\n  \"game\": {\n    \"id\": \"21RCzqoU\",\n    \"perf\": {\n      \"key\": \"rapid\",\n      \"name\": \"Rapid\"\n    },\n    \"rated\": true,\n    \"players\": [\n      {\n        \"name\": \"oda14\",\n        \"id\": \"oda14\",\n        \"color\": \"white\",\n        \"rating\": 1850\n      },\n      {\n        \"name\": \"ujcn\",\n        \"id\": \"ujcn\",\n        \"color\": \"black\",\n        \"rating\": 1922\n      }\n    ],\n    \"pgn\": \"e4 e6 Nc3 d5 exd5 exd5 d4 Bb4 Nf3 Nf6 Bd2 O-O Bd3 Re8+ Ne5 Nc6 f4 Nxd4…\",\n    \"clock\": \"10+0\"\n  },\n  \"puzzle\": {\n    \"id\": \"b22h6\",\n    \"rating\": 2054,\n    \"plays\": 106398,\n    \"solution\": [\n      \"d3h7\",\n      \"f6h7\",\n      \"… 3 more\"\n    ],\n    \"themes\": [\n      \"middlegame\",\n      \"long\",\n      \"… 2 more\"\n    ],\n    \"fen\": \"r1bqr1k1/ppp2ppp/3b1n2/4N2Q/3n1P2/3B4/PPPB2PP/R4RK1 w - - 1 1\",\n    \"lastMove\": \"d5f6\",\n    \"initialPly\": 23\n  }\n}"
+  },
+  {
+   "title": "A player's profile and ratings",
+   "url": "https://lichess.org/api/user/DrNykterstein",
+   "format": "json",
+   "contains": "perfs",
+   "returns": "The user's id, username, account creation time and a perfs object with games played and rating for bullet, blitz, rapid, classical and more.",
+   "tested": true,
+   "preview": "{\n  \"id\": \"drnykterstein\",\n  \"username\": \"DrNykterstein\",\n  \"perfs\": {\n    \"ultraBullet\": {\n      \"games\": 92,\n      \"rating\": 2406,\n      \"rd\": 241,\n      \"prog\": -7,\n      \"prov\": true\n    },\n    \"bullet\": {\n      \"games\": 9585,\n      \"rating\": 3263,\n      \"rd\": 96,\n      \"prog\": 23\n    },\n    \"blitz\": {\n      \"games\": 614,\n      \"rating\": 3196,\n      \"rd\": 155,\n      \"prog\": 66,\n      \"prov\": true\n    },\n    \"rapid\": {\n      \"games\": 0,\n      \"rating\": 2500,\n      \"rd\": 150,\n      \"prog\": 0,\n      \"prov\": true\n    },\n    \"classical\": {\n      \"games\": 0,\n      \"rating\": 2500,\n      \"rd\": 150,\n      \"prog\": 0,\n      \"prov\": true\n    },\n    \"correspondence\": {\n      \"games\": 0,\n      \"rating\": 1500,\n      \"rd\": 500,\n      \"prog\": 0,\n      \"prov\": true\n    },\n    \"chess960\": {\n      \"games\": 129,\n      \"rating\": 2541,\n      \"rd\": 199,\n      \"prog\": -26,\n      \"prov\": true\n    },\n  …"
+  },
+  {
+   "title": "Top 3 blitz players",
+   "url": "https://lichess.org/api/player/top/3/blitz",
+   "format": "json",
+   "contains": "users",
+   "returns": "A users list with each player's username, title, and blitz rating and recent progress.",
+   "tested": true,
+   "preview": "{\n  \"users\": [\n    {\n      \"id\": \"yarebore\",\n      \"username\": \"Yarebore\",\n      \"perfs\": {\n        \"blitz\": \"…\"\n      },\n      \"title\": \"GM\"\n    },\n    {\n      \"id\": \"higuruma_j\",\n      \"username\": \"higuruma_j\",\n      \"perfs\": {\n        \"blitz\": \"…\"\n      }\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "Current games on Lichess TV",
+   "url": "https://lichess.org/api/tv/channels",
+   "format": "json",
+   "contains": "gameId",
+   "returns": "One entry per TV channel (best, bullet, blitz, chess960 and others) with the player, rating, colour and gameId of the game being shown.",
+   "tested": true,
+   "preview": "{\n  \"chess960\": {\n    \"user\": {\n      \"name\": \"Former_Player\",\n      \"title\": \"GM\",\n      \"flair\": \"smileys.angry-face-with-horns\",\n      \"id\": \"former_player\"\n    },\n    \"rating\": 2446,\n    \"gameId\": \"1m8WQAL4\",\n    \"color\": \"white\"\n  },\n  \"best\": {\n    \"user\": {\n      \"name\": \"AjedrezdeSilicio\",\n      \"title\": \"FM\",\n      \"id\": \"ajedrezdesilicio\"\n    },\n    \"rating\": 2871,\n    \"gameId\": \"2Gz8moPo\",\n    \"color\": \"white\"\n  },\n  \"antichess\": {\n    \"user\": {\n      \"name\": \"E3openinn\",\n      \"patron\": true,\n      \"patronColor\": 2,\n      \"id\": \"e3openinn\"\n    },\n    \"rating\": 2166,\n    \"gameId\": \"kDtNLPyh\",\n    \"color\": \"black\"\n  },\n  \"computer\": {\n    \"user\": {\n      \"name\": \"Michael_Min_Vody\",\n      \"id\": \"michael_min_vody\"\n    },\n    \"rating\": 2105,\n    \"gameId\": \"y6EGC9wT\",\n    \"color\": \"black\"\n  },\n  \"bullet\": {\n    \"user\": {\n      \"name\": \"tmp002\",\n      \"id\": \"tmp002\"\n    },\n  …"
+  }
+ ],
+ "gotchas": [
+  "The docs page at lichess.org/api sits behind a bot check, so scripts and AI tools often cannot read it. Use it in a normal browser.",
+  "Games export streams newline-delimited JSON (send Accept: application/x-ndjson). My test of /api/games/user/NAME returned 404 today, so check that endpoint against the docs before relying on it.",
+  "Usernames are not case-sensitive, but the id field in answers is lowercase.",
+  "Opening explorer and tablebase data come from separate hosts (explorer.lichess.ovh, tablebase.lichess.ovh), not lichess.org/api. The masters explorer answered without a key in my test, but those hosts may ask for a token later."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

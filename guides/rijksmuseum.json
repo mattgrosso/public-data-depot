@@ -1,0 +1,57 @@
+{
+ "id": "rijksmuseum",
+ "summary": "The Rijksmuseum's open collection data: records for the museum's objects (paintings, prints, drawings and more), published as Linked Art, Europeana EDM and Schema.org. You can search, resolve single objects, harvest in bulk with OAI-PMH, or download dumps. Images are served as IIIF from a separate host. The museum publishes it all through data.rijksmuseum.nl.",
+ "goodFor": [
+  "Search the collection by type, material, creator or date and list matching objects",
+  "Look up one artwork (such as The Night Watch) and read its full Linked Art record",
+  "Harvest the whole collection with OAI-PMH, or show high-resolution IIIF images in a viewer"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. The search and OAI-PMH pages say \"No API key is needed\". Just send GET requests."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Most data and images are CC0 or Public Domain Mark and free for commercial use. Some items carry other rights (CC BY 4.0 where the museum holds copyright), so check each record's rights field. Attribution is encouraged but not required.",
+  "termsUrl": "https://data.rijksmuseum.nl/policy/information-and-data-policy"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://data.rijksmuseum.nl",
+ "examples": [
+  {
+   "title": "Search for oil paintings",
+   "url": "https://data.rijksmuseum.nl/search/collection?type=painting&material=oil%20paint",
+   "format": "json",
+   "contains": "orderedItems",
+   "returns": "A Linked Art page of up to 100 results; each item in orderedItems is just an id like https://id.rijksmuseum.nl/200100988 plus a type, and partOf.totalItems gives the count.",
+   "tested": true,
+   "preview": "{\n  \"id\": \"https://data.rijksmuseum.nl/search/collection?type=painting&material=o…\",\n  \"type\": \"OrderedCollectionPage\",\n  \"partOf\": {\n    \"id\": \"https://data.rijksmuseum.nl/search/collection?type=painting&material=o…\",\n    \"type\": \"OrderedCollection\",\n    \"totalItems\": 4827,\n    \"first\": {\n      \"id\": \"https://data.rijksmuseum.nl/search/collection?type=painting&material=o…\",\n      \"type\": \"OrderedCollectionPage\"\n    },\n    \"last\": {\n      \"id\": \"https://data.rijksmuseum.nl/search/collection?type=painting&material=o…\",\n      \"type\": \"OrderedCollectionPage\"\n    }\n  },\n  \"next\": {\n    \"id\": \"https://data.rijksmuseum.nl/search/collection?type=painting&material=o…\",\n    \"type\": \"OrderedCollectionPage\"\n  },\n  \"orderedItems\": [\n    {\n      \"id\": \"https://id.rijksmuseum.nl/200100988\",\n      \"type\": \"HumanMadeObject\"\n    },\n    {\n      \"id\": \"https://id.rijksmuseum.nl/200104600\",\n  …"
+  },
+  {
+   "title": "The full record for The Night Watch",
+   "url": "https://id.rijksmuseum.nl/200107928?_profile=la-framed",
+   "format": "json",
+   "contains": "identified_by",
+   "returns": "A Linked Art JSON-LD record for one object (The Night Watch, SK-C-5), with names, dates, makers, and a link to its digital object and IIIF image.",
+   "tested": true,
+   "preview": "{\n  \"id\": \"https://id.rijksmuseum.nl/200107928\",\n  \"type\": \"HumanMadeObject\",\n  \"assigned_by\": [\n    {\n      \"type\": \"AttributeAssignment\",\n      \"assigned\": [\n        \"…\"\n      ],\n      \"assigned_property\": \"referred_to_by\",\n      \"classified_as\": [\n        \"…\"\n      ],\n      \"identified_by\": [\n        \"…\"\n      ]\n    },\n    {\n      \"type\": \"AttributeAssignment\",\n      \"assigned\": [\n        \"…\"\n      ],\n      \"assigned_property\": \"referred_to_by\",\n      \"classified_as\": [\n        \"…\"\n      ],\n      \"identified_by\": [\n        \"…\"\n      ]\n    },\n    \"… 115 more\"\n  ],\n  \"attributed_by\": [\n    {\n      \"type\": \"AttributeAssignment\",\n      \"assigned\": [\n        \"…\"\n      ],\n      \"classified_as\": [\n        \"…\"\n      ],\n      \"identified_by\": [\n        \"…\",\n        \"…\"\n      ]\n    },\n    {\n      \"type\": \"AttributeAssignment\",\n      \"assigned\": [\n        \"…\"\n      ],\n      \"classified_as\": [\n  …"
+  },
+  {
+   "title": "Describe the OAI-PMH endpoint",
+   "url": "https://data.rijksmuseum.nl/oai?verb=Identify",
+   "format": "xml",
+   "contains": "repositoryName",
+   "returns": "A small XML reply naming the repository (Rijksmuseum OAI-PMH API), protocol version 2.0 and earliest datestamp.",
+   "tested": true,
+   "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://www.o…\n  <responseDate>2026-12-29T17:16:23Z</responseDate>\n  <request>https://data.rijksmuseum.nl/oai</request>\n  <Identify>\n    <repositoryName>Rijksmuseum OAI-PMH API</repositoryName>\n    <baseURL>https://data.rijksmuseum.nl/oai</baseURL>\n    <protocolVersion>2.0</protocolVersion>\n    <adminEmail>collectieinfo@rijksmuseum.nl</adminEmail>\n    <earliestDatestamp>2026-01-13T14:02:15Z</earliestDatestamp>\n    <deletedRecord>persistent</deletedRecord>\n    <granularity>YYYY-MM-DDThh:mm:ssZ</granularity>"
+  }
+ ],
+ "gotchas": [
+  "Search returns only object IDs, not details. Take each id and request it with ?_profile=la-framed to get the record.",
+  "Page through search results by following the next.id URL in the reply, which carries a pageToken. Don't build page tokens yourself.",
+  "Images come from https://iiif.micr.io, not the museum's own domain. Find the image id in the object's digital object record. The docs give no direct lookup. Image URLs follow IIIF 3.0, like https://iiif.micr.io/RFwqO/full/max/0/default.png.",
+  "The old www.rijksmuseum.nl/api with ?key= is not mentioned in these docs, so don't rely on it. Use the endpoints here. The homepage also warns that data structure may change, and OAI-PMH EDM output changed in June 2026, which may break XML parsers."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

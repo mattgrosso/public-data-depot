@@ -1,0 +1,55 @@
+{
+ "id": "rebrickable",
+ "summary": "Rebrickable is a fan-run catalogue of LEGO sets, parts, colours, minifigs and themes. It also records which parts and minifigs are in each set. The v3 REST API returns JSON, with paged lists. Rebrickable's own pages refused my automated fetch (HTTP 402), so this guide rests on search snippets of the official docs and on what I know of the API. Check the details against the docs in a browser.",
+ "goodFor": [
+  "Show the part list (with colours and quantities) for any LEGO set number",
+  "Build a colour or theme lookup for a LEGO collection app",
+  "Search sets by name and list them by year or part count"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Make a free Rebrickable account and generate an API key in your account's settings. Send it as the query parameter key=YOUR_KEY, or as the header \"Authorization: key YOUR_KEY\". There is no shared demo key.",
+  "signupUrl": "https://rebrickable.com/api/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not read Rebrickable's API terms or data licence (their pages blocked my fetch), so read the terms on rebrickable.com before shipping anything, especially anything commercial.",
+  "termsUrl": "https://rebrickable.com/api/"
+ },
+ "limits": "I could not confirm the published limit; Rebrickable throttles heavy use (roughly one request a second is a safe pace), and a 429 response means slow down.",
+ "baseUrl": "https://rebrickable.com/api/v3",
+ "examples": [
+  {
+   "title": "One colour list, small page",
+   "url": "https://rebrickable.com/api/v3/lego/colors/?key=YOUR_KEY&page_size=5",
+   "format": "json",
+   "contains": "results",
+   "returns": "A paged JSON object with count, next, previous and results; each colour has id, name and rgb.",
+   "tested": false
+  },
+  {
+   "title": "One set by its number",
+   "url": "https://rebrickable.com/api/v3/lego/sets/75192-1/?key=YOUR_KEY",
+   "format": "json",
+   "contains": "set_num",
+   "returns": "Details of one set (the Millennium Falcon): set_num, name, year, theme_id, num_parts and an image URL.",
+   "tested": false
+  },
+  {
+   "title": "Parts in a set",
+   "url": "https://rebrickable.com/api/v3/lego/sets/75192-1/parts/?key=YOUR_KEY&page_size=5",
+   "format": "json",
+   "contains": "quantity",
+   "returns": "A paged list of the set's parts; each entry has quantity, a part object (part_num, name) and a colour object.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Set numbers carry a version suffix: use 75192-1, not 75192.",
+  "Lists are paged. Follow the next URL in the response, and use page_size to keep answers small.",
+  "Rebrickable's docs pages and website refuse automated fetches, so an AI tool may not be able to read them; the Swagger spec at /api/v3/swagger/?format=openapi is another way to see every endpoint.",
+  "For the whole catalogue, the CSV downloads at rebrickable.com/downloads are a better fit than thousands of API calls."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": "mobility-database",
+ "summary": "The Mobility Database is MobilityData's catalogue of public transit feeds. It covers GTFS schedule feeds, GTFS Realtime feeds and some GBFS (bike/scooter share) feeds, with provider, location, status and links to the latest downloaded copy of each. The API returns this catalogue as JSON. It does not return the schedule contents themselves. For those you download the feed zip from the URL it gives you.",
+ "goodFor": [
+  "Finding the GTFS feed URL for a city, agency or country",
+  "Checking whether a feed is active and getting its latest dataset download link",
+  "Building a map or list of transit agencies and their feed status"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free account at the Mobility Database site (the \"Sign up for the API\" link); the refresh token is on the Account Details page. POST it as JSON {\"refresh_token\": \"...\"} to https://api.mobilitydatabase.org/v1/tokens. The reply has access_token, expiration_datetime_utc and token_type. Send the access token on every call as the header \"Authorization: Bearer YOUR_KEY\". Access tokens last ",
+  "signupUrl": "https://mobilitydatabase.org/sign-up"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "MobilityData's own metadata is CC0, but the contents of each feed are licensed by its owner and you must follow that feed's licence; MobilityData may also change or withdraw API access without notice.",
+  "termsUrl": "https://mobilitydatabase.org/terms-and-conditions"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api.mobilitydatabase.org/v1",
+ "examples": [
+  {
+   "title": "One GTFS feed by id",
+   "url": "https://api.mobilitydatabase.org/v1/gtfs_feeds/mdb-1",
+   "format": "json",
+   "contains": "provider",
+   "returns": "A single GTFS feed record with id, provider, status, locations, source_info (producer_url) and latest_dataset.",
+   "tested": false
+  },
+  {
+   "title": "Five active GTFS feeds in Canada",
+   "url": "https://api.mobilitydatabase.org/v1/gtfs_feeds?country_code=CA&status=active&limit=5",
+   "format": "json",
+   "contains": "latest_dataset",
+   "returns": "A list of up to five GTFS feed records for Canada, each with id, provider, locations and latest_dataset.",
+   "tested": false
+  },
+  {
+   "title": "Latest dataset for a feed",
+   "url": "https://api.mobilitydatabase.org/v1/gtfs_feeds/mdb-1/datasets?latest=true&limit=1",
+   "format": "json",
+   "contains": "downloaded_at",
+   "returns": "The most recent downloaded snapshot of the feed, with its id, hosted_url and downloaded_at.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Every call needs a bearer token. Without one the API answers with a 302 redirect to a Google login page instead of JSON, which can look like a broken URL.",
+  "Access tokens expire after one hour. Keep the refresh token and request a new access token when you get a login redirect or an auth error.",
+  "I could not confirm the rate limits. The examples were built from the OpenAPI spec and could not be run without a key. Check the Swagger UI if one fails.",
+  "The token spec file lists the path as /v1/tokens/access, while the README and a test call use /v1/tokens. A bad token sent to /v1/tokens returned a JSON error, so that path exists. Try the other if yours fails."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

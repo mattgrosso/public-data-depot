@@ -1,0 +1,57 @@
+{
+ "id": "arxiv",
+ "summary": "The arXiv API searches the metadata of arXiv preprints, mostly physics, maths and computer science, going back to 1991. Each record has the title, authors, abstract, categories, dates, journal reference if any, and links to the abstract page and PDF. arXiv, run by Cornell University, publishes it. Answers come back as Atom XML, not JSON.",
+ "goodFor": [
+  "Search papers by keyword, author, title or category",
+  "Look up a paper's abstract and PDF link from its arXiv ID",
+  "Build a feed of the newest papers in one subject area"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to the query endpoint."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Descriptive metadata (titles, authors, abstracts) is CC0 public domain, but the PDFs and full text keep each author's licence, and you must follow the rate limits in the terms of use.",
+  "termsUrl": "https://info.arxiv.org/help/api/tou.html"
+ },
+ "limits": "No more than one request every three seconds, over a single connection at a time; one call returns at most 2000 results, and 30000 in total per query.",
+ "baseUrl": "https://export.arxiv.org/api/query",
+ "examples": [
+  {
+   "title": "Search all fields for a word",
+   "url": "https://export.arxiv.org/api/query?search_query=all:electron&max_results=1",
+   "format": "xml",
+   "contains": "entry",
+   "returns": "An Atom feed with one entry: title, summary (abstract), authors, categories, and a link to the PDF.",
+   "tested": true,
+   "preview": "<?xml version='1.0' encoding='UTF-8'?>\n<feed xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\" xmlns=\"http://www.w3.org/2005/Atom…\n  <id>https://arxiv.org/api/cHxbiOdZaP56ODnBPIenZhzg5f8</id>\n  <title>arXiv Query: search_query=all:electron&amp;id_list=&amp;start=0&amp;max_results=1</title>\n  <updated>2026-12-29T15:15:25Z</updated>\n  <link href=\"https://arxiv.org/api/query?search_query=all:electron&amp;start=0&amp;max_results=1&amp;id_list=\" type=\"application/atom+xml\"/…\n  <opensearch:itemsPerPage>1</opensearch:itemsPerPage>\n  <opensearch:totalResults>191243</opensearch:totalResults>\n  <opensearch:startIndex>0</opensearch:startIndex>\n  <entry>\n    <id>http://arxiv.org/abs/cond-mat/0011267v1</id>\n    <title>The electronic structure of cuprates from high energy spectroscopy</title>"
+  },
+  {
+   "title": "Look up one paper by arXiv ID",
+   "url": "https://export.arxiv.org/api/query?id_list=1706.03762",
+   "format": "xml",
+   "contains": "Attention Is All You Need",
+   "returns": "A single entry for the Transformer paper, with abstract, authors, published date and PDF link.",
+   "tested": true,
+   "preview": "<?xml version='1.0' encoding='UTF-8'?>\n<feed xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\" xmlns=\"http://www.w3.org/2005/Atom…\n  <id>https://arxiv.org/api/zUwBFJ+vAUSpXAR7QFveSY/bZos</id>\n  <title>arXiv Query: search_query=&amp;id_list=1706.03762&amp;start=0&amp;max_results=10</title>\n  <updated>2026-12-29T15:34:03Z</updated>\n  <link href=\"https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=1706.03762\" type=\"application/atom+xml\"/>\n  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>\n  <opensearch:totalResults>1</opensearch:totalResults>\n  <opensearch:startIndex>0</opensearch:startIndex>\n  <entry>\n    <id>http://arxiv.org/abs/1706.03762v7</id>\n    <title>Attention Is All You Need</title>"
+  },
+  {
+   "title": "Newest papers in a category",
+   "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=2",
+   "format": "xml",
+   "contains": "published",
+   "returns": "The two most recently submitted computational linguistics papers, newest first.",
+   "tested": true,
+   "preview": "<?xml version='1.0' encoding='UTF-8'?>\n<feed xmlns:opensearch=\"http://a9.com/-/spec/opensearch/1.1/\" xmlns:arxiv=\"http://arxiv.org/schemas/atom\" xmlns=\"http://www.w3.org/2005/Atom…\n  <id>https://arxiv.org/api/0MIIcwP0V8ZrQQRcj3WGf3A4aDo</id>\n  <title>arXiv Query: search_query=cat:cs.CL&amp;id_list=&amp;start=0&amp;max_results=2</title>\n  <updated>2026-12-29T17:07:59Z</updated>\n  <link href=\"https://arxiv.org/api/query?search_query=cat:cs.CL&amp;start=0&amp;max_results=2&amp;id_list=\" type=\"application/atom+xml\"/>\n  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>\n  <opensearch:totalResults>129488</opensearch:totalResults>\n  <opensearch:startIndex>0</opensearch:startIndex>\n  <entry>\n    <id>http://arxiv.org/abs/2612.45385v1</id>\n    <title>LexA: Scaling Language Model Adaptation Beyond GPU Memory</title>"
+  }
+ ],
+ "gotchas": [
+  "The answer is Atom XML only. There is no JSON option, so you need an XML or feed parser.",
+  "Wait three seconds between requests and use one connection at a time. Looping faster can get you blocked.",
+  "Search terms use prefixes such as all:, ti:, au:, abs: and cat:, joined with AND, OR or ANDNOT. Quote phrases and encode spaces as +.",
+  "Paging is 0-based with start and max_results. Asking for more than 30000 results gives an HTTP 400 error. Entry ids end in a version such as v7."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

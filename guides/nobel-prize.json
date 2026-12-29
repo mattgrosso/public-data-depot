@@ -1,0 +1,57 @@
+{
+ "id": "nobel-prize",
+ "summary": "The Nobel Prize API lists every Nobel Prize and laureate since 1901: names, birth and death details, prize year, category, motivation and affiliations. It is published by Nobel Prize Outreach at api.nobelprize.org, and the data is updated when new laureates are announced. This guide is built from search results and the API's URL pattern, because the developer zone page refused automated fetching (HTTP 403) and I could not open it.",
+ "goodFor": [
+  "A list of laureates by year, category, gender or country",
+  "A quiz or timeline app that shows the prize motivation for each laureate",
+  "Counting prizes by category or decade"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to https://api.nobelprize.org/2.1/."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The official terms for api.nobelprize.org say the services are free to use under Creative Commons Zero (CC0), but you must not alter the data to mislead users or use Nobel Prize trademarks in your app's name. Website content such as portraits and lectures is not covered.",
+  "termsUrl": "https://www.nobelprize.org/organization/terms-of-use-for-api-nobelprize-org-and-data-nobelprize-org/"
+ },
+ "limits": "None published that I could find; the page that would list them was not readable, so keep requests modest and cache results.",
+ "baseUrl": "https://api.nobelprize.org/2.1",
+ "examples": [
+  {
+   "title": "One laureate",
+   "url": "https://api.nobelprize.org/2.1/laureates?limit=1",
+   "format": "json",
+   "contains": "laureates",
+   "returns": "One laureate record with names, birth details and a nobelPrizes list, plus a meta block with offset, limit and count.",
+   "tested": true,
+   "preview": "{\n  \"laureates\": [\n    {\n      \"id\": \"745\",\n      \"knownName\": {\n        \"en\": \"A. Michael Spence\",\n        \"se\": \"A. Michael Spence\"\n      },\n      \"givenName\": {\n        \"en\": \"A. Michael\",\n        \"se\": \"A. Michael\"\n      },\n      \"familyName\": {\n        \"en\": \"Spence\",\n        \"se\": \"Spence\"\n      },\n      \"fullName\": {\n        \"en\": \"A. Michael Spence\",\n        \"se\": \"A. Michael Spence\"\n      },\n      \"fileName\": \"spence\",\n      \"gender\": \"male\",\n      \"birth\": {\n        \"date\": \"1943-11-07\",\n        \"year\": \"1943\",\n        \"place\": \"…\"\n      },\n      \"wikipedia\": {\n        \"slug\": \"Michael_Spence\",\n        \"english\": \"https://en.wikipedia.org/wiki/Michael_Spence\"\n      },\n      \"wikidata\": {\n        \"id\": \"Q157245\",\n        \"url\": \"https://www.wikidata.org/wiki/Q157245\"\n      },\n      \"sameAs\": [\n        \"https://www.wikidata.org/wiki/Q157245\",\n  …"
+  },
+  {
+   "title": "The physics prize for 2020",
+   "url": "https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=2020&nobelPrizeCategory=phy",
+   "format": "json",
+   "contains": "nobelPrizes",
+   "returns": "The 2020 physics prize with its laureates, their motivations and prize amount.",
+   "tested": true,
+   "preview": "{\n  \"nobelPrizes\": [\n    {\n      \"awardYear\": \"2020\",\n      \"category\": {\n        \"en\": \"Physics\",\n        \"no\": \"Fysikk\",\n        \"se\": \"Fysik\"\n      },\n      \"categoryFullName\": {\n        \"en\": \"The Nobel Prize in Physics\",\n        \"no\": \"Nobelprisen i fysikk\",\n        \"se\": \"Nobelpriset i fysik\"\n      },\n      \"dateAwarded\": \"2020-10-06\",\n      \"prizeAmount\": 10000000,\n      \"prizeAmountAdjusted\": 12429614,\n      \"links\": [\n        \"…\"\n      ],\n      \"laureates\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ]\n    }\n  ],\n  \"meta\": {\n    \"offset\": 0,\n    \"limit\": 25,\n    \"nobelPrizeYear\": 2020,\n    \"nobelPrizeCategory\": \"phy\",\n    \"count\": 1,\n    \"terms\": \"https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-a…\",\n    \"license\": \"https://www.nobelprize.org/about/terms-of-use-for-api-nobelprize-org-a…\",\n  …"
+  },
+  {
+   "title": "Female chemistry laureates",
+   "url": "https://api.nobelprize.org/2.1/laureates?gender=female&nobelPrizeCategory=che&limit=3",
+   "format": "json",
+   "contains": "fullName",
+   "returns": "Up to three women who won the chemistry prize, with names, birth data and prize details.",
+   "tested": true,
+   "preview": "{\n  \"laureates\": [\n    {\n      \"id\": \"843\",\n      \"knownName\": {\n        \"en\": \"Ada E. Yonath\",\n        \"se\": \"Ada E. Yonath\"\n      },\n      \"givenName\": {\n        \"en\": \"Ada E.\",\n        \"se\": \"Ada E.\"\n      },\n      \"familyName\": {\n        \"en\": \"Yonath\",\n        \"se\": \"Yonath\"\n      },\n      \"fullName\": {\n        \"en\": \"Ada E. Yonath\",\n        \"se\": \"Ada E. Yonath\"\n      },\n      \"fileName\": \"yonath\",\n      \"gender\": \"female\",\n      \"birth\": {\n        \"date\": \"1939-06-22\",\n        \"year\": \"1939\",\n        \"place\": \"…\"\n      },\n      \"death\": {\n        \"date\": \"2026-08-31\",\n        \"place\": \"…\"\n      },\n      \"wikipedia\": {\n        \"slug\": \"Ada_Yonath\",\n        \"english\": \"https://en.wikipedia.org/wiki/Ada_Yonath\"\n      },\n      \"wikidata\": {\n        \"id\": \"Q7426\",\n        \"url\": \"https://www.wikidata.org/wiki/Q7426\"\n      },\n      \"sameAs\": [\n  …"
+  }
+ ],
+ "gotchas": [
+  "There are two main lists, /laureates (people and organisations) and /nobelPrizes (one entry per prize and year). Pick the one that matches your question.",
+  "Category codes are short: phy, che, med, lit, pea, eco. Full words like physics may not match.",
+  "Results are paged with limit and offset, and the meta block shows the count. Check it before assuming you have everything.",
+  "Names and many text fields come as objects keyed by language (en, se, no), so read the en value."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

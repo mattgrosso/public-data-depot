@@ -1,0 +1,55 @@
+{
+ "id": "noaa-climate-data-online",
+ "summary": "NOAA Climate Data Online (CDO) is a JSON API from NOAA's National Centers for Environmental Information (NCEI). It serves historical weather records: daily (GHCND), monthly (GSOM) and yearly (GSOY) summaries, plus normals and other sets, from stations around the world. It is read-only. Date ranges per request are capped, so you page through long histories.",
+ "goodFor": [
+  "Pulling daily max/min temperature and precipitation for a station or ZIP code over a year",
+  "Finding weather stations in a state, county or ZIP code and listing what each one measures",
+  "Building yearly or monthly climate charts for a place across ten-year windows"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Request a free token with your email address at the signup page. It is emailed to you. Send it in an HTTP header named `token` (for example `curl -H \"token: YOUR_KEY\" \"URL\"`). It does not go in the query string, and there is no shared demo key.",
+  "signupUrl": "https://www.ncdc.noaa.gov/cdo-web/token"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The API pages have no licence or terms section, only NOAA's general disclaimer; this is US federal government data, which is normally public domain, but check NOAA's disclaimer if you need certainty.",
+  "termsUrl": "http://www.noaa.gov/disclaimer.html"
+ },
+ "limits": "Each token gets 5 requests per second and 10,000 requests per day; `limit` is at most 1000 per request (default 25).",
+ "baseUrl": "https://www.ncei.noaa.gov/cdo-web/api/v2",
+ "examples": [
+  {
+   "title": "List the available datasets",
+   "url": "https://www.ncei.noaa.gov/cdo-web/api/v2/datasets",
+   "format": "json",
+   "contains": "results",
+   "returns": "A small list of datasets (GHCND daily, GSOM monthly, GSOY yearly, and others), each with id, name, mindate and maxdate. Send the token header.",
+   "tested": false
+  },
+  {
+   "title": "Weather stations in North Carolina",
+   "url": "https://www.ncei.noaa.gov/cdo-web/api/v2/stations?locationid=FIPS:37&limit=5",
+   "format": "json",
+   "contains": "results",
+   "returns": "Five stations with id, name, latitude, longitude, elevation, mindate and maxdate, plus a metadata block with the total count. Send the token header.",
+   "tested": false
+  },
+  {
+   "title": "Daily weather for one ZIP code on one day",
+   "url": "https://www.ncei.noaa.gov/cdo-web/api/v2/data?datasetid=GHCND&locationid=ZIP:28801&startdate=2010-05-01&enddate=2010-05-01&limit=10",
+   "format": "json",
+   "contains": "datatype",
+   "returns": "Up to ten daily readings (date, datatype such as TMAX or PRCP, station, value) for ZIP 28801 on 2010-05-01. Send the token header.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The token goes in a header called `token`, not in the URL. A browser address bar will not work; use curl or code that sets headers.",
+  "`datasetid`, `startdate` and `enddate` are all required on /data. Yearly and monthly data allow at most a ten-year range per request. Everything else allows one year.",
+  "Results are paged: the default is 25 rows and the maximum `limit` is 1000. Use `offset` and the `metadata.resultset.count` field to get the rest.",
+  "Location IDs carry a prefix, such as FIPS:37, ZIP:28801 or CITY:US370016. Station IDs do too, such as GHCND:USW00013872. Leave the prefix on. Setting `includemetadata=false` on /data speeds up responses."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

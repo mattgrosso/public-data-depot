@@ -1,0 +1,56 @@
+{
+ "id": "wikidata",
+ "summary": "Wikidata is the Wikimedia Foundation's open knowledge base. It holds over 120 million items (people, places, works, concepts) and over 1.3 million lexemes. Items carry labels, descriptions, statements and ids that link to other databases. It is edited by volunteers and is live: data changes every minute. You can read it through the MediaWiki API, per-item JSON/RDF URLs, a SPARQL endpoint, or full dumps.",
+ "goodFor": [
+  "Look up a person, place or work by name and get its stable Q-id",
+  "Fetch one item's labels, descriptions and statements as JSON",
+  "Run SPARQL queries to list things, such as all items of a type, and join them to other databases' ids"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up for reading. Send a descriptive User-Agent header that names your app and gives a way to contact you. Wikimedia's policy asks for one, and clients without it may be blocked."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "All structured data (items, properties, lexemes) is released under CC0, so it is public domain and can be used freely, including commercially; text in other namespaces such as talk pages is CC BY-SA 4.0.",
+  "termsUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+ },
+ "limits": "The SPARQL endpoint kills queries after 60 seconds, allows 5 parallel queries per IP and about 60 seconds of processing time per 60 seconds per client, and answers 429 when you go over (ignoring 429s can get you banned); the regular API has no published number",
+ "examples": [
+  {
+   "title": "Get an item's English label",
+   "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q42&props=labels&languages=en&format=json",
+   "format": "json",
+   "contains": "Douglas Adams",
+   "returns": "JSON with entities.Q42.labels.en.value, which is \"Douglas Adams\".",
+   "tested": true,
+   "preview": "{\n  \"entities\": {\n    \"Q42\": {\n      \"type\": \"item\",\n      \"id\": \"Q42\",\n      \"labels\": {\n        \"en\": \"…\"\n      }\n    }\n  },\n  \"success\": 1\n}"
+  },
+  {
+   "title": "Search for items by name",
+   "url": "https://www.wikidata.org/w/api.php?action=wbsearchentities&search=Douglas%20Adams&language=en&limit=2&format=json",
+   "format": "json",
+   "contains": "concepturi",
+   "returns": "A search array of matches, each with id (Q-number), label, description and url. The first is Q42, a British science fiction writer.",
+   "tested": true,
+   "preview": "{\n  \"searchinfo\": {\n    \"search\": \"Douglas Adams\"\n  },\n  \"search\": [\n    {\n      \"id\": \"Q42\",\n      \"title\": \"Q42\",\n      \"pageid\": 138,\n      \"concepturi\": \"http://www.wikidata.org/entity/Q42\",\n      \"repository\": \"wikidata\",\n      \"url\": \"//www.wikidata.org/wiki/Q42\",\n      \"display\": {\n        \"label\": \"…\",\n        \"description\": \"…\"\n      },\n      \"label\": \"Douglas Adams\",\n      \"description\": \"British science fiction writer and humorist\",\n      \"match\": {\n        \"type\": \"label\",\n        \"language\": \"en\",\n        \"text\": \"Douglas Adams\"\n      }\n    },\n    {\n      \"id\": \"Q28421831\",\n      \"title\": \"Q28421831\",\n      \"pageid\": 30117550,\n      \"concepturi\": \"http://www.wikidata.org/entity/Q28421831\",\n      \"repository\": \"wikidata\",\n      \"url\": \"//www.wikidata.org/wiki/Q28421831\",\n      \"display\": {\n        \"label\": \"…\",\n        \"description\": \"…\"\n      },\n  …"
+  },
+  {
+   "title": "Three cats via SPARQL",
+   "url": "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3FitemLabel%20WHERE%20%7B%3Fitem%20wdt%3AP31%20wd%3AQ146.%20SERVICE%20wikibase%3Alabel%20%7Bbd%3AserviceParam%20wikibase%3Alanguage%20%22en%22%7D%7D%20LIMIT%203",
+   "format": "json",
+   "contains": "bindings",
+   "returns": "SPARQL results in head.vars and results.bindings: three items that are instances (P31) of house cat (Q146), with their English labels.",
+   "tested": true,
+   "preview": "{\n  \"head\": {\n    \"vars\": [\n      \"item\",\n      \"itemLabel\"\n    ]\n  },\n  \"results\": {\n    \"bindings\": [\n      {\n        \"item\": \"…\",\n        \"itemLabel\": \"…\"\n      },\n      {\n        \"item\": \"…\",\n        \"itemLabel\": \"…\"\n      },\n      \"… 1 more\"\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Items are Q-numbers and properties are P-numbers (P31 is \"instance of\"). You usually need to search for the Q-id first, then ask for its data.",
+  "The full item JSON (Special:EntityData/Q42.json) is large, with labels in hundreds of languages. Use props, languages and limit parameters on the API, or LIMIT in SPARQL, to keep answers small.",
+  "SPARQL labels fall back to the bare Q-id when there is no label in your language (one cat above came back as Q378619). The label service line is needed to get labels at all.",
+  "The docs say these interfaces are not covered by the Stable Interface Policy, so formats can change. Use the dumps, not repeated API calls, if you need a large share of the data. Concept URIs such as http://www.wikidata.org/entity/Q42 use http, not https."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

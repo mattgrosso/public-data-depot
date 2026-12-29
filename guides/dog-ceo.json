@@ -1,0 +1,66 @@
+{
+ "id": "dog-ceo",
+ "summary": "Dog CEO (Dog API) lists dog breeds and sub-breeds and serves dog photos by breed. The photos come from the Stanford Dogs Dataset and are hosted on images.dog.ceo. It is run by an individual, and the code is on GitHub.",
+ "goodFor": [
+  "A random dog photo button or placeholder image",
+  "A breed picker that loads photos for the chosen breed",
+  "A dog-breed quiz or flashcard app"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to https://dog.ceo/api/."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The site states no terms for the data. The API code is MIT-licensed and the image repo is GPL-3.0, but neither says what you may do with the photos, which come from the Stanford Dogs Dataset (credit it to be safe).",
+  "termsUrl": "https://dog.ceo/dog-api/about"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://dog.ceo/api",
+ "examples": [
+  {
+   "title": "All breeds and sub-breeds",
+   "url": "https://dog.ceo/api/breeds/list/all",
+   "format": "json",
+   "contains": "message",
+   "returns": "An object whose message field maps each breed name to a list of its sub-breeds, plus status.",
+   "tested": true,
+   "preview": "{\n  \"message\": {\n    \"affenpinscher\": [],\n    \"african\": [\n      \"wild\"\n    ],\n    \"airedale\": [],\n    \"akita\": [],\n    \"appenzeller\": [],\n    \"australian\": [\n      \"kelpie\",\n      \"shepherd\"\n    ],\n    \"bakharwal\": [\n      \"indian\"\n    ],\n    \"basenji\": [],\n    \"beagle\": [],\n    \"bluetick\": [],\n    \"bolognese\": [],\n    \"borzoi\": [],\n    \"…\": \"100 more fields\"\n  },\n  \"status\": \"success\"\n}"
+  },
+  {
+   "title": "One random photo",
+   "url": "https://dog.ceo/api/breeds/image/random",
+   "format": "json",
+   "contains": "message",
+   "returns": "The message field is one image URL on images.dog.ceo; status is success.",
+   "tested": true,
+   "preview": "{\n  \"message\": \"https://images.dog.ceo/breeds/pomeranian/n02112018_3666.jpg\",\n  \"status\": \"success\"\n}"
+  },
+  {
+   "title": "A random photo of one breed",
+   "url": "https://dog.ceo/api/breed/hound/images/random",
+   "format": "json",
+   "contains": "message",
+   "returns": "The message field is one hound photo URL.",
+   "tested": true,
+   "preview": "{\n  \"message\": \"https://images.dog.ceo/breeds/hound-english/n02089973_1106.jpg\",\n  \"status\": \"success\"\n}"
+  },
+  {
+   "title": "Sub-breeds of a breed",
+   "url": "https://dog.ceo/api/breed/hound/list",
+   "format": "json",
+   "contains": "afghan",
+   "returns": "The message field is a list of hound sub-breeds such as afghan, basset and blood.",
+   "tested": true,
+   "preview": "{\n  \"message\": [\n    \"afghan\",\n    \"basset\",\n    \"… 5 more\"\n  ],\n  \"status\": \"success\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Every answer wraps the data in message and status. On success status is \"success\".",
+  "Sub-breeds are nested. Use /breed/hound/afghan/images/random for a sub-breed, and image URLs name them like hound-afghan.",
+  "Random counts are capped at 1,000 (for example /breeds/image/random/3). An invalid count falls back to 1 image.",
+  "The documentation page is thin and shows only the breed list. The full endpoint list is in the GitHub README (ElliottLandsborough/dog-ceo-api)."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

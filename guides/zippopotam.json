@@ -1,0 +1,57 @@
+{
+ "id": "zippopotam",
+ "summary": "Zippopotam turns a postal code into place names and coordinates, and can also run the lookup the other way (place to postal codes). It covers about 60 countries. All the data comes from GeoNames, and it is served as-is with no accuracy guarantee. The docs call it a free, open source API.",
+ "goodFor": [
+  "Fill in city and state from a ZIP or postal code on a checkout or signup form",
+  "Find the postal codes for a US city and state",
+  "Get rough coordinates for a postal code to centre a map"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send a plain GET request. CORS is on, so browser JavaScript can call it directly."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The docs say all data is from GeoNames and give no licence of their own; GeoNames data is CC BY, so credit GeoNames, and confirm with the maintainers if you need a firm answer.",
+  "termsUrl": "https://docs.zippopotam.us/docs/getting-started/"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api.zippopotam.us",
+ "examples": [
+  {
+   "title": "Places for a US ZIP code",
+   "url": "https://api.zippopotam.us/us/20017",
+   "format": "json",
+   "contains": "places",
+   "returns": "Country, post code, and a places list with place name, latitude, longitude, state and state abbreviation (Washington, DC for 20017).",
+   "tested": true,
+   "preview": "{\n  \"country\": \"United States\",\n  \"country abbreviation\": \"US\",\n  \"post code\": \"20017\",\n  \"places\": [\n    {\n      \"place name\": \"Washington\",\n      \"longitude\": \"-76.994\",\n      \"latitude\": \"38.9367\",\n      \"state\": \"District of Columbia\",\n      \"state abbreviation\": \"DC\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Postal codes for a US city",
+   "url": "https://api.zippopotam.us/us/ca/beverly%20hills",
+   "format": "json",
+   "contains": "post code",
+   "returns": "Reverse lookup by country, state abbreviation and place name; each entry in places has its own post code and coordinates (90209 to 90213 for Beverly Hills).",
+   "tested": true,
+   "preview": "{\n  \"country\": \"United States\",\n  \"country abbreviation\": \"US\",\n  \"state\": \"California\",\n  \"state abbreviation\": \"CA\",\n  \"place name\": \"Beverly Hills\",\n  \"places\": [\n    {\n      \"place name\": \"Beverly Hills\",\n      \"longitude\": \"-118.2987\",\n      \"latitude\": \"33.7866\",\n      \"post code\": \"90209\"\n    },\n    {\n      \"place name\": \"Beverly Hills\",\n      \"longitude\": \"-118.4065\",\n      \"latitude\": \"34.0901\",\n      \"post code\": \"90210\"\n    },\n    \"… 3 more\"\n  ]\n}"
+  },
+  {
+   "title": "A UK postcode area",
+   "url": "https://api.zippopotam.us/gb/EC1A",
+   "format": "json",
+   "contains": "place name",
+   "returns": "One place (London) with latitude, longitude, and state ENG for the outward code EC1A.",
+   "tested": true,
+   "preview": "{\n  \"country\": \"Great Britain\",\n  \"country abbreviation\": \"GB\",\n  \"post code\": \"EC1A\",\n  \"places\": [\n    {\n      \"place name\": \"London\",\n      \"longitude\": \"-0.1257\",\n      \"latitude\": \"51.5085\",\n      \"state\": \"England\",\n      \"state abbreviation\": \"ENG\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Latitude and longitude come back as strings, not numbers.",
+  "Some countries have only partial postal codes, for copyright reasons: Canada, Ireland and Malta give the first letters, Chile the first digits. Argentina has the first 5 positions. Brazil has only major codes. Use GB outward codes like EC1A.",
+  "Some data is wrong. The German code 01067 returned longitude and latitude values that look swapped or corrupted (latitude \"14612\"). Check coordinates for each country before you rely on them.",
+  "The reverse lookup is /{country}/{state abbreviation}/{place}. It can return nothing for US places that share a post office. The docs do not describe the error response for an unknown code, and I did not test it. Handle a 404 yourself."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

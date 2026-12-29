@@ -1,0 +1,49 @@
+{
+ "id": "opensky-network",
+ "summary": "OpenSky Network collects aircraft broadcast signals (ADS-B and similar) from receivers run by volunteers and institutions. The REST API returns live state vectors: position, altitude, speed, heading and callsign for each aircraft. It also has flight lists by airport or aircraft, and short track histories. It is run by the OpenSky Network association for research use.",
+ "goodFor": [
+  "Show planes currently flying inside a map box",
+  "Count aircraft near an airport right now",
+  "Research on air traffic using live or recent flight data"
+ ],
+ "access": {
+  "key": "none",
+  "how": "Live state requests work with no key, limited by IP. A free account gives more daily credits. It uses OAuth2 client credentials: make an API client on your account page, POST client_id and client_secret to the token URL, then send an Authorization: Bearer header. Username and password login no longer works.",
+  "signupUrl": "https://opensky-network.org/my-opensky/account"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The docs say the API is for research and non-commercial use, commercial live use needs contact with OpenSky, and publications should cite the OpenSky paper (Schäfer et al., IPSN 2014); the full terms page returned 403 to us, so check it yourself.",
+  "termsUrl": "https://opensky-network.org/about/terms-of-use"
+ },
+ "limits": "Credits per day: 400 anonymous, 4,000 registered, 8,000 active feeder; a states/all call costs 1 credit for a box up to 25 square degrees and up to 4 for a global query, and you get HTTP 429 when credits run out.",
+ "baseUrl": "https://opensky-network.org/api",
+ "examples": [
+  {
+   "title": "Aircraft over Washington, DC",
+   "url": "https://opensky-network.org/api/states/all?lamin=38.8&lomin=-77.1&lamax=39.0&lomax=-76.9",
+   "format": "json",
+   "contains": "states",
+   "returns": "A time value and a states list; each row is an array with icao24, callsign, origin country, longitude, latitude, altitude, on-ground flag, speed and heading.",
+   "tested": true,
+   "preview": "{\n  \"time\": 1798565134,\n  \"states\": [\n    [\n      \"aa0701\",\n      \"AAL3103 \",\n      \"… 15 more\"\n    ],\n    [\n      \"abef98\",\n      \"SWA4324 \",\n      \"… 15 more\"\n    ],\n    \"… 4 more\"\n  ]\n}"
+  },
+  {
+   "title": "Same box, with aircraft category added",
+   "url": "https://opensky-network.org/api/states/all?lamin=38.8&lomin=-77.1&lamax=39.0&lomax=-76.9&extended=1",
+   "format": "json",
+   "contains": "states",
+   "returns": "The same rows, with an extra last field for aircraft category (0 to 20).",
+   "tested": true,
+   "preview": "{\n  \"time\": 1798565133,\n  \"states\": [\n    [\n      \"aa0701\",\n      \"AAL3103 \",\n      \"… 16 more\"\n    ],\n    [\n      \"abef98\",\n      \"SWA4324 \",\n      \"… 16 more\"\n    ],\n    \"… 4 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Rows in states are arrays, not objects. Position is index 5 (longitude) and 6 (latitude); many fields can be null.",
+  "Anonymous users only get the latest data: the time parameter is ignored and data updates every 10 seconds.",
+  "Keep boxes small. Credit cost rises with box area, and the daily anonymous budget of 400 is easy to burn by polling.",
+  "OpenSky says it may block AWS and other cloud hosts. Flights endpoints only cover up to the previous day, and tracks is marked experimental."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

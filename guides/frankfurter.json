@@ -1,0 +1,66 @@
+{
+ "id": "frankfurter",
+ "summary": "Frankfurter serves daily currency exchange rates over a simple JSON API. The v1 endpoints return European Central Bank (ECB) reference rates for about 30 currencies, from 1999 to today, on weekdays. A newer v2 API blends rates from many central banks (219 currencies). Its main page says daily history goes back to 1948 for the US dollar, and most currencies start in the 1990s or later. It is run by the Frankfurter project (open source, MIT licence).",
+ "goodFor": [
+  "Converting prices between currencies in an app, using the latest rate",
+  "Charting a currency's daily rate over a month or a year",
+  "Looking up the rate on a past date for invoices or reports"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to https://api.frankfurter.dev/v1/."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The FAQ says the API is free to use, including commercially, and attribution is not required (it suggests \"Exchange rates: Frankfurter (frankfurter.dev)\"). The code is MIT-licensed. The rates belong to the central banks that publish them, so provider terms apply, and the data is provided as is with ",
+  "termsUrl": "https://frankfurter.dev/license/"
+ },
+ "limits": "No quotas or daily caps. Requests are rate-limited to prevent abuse, but no numbers are published, and there is no SLA. The docs encourage caching.",
+ "baseUrl": "https://api.frankfurter.dev/v1",
+ "examples": [
+  {
+   "title": "Latest rates against the US dollar",
+   "url": "https://api.frankfurter.dev/v1/latest?base=USD",
+   "format": "json",
+   "contains": "rates",
+   "returns": "One object with amount, base, date, and a rates map of currency code to value for 1 USD.",
+   "tested": true,
+   "preview": "{\n  \"amount\": 1,\n  \"base\": \"USD\",\n  \"date\": \"2026-12-29\",\n  \"rates\": {\n    \"AUD\": 1.5368,\n    \"BRL\": 5.6804,\n    \"CAD\": 1.4384,\n    \"CHF\": 0.86682,\n    \"CNY\": 6.6726,\n    \"CZK\": 23.02,\n    \"DKK\": 7.0116,\n    \"EUR\": 0.93791,\n    \"GBP\": 0.78236,\n    \"HKD\": 7.8377,\n    \"HUF\": 342.67,\n    \"IDR\": 18471,\n    \"…\": \"17 more fields\"\n  }\n}"
+  },
+  {
+   "title": "Dollar to euro and pound only",
+   "url": "https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP",
+   "format": "json",
+   "contains": "rates",
+   "returns": "Same shape as above, but rates holds only EUR and GBP.",
+   "tested": true,
+   "preview": "{\n  \"amount\": 1,\n  \"base\": \"USD\",\n  \"date\": \"2026-12-29\",\n  \"rates\": {\n    \"EUR\": 0.93791,\n    \"GBP\": 0.78236\n  }\n}"
+  },
+  {
+   "title": "The euro-to-dollar rate on one past day",
+   "url": "https://api.frankfurter.dev/v1/2024-01-02?base=EUR&symbols=USD",
+   "format": "json",
+   "contains": "date",
+   "returns": "A small object for 2024-01-02 with rates.USD of 1.0956.",
+   "tested": true,
+   "preview": "{\n  \"amount\": 1,\n  \"base\": \"EUR\",\n  \"date\": \"2024-01-02\",\n  \"rates\": {\n    \"USD\": 1.0956\n  }\n}"
+  },
+  {
+   "title": "A date range as a time series",
+   "url": "https://api.frankfurter.dev/v1/2024-01-01..2024-01-10?base=EUR&symbols=USD",
+   "format": "json",
+   "contains": "start_date",
+   "returns": "Object with start_date, end_date, and rates keyed by date, then currency. Weekdays with a published rate only.",
+   "tested": true,
+   "preview": "{\n  \"amount\": 1,\n  \"base\": \"EUR\",\n  \"start_date\": \"2023-12-29\",\n  \"end_date\": \"2024-01-10\",\n  \"rates\": {\n    \"2023-12-29\": {\n      \"USD\": 1.105\n    },\n    \"2024-01-02\": {\n      \"USD\": 1.0956\n    },\n    \"2024-01-03\": {\n      \"USD\": 1.0919\n    },\n    \"2024-01-04\": {\n      \"USD\": 1.0953\n    },\n    \"2024-01-05\": {\n      \"USD\": 1.0921\n    },\n    \"2024-01-08\": {\n      \"USD\": 1.0946\n    },\n    \"2024-01-09\": {\n      \"USD\": 1.094\n    },\n    \"2024-01-10\": {\n      \"USD\": 1.0946\n    }\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "v1 is deprecated in favour of v2, but the docs say it will keep working. v1 is ECB data only, with about 30 currencies (list at /v1/currencies). v2 uses different URLs and parameter names (/v2/rates, quotes instead of symbols, from and to query parameters). I ",
+  "Rates are published on weekdays only, around 16:00 CET. Weekends and ECB holidays have no entry. A range request starts from the last rate on or before the start date, so 2024-01-01..2024-01-10 begins at 2023-12-29.",
+  "There is no amount or convert parameter in the docs. The response always has amount 1.0, so multiply the rate yourself.",
+  "These are reference rates, not a live trading feed. They can be late, missing or revised, so check the provider's own figures for tax or legal work."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

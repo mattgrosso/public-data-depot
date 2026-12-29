@@ -1,0 +1,48 @@
+{
+ "id": "usgs-water-services",
+ "summary": "River flow, water level and other readings from USGS stream gauges across the US, published by the US Geological Survey. The instantaneous service (iv) returns readings every 15 minutes or so, back to October 2007. The daily service (dv) returns daily statistics over many decades, varying by site. This legacy service is being shut down on 2027-02-22 and is replaced by api.waterdata.usgs.gov.",
+ "goodFor": [
+  "Show the current flow or gauge height of a river on a map or dashboard",
+  "Chart daily mean discharge for a gauge over weeks or years",
+  "Find all active stream gauges in a state, county or bounding box"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests to waterservices.usgs.gov. The replacement API (api.waterdata.usgs.gov) takes an optional api.data.gov key as api_key=YOUR_KEY or an X-Api-Key header, and it gives higher rate limits. Sign up at the URL below."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "USGS says the information is mostly in the public domain but may contain copyrighted material where noted. I found no separate licence page for the legacy service, and I did not read the usgs.gov/legal page it links to. Provisional data are subject to revision.",
+  "termsUrl": "https://www.usgs.gov/legal"
+ },
+ "limits": "No numbers are published for the legacy service. You can't download everything in one call, and heavy use gets your IP blocked with HTTP 403. The new API returns HTTP 429 over its limit and reports your limits in X-RateLimit-Limit and X-RateLimit-Remaining hea",
+ "baseUrl": "https://waterservices.usgs.gov/nwis/",
+ "examples": [
+  {
+   "title": "Latest river flow at one gauge",
+   "url": "https://waterservices.usgs.gov/nwis/iv/?format=json&sites=01646500&parameterCd=00060",
+   "format": "json",
+   "contains": "timeSeries",
+   "returns": "The latest discharge reading in cubic feet per second for the Potomac River at Little Falls, with time, value and a qualifier (P means provisional).",
+   "tested": true,
+   "preview": "{\n  \"name\": \"ns1:timeSeriesResponseType\",\n  \"declaredType\": \"org.cuahsi.waterml.TimeSeriesResponseType\",\n  \"scope\": \"javax.xml.bind.JAXBElement$GlobalScope\",\n  \"value\": {\n    \"queryInfo\": {\n      \"queryURL\": \"http://waterservices.usgs.gov/nwis/iv/format=json&sites=01646500&param…\",\n      \"criteria\": {\n        \"locationParam\": \"[ALL:01646500]\",\n        \"variableParam\": \"[00060]\",\n        \"parameter\": [\n          \"…\"\n        ]\n      },\n      \"note\": [\n        \"…\",\n        \"…\",\n        \"… 5 more\"\n      ]\n    },\n    \"timeSeries\": [\n      {\n        \"sourceInfo\": \"…\",\n        \"variable\": \"…\",\n        \"values\": [\n          \"…\"\n        ],\n        \"name\": \"USGS:01646500:00060:00000\"\n      }\n    ]\n  },\n  \"nil\": false,\n  \"globalScope\": true,\n  \"typeSubstituted\": false\n}"
+  },
+  {
+   "title": "Daily mean flow for a date range",
+   "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=01646500&parameterCd=00060&startDT=2026-12-01&endDT=2026-12-03",
+   "format": "json",
+   "contains": "timeSeries",
+   "returns": "One daily mean discharge value (statistic 00003) for each day from 1 to 3 December 2026 at the same gauge.",
+   "tested": true,
+   "preview": "{\n  \"name\": \"ns1:timeSeriesResponseType\",\n  \"declaredType\": \"org.cuahsi.waterml.TimeSeriesResponseType\",\n  \"scope\": \"javax.xml.bind.JAXBElement$GlobalScope\",\n  \"value\": {\n    \"queryInfo\": {\n      \"queryURL\": \"http://waterservices.usgs.gov/nwis/dv/format=json&sites=01646500&param…\",\n      \"criteria\": {\n        \"locationParam\": \"[ALL:01646500]\",\n        \"variableParam\": \"[00060]\",\n        \"timeParam\": \"…\",\n        \"parameter\": [\n          \"…\"\n        ]\n      },\n      \"note\": [\n        \"…\",\n        \"…\",\n        \"… 5 more\"\n      ]\n    },\n    \"timeSeries\": [\n      {\n        \"sourceInfo\": \"…\",\n        \"variable\": \"…\",\n        \"values\": [\n          \"…\"\n        ],\n        \"name\": \"USGS:01646500:00060:00003\"\n      }\n    ]\n  },\n  \"nil\": false,\n  \"globalScope\": true,\n  \"typeSubstituted\": false\n}"
+  }
+ ],
+ "gotchas": [
+  "The legacy waterservices.usgs.gov service is being switched off. USGS's notice says slowdowns started 2026-11-16 (2 s per request), rising to 60 s by 2027-02-01, with short outages and permanent shutdown on 2027-02-22. New apps should use api.waterdata.usgs.go",
+  "The new API is a different design with different parameter names (for example parameter_code, statistic_id, datetime, limit). Requests built for the old service will not work on it.",
+  "Use only one major filter per request: sites (up to 100 on iv), stateCd, huc, bBox or countyCd. Add siteStatus=active to skip dead gauges. Parameter codes are 5 digits: 00060 is discharge and 00065 is gage height.",
+  "Dates and durations are strict. In iv, period takes ISO durations like PT2H or P7D, and endDT needs a startDT. In dv, startDT is required, and unknown parameter names return HTTP 400. iv ignores unknown names without warning. Values are provisional and can cha"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

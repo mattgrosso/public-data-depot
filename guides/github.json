@@ -1,0 +1,67 @@
+{
+ "id": "github",
+ "summary": "GitHub's REST API returns data about public repositories: metadata, files, issues, pull requests, releases, contributors, users and organisations. It is run by GitHub and covers the whole site, from its start to now. You can read public data without a key, but the limit is low.",
+ "goodFor": [
+  "Show stars, language and licence for a list of repositories",
+  "Track the latest release of a tool and alert when a new version appears",
+  "Find the most-starred repositories for a language or topic"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for public data. Without one you get 60 requests an hour per IP address. A free personal access token, sent as the header \"Authorization: Bearer YOUR_TOKEN\", raises this to 5,000 an hour. You can create one in your GitHub account settings. Every request must send a User-Agent header. curl and browsers do this for you, but a request with an empty one gets a 403.",
+  "signupUrl": "https://github.com/settings/tokens"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API is covered by GitHub's Terms of Service (section H), which bans abuse, sharing tokens to beat limits, and using the data for spam or selling user details. It sets no single licence on the data. Each repository's code carries its own licence, and users own what they post.",
+  "termsUrl": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms"
+ },
+ "limits": "60 requests an hour per IP address without a key, 5,000 an hour with a personal token; search endpoints have tighter limits, and heavy bursts can trigger secondary limits.",
+ "baseUrl": "https://api.github.com",
+ "examples": [
+  {
+   "title": "One repository's details",
+   "url": "https://api.github.com/repos/public-apis/public-apis",
+   "format": "json",
+   "contains": "stargazers_count",
+   "returns": "One object with name, description, stargazers_count, forks_count, language, license and dates.",
+   "tested": true,
+   "preview": "{\n  \"id\": 54346799,\n  \"node_id\": \"MDEwOlJlcG9zaXRvcnk1NDM0Njc5OQ==\",\n  \"name\": \"public-apis\",\n  \"full_name\": \"public-apis/public-apis\",\n  \"private\": false,\n  \"owner\": {\n    \"login\": \"public-apis\",\n    \"id\": 51121562,\n    \"node_id\": \"MDEyOk9yZ2FuaXphdGlvbjUxMTIxNTYy\",\n    \"avatar_url\": \"https://avatars.githubusercontent.com/u/51121562?v=4\",\n    \"gravatar_id\": \"\",\n    \"url\": \"https://api.github.com/users/public-apis\",\n    \"html_url\": \"https://github.com/public-apis\",\n    \"followers_url\": \"https://api.github.com/users/public-apis/followers\",\n    \"following_url\": \"https://api.github.com/users/public-apis/following{/other_user}\",\n    \"gists_url\": \"https://api.github.com/users/public-apis/gists{/gist_id}\",\n    \"starred_url\": \"https://api.github.com/users/public-apis/starred{/owner}{/repo}\",\n    \"subscriptions_url\": \"https://api.github.com/users/public-apis/subscriptions\",\n  …"
+  },
+  {
+   "title": "The latest release of a project",
+   "url": "https://api.github.com/repos/cli/cli/releases?per_page=1",
+   "format": "json",
+   "contains": "tag_name",
+   "returns": "A list with one release: tag_name, name, published_at and the downloadable assets.",
+   "tested": true,
+   "preview": "[\n  {\n    \"url\": \"https://api.github.com/repos/cli/cli/releases/485503277\",\n    \"assets_url\": \"https://api.github.com/repos/cli/cli/releases/485503277/assets\",\n    \"upload_url\": \"https://uploads.github.com/repos/cli/cli/releases/485503277/assets{?na…\",\n    \"html_url\": \"https://github.com/cli/cli/releases/tag/v2.108.0\",\n    \"id\": 485503277,\n    \"author\": {\n      \"login\": \"github-actions[bot]\",\n      \"id\": 41898282,\n      \"node_id\": \"MDM6Qm90NDE4OTgyODI=\",\n      \"avatar_url\": \"https://avatars.githubusercontent.com/in/15368?v=4\",\n      \"gravatar_id\": \"\",\n      \"url\": \"https://api.github.com/users/github-actions%5Bbot%5D\",\n      \"html_url\": \"https://github.com/apps/github-actions\",\n      \"followers_url\": \"https://api.github.com/users/github-actions%5Bbot%5D/followers\",\n      \"following_url\": \"https://api.github.com/users/github-actions%5Bbot%5D/following{/other_…\",\n  …"
+  },
+  {
+   "title": "Top contributors to a repository",
+   "url": "https://api.github.com/repos/public-apis/public-apis/contributors?per_page=2",
+   "format": "json",
+   "contains": "contributions",
+   "returns": "A list of two people with login, profile URL and a count of their contributions.",
+   "tested": true,
+   "preview": "[\n  {\n    \"login\": \"commit10\",\n    \"id\": 278394627,\n    \"node_id\": \"U_kgDOEJf3Aw\",\n    \"avatar_url\": \"https://avatars.githubusercontent.com/u/278394627?v=4\",\n    \"gravatar_id\": \"\",\n    \"url\": \"https://api.github.com/users/commit10\",\n    \"html_url\": \"https://github.com/commit10\",\n    \"followers_url\": \"https://api.github.com/users/commit10/followers\",\n    \"following_url\": \"https://api.github.com/users/commit10/following{/other_user}\",\n    \"gists_url\": \"https://api.github.com/users/commit10/gists{/gist_id}\",\n    \"starred_url\": \"https://api.github.com/users/commit10/starred{/owner}{/repo}\",\n    \"subscriptions_url\": \"https://api.github.com/users/commit10/subscriptions\",\n    \"…\": \"8 more fields\"\n  },\n  {\n    \"login\": \"matheusfelipeog\",\n    \"id\": 50463866,\n    \"node_id\": \"MDQ6VXNlcjUwNDYzODY2\",\n    \"avatar_url\": \"https://avatars.githubusercontent.com/u/50463866?v=4\",\n    \"gravatar_id\": \"\",\n  …"
+  },
+  {
+   "title": "Most-starred Rust repositories",
+   "url": "https://api.github.com/search/repositories?q=language:rust&sort=stars&per_page=1",
+   "format": "json",
+   "contains": "total_count",
+   "returns": "An object with total_count and an items list holding the top repository by stars.",
+   "tested": true,
+   "preview": "{\n  \"total_count\": 1681214,\n  \"incomplete_results\": false,\n  \"items\": [\n    {\n      \"id\": 975734319,\n      \"node_id\": \"R_kgDOOiiGLw\",\n      \"name\": \"opencode\",\n      \"full_name\": \"anomalyco/opencode\",\n      \"private\": false,\n      \"owner\": {\n        \"login\": \"anomalyco\",\n        \"id\": 66570915,\n        \"node_id\": \"MDEyOk9yZ2FuaXphdGlvbjY2NTcwOTE1\",\n        \"avatar_url\": \"https://avatars.githubusercontent.com/u/66570915?v=4\",\n        \"gravatar_id\": \"\",\n        \"url\": \"https://api.github.com/users/anomalyco\",\n        \"html_url\": \"https://github.com/anomalyco\",\n        \"followers_url\": \"https://api.github.com/users/anomalyco/followers\",\n        \"following_url\": \"https://api.github.com/users/anomalyco/following{/other_user}\",\n        \"gists_url\": \"https://api.github.com/users/anomalyco/gists{/gist_id}\",\n        \"starred_url\": \"https://api.github.com/users/anomalyco/starred{/owner}{/repo}\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Lists are paged. Default is 30 items and the maximum is 100 per_page; follow the Link header for the next page.",
+  "Repos with no releases return an empty list [] (public-apis has none), not an error.",
+  "Over the limit you get a 403 or 429. Check the x-ratelimit-remaining and x-ratelimit-reset headers (reset is a Unix time).",
+  "The docs show a dated API version (currently 2026-03-10). Send the header X-GitHub-Api-Version to pin one; without it you get the default."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

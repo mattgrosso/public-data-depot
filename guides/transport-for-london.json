@@ -1,0 +1,58 @@
+{
+ "id": "transport-for-london",
+ "summary": "Transport for London's Unified API covers the London network: tube, bus, rail and river line status, live arrivals, stops, journey planning, Santander Cycles bike docks and road corridors. Most of it is live data. TfL publishes it. The docs site (api.tfl.gov.uk) now redirects to a developer portal at api-portal.tfl.gov.uk.",
+ "goodFor": [
+  "A status board showing which tube lines have delays right now",
+  "A 'next trains' screen for one station using live arrival predictions",
+  "A map of bike docks showing free bikes and empty docks"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed to try it; the examples below worked without one. For steady use, register at the developer portal, subscribe to the 500 requests data plan, and send your key as the app_key query parameter (app_id is no longer needed).",
+  "signupUrl": "https://api-portal.tfl.gov.uk/signup"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "TfL's terms are based on the Open Government Licence v2.0 with TfL amendments, and ask you to acknowledge TfL as the source (\"Powered by TfL Open Data\"); I could not open the terms page myself, so this comes from search results, and TfL's open data page gives different wording (\"Data provided by Tra",
+  "termsUrl": "https://tfl.gov.uk/corporate/terms-and-conditions/transport-data-service"
+ },
+ "limits": "With a key, the 500 requests data plan allows 500 requests per minute; no limit for keyless use is published, and higher volume needs a request to TfL.",
+ "baseUrl": "https://api.tfl.gov.uk",
+ "examples": [
+  {
+   "title": "Status of every tube line",
+   "url": "https://api.tfl.gov.uk/Line/Mode/tube/Status",
+   "format": "json",
+   "contains": "lineStatuses",
+   "returns": "An array with one object per tube line, with id, name and lineStatuses (statusSeverityDescription such as 'Good Service' or 'Minor Delays', and a reason when disrupted).",
+   "tested": true,
+   "preview": "[\n  {\n    \"$type\": \"Tfl.Api.Presentation.Entities.Line, Tfl.Api.Presentation.Entities\",\n    \"id\": \"bakerloo\",\n    \"name\": \"Bakerloo\",\n    \"modeName\": \"tube\",\n    \"disruptions\": [],\n    \"created\": \"2026-12-14T17:29:53.38Z\",\n    \"modified\": \"2026-12-14T17:29:53.38Z\",\n    \"lineStatuses\": [\n      {\n        \"$type\": \"Tfl.Api.Presentation.Entities.LineStatus, Tfl.Api.Presentation.Entitie…\",\n        \"id\": 0,\n        \"statusSeverity\": 10,\n        \"statusSeverityDescription\": \"Good Service\",\n        \"created\": \"0001-01-01T00:00:00\",\n        \"validityPeriods\": [\n          \"…\"\n        ]\n      }\n    ],\n    \"routeSections\": [],\n    \"serviceTypes\": [\n      {\n        \"$type\": \"Tfl.Api.Presentation.Entities.LineServiceTypeInfo, Tfl.Api.Presentatio…\",\n        \"name\": \"Regular\",\n        \"uri\": \"/Line/Route?ids=Bakerloo&serviceTypes=Regular\"\n      }\n    ],\n    \"crowding\": {\n  …"
+  },
+  {
+   "title": "One bike dock: free bikes and docks",
+   "url": "https://api.tfl.gov.uk/BikePoint/BikePoints_1",
+   "format": "json",
+   "contains": "additionalProperties",
+   "returns": "One bike point with commonName, lat, lon and additionalProperties listing NbBikes, NbEmptyDocks, NbDocks and NbEBikes as strings.",
+   "tested": true,
+   "preview": "{\n  \"$type\": \"Tfl.Api.Presentation.Entities.Place, Tfl.Api.Presentation.Entities\",\n  \"id\": \"BikePoints_1\",\n  \"url\": \"/Place/BikePoints_1\",\n  \"commonName\": \"River Street , Clerkenwell\",\n  \"placeType\": \"BikePoint\",\n  \"additionalProperties\": [\n    {\n      \"$type\": \"Tfl.Api.Presentation.Entities.AdditionalProperties, Tfl.Api.Presentati…\",\n      \"category\": \"Description\",\n      \"key\": \"TerminalName\",\n      \"sourceSystemKey\": \"BikePoints\",\n      \"value\": \"001023\",\n      \"modified\": \"2026-12-29T14:13:31.78Z\"\n    },\n    {\n      \"$type\": \"Tfl.Api.Presentation.Entities.AdditionalProperties, Tfl.Api.Presentati…\",\n      \"category\": \"Description\",\n      \"key\": \"Installed\",\n      \"sourceSystemKey\": \"BikePoints\",\n      \"value\": \"true\",\n      \"modified\": \"2026-12-29T14:13:31.78Z\"\n    },\n    \"… 9 more\"\n  ],\n  \"children\": [],\n  \"lat\": 51.529163,\n  \"lon\": -0.10997\n}"
+  },
+  {
+   "title": "Find a stop by name",
+   "url": "https://api.tfl.gov.uk/StopPoint/Search?query=waterloo",
+   "format": "json",
+   "contains": "matches",
+   "returns": "Up to 10 matches, each with id, name, modes, zone, lat and lon. Use the id in other StopPoint calls.",
+   "tested": true,
+   "preview": "{\n  \"$type\": \"Tfl.Api.Presentation.Entities.SearchResponse, Tfl.Api.Presentation.Ent…\",\n  \"query\": \"waterloo\",\n  \"total\": 10,\n  \"matches\": [\n    {\n      \"$type\": \"Tfl.Api.Presentation.Entities.MatchedStop, Tfl.Api.Presentation.Entiti…\",\n      \"icsId\": \"1000254\",\n      \"modes\": [\n        \"bus\",\n        \"tube\",\n        \"… 1 more\"\n      ],\n      \"zone\": \"1\",\n      \"id\": \"HUBWAT\",\n      \"name\": \"Waterloo\",\n      \"lat\": 51.504269,\n      \"lon\": -0.113356\n    },\n    {\n      \"$type\": \"Tfl.Api.Presentation.Entities.MatchedStop, Tfl.Api.Presentation.Entiti…\",\n      \"icsId\": \"1002080\",\n      \"topMostParentId\": \"930GWMP\",\n      \"modes\": [\n        \"river-bus\"\n      ],\n      \"id\": \"930GWMP\",\n      \"name\": \"London Eye Waterloo Pier\",\n      \"lat\": 51.503607,\n      \"lon\": -0.119436\n    },\n    \"… 8 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The documentation URL redirects to a developer portal, and the old app_id parameter is no longer needed; only app_key is used.",
+  "Arrivals responses (StopPoint/{id}/Arrivals) are large at busy stations (about 66 KB for King's Cross) and not sorted by time. Sort by timeToStation yourself.",
+  "Stop ids differ by type: tube stations look like 940GZZLUKSX, hubs like HUBWAT. Use StopPoint/Search to find the right id.",
+  "Bike point values in additionalProperties are strings, not numbers."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

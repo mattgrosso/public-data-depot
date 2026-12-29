@@ -1,0 +1,57 @@
+{
+ "id": "cleveland-museum-of-art",
+ "summary": "The Cleveland Museum of Art publishes records for about 69,000 artworks (the live API reports 68,828 today). Image links are included for roughly 37,000 of them. It also has creator and exhibition endpoints. Data is released under CC0 and needs no key. Version 5.0 of the API went live on 2026-12-17, and the official reference moved to an interactive page that I could not read.",
+ "goodFor": [
+  "A gallery or random-artwork page that uses the museum's public-domain images",
+  "Searching the collection by keyword, artist, department or date",
+  "Bulk analysis of the full collection using the JSON or CSV dump on GitHub"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests. The terms say keys may be required in future."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The museum waived its rights to the dataset under CC0, for commercial and noncommercial use, and the records say which works are CC0. The museum's terms say content not marked as Open Access CC0 may not be sold.",
+  "termsUrl": "https://openaccess-api.clevelandart.org/"
+ },
+ "limits": "No number is published. The museum's terms say it may limit requests, and with no limit set the API returns at most 1000 records per call.",
+ "baseUrl": "https://openaccess-api.clevelandart.org/api",
+ "examples": [
+  {
+   "title": "One artwork record",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?limit=1",
+   "format": "json",
+   "contains": "share_license_status",
+   "returns": "A small JSON object with an info block (total, parameters) and a data list holding one artwork: id, title, creation_date, department, type and image links. Checked today.",
+   "tested": true,
+   "preview": "{\n  \"info\": {\n    \"total\": 68828,\n    \"parameters\": {\n      \"skip\": 0,\n      \"limit\": 1,\n      \"select\": \"accession_number,accession_number_sortable,cover_accession_number,depa…\"\n    }\n  },\n  \"data\": [\n    {\n      \"id\": 94979,\n      \"accession_number\": \"1915.534\",\n      \"share_license_status\": \"CC0\",\n      \"tombstone\": \"Nathaniel Hurd, c. 1765. John Singleton Copley (American, born the thi…\",\n      \"current_location\": \"204 Colonial American\",\n      \"title\": \"Nathaniel Hurd\",\n      \"creation_date\": \"c. 1765\",\n      \"creation_date_earliest\": 1760,\n      \"creation_date_latest\": 1770,\n      \"artists_tags\": [\n        \"male\"\n      ],\n      \"culture\": [\n        \"United States\"\n      ],\n      \"technique\": \"oil on canvas\",\n      \"…\": \"59 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Search artworks by keyword",
+   "url": "https://openaccess-api.clevelandart.org/api/artworks/?q=song%20xu&skip=2&limit=1&indent=1",
+   "format": "json",
+   "contains": "data",
+   "returns": "One artwork that matches the search text, skipping the first two matches. This example comes from the version 4 docs and I did not run it against version 5.",
+   "tested": true,
+   "preview": "{\n  \"info\": {\n    \"total\": 26,\n    \"parameters\": {\n      \"skip\": 2,\n      \"limit\": 1,\n      \"indent\": 1,\n      \"q\": \"song xu\",\n      \"select\": \"accession_number,accession_number_sortable,cover_accession_number,depa…\",\n      \"search\": \"song xu\"\n    }\n  },\n  \"data\": [\n    {\n      \"id\": 160729,\n      \"accession_number\": \"1998.78.14\",\n      \"share_license_status\": \"CC0\",\n      \"tombstone\": \"Eighteen Views of Huzhou (湖州十八景圖): Baoyang Lake (包陽湖), c. 1588. Song X…\",\n      \"current_location\": null,\n      \"title\": \"Baoyang Lake\",\n      \"title_in_original_language\": \"包陽湖\",\n      \"series\": \"Eighteen Views of Huzhou\",\n      \"series_in_original_language\": \"湖州十八景圖\",\n      \"creation_date\": \"c. 1588\",\n      \"creation_date_earliest\": 1583,\n      \"creation_date_latest\": 1593,\n      \"…\": \"62 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "One creator by id",
+   "url": "https://openaccess-api.clevelandart.org/api/creators/7978?indent=1",
+   "format": "json",
+   "contains": "biography",
+   "returns": "A single creator record (name, dates, nationality, biography). This example comes from the version 4 docs and I did not run it against version 5.",
+   "tested": true,
+   "preview": "{\n  \"data\": {\n    \"name\": \"William E. Smith\",\n    \"nationality\": \"American\",\n    \"description\": \"William E. Smith (American, 1913–1997)\",\n    \"biography\": \"A highly skilled printmaker, William Elijah Smith specialized in genre…\",\n    \"birth_year\": \"1913\",\n    \"death_year\": \"1997\",\n    \"id\": 7978,\n    \"artworks\": [\n      {\n        \"id\": 117264,\n        \"accession_number\": \"1937.83\",\n        \"title\": \"Mother and Baby\",\n        \"tombstone\": \"Mother and Baby, c. 1937. William E. Smith (American, 1913–1997). Lino…\",\n        \"url\": \"https://clevelandart.org/art/1937.83\"\n      },\n      {\n        \"id\": 119964,\n        \"accession_number\": \"1940.76\",\n        \"title\": \"Sharecropper\",\n        \"tombstone\": \"Sharecropper, 1940. William E. Smith (American, 1913–1997). Linocut; i…\",\n        \"url\": \"https://clevelandart.org/art/1940.76\"\n      },\n      \"… 8 more\"\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Version 5.0 shipped 2026-12-17. The URLs are unchanged, but the museum says some changes may break existing code. The old page documents version 4 only and is no longer updated. I could not read the new interactive reference at /docs/, because it needs JavaScr",
+  "Our list says 60,000 works. The live API now reports about 68,800 records, and only some of them have images. Check each record's share_license_status and image fields.",
+  "Only works marked CC0 are public domain. Do not assume every record or image is free to reuse.",
+  "Set limit on every request. Without it you get up to 1000 records. For the whole collection, download the JSON or CSV dump from github.com/ClevelandMuseumArt/openaccess instead of paging through the API."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

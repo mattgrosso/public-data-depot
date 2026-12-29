@@ -1,0 +1,54 @@
+{
+ "id": "data-commons",
+ "summary": "Data Commons is Google's graph of public statistics, joined from hundreds of sources such as national censuses, health agencies and climate datasets. You ask for a variable (like Count_Person) at a place (like country/CAN) and get back values by date. The REST V2 API is at api.datacommons.org/v2. The docs are clear on the basics, but they publish no rate-limit numbers.",
+ "goodFor": [
+  "Look up the latest population of a country, state or city by its place ID",
+  "Pull a time series of a statistic (population, income, emissions) for several places at once",
+  "Turn a place name like Georgia into a Data Commons ID, then use that ID to fetch data"
+ ],
+ "access": {
+  "key": "key",
+  "how": "An API key is required. Request a free one at apikeys.datacommons.org, and one key can cover several APIs. For GET requests, add it to the URL as key=YOUR_KEY. For POST requests, send it in an X-API-Key header. The docs also print a shared trial key (AIzaSyCTI4Xz-UW_G2Q2RfknhcfdAnTHq5X5XuI) for single test requests. It has a small, unstated quota, so get your own key for real use.",
+  "signupUrl": "https://apikeys.datacommons.org"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Apps and sites must cite Data Commons next to the data, with a link back to Data Commons, and documents must add \"With minor processing by Data Commons\"; I found no single data licence, so check each dataset's own source terms."
+ },
+ "limits": "None published; the docs only say the shared trial key has a limited quota and give no numbers.",
+ "baseUrl": "https://api.datacommons.org/v2",
+ "examples": [
+  {
+   "title": "Latest population of Canada",
+   "url": "https://api.datacommons.org/v2/observation?key=YOUR_KEY&date=LATEST&variable.dcids=Count_Person&entity.dcids=country%2FCAN&select=entity&select=variable&select=value&select=date",
+   "format": "json",
+   "contains": "byVariable",
+   "returns": "The most recent Count_Person value for Canada, with its date. This follows the docs' own latest-value example. I could not run it here, so it is untested.",
+   "tested": false
+  },
+  {
+   "title": "Turn a place name into an ID",
+   "url": "https://api.datacommons.org/v2/resolve?key=YOUR_KEY&nodes=Georgia&property=%3C-description%7BtypeOf:State%7D-%3Edcid",
+   "format": "json",
+   "contains": "entities",
+   "returns": "The Data Commons ID (dcid) for the US state called Georgia, which you can use in observation requests. This is from the docs' resolve example and is untested.",
+   "tested": false
+  },
+  {
+   "title": "Properties of California",
+   "url": "https://api.datacommons.org/v2/node?key=YOUR_KEY&nodes=geoId/06&property=->[dcid,name,typeOf,containedInPlace]",
+   "format": "json",
+   "contains": "arcs",
+   "returns": "The ID, name, type and parent places of California (geoId/06). The pattern comes from the docs' node example for a city, and I changed the place. It is untested.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Place IDs contain a slash (geoId/06, country/USA). In GET requests, encode it as %2F to be safe, and don't encode the & or = separators.",
+  "Repeat parameters for lists, such as select=value&select=date. Without select=value and select=date you only learn whether data exists, not the numbers.",
+  "An empty {} response usually means a misspelled parameter or ID. A missing key gives error code 16.",
+  "Observation requests need variable IDs like Count_Person. If you don't know one, use resolve with resolver=indicator (nodes=population) to search for it."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

@@ -1,0 +1,57 @@
+{
+ "id": "carbon-intensity-great-britain",
+ "summary": "Half-hourly carbon intensity of electricity in Great Britain, in gCO2/kWh with a band from \"very low\" to \"very high\". It covers the national figure, 17 regions, and the generation mix by fuel. It gives actual and forecast values up to two days ahead, plus history by date. It is published by the National Energy System Operator (NESO).",
+ "goodFor": [
+  "Show a live 'how green is the grid now' badge for Great Britain or a region",
+  "Suggest the cleanest half-hour in the next 24 or 48 hours to run a washing machine or charge a car",
+  "Chart a day of carbon intensity or the fuel mix (wind, gas, nuclear and so on)"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests to https://api.carbonintensity.org.uk and read the JSON."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The data is licensed CC BY 4.0, so credit NESO; the terms also bar selling or sublicensing the API, using NESO's name or logo without written approval, and building an app that substantially replaces NESO's own service.",
+  "termsUrl": "https://github.com/carbon-intensity/terms"
+ },
+ "limits": "A rate limit exists and heavy callers may be blocked, but no number is published, so cache responses (data changes every 30 minutes).",
+ "baseUrl": "https://api.carbonintensity.org.uk",
+ "examples": [
+  {
+   "title": "Current national intensity",
+   "url": "https://api.carbonintensity.org.uk/intensity",
+   "format": "json",
+   "contains": "forecast",
+   "returns": "One half-hour period with from, to, and intensity.forecast, intensity.actual and intensity.index (for example 'low').",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"from\": \"2026-12-29T16:30Z\",\n      \"to\": \"2026-12-29T17:00Z\",\n      \"intensity\": {\n        \"forecast\": 47,\n        \"actual\": 66,\n        \"index\": \"low\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "title": "Current intensity and fuel mix for London",
+   "url": "https://api.carbonintensity.org.uk/regional/regionid/13",
+   "format": "json",
+   "contains": "generationmix",
+   "returns": "Region name plus intensity.forecast, intensity.index and a generationmix list of fuel and perc (percent) for the current period.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"regionid\": 13,\n      \"dnoregion\": \"UKPN London\",\n      \"shortname\": \"London\",\n      \"data\": [\n        \"…\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "title": "Every half-hour of one past day",
+   "url": "https://api.carbonintensity.org.uk/intensity/date/2026-12-28",
+   "format": "json",
+   "contains": "actual",
+   "returns": "48 half-hour entries for that date, each with from, to, and intensity.forecast, actual and index (about 8 KB).",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"from\": \"2026-12-28T00:00Z\",\n      \"to\": \"2026-12-28T00:30Z\",\n      \"intensity\": {\n        \"forecast\": 51,\n        \"actual\": 55,\n        \"index\": \"low\"\n      }\n    },\n    {\n      \"from\": \"2026-12-28T00:30Z\",\n      \"to\": \"2026-12-28T01:00Z\",\n      \"intensity\": {\n        \"forecast\": 52,\n        \"actual\": 50,\n        \"index\": \"low\"\n      }\n    },\n    \"… 46 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Times are UTC and use the form 2026-12-29T12:00Z, with no seconds. Other forms are likely to be rejected.",
+  "The postcode endpoint takes only the outward part, such as RG41 or SW1, not a full postcode.",
+  "Regional data is labelled beta and has no 'actual' value, only forecast and index. /generation is also beta and returns data as an object, while most other endpoints return an array.",
+  "NESO says it may change or stop the API without notice, and the docs have typos and some malformed sample JSON, so check real responses. Forecast paths such as /intensity/{from}/fw48h come from the docs and were not fetched live."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

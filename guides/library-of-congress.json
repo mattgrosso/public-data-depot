@@ -1,0 +1,57 @@
+{
+ "id": "library-of-congress",
+ "summary": "The Library of Congress runs a JSON API over its digitised collections: photographs, maps, newspapers, manuscripts, recordings and more. Add fo=json to most loc.gov pages and you get JSON back. The Library publishes it, and it was built to power the loc.gov website. It does not include library catalogue records. Bulk MARC records through 2014 are a separate download.",
+ "goodFor": [
+  "Search historic photographs by keyword and pull image links",
+  "Browse the roughly 600 named collections and list their items",
+  "Fetch one item's title, date, rights note and file links by ID"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request and add fo=json to the URL."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The Library says it generally does not own rights to its collection items, and you must check each item's rights field yourself; many are public domain, but not all.",
+  "termsUrl": "https://www.loc.gov/legal/"
+ },
+ "limits": "The API allows 20 requests a minute, and going over blocks you for 1 hour; the Legal page asks programs to stay under 10 a minute, and 429 errors or CAPTCHA pages can appear even below the limit.",
+ "baseUrl": "https://www.loc.gov",
+ "examples": [
+  {
+   "title": "List collections (one per page)",
+   "url": "https://www.loc.gov/collections/?fo=json&c=1",
+   "format": "json",
+   "contains": "pagination",
+   "returns": "One collection in results, plus a pagination object showing about 597 collections in total.",
+   "tested": true,
+   "preview": "{\n  \"breadcrumbs\": [\n    {\n      \"Library of Congress\": \"https://www.loc.gov\"\n    },\n    {\n      \"Digital Collections\": \"https://www.loc.gov/collections/\"\n    }\n  ],\n  \"browse\": {\n    \"facets\": {\n      \"include\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ]\n    },\n    \"sortBy\": \"title_s asc\",\n    \"style\": \"gallery\"\n  },\n  \"content\": {\n    \"active\": true,\n    \"link\": \"https://www.loc.gov/collections/\",\n    \"pagination\": \"1 of 1\",\n    \"partof\": [],\n    \"results\": [\n      {\n        \"access_restricted\": false,\n        \"aka\": [\n          \"…\"\n        ],\n        \"campaigns\": [\n          \"…\"\n        ],\n        \"count\": 57,\n        \"description\": [\n          \"…\"\n        ],\n        \"digitized\": true,\n        \"extract_timestamp\": \"2026-12-29T06:38:14.798Z\",\n        \"group\": [\n          \"…\"\n        ],\n        \"hassegments\": false,\n  …"
+  },
+  {
+   "title": "Search photographs for a keyword",
+   "url": "https://www.loc.gov/photos/?q=lincoln&fo=json&c=2",
+   "format": "json",
+   "contains": "results",
+   "returns": "Two photo records in results, with title, date and links, plus pagination and facets.",
+   "tested": true,
+   "preview": "{\n  \"breadcrumbs\": [\n    {\n      \"Library of Congress\": \"https://www.loc.gov\"\n    },\n    {\n      \"Photos, Prints, Drawings\": \"https://www.loc.gov/photos/\"\n    },\n    \"… 1 more\"\n  ],\n  \"content\": {\n    \"active\": true,\n    \"link\": \"https://www.loc.gov/photos/\",\n    \"pagination\": \"1 of 2\",\n    \"partof\": [],\n    \"results\": [\n      {\n        \"access_restricted\": false,\n        \"aka\": [\n          \"…\"\n        ],\n        \"campaigns\": [\n          \"…\"\n        ],\n        \"contributor\": [\n          \"…\"\n        ],\n        \"count\": 1536,\n        \"date\": \"1824\",\n        \"dates\": [\n          \"…\"\n        ],\n        \"description\": [\n          \"…\"\n        ],\n        \"digitized\": true,\n        \"extract_timestamp\": \"2026-12-29T06:45:36.300Z\",\n        \"group\": [\n          \"…\"\n        ],\n        \"hassegments\": false,\n        \"…\": \"19 more fields\"\n      },\n      {\n        \"access_restricted\": false,\n  …"
+  },
+  {
+   "title": "Fetch one item by ID",
+   "url": "https://www.loc.gov/item/2016800101/?fo=json",
+   "format": "json",
+   "contains": "item",
+   "returns": "The item 'Looking east, Boston, Mass.' (1906), with its fields under item, plus resources, rights and related items.",
+   "tested": true,
+   "preview": "{\n  \"articles_and_essays\": null,\n  \"cite_this\": {\n    \"apa\": \"Detroit Publishing Co, C. C. &amp; Detroit Publishing Co, P. (ca. 1906…\",\n    \"chicago\": \"Detroit Publishing Co., Copyright Claimant, and Publisher Detroit Publ…\",\n    \"mla\": \"Detroit Publishing Co., Copyright Claimant, and Publisher Detroit Publ…\"\n  },\n  \"item\": {\n    \"_version_\": 1731065437219717000,\n    \"access_restricted\": false,\n    \"aka\": [\n      \"http://www.loc.gov/pictures/collection/det/item/2016800101/\",\n      \"http://www.loc.gov/item/2016800101/\",\n      \"… 4 more\"\n    ],\n    \"call_number\": \"LC-D4-19605 [P&P]\",\n    \"campaigns\": [],\n    \"contributor_names\": [\n      \"Detroit Publishing Co., copyright claimant\",\n      \"Detroit Publishing Co., publisher\"\n    ],\n    \"contributors\": [\n      {\n        \"detroit publishing co.\": \"https://www.loc.gov/search/?fa=contributor:detroit+publishing+co.&fo=j…\"\n      }\n    ],\n  …"
+  }
+ ],
+ "gotchas": [
+  "Keep c (results per page) small while testing. Each request counts toward 20 a minute, and a block lasts an hour.",
+  "Item fields are nested under the item key, and the rights text can be long. Read rights before reusing an image.",
+  "You can't page past the 100,000th result, and some searches fail earlier. Narrow the search with fa filters, such as fa=location:ohio.",
+  "Use at=results or at=item,resources to trim the response. Page size is capped in practice at about 1,000 (c=1000)."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

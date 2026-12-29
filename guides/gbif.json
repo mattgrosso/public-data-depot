@@ -1,0 +1,56 @@
+{
+ "id": "gbif",
+ "summary": "GBIF (Global Biodiversity Information Facility) pools records of where species have been seen: museum specimens, surveys and citizen science such as iNaturalist and eBird. The API also covers taxonomy, datasets and publishers. A count query for monarch butterflies in the US alone returned about 695,000 records today.",
+ "goodFor": [
+  "Map where a species has been recorded, by country, year or area",
+  "Look up a scientific name and get its stable GBIF ID (taxonKey)",
+  "Count records for a species, place or dataset, with year facets"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup for searching and reading. Just send GET requests to https://api.gbif.org/v1/. Large occurrence downloads need a free GBIF account, and you sign in with that account's login."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Each dataset has its own licence (CC0, CC BY or CC BY-NC), the data user agreement asks you to cite datasets and publishers, and CC BY-NC records are not for commercial use. I could not open the current terms page, so this comes from search results and older pages.",
+  "termsUrl": "https://www.gbif.org/terms"
+ },
+ "limits": "The docs say heavy querying may get HTTP 429 and give no fixed rate; deep paging past about 10,000 results is restricted, so use the download API for bulk data.",
+ "examples": [
+  {
+   "title": "Match a name to a GBIF species ID",
+   "url": "https://api.gbif.org/v1/species/match?name=Danaus%20plexippus",
+   "format": "json",
+   "contains": "usageKey",
+   "returns": "The best match for the name, with usageKey (5133088), scientificName, rank, status and the classification.",
+   "tested": true,
+   "preview": "{\n  \"usageKey\": 5133088,\n  \"scientificName\": \"Danaus plexippus (Linnaeus, 1758)\",\n  \"canonicalName\": \"Danaus plexippus\",\n  \"rank\": \"SPECIES\",\n  \"status\": \"ACCEPTED\",\n  \"confidence\": 99,\n  \"matchType\": \"EXACT\",\n  \"kingdom\": \"Animalia\",\n  \"phylum\": \"Arthropoda\",\n  \"order\": \"Lepidoptera\",\n  \"family\": \"Nymphalidae\",\n  \"genus\": \"Danaus\",\n  \"…\": \"9 more fields\"\n}"
+  },
+  {
+   "title": "Count occurrence records for a species in one country",
+   "url": "https://api.gbif.org/v1/occurrence/count?taxonKey=5133088&country=US",
+   "format": "json",
+   "contains": "694633",
+   "returns": "A single number: how many monarch butterfly records GBIF holds for the US. The count changes as data is added.",
+   "tested": true,
+   "preview": "694633"
+  },
+  {
+   "title": "Search occurrences, one record only",
+   "url": "https://api.gbif.org/v1/occurrence/search?scientificName=Danaus%20plexippus&country=US&limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "A page with count, offset, endOfRecords and results holding one occurrence record, with basisOfRecord, datasetKey and a classifications block.",
+   "tested": true,
+   "preview": "{\n  \"offset\": 0,\n  \"limit\": 1,\n  \"endOfRecords\": false,\n  \"count\": 694633,\n  \"results\": [\n    {\n      \"key\": 5938026309,\n      \"datasetKey\": \"cf3bdc30-370c-48d3-8fff-b587a39d72d6\",\n      \"publishingOrgKey\": \"b6d09100-919d-4026-b35b-22be3dae7156\",\n      \"datasetCategory\": [\n        \"SurveyAndMonitoring\"\n      ],\n      \"installationKey\": \"5ae8b93d-03d9-48f1-8334-f1f251d13f1f\",\n      \"hostingOrganizationKey\": \"b6d09100-919d-4026-b35b-22be3dae7156\",\n      \"publishingCountry\": \"US\",\n      \"protocol\": \"EML\",\n      \"lastCrawled\": \"2026-12-29T09:05:43.607+00:00\",\n      \"lastParsed\": \"2026-12-29T09:12:01.720+00:00\",\n      \"crawlId\": 1775,\n      \"extensions\": {},\n      \"…\": \"85 more fields\"\n    }\n  ],\n  \"facets\": []\n}"
+  }
+ ],
+ "gotchas": [
+  "The docs mark the Species API (the /v1/species/ paths, including species/match) as deprecated and point to the newer Taxon API. It still answered today, but it may be switched off later. I did not confirm the Taxon API's paths.",
+  "Occurrence search is paged. Use limit and offset, and expect restrictions on deep offsets (about 10,000 and up). For all records of a species or area, request a download instead.",
+  "Records have mixed licences and quality. Many have no coordinates or have doubtful ones, so filter with hasCoordinate=true and check basisOfRecord.",
+  "Counts change daily as publishers update their data. I could not check the current rate limits or terms pages directly, because they returned 404 or 403 to my fetch."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

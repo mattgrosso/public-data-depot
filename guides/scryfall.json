@@ -1,0 +1,47 @@
+{
+ "id": "scryfall",
+ "summary": "Scryfall holds data on every Magic: The Gathering card: rules text, legalities, images, prices, sets and rulings. It is run by Scryfall and updated daily. The API returns JSON. Bulk files with the whole card list are also offered.",
+ "goodFor": [
+  "A card lookup box that finds a card by name, even with a typo",
+  "A deck tool that searches cards by colour, type or text with Scryfall's search syntax",
+  "A set browser that lists sets and shows card images"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Every request must send a User-Agent header that names your app (for example MyCardApp/1.0) and an Accept header (Accept: */* is fine). Requests without them can be refused."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "Free to use, but the docs forbid putting Scryfall data behind a paywall, repackaging or proxying it, implying Scryfall endorses you, and cropping or altering card images (card art is owned by Wizards of the Coast). I could not read the terms page directly, so check it before launching a commercial p",
+  "termsUrl": "https://scryfall.com/docs/api"
+ },
+ "limits": "Search, named, random and collection requests are limited to about 2 per second; all other API requests to about 10 per second; going over returns HTTP 429 and repeated abuse can get an IP banned.",
+ "baseUrl": "https://api.scryfall.com",
+ "examples": [
+  {
+   "title": "One card by exact name",
+   "url": "https://api.scryfall.com/cards/named?exact=Black+Lotus",
+   "format": "json",
+   "contains": "oracle_text",
+   "returns": "A single card object with name, mana_cost, type_line, oracle_text, set, prices and image_uris.",
+   "tested": true,
+   "preview": "{\n  \"object\": \"card\",\n  \"id\": \"bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd\",\n  \"oracle_id\": \"5089ec1a-f881-4d55-af14-5d996171203b\",\n  \"multiverse_ids\": [\n    382866\n  ],\n  \"mtgo_id\": 53155,\n  \"mtgo_foil_id\": 53156,\n  \"name\": \"Black Lotus\",\n  \"lang\": \"en\",\n  \"released_at\": \"2014-06-16\",\n  \"uri\": \"https://api.scryfall.com/cards/bd8fa327-dd41-4737-8f19-2cf5eb1f7cdd\",\n  \"scryfall_uri\": \"https://scryfall.com/card/vma/4/black-lotus?utm_source=api\",\n  \"layout\": \"normal\",\n  \"…\": \"50 more fields\"\n}"
+  },
+  {
+   "title": "Search cards with a query",
+   "url": "https://api.scryfall.com/cards/search?q=c%3Ared+t%3Adragon&unique=cards",
+   "format": "json",
+   "contains": "data",
+   "returns": "A list object: data holds up to 175 cards per page, plus total_cards, has_more and next_page for the next page.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "Send a User-Agent that names your app and an Accept header on every request, or you may get blocked.",
+  "Search results come in pages of up to 175 cards. Follow next_page while has_more is true, and keep to the 2 per second limit on search.",
+  "Do not call the API in a loop to fetch many cards or prices. For that, download the bulk data files listed at /bulk-data.",
+  "Prices are a snapshot and update about once a day. They are strings in the prices object, and some are null."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

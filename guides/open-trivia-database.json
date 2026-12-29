@@ -1,0 +1,48 @@
+{
+ "id": "open-trivia-database",
+ "summary": "Open Trivia Database is a free, user-contributed bank of multiple-choice and true/false trivia questions in 24 categories. Each question has a difficulty of easy, medium or hard. The API returns JSON. The documentation page does not state a total question count, so the \"4,000\" on our list is unconfirmed.",
+ "goodFor": [
+  "A quiz game that pulls fresh questions by topic and difficulty",
+  "A daily trivia question widget or chat bot",
+  "Practice flashcards built from one category such as Science: Computers"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to https://opentdb.com/api.php."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API page says the data is under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), so you must credit the source and share adaptations under the same licence.",
+  "termsUrl": "https://opentdb.com/api_config.php"
+ },
+ "limits": "One request per 5 seconds per IP address; a faster request gets response_code 5 or an HTTP 429 error. The most you can ask for in one call is 50 questions.",
+ "baseUrl": "https://opentdb.com/",
+ "examples": [
+  {
+   "title": "One random question",
+   "url": "https://opentdb.com/api.php?amount=1",
+   "format": "json",
+   "contains": "correct_answer",
+   "returns": "An object with response_code (0 means success) and a results array. Each result has type, difficulty, category, question, correct_answer and incorrect_answers.",
+   "tested": true,
+   "preview": "{\n  \"response_code\": 0,\n  \"results\": [\n    {\n      \"type\": \"multiple\",\n      \"difficulty\": \"easy\",\n      \"category\": \"Animals\",\n      \"question\": \"What is the scientific name for modern day humans?\",\n      \"correct_answer\": \"Homo Sapiens\",\n      \"incorrect_answers\": [\n        \"Homo Ergaster\",\n        \"Homo Erectus\",\n        \"… 1 more\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "title": "The list of categories and their IDs",
+   "url": "https://opentdb.com/api_category.php",
+   "format": "json",
+   "contains": "trivia_categories",
+   "returns": "24 categories with id (9 to 32) and name. Use the id as the category parameter in api.php.",
+   "tested": true,
+   "preview": "{\n  \"trivia_categories\": [\n    {\n      \"id\": 9,\n      \"name\": \"General Knowledge\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Entertainment: Books\"\n    },\n    \"… 22 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The 5-second limit per IP is strict. Wait between calls, and check response_code in the body as well as the HTTP status.",
+  "response_code is 0 on success. 1 means too few questions for your filter, 2 means a bad parameter, 3 means token not found, 4 means the token has no questions left, and 5 means rate limited.",
+  "Text is encoded as HTML entities by default, so a question can contain things like &quot;. The page lists an encode parameter (urlLegacy, url3986, base64) if you want a different format. Decode or escape the text before showing it.",
+  "A session token stops repeat questions and expires after 6 hours of inactivity. The page's token links did not load when I read it, so I could not confirm the token URLs. Check the documentation page for them."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

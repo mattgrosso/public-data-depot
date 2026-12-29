@@ -1,0 +1,55 @@
+{
+ "id": "ebird",
+ "summary": "eBird is run by the Cornell Lab of Ornithology. It holds bird sightings submitted by birdwatchers worldwide. The API 2.0 returns recent and notable observations by region or by latitude and longitude, hotspots, species lists per region, and the taxonomy. Data is current, with history that depends on the endpoint (recent sightings cover the last 1 to 30 days).",
+ "goodFor": [
+  "A \"what birds were seen near me this week\" page",
+  "A rare-bird alert for a county or state",
+  "A checklist of species ever reported in a region, plus a map of nearby hotspots"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign in with a free eBird account and request a key at the keygen page. The documentation says to send it in a header named X-eBirdApiToken. The examples below put it in a key query parameter, which I could not confirm from the docs. If it fails, use the header instead.",
+  "signupUrl": "https://ebird.org/api/keygen"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The API terms grant a non-commercial licence only; commercial use needs written permission from the Cornell Lab, and keys must not be shared.",
+  "termsUrl": "https://www.birds.cornell.edu/home/ebird-api-terms-of-use/"
+ },
+ "limits": "None published; unofficial reports say about 1,000 requests a day, so cache results and keep requests modest.",
+ "baseUrl": "https://api.ebird.org/v2",
+ "examples": [
+  {
+   "title": "Recent sightings in a state",
+   "url": "https://api.ebird.org/v2/data/obs/US-NY/recent?maxResults=5&key=YOUR_KEY",
+   "format": "json",
+   "contains": "comName",
+   "returns": "A JSON array of the latest observations in New York, each with comName, sciName, locName, obsDt, howMany, lat and lng.",
+   "tested": false
+  },
+  {
+   "title": "Recent sightings near a point",
+   "url": "https://api.ebird.org/v2/data/obs/geo/recent?lat=42.46&lng=-76.51&dist=10&maxResults=5&key=YOUR_KEY",
+   "format": "json",
+   "contains": "speciesCode",
+   "returns": "Observations within 10 km of the point (Ithaca, NY), newest first, with speciesCode, comName, locName and obsDt.",
+   "tested": false
+  },
+  {
+   "title": "Species list for a region",
+   "url": "https://api.ebird.org/v2/product/spplist/US-NY?key=YOUR_KEY",
+   "format": "json",
+   "contains": "[",
+   "returns": "A JSON array of species codes ever reported in New York. Look the codes up in the taxonomy for names.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Region codes are eBird's own: US, US-NY, US-NY-109 for a county, CA-ON. Not every country uses the same depth of subdivisions.",
+  "The species list returns only species codes, not names. Use /ref/taxonomy/ebird to map codes to common names.",
+  "Hotspots live at /ref/hotspot/{regionCode} (for example /ref/hotspot/US-NY-109) and, as I recall, return CSV by default; add fmt=json if you want JSON. I could not confirm this from the docs.",
+  "The Postman documentation page loads its content with JavaScript, so it is hard for automated tools to read. The terms are non-commercial, so check them before putting this in a paid product."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

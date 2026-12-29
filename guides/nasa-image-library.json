@@ -1,0 +1,56 @@
+{
+ "id": "nasa-image-library",
+ "summary": "NASA's image library at images.nasa.gov holds photos, videos and audio from NASA centres. The API searches it and returns JSON with titles, descriptions, keywords, dates and links to the files. A search for \"apollo 11\" images alone matches about 1,500 items. The API is run by NASA. The documentation is a short PDF (release v1.22.0, January 2023).",
+ "goodFor": [
+  "A gallery of historic space photos for a topic, mission or year",
+  "Finding a NASA photo or audio clip by keyword, NASA centre or photographer, then showing its thumbnail or full-size file",
+  "Looking up one known item by its NASA ID and listing its file sizes"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key, no sign-up and no header. Send a plain GET request. The docs say responses allow cross-origin (CORS) requests, so a browser app can call it directly."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "NASA says its media is generally not under copyright in the US and may be used for education or information, but you should name NASA as the source. Logos, identifiable people and anything implying NASA endorses a product have extra limits. Third-party material needs its owner's permission. The API ",
+  "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+ },
+ "limits": "None published. The API documentation states no rate limit, so keep request volume modest.",
+ "examples": [
+  {
+   "title": "Search for Apollo 11 images (one result)",
+   "url": "https://images-api.nasa.gov/search?q=apollo%2011&media_type=image&page_size=1",
+   "format": "json",
+   "contains": "nasa_id",
+   "returns": "A collection with total_hits (about 1,500) and one item. Each item has data[0] with nasa_id, title, description, keywords, center and date_created, plus links to preview images.",
+   "tested": true,
+   "preview": "{\n  \"collection\": {\n    \"version\": \"1.1\",\n    \"href\": \"http://images-api.nasa.gov/search?q=apollo%2011&media_type=image&page_…\",\n    \"items\": [\n      {\n        \"href\": \"https://images-assets.nasa.gov/image/jsc2007e034221/collection.json\",\n        \"data\": [\n          \"…\"\n        ],\n        \"links\": [\n          \"…\"\n        ]\n      }\n    ],\n    \"metadata\": {\n      \"total_hits\": 1522\n    },\n    \"links\": [\n      {\n        \"rel\": \"next\",\n        \"prompt\": \"Next\",\n        \"href\": \"http://images-api.nasa.gov/search?q=apollo+11&media_type=image&page_si…\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "Look up one item by its NASA ID",
+   "url": "https://images-api.nasa.gov/search?nasa_id=as11-40-5874",
+   "format": "json",
+   "contains": "as11-40-5874",
+   "returns": "One item: the Apollo 11 photo of Buzz Aldrin beside the US flag, with title, description, keywords, date_created (1969-07-21) and preview links.",
+   "tested": true,
+   "preview": "{\n  \"collection\": {\n    \"version\": \"1.1\",\n    \"href\": \"http://images-api.nasa.gov/search?nasa_id=as11-40-5874\",\n    \"items\": [\n      {\n        \"href\": \"https://images-assets.nasa.gov/image/as11-40-5874/collection.json\",\n        \"data\": [\n          \"…\"\n        ],\n        \"links\": [\n          \"…\"\n        ]\n      }\n    ],\n    \"metadata\": {\n      \"total_hits\": 1\n    }\n  }\n}"
+  },
+  {
+   "title": "List the files for an asset",
+   "url": "https://images-api.nasa.gov/asset/as11-40-5874",
+   "format": "json",
+   "contains": "~orig.jpg",
+   "returns": "A list of file URLs for that item: orig, large, medium, small and thumb JPEGs, plus a metadata.json file.",
+   "tested": true,
+   "preview": "{\n  \"collection\": {\n    \"version\": \"1.1\",\n    \"href\": \"http://images-api.nasa.gov/asset/as11-40-5874\",\n    \"items\": [\n      {\n        \"href\": \"http://images-assets.nasa.gov/image/as11-40-5874/as11-40-5874~orig.jpg\"\n      },\n      {\n        \"href\": \"http://images-assets.nasa.gov/image/as11-40-5874/as11-40-5874~large.jp…\"\n      },\n      \"… 4 more\"\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Search results include only a preview link and the item's collection.json. For the full-size file, call /asset/{nasa_id} and pick the ~orig, ~large or ~medium URL.",
+  "Page size defaults to 100 and results come in pages. Set page_size to keep answers small, and follow the 'next' link or add page=2 for more. Audio results can be large, because transcripts are put in the description.",
+  "Values must be URL-encoded (a space becomes %20 or +). media_type takes image, video or audio, and the docs say you can join several with commas. At least one search parameter is required.",
+  "Asset file URLs may come back as http:// in the /asset response while search results use https://. Use https. The docs also describe /metadata/{nasa_id}, /captions/{nasa_id} (video captions) and /album/{album_name} (case-sensitive), but I only ran the search a"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

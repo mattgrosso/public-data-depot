@@ -1,0 +1,57 @@
+{
+ "id": "wikimedia-pageviews",
+ "summary": "Daily view counts for every page on Wikipedia and its sister projects, from 1 July 2015 to about yesterday. You can ask for one article's history, a whole project's total, or the top 1,000 articles for a day. It is published by the Wikimedia Foundation as part of its Analytics API.",
+ "goodFor": [
+  "Charting how interest in a person, event or topic rises and falls over time",
+  "Showing a 'most read on Wikipedia' list for any past day",
+  "Comparing reader traffic across languages or projects"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a descriptive User-Agent header with your app name and a contact (for example MyApp/1.0 (you@example.com)). The docs say requests without one may be blocked without notice."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The Analytics API access policy says data from the API is available under the CC0 1.0 licence, and use of the API is subject to Wikimedia's terms of use.",
+  "termsUrl": "https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html"
+ },
+ "limits": "No fixed number is published on the pages I could read; rates depend on who you are, so send one request at a time and wait for each to finish.",
+ "baseUrl": "https://wikimedia.org/api/rest_v1/metrics/pageviews",
+ "examples": [
+  {
+   "title": "Top articles on one day",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/2026/01/01",
+   "format": "json",
+   "contains": "articles",
+   "returns": "The top English Wikipedia articles for that day, each with article, views and rank. Main_Page and Special:Search are included.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"project\": \"en.wikipedia\",\n      \"access\": \"all-access\",\n      \"year\": \"2026\",\n      \"month\": \"01\",\n      \"day\": \"01\",\n      \"articles\": [\n        \"…\",\n        \"…\",\n        \"… 997 more\"\n      ]\n    }\n  ]\n}"
+  },
+  {
+   "title": "Daily views for one article",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Albert_Einstein/daily/20261201/20261203",
+   "format": "json",
+   "contains": "views",
+   "returns": "One item per day with article, timestamp (YYYYMMDDHH) and views, here for 1 to 3 December 2026.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"project\": \"en.wikipedia\",\n      \"article\": \"Albert_Einstein\",\n      \"granularity\": \"daily\",\n      \"timestamp\": \"2026120100\",\n      \"access\": \"all-access\",\n      \"agent\": \"user\",\n      \"views\": 9179\n    },\n    {\n      \"project\": \"en.wikipedia\",\n      \"article\": \"Albert_Einstein\",\n      \"granularity\": \"daily\",\n      \"timestamp\": \"2026120200\",\n      \"access\": \"all-access\",\n      \"agent\": \"user\",\n      \"views\": 9741\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "Total views for a whole project",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/aggregate/en.wikipedia/all-access/user/daily/20261201/20261203",
+   "format": "json",
+   "contains": "views",
+   "returns": "One item per day with the total views for all of English Wikipedia (about 175 to 185 million a day).",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"project\": \"en.wikipedia\",\n      \"access\": \"all-access\",\n      \"agent\": \"user\",\n      \"granularity\": \"daily\",\n      \"timestamp\": \"2026120100\",\n      \"views\": 182710066\n    },\n    {\n      \"project\": \"en.wikipedia\",\n      \"access\": \"all-access\",\n      \"agent\": \"user\",\n      \"granularity\": \"daily\",\n      \"timestamp\": \"2026120200\",\n      \"views\": 185170615\n    },\n    \"… 1 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Send a User-Agent header with a contact. Requests without one can be blocked without notice.",
+  "Top lists include non-article pages such as Main_Page and Special:Search. Filter them out if you want real articles.",
+  "Article titles use underscores instead of spaces and must be URL-encoded. Use the exact title as it appears in the page URL.",
+  "Dates are YYYYMMDD in per-article and aggregate requests, but YYYY/MM/DD in top requests. The 'user' agent value excludes spiders and detected automated traffic. Use 'all-agents' to include them."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

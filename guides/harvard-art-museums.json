@@ -1,0 +1,54 @@
+{
+ "id": "harvard-art-museums",
+ "summary": "Records from the Harvard Art Museums collections: artworks, people, exhibitions, publications, galleries and more. Objects carry titles, dates, cultures, classifications, colours and image links. The museums publish it as a JSON API, and the data is refreshed daily. Our list says about 250,000 objects. I did not check the live count.",
+ "goodFor": [
+  "A search page for artworks by keyword, culture, century or classification",
+  "Finding objects by colour or similarity to another object",
+  "Showing images of works on view, with a link back to the museum page"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Request a free key through the Google Form linked from the API page. Send it as the apikey query parameter on every request.",
+  "signupUrl": "https://harvardartmuseums.org/collections/api"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The API is for non-commercial use only. You may not cache content for more than two weeks, you must use their image URLs and link back, and you must credit Harvard Art Museums.",
+  "termsUrl": "https://github.com/harvardartmuseums/api-docs"
+ },
+ "limits": "The docs ask you to keep to 2,500 calls per day. I found no per-second limit.",
+ "examples": [
+  {
+   "title": "Five objects, a few fields",
+   "url": "https://api.harvardartmuseums.org/object?apikey=YOUR_KEY&size=5&fields=objectid,title,classification",
+   "format": "json",
+   "contains": "records",
+   "returns": "An info block with paging details and a records array of five objects with objectid, title and classification.",
+   "tested": false
+  },
+  {
+   "title": "Search by keyword",
+   "url": "https://api.harvardartmuseums.org/object?apikey=YOUR_KEY&keyword=van+gogh&hasimage=1&size=3&fields=objectid,title,primaryimageurl",
+   "format": "json",
+   "contains": "primaryimageurl",
+   "returns": "Three objects matching the keyword that have images, each with its title and image URL.",
+   "tested": false
+  },
+  {
+   "title": "One object by ID",
+   "url": "https://api.harvardartmuseums.org/object/304069?apikey=YOUR_KEY",
+   "format": "json",
+   "contains": "title",
+   "returns": "The full record for object 304069, including title, dates, culture, medium and images.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Some errors come back as HTTP 200 with a status of 400 in the body, so check the body's status field.",
+  "Use the image URLs the API returns. Do not copy images to your own server.",
+  "Repeating a filter (two century= parameters) uses only the last one. Join values with a pipe instead. Values with spaces must be URL-encoded.",
+  "Some objects have restricted images: check imagepermissionlevel (0 any size, 1 max 256px, 2 no display). Some fields are AI-generated and not staff-reviewed. view=minimal, core or stats leaves them out."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

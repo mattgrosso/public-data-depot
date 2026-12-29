@@ -1,0 +1,57 @@
+{
+ "id": "alternative-fuel-stations-nlr-formerly-nrel",
+ "summary": "A database of US and Canadian stations that sell alternative fuels. It covers EV charging, E85 ethanol, biodiesel, renewable diesel, CNG, LNG, propane and hydrogen. It held about 105,700 stations in the default US results on the day we checked (December 2026), most of them EV chargers. The National Laboratory of the Rockies (NLR, formerly NREL) publishes it for the US Department of Energy. It is the data behind the Alternative Fuels Data Center station locator, and it is updated regularly.",
+ "goodFor": [
+  "Find EV chargers or other fuel stations near a latitude and longitude",
+  "Count or list stations by state, ZIP code, fuel type or charging network",
+  "Map public fast chargers, filtered by connector type or power"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Get a free key at https://developer.nlr.gov/signup/ and add it as api_key=YOUR_KEY in the query string. An X-Api-Key header also works. The shared key DEMO_KEY works for testing, and the examples below use it.",
+  "signupUrl": "https://developer.nlr.gov/signup/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The documentation states no licence, attribution rule or terms of use; the data comes from a US Department of Energy lab, but we could not confirm a public-domain statement.",
+  "termsUrl": "https://developer.nlr.gov/docs/transportation/alt-fuel-stations-v1/"
+ },
+ "limits": "The docs say no more than 1,000 requests per hour with a registered key; DEMO_KEY is much tighter (its response header showed a limit of 10 when we tested), and its exact limits are not documented.",
+ "examples": [
+  {
+   "title": "One station from the full list",
+   "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&limit=1",
+   "format": "json",
+   "contains": "fuel_stations",
+   "returns": "total_results, station_counts by fuel, and a fuel_stations array with one station (id, station_name, fuel_type_code, address, latitude, longitude).",
+   "tested": true,
+   "preview": "{\n  \"station_locator_url\": \"https://afdc.energy.gov/stations/\",\n  \"total_results\": 105737,\n  \"station_counts\": {\n    \"total\": 319134,\n    \"fuels\": {\n      \"BD\": {\n        \"total\": 2304\n      },\n      \"E85\": {\n        \"total\": 5018\n      },\n      \"ELEC\": {\n        \"total\": 306127,\n        \"stations\": \"…\"\n      },\n      \"HY\": {\n        \"total\": 90\n      },\n      \"LNG\": {\n        \"total\": 96\n      },\n      \"CNG\": {\n        \"total\": 1302\n      },\n      \"LPG\": {\n        \"total\": 2935\n      },\n      \"RD\": {\n        \"total\": 1262\n      }\n    }\n  },\n  \"fuel_stations\": [\n    {\n      \"access_code\": \"private\",\n      \"access_days_time\": null,\n      \"access_detail_code\": null,\n      \"cards_accepted\": null,\n      \"date_last_confirmed\": \"2026-06-12\",\n      \"expected_date\": null,\n      \"fuel_type_code\": \"CNG\",\n      \"groups_with_access_code\": \"Private\",\n      \"id\": 17,\n  …"
+  },
+  {
+   "title": "The nearest EV charger to downtown Denver",
+   "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1/nearest.json?api_key=DEMO_KEY&latitude=39.74&longitude=-104.99&radius=2&fuel_type=ELEC&limit=1",
+   "format": "json",
+   "contains": "fuel_stations",
+   "returns": "The closest EV charging station within 2 miles of the point, sorted by distance, with the search latitude and longitude echoed back.",
+   "tested": true,
+   "preview": "{\n  \"station_locator_url\": \"https://afdc.energy.gov/stations/\",\n  \"total_results\": 251,\n  \"station_counts\": {\n    \"total\": 879,\n    \"fuels\": {\n      \"BD\": {\n        \"total\": 0\n      },\n      \"E85\": {\n        \"total\": 0\n      },\n      \"ELEC\": {\n        \"total\": 879,\n        \"stations\": \"…\"\n      },\n      \"HY\": {\n        \"total\": 0\n      },\n      \"LNG\": {\n        \"total\": 0\n      },\n      \"CNG\": {\n        \"total\": 0\n      },\n      \"LPG\": {\n        \"total\": 0\n      },\n      \"RD\": {\n        \"total\": 0\n      }\n    }\n  },\n  \"latitude\": 39.74,\n  \"longitude\": -104.99,\n  \"location_country\": null,\n  \"precision\": null,\n  \"offset\": 0,\n  \"fuel_stations\": [\n    {\n      \"access_code\": \"private\",\n      \"access_days_time\": \"Employee use only\",\n      \"access_detail_code\": \"GOVERNMENT\",\n      \"cards_accepted\": null,\n      \"date_last_confirmed\": \"2024-01-09\",\n      \"expected_date\": null,\n  …"
+  },
+  {
+   "title": "When the data was last updated",
+   "url": "https://developer.nlr.gov/api/alt-fuel-stations/v1/last-updated.json?api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "last_updated",
+   "returns": "One field, last_updated, with a UTC timestamp.",
+   "tested": true,
+   "preview": "{\n  \"last_updated\": \"2026-12-29T16:49:55Z\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The old host developer.nrel.gov is gone. Use developer.nlr.gov.",
+  "The format goes in the path as an extension (.json, .csv or .geojson). Without a limit, the all-stations call tries to return every station, so always set limit (0 to 200, or all).",
+  "fuel_type uses codes: ELEC, E85, BD, CNG, LNG, LPG, HY, RD. status is E (open), P (planned) or T (temporarily unavailable). country defaults to US; use country=CA or all for Canada.",
+  "An invalid parameter value returns HTTP 422. DEMO_KEY runs out fast, so get your own key before building anything. The ev-charging-units endpoint returns CSV only."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

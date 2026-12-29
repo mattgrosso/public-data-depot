@@ -1,0 +1,58 @@
+{
+ "id": "datamuse",
+ "summary": "Datamuse is a word-finding search service. It returns words that rhyme with, sound like, mean something like, or are spelled like a word or pattern. It also returns related words such as synonyms, antonyms and adjectives that often go with a noun. Results are a JSON list ranked by match strength. It is run by the team behind OneLook and RhymeZone. The English list has about 550,000 terms, and there is a Spanish list.",
+ "goodFor": [
+  "A rhyme finder for a songwriting or poetry app",
+  "A crossword or word-game helper that matches patterns like t??k",
+  "A reverse dictionary that turns a description into candidate words"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed today. Send a plain GET request. The docs say an API key will be required in all requests starting February 1, 2027. They do not say how keys will be issued or passed. Key requests go through the feedback form linked from the docs page.",
+  "signupUrl": "https://www.onelook.com/?c=about&sel=api#feedback"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No licence or terms of service is published. The docs kindly ask public apps to acknowledge Datamuse in their documentation, and ask you to write to the team first for customer-facing apps, custom vocabularies or heavy traffic.",
+  "termsUrl": "https://www.datamuse.com/api/"
+ },
+ "limits": "Up to 100,000 requests per day without a key until February 1, 2027. From that date a key is required, with a limit of 100,000 per day per key. Requests over the limit may be throttled without notice.",
+ "baseUrl": "https://api.datamuse.com",
+ "examples": [
+  {
+   "title": "Words that rhyme with a word",
+   "url": "https://api.datamuse.com/words?rel_rhy=orange&max=3",
+   "format": "json",
+   "contains": "word",
+   "returns": "A JSON list of up to 3 objects, each with word and score.",
+   "tested": true,
+   "preview": "[\n  {\n    \"word\": \"door hinge\",\n    \"score\": 6,\n    \"numSyllables\": 2\n  }\n]"
+  },
+  {
+   "title": "Words that mean something like a phrase",
+   "url": "https://api.datamuse.com/words?ml=ringing+in+the+ears&max=4",
+   "format": "json",
+   "contains": "tinnitus",
+   "returns": "A JSON list of up to 4 words related in meaning to the phrase, each with word and score.",
+   "tested": true,
+   "preview": "[\n  {\n    \"word\": \"tinnitus\",\n    \"score\": 150845,\n    \"tags\": [\n      \"syn\",\n      \"n\",\n      \"… 2 more\"\n    ]\n  },\n  {\n    \"word\": \"acouasm\",\n    \"score\": 28045,\n    \"tags\": [\n      \"n\"\n    ]\n  },\n  \"… 1 more\"\n]"
+  },
+  {
+   "title": "Words matching a spelling pattern, with frequency",
+   "url": "https://api.datamuse.com/words?sp=t??k&md=f&max=5",
+   "format": "json",
+   "contains": "tags",
+   "returns": "Four-letter words starting with t and ending in k. md=f adds a tags entry like f:12.3, the frequency per million words.",
+   "tested": true,
+   "preview": "[\n  {\n    \"word\": \"task\",\n    \"score\": 22048,\n    \"tags\": [\n      \"f:73.259247\"\n    ]\n  },\n  {\n    \"word\": \"trek\",\n    \"score\": 17036,\n    \"tags\": [\n      \"f:1.845798\"\n    ]\n  },\n  \"… 3 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "The docs say a key will be required from February 1, 2027, and do not yet say how to get or send one. Keep the key handling easy to add.",
+  "Default max is 100 results for /words and 10 for /sug. The cap is 1000.",
+  "The score field has no meaning beyond ranking. Do not compare scores across different queries.",
+  "Pronunciation, frequency and part of speech come back inside tags, as strings like f:12.3 or pron:... . Ask for them with md=f, md=r or md=p."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,57 @@
+{
+ "id": "mlb-stats",
+ "summary": "MLB's own stats API, the one behind MLB.com and the MLB apps. It covers teams, schedules, rosters, player profiles, standings, box scores, live game feeds, and season and career statistics for MLB and the minor leagues. MLB publishes no official documentation for it. The wiki for the Python wrapper MLB-StatsAPI is the best reference and lists the endpoints and their parameters.",
+ "goodFor": [
+  "A daily scoreboard or schedule page for any date",
+  "Team rosters and player profile cards",
+  "Standings tables and season stat leaderboards"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to statsapi.mlb.com."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "Every response carries a copyright notice from MLB Advanced Media. It points to terms that allow only individual, non-commercial, non-bulk use, and anything else needs MLBAM's written permission.",
+  "termsUrl": "http://gdx.mlb.com/components/copyright.txt"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://statsapi.mlb.com/api/v1",
+ "examples": [
+  {
+   "title": "All 30 MLB teams",
+   "url": "https://statsapi.mlb.com/api/v1/teams?sportId=1",
+   "format": "json",
+   "contains": "teams",
+   "returns": "A list of MLB teams with id, name, abbreviation, venue, league and division.",
+   "tested": true,
+   "preview": "{\n  \"copyright\": \"Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this pa…\",\n  \"teams\": [\n    {\n      \"springLeague\": {\n        \"id\": 114,\n        \"name\": \"Cactus League\",\n        \"link\": \"/api/v1/league/114\",\n        \"abbreviation\": \"CL\"\n      },\n      \"allStarStatus\": \"N\",\n      \"id\": 133,\n      \"name\": \"Athletics\",\n      \"link\": \"/api/v1/teams/133\",\n      \"season\": 2026,\n      \"venue\": {\n        \"id\": 2529,\n        \"name\": \"Sutter Health Park\",\n        \"link\": \"/api/v1/venues/2529\"\n      },\n      \"springVenue\": {\n        \"id\": 2507,\n        \"link\": \"/api/v1/venues/2507\"\n      },\n      \"teamCode\": \"ath\",\n      \"fileCode\": \"ath\",\n      \"abbreviation\": \"ATH\",\n      \"teamName\": \"Athletics\",\n      \"…\": \"9 more fields\"\n    },\n    {\n      \"springLeague\": {\n        \"id\": 115,\n        \"name\": \"Grapefruit League\",\n        \"link\": \"/api/v1/league/115\",\n        \"abbreviation\": \"GL\"\n  …"
+  },
+  {
+   "title": "Games on one date",
+   "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&date=2026-07-04",
+   "format": "json",
+   "contains": "gamePk",
+   "returns": "The games for that date under dates[].games[], each with gamePk, status, teams and scores.",
+   "tested": true,
+   "preview": "{\n  \"copyright\": \"Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this pa…\",\n  \"totalItems\": 15,\n  \"totalEvents\": 0,\n  \"totalGames\": 15,\n  \"totalGamesInProgress\": 0,\n  \"dates\": [\n    {\n      \"date\": \"2026-07-04\",\n      \"totalItems\": 15,\n      \"totalEvents\": 0,\n      \"totalGames\": 15,\n      \"totalGamesInProgress\": 0,\n      \"games\": [\n        \"…\",\n        \"…\",\n        \"… 13 more\"\n      ],\n      \"events\": []\n    }\n  ]\n}"
+  },
+  {
+   "title": "A team's roster",
+   "url": "https://statsapi.mlb.com/api/v1/teams/147/roster",
+   "format": "json",
+   "contains": "roster",
+   "returns": "The current roster for team 147 (Yankees), with each player's id, name, jersey number and position.",
+   "tested": true,
+   "preview": "{\n  \"copyright\": \"Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this pa…\",\n  \"roster\": [\n    {\n      \"person\": {\n        \"id\": 592450,\n        \"fullName\": \"Aaron Judge\",\n        \"link\": \"/api/v1/people/592450\",\n        \"nameSlug\": \"aaron-judge-592450\"\n      },\n      \"jerseyNumber\": \"99\",\n      \"position\": {\n        \"code\": \"9\",\n        \"name\": \"Outfielder\",\n        \"type\": \"Outfielder\",\n        \"abbreviation\": \"RF\"\n      },\n      \"status\": {\n        \"code\": \"A\",\n        \"description\": \"Active\"\n      },\n      \"parentTeamId\": 147\n    },\n    {\n      \"person\": {\n        \"id\": 645305,\n        \"fullName\": \"Ali Sánchez\",\n        \"link\": \"/api/v1/people/645305\",\n        \"nameSlug\": \"ali-sanchez-645305\"\n      },\n      \"jerseyNumber\": \"39\",\n      \"position\": {\n        \"code\": \"2\",\n        \"name\": \"Catcher\",\n        \"type\": \"Catcher\",\n        \"abbreviation\": \"C\"\n      },\n  …"
+  }
+ ],
+ "gotchas": [
+  "The API is unofficial and undocumented by MLB. The wiki is community-written, and MLB can change endpoints without notice.",
+  "The terms allow personal, non-commercial, non-bulk use only. Don't build a commercial product or bulk-download it without MLBAM's permission.",
+  "Team, player and game IDs are numbers (teams/147, people/660271, gamePk). Get them from the teams, roster and schedule responses.",
+  "Responses are large and nested. The wiki's Endpoints page lists the parameters each endpoint accepts. Use hydrate=... to add data such as stats, and fields=... to trim the response."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

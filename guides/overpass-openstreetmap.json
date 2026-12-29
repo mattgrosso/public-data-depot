@@ -1,0 +1,47 @@
+{
+ "id": "overpass-openstreetmap",
+ "summary": "Overpass is a read-only query service over the OpenStreetMap database. You send a query written in Overpass QL and get back the matching nodes, ways and relations with their tags and coordinates. The data is global and updated within minutes. The main public server, overpass-api.de, is run by FOSSGIS, a volunteer group, for the OSM community.",
+ "goodFor": [
+  "List every cafe, bench, pharmacy or trailhead within a radius of a point or inside a bounding box",
+  "Pull tagged features (opening hours, wheelchair access, names) for a small area to show on a map",
+  "Count mapped features in an area, such as post boxes or bus stops, for a quick survey"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a GET request to /api/interpreter with the query in the data parameter, URL-encoded. Send a User-Agent that names your app: in one test a bare curl request got a 406 error."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The data is OpenStreetMap's, under the ODbL, so you must credit OpenStreetMap contributors. The public server's usage policy also limits it to the OSM community and calls commercial use and display-only apps discouraged or against policy, so apps should use their own instance or a paid host.",
+  "termsUrl": "https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/"
+ },
+ "limits": "About 10,000 requests and 1 GB of downloads per day per IP, with a limited number of query slots (HTTP 429 when none is free, 504 when a query is too heavy); default query timeout is 180 seconds and memory 512 MB.",
+ "examples": [
+  {
+   "title": "The first node ever mapped",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Bnode%281%29%3Bout%3B",
+   "format": "json",
+   "contains": "elements",
+   "returns": "A JSON object with an elements list holding node 1, with lat, lon and tags such as name and man_made, plus a copyright note under osm3s.",
+   "tested": true,
+   "preview": "{\n  \"version\": 0.6,\n  \"generator\": \"Overpass API via overpass-rust v.0.5.0\",\n  \"osm3s\": {\n    \"timestamp_osm_base\": \"2026-12-29T17:13:00Z\",\n    \"copyright\": \"The data included in this document is from www.openstreetmap.org. The …\"\n  },\n  \"elements\": [\n    {\n      \"type\": \"node\",\n      \"id\": 1,\n      \"lat\": 42.7957187,\n      \"lon\": 13.5690032,\n      \"tags\": {\n        \"communication:microwave\": \"yes\",\n        \"communication:radio\": \"fm\",\n        \"description\": \"Radio Subasio\",\n        \"frequency\": \"105.5 MHz\",\n        \"man_made\": \"mast\",\n        \"name\": \"Monte Piselli - San Giacomo\",\n        \"note\": \"This is the very first node on OpenStreetMap.\",\n        \"tower:construction\": \"lattice\",\n        \"tower:type\": \"communication\"\n      }\n    }\n  ]\n}"
+  },
+  {
+   "title": "Two cafes within 300 m of the Eiffel Tower",
+   "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A25%5D%3Bnode%5B%22amenity%22%3D%22cafe%22%5D%28around%3A300%2C48.8584%2C2.2945%29%3Bout%202%3B",
+   "format": "json",
+   "contains": "elements",
+   "returns": "A JSON object whose elements list has two cafe nodes, each with id, lat, lon and a tags object (name, amenity, and sometimes wheelchair or opening_hours).",
+   "tested": true,
+   "preview": "{\n  \"version\": 0.6,\n  \"generator\": \"Overpass API via overpass-rust v.0.5.0\",\n  \"osm3s\": {\n    \"timestamp_osm_base\": \"2026-12-29T17:13:00Z\",\n    \"copyright\": \"The data included in this document is from www.openstreetmap.org. The …\"\n  },\n  \"elements\": [\n    {\n      \"type\": \"node\",\n      \"id\": 7008116686,\n      \"lat\": 48.8564676,\n      \"lon\": 2.2929174,\n      \"tags\": {\n        \"amenity\": \"cafe\",\n        \"check_date\": \"2026-08-27\",\n        \"name\": \"Café Ribe\",\n        \"name:fr\": \"Café Ribe\",\n        \"toilets:wheelchair\": \"no\",\n        \"wheelchair\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"node\",\n      \"id\": 7008116687,\n      \"lat\": 48.8567551,\n      \"lon\": 2.2923773,\n      \"tags\": {\n        \"amenity\": \"cafe\",\n        \"check_date\": \"2026-08-27\",\n        \"name\": \"Bailli\",\n        \"name:fr\": \"Le Bailli de Suffren\",\n        \"toilets:wheelchair\": \"no\",\n        \"wheelchair\": \"yes\"\n      }\n    }\n  …"
+  }
+ ],
+ "gotchas": [
+  "The query must be URL-encoded inside the data parameter. Put [out:json] first or you get XML. Bounding boxes are ordered south, west, north, east, and around uses metres then latitude, longitude.",
+  "Always limit the result (out 20; or a small area) and set [timeout:25]. A broad query such as all buildings in a city is slow or fails with a 504.",
+  "A busy server returns 429 or 504. Wait and retry, and check https://overpass-api.de/api/status for free slots. Other public servers exist but have their own rules.",
+  "Tags are volunteer-entered, so names, hours and categories are missing or inconsistent in some places. Ways and relations have no lat/lon unless you ask for out center;."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

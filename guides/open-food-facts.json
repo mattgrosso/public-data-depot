@@ -1,0 +1,49 @@
+{
+ "id": "open-food-facts",
+ "summary": "Open Food Facts is a free, crowd-sourced database of packaged foods, looked up by barcode. Each product can include ingredients, nutrition facts, allergens, brands, categories and images. The count of roughly three million products comes from our list, not from the documentation I read. The project is run by the non-profit Open Food Facts. Search results showed about 30,000 products in the breakfast-cereals category alone.",
+ "goodFor": [
+  "Scan a barcode and show a product's ingredients, allergens and nutrition",
+  "Flag products that contain a given allergen",
+  "Compare products within a category, such as breakfast cereals"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up is needed to read data. The docs ask you to send a custom User-Agent header in the form AppName/Version (ContactEmail). Writing data does need an account.",
+  "signupUrl": "https://world.openfoodfacts.org/"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The database is ODbL and the contents are DbCL, so commercial use is allowed if you credit Open Food Facts and share derivative databases under the same terms; images are CC BY-SA and the data must not be used for medical purposes.",
+  "termsUrl": "https://world.openfoodfacts.org/terms-of-use"
+ },
+ "limits": "The docs give 15 requests per minute per IP for product reads and 10 per minute per IP for search; going over can get your IP banned, and bulk downloads are offered for more than a few hundred products.",
+ "baseUrl": "https://world.openfoodfacts.org",
+ "examples": [
+  {
+   "title": "One product's name by barcode",
+   "url": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name",
+   "format": "json",
+   "contains": "product_name",
+   "returns": "A JSON object with status, code and a product object holding only product_name.",
+   "tested": true,
+   "preview": "{\n  \"code\": \"0737628064502\",\n  \"product\": {\n    \"product_name\": \"Thai peanut noodle kit includes stir-fry rice noodles & thai peanut se…\"\n  },\n  \"status\": 1,\n  \"status_verbose\": \"product found\"\n}"
+  },
+  {
+   "title": "A product's brands and allergens",
+   "url": "https://world.openfoodfacts.org/api/v2/product/737628064502.json?fields=product_name,brands,allergens_tags",
+   "format": "json",
+   "contains": "allergens_tags",
+   "returns": "The product name, brands as a string, and allergens_tags as a list such as en:peanuts and en:soybeans.",
+   "tested": true,
+   "preview": "{\n  \"code\": \"0737628064502\",\n  \"product\": {\n    \"allergens_tags\": [\n      \"en:peanuts\",\n      \"en:sesame-seeds\",\n      \"… 1 more\"\n    ],\n    \"brands\": \"Simply Asia, Thai Kitchen\",\n    \"product_name\": \"Thai peanut noodle kit includes stir-fry rice noodles & thai peanut se…\"\n  },\n  \"status\": 1,\n  \"status_verbose\": \"product found\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Always add the fields parameter. Without it each product comes back as a very large record.",
+  "The docs mark v2 as deprecated, and v3 is the recommended version for products. Structured search exists only in v2, with no removal date given. Full-text search is only in the legacy /cgi/search.pl, which I did not test.",
+  "In the search example, page_count was 2 although count was about 30,000 with page_size 2, so do not rely on page_count for paging.",
+  "Barcodes come back padded to 13 digits (737628064502 returned as 0737628064502). Data is crowd-sourced, so fields are often missing or wrong."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

@@ -1,0 +1,57 @@
+{
+ "id": "openalex",
+ "summary": "OpenAlex is a free index of scholarly work, run by the nonprofit OurResearch. The works endpoint reports about 301 million records. Each has authors, institutions, journals, topics, open-access status and citation links. The same API also serves authors, sources, institutions, topics, publishers and funders. The data is CC0.",
+ "goodFor": [
+  "Counting papers by year, topic, country or institution",
+  "Building a reading list or citation lookup from a search term or DOI",
+  "Profiling an author, institution or journal: output, open-access share, citations"
+ ],
+ "access": {
+  "key": "none",
+  "how": "Requests work with no key, but everyone on your network shares a $0.10 daily budget. A free key gives you your own $1 a day. Send it as api_key=YOUR_KEY or as the header Authorization: Bearer YOUR_KEY. Without a key, cursor paging past the first page fails with 401. The examples below need no key.",
+  "signupUrl": "https://openalex.org/settings/api"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The data is CC0 public domain, so commercial use and redistribution are allowed. Attribution is welcome but not required. The separate Terms of Service cover the API and keys, not reuse of the data.",
+  "termsUrl": "https://help.openalex.org/access/pricing"
+ },
+ "limits": "The daily budget is $0.10 with no key and $1 with a free key. A single-record lookup is free, a list call costs about $0.0001, and a search costs about $0.001. The per-second cap is 10 requests with no key and 30 with a free key. On a 429, wait for the Retry-A",
+ "examples": [
+  {
+   "title": "One work, any work",
+   "url": "https://api.openalex.org/works?per-page=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "The total count in meta.count, plus one work record with title, doi, publication_year, authorships and cited_by_count.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"notice\": \"No API key, so this request shares one free daily budget ($0.10) with …\",\n    \"count\": 301809644,\n    \"db_response_time_ms\": 160,\n    \"page\": 1,\n    \"per_page\": 1,\n    \"groups_count\": null,\n    \"x_query\": {\n      \"oql\": \"get works\",\n      \"x_new_oql\": \"get works\",\n      \"oqo\": {\n        \"get_rows\": \"works\"\n      },\n      \"url\": \"/works?per_page=1\",\n      \"order\": \"most cited (age-adjusted) first\",\n      \"order_default\": true\n    },\n    \"cost_usd\": 0.0001\n  },\n  \"results\": [\n    {\n      \"id\": \"https://openalex.org/W1775749144\",\n      \"doi\": \"https://doi.org/10.1016/s0021-9258(19)52451-6\",\n      \"title\": \"PROTEIN MEASUREMENT WITH THE FOLIN PHENOL REAGENT\",\n      \"display_name\": \"PROTEIN MEASUREMENT WITH THE FOLIN PHENOL REAGENT\",\n      \"alternate_titles\": [],\n      \"publication_year\": 1951,\n      \"publication_date\": \"1951-11-01\",\n  …"
+  },
+  {
+   "title": "Search for a topic, with a few fields",
+   "url": "https://api.openalex.org/works?search=CRISPR&select=id,display_name,publication_year,cited_by_count&per_page=3",
+   "format": "json",
+   "contains": "display_name",
+   "returns": "Three works matching CRISPR, each with only the four selected fields.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"notice\": \"No API key, so this request shares one free daily budget ($0.10) with …\",\n    \"count\": 442553,\n    \"db_response_time_ms\": 25,\n    \"page\": 1,\n    \"per_page\": 3,\n    \"groups_count\": null,\n    \"x_query\": {\n      \"oql\": \"get works with CRISPR in the title, abstract, or full text\",\n      \"x_new_oql\": \"get works with CRISPR in the title, abstract, or full text\",\n      \"oqo\": {\n        \"get_rows\": \"works\",\n        \"filter_rows\": [\n          \"…\"\n        ]\n      },\n      \"url\": \"/works?filter=fulltext.search:CRISPR&per_page=3\",\n      \"order\": \"best matches first\",\n      \"order_default\": true\n    },\n    \"cost_usd\": 0.001\n  },\n  \"results\": [\n    {\n      \"id\": \"https://openalex.org/W2239190724\",\n      \"display_name\": \"The Heroes of CRISPR\",\n      \"publication_year\": 2016,\n      \"cited_by_count\": 699\n    },\n    {\n      \"id\": \"https://openalex.org/W2062280978\",\n  …"
+  },
+  {
+   "title": "Count open-access works by year",
+   "url": "https://api.openalex.org/works?filter=publication_year:2020-2024,open_access.is_oa:true&group_by=publication_year",
+   "format": "json",
+   "contains": "group_by",
+   "returns": "A list of groups with key and count, one per publication year. It holds counts, not works.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"notice\": \"No API key, so this request shares one free daily budget ($0.10) with …\",\n    \"count\": 31797324,\n    \"db_response_time_ms\": 52,\n    \"page\": 1,\n    \"per_page\": 200,\n    \"groups_count\": 5,\n    \"x_query\": {\n      \"oql\": \"get the count of open access works by year from 2020–2024\",\n      \"x_new_oql\": \"get the count of open access works by year from 2020–2024\",\n      \"oqo\": {\n        \"get_rows\": \"works\",\n        \"filter_rows\": [\n          \"…\"\n        ],\n        \"group_by\": [\n          \"…\"\n        ]\n      },\n      \"url\": \"/works?filter=open_access.is_oa:true,publication_year:2020-2024&group_…\",\n      \"order\": \"oldest first\",\n      \"order_default\": true\n    },\n    \"cost_usd\": 0.0001\n  },\n  \"group_by\": [\n    {\n      \"key\": \"2024\",\n      \"key_display_name\": \"2024\",\n      \"count\": 7041553\n    },\n    {\n      \"key\": \"2023\",\n      \"key_display_name\": \"2023\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "The page-size parameter is per_page in the docs. The per-page spelling in our list also worked today, but build on per_page.",
+  "per_page can be at most 100. Basic paging stops at 10,000 results (page times per_page). Past that, use cursor=* and follow meta.next_cursor, which needs a key.",
+  "Sort with sort=field:desc, for example sort=cited_by_count:desc. The form sort=-field is not accepted. select takes top-level fields only, so select=open_access.is_oa errors.",
+  "Do not walk the whole dataset through the API. The docs point to the bulk snapshot for that. Concepts are deprecated in favour of Topics."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,55 @@
+{
+ "id": "energy-information-administration",
+ "summary": "The US Energy Information Administration (EIA) is the US government's energy statistics agency. Its API v2 gives data on electricity, oil, natural gas, coal and renewables, by state and over time. Routes are nested, and most series are monthly, quarterly or annual. EIA also publishes bulk files that need no key.",
+ "goodFor": [
+  "Charting retail electricity prices by state and sector over time",
+  "Tracking daily crude oil spot prices",
+  "Comparing electricity sales and customers across states"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Register for a free key at the signup page. You give a name, email, category and reason, and accept the terms. The key arrives by email. Send it as the api_key query parameter. The docs say it must be in the URL, and a header is not read. EIA publishes no shared demo key.",
+  "signupUrl": "https://www.eia.gov/opendata/register.php"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "EIA says US government publications are in the public domain. The API terms ask you to name EIA or the U.S. Energy Information Administration as the source, not to imply EIA endorses you, and not to use the EIA logo.",
+  "termsUrl": "https://www.eia.gov/opendata/terms-of-service.php"
+ },
+ "limits": "A request returns at most 5,000 rows of JSON (300 for XML). EIA says to stay under about 9,000 requests an hour and 5 per second to avoid a short suspension of your key.",
+ "baseUrl": "https://api.eia.gov/v2/",
+ "examples": [
+  {
+   "title": "What the electricity retail-sales route offers",
+   "url": "https://api.eia.gov/v2/electricity/retail-sales?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "facets",
+   "returns": "Metadata only, no values: the available frequencies, facets (stateid, sectorid) and data columns (price, sales, revenue, customers).",
+   "tested": false
+  },
+  {
+   "title": "Residential electricity price in California, latest 5 months",
+   "url": "https://api.eia.gov/v2/electricity/retail-sales/data/?api_key=YOUR_KEY&frequency=monthly&data[0]=price&facets[stateid][]=CA&facets[sectorid][]=RES&sort[0][column]=period&sort[0][direction]=desc&length=5",
+   "format": "json",
+   "contains": "price",
+   "returns": "Five rows under response.data, each with period, stateid, sectorid, price and price-units (cents per kilowatthour).",
+   "tested": false
+  },
+  {
+   "title": "Sector codes you can filter on",
+   "url": "https://api.eia.gov/v2/electricity/retail-sales/facet/sectorid/?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "facets",
+   "returns": "The list of valid sectorid values with their names, such as RES for residential.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Without /data at the end of the route you get metadata only. Without data[0]=column you get rows with no values.",
+  "Values come back as strings, and rows sit under response.data. Convert numbers yourself.",
+  "An unknown facet value is not an error. You just get no rows, so check codes with the facet route.",
+  "API v1 is retired. Use v2 only. Old v1 series IDs can be looked up at /v2/seriesid/, but the docs say the mapping is not perfect."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

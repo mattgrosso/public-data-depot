@@ -1,0 +1,57 @@
+{
+ "id": "urban-institute-education-data",
+ "summary": "The Education Data Portal, run by the Urban Institute, serves US education data as JSON through one URL pattern. It draws on the federal surveys CCD, CRDC, SAIPE, IPEDS, College Scorecard and NHGIS. It covers schools, school districts and colleges: directory details, enrolment, staff, finance and more. Each request returns a page of records with a count.",
+ "goodFor": [
+  "A map or lookup of every public school in a state, with address, latitude and longitude",
+  "Comparing district finance or enrolment across places and years",
+  "A college finder built on IPEDS directory data"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. The documentation does not say how to get a key because none is used."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "All data is licensed under the Open Data Commons Attribution License (ODC-By) v1.0, so you must credit the Education Data Portal and the source dataset. Commercial use is not mentioned, but the licence is permissive.",
+  "termsUrl": "https://educationdata.urban.org/documentation/"
+ },
+ "limits": "None published. The pages I read state no rate limit, so keep requests modest and filter by state or year.",
+ "baseUrl": "https://educationdata.urban.org/api/v1/",
+ "examples": [
+  {
+   "title": "Schools in Washington, DC (2020)",
+   "url": "https://educationdata.urban.org/api/v1/schools/ccd/directory/2020/?fips=11",
+   "format": "json",
+   "contains": "school_name",
+   "returns": "240 schools in DC, as {count, next, previous, results}. Each result has ncessch, school_name, leaid, address, latitude and longitude.",
+   "tested": true,
+   "preview": "{\n  \"count\": 240,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"year\": 2020,\n      \"ncessch\": \"110000500328\",\n      \"school_id\": \"1100328\",\n      \"school_name\": \"Cesar Chavez PCS for Public Policy - Parkside MS\",\n      \"leaid\": \"1100005\",\n      \"lea_name\": \"Cesar Chavez PCS for Public Policy\",\n      \"state_leaid\": \"DC-109\",\n      \"seasch\": \"109-102\",\n      \"street_mailing\": \"3701 Hayes St  NE\",\n      \"city_mailing\": \"Washington\",\n      \"state_mailing\": \"DC\",\n      \"zip_mailing\": \"20019\",\n      \"…\": \"40 more fields\"\n    },\n    {\n      \"year\": 2020,\n      \"ncessch\": \"110000500456\",\n      \"school_id\": \"1100456\",\n      \"school_name\": \"Cesar Chavez Public Charter Schools for Public Policy\",\n      \"leaid\": \"1100005\",\n      \"lea_name\": \"Cesar Chavez PCS for Public Policy\",\n      \"state_leaid\": \"DC-109\",\n      \"seasch\": \"109-109\",\n      \"street_mailing\": \"3701 HAYES STREET NE\",\n  …"
+  },
+  {
+   "title": "Ninth-grade enrolment by school in DC (2020)",
+   "url": "https://educationdata.urban.org/api/v1/schools/ccd/enrollment/2020/grade-9/?fips=11",
+   "format": "json",
+   "contains": "enrollment",
+   "returns": "43 records. Each has year, ncessch, grade, race, sex, enrollment, fips and leaid.",
+   "tested": true,
+   "preview": "{\n  \"count\": 43,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"year\": 2020,\n      \"ncessch\": \"110000500456\",\n      \"ncessch_num\": 110000500456,\n      \"grade\": 9,\n      \"race\": 99,\n      \"sex\": 99,\n      \"enrollment\": 78,\n      \"fips\": 11,\n      \"leaid\": \"1100005\"\n    },\n    {\n      \"year\": 2020,\n      \"ncessch\": \"110000800338\",\n      \"ncessch_num\": 110000800338,\n      \"grade\": 9,\n      \"race\": 99,\n      \"sex\": 99,\n      \"enrollment\": 179,\n      \"fips\": 11,\n      \"leaid\": \"1100008\"\n    },\n    \"… 41 more\"\n  ]\n}"
+  },
+  {
+   "title": "Colleges in Washington, DC (2020)",
+   "url": "https://educationdata.urban.org/api/v1/college-university/ipeds/directory/2020/?fips=11",
+   "format": "json",
+   "contains": "inst_name",
+   "returns": "25 institutions. Each has unitid, inst_name, address, city, zip and phone_number.",
+   "tested": true,
+   "preview": "{\n  \"count\": 25,\n  \"next\": null,\n  \"previous\": null,\n  \"results\": [\n    {\n      \"year\": 2020,\n      \"unitid\": 131159,\n      \"inst_name\": \"American University\",\n      \"address\": \"4400 Massachusetts Ave NW\",\n      \"state_abbr\": \"DC\",\n      \"zip\": \"20016-8001\",\n      \"phone_number\": \"2028851000\",\n      \"city\": \"Washington\",\n      \"county_name\": \"District of Columbia\",\n      \"offering_highest_level\": 9,\n      \"region\": 2,\n      \"inst_control\": 2,\n      \"…\": \"84 more fields\"\n    },\n    {\n      \"year\": 2020,\n      \"unitid\": 131283,\n      \"inst_name\": \"The Catholic University of America\",\n      \"address\": \"620 Michigan Avenue, NE\",\n      \"state_abbr\": \"DC\",\n      \"zip\": \"20064\",\n      \"phone_number\": \"2023195000\",\n      \"city\": \"Washington\",\n      \"county_name\": \"District of Columbia\",\n      \"offering_highest_level\": 9,\n      \"region\": 2,\n      \"inst_control\": 2,\n      \"…\": \"84 more fields\"\n  …"
+  }
+ ],
+ "gotchas": [
+  "Missing or suppressed values show up as negative numbers such as -1 and -2, not as null. In my checks, finance and enrolment fields held them. Filter these out before you add things up or draw charts. The pages I read did not define each code.",
+  "Some endpoints need an extra path part, such as /grade-9/ for enrolment. A request without it fails. The valid values are listed in the \"Example Request\" tab on the documentation site, which is rendered by JavaScript, so a plain page fetch will not show them.",
+  "Use a state FIPS code to keep answers small (11 is DC). An unfiltered request can return a very large result set. Page size and the page parameter were not documented in the pages I could read.",
+  "The topic pages are thin when fetched without a browser. I could not read the version history, FAQ or any rate-limit text, so check the FAQ at urbaninstitute.github.io/education-data-faqs for those."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

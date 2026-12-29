@@ -1,0 +1,57 @@
+{
+ "id": "xkcd",
+ "summary": "xkcd publishes a tiny JSON interface for its comics. Each comic, from number 1 to the latest (about 3,340 as of December 2026), has a title, image URL, hover text (alt), date and sometimes a transcript. It is run by Randall Munroe, the comic's author. There is no search, list or bulk endpoint.",
+ "goodFor": [
+  "A comic-of-the-day widget or bot that shows the title, image and hover text",
+  "A random-comic button: pick a number between 1 and the latest num",
+  "Looking up a comic by number and linking back to xkcd.com/NUMBER"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "Comics are CC BY-NC 2.5: you may reuse them noncommercially if you say they come from xkcd.com; for commercial use, the author asks you to email licensing@xkcd.com.",
+  "termsUrl": "https://xkcd.com/license.html"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://xkcd.com",
+ "examples": [
+  {
+   "title": "The latest comic",
+   "url": "https://xkcd.com/info.0.json",
+   "format": "json",
+   "contains": "alt",
+   "returns": "One object for the newest comic with num, title, safe_title, img, alt (the hover text), year, month, day, transcript, link and news.",
+   "tested": true,
+   "preview": "{\n  \"month\": \"12\",\n  \"num\": 3343,\n  \"link\": \"\",\n  \"year\": \"2026\",\n  \"news\": \"\",\n  \"safe_title\": \"Leap Seconds\",\n  \"transcript\": \"\",\n  \"alt\": \"Authorities are planning to mitigate the damage by adding extra leap d…\",\n  \"img\": \"https://imgs.xkcd.com/comics/leap_seconds.png\",\n  \"title\": \"Leap Seconds\",\n  \"day\": \"28\"\n}"
+  },
+  {
+   "title": "A comic by number",
+   "url": "https://xkcd.com/614/info.0.json",
+   "format": "json",
+   "contains": "Woodpecker",
+   "returns": "Comic 614 (Woodpecker, 2009) with the same fields, including the img URL and the alt hover text.",
+   "tested": true,
+   "preview": "{\n  \"month\": \"7\",\n  \"num\": 614,\n  \"link\": \"\",\n  \"year\": \"2009\",\n  \"news\": \"\",\n  \"safe_title\": \"Woodpecker\",\n  \"transcript\": \"[[A man with a beret and a woman are standing on a boardwalk, leaning …\",\n  \"alt\": \"If you don't have an extension cord I can get that too.  Because we're…\",\n  \"img\": \"https://imgs.xkcd.com/comics/woodpecker.png\",\n  \"title\": \"Woodpecker\",\n  \"day\": \"24\"\n}"
+  },
+  {
+   "title": "The very first comic",
+   "url": "https://xkcd.com/1/info.0.json",
+   "format": "json",
+   "contains": "img",
+   "returns": "Comic number 1 with the same fields; use it as the lower bound when picking a random comic.",
+   "tested": true,
+   "preview": "{\n  \"month\": \"1\",\n  \"num\": 1,\n  \"link\": \"\",\n  \"year\": \"2006\",\n  \"news\": \"\",\n  \"safe_title\": \"Barrel - Part 1\",\n  \"transcript\": \"[[A boy sits in a barrel which is floating in an ocean.]]\\nBoy: I wonde…\",\n  \"alt\": \"Don't we all.\",\n  \"img\": \"https://imgs.xkcd.com/comics/barrel_cropped_(1).jpg\",\n  \"title\": \"Barrel - Part 1\",\n  \"day\": \"1\"\n}"
+  }
+ ],
+ "gotchas": [
+  "There is no list, search or range endpoint. To get many comics you must request one number at a time, so be gentle and cache results.",
+  "Fetch the latest comic first to learn the highest num, then pick a random number from 1 to that value.",
+  "month, day and year are strings, not numbers. num is an integer. transcript, link and news are often empty strings.",
+  "Comic 404 does not exist (it is a joke on the HTTP error) and returns a real 404 error, so skip it when looping or picking random numbers."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

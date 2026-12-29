@@ -1,0 +1,57 @@
+{
+ "id": "our-world-in-data",
+ "summary": "Our World in Data publishes the data behind its charts, one CSV per chart. Topics include health, energy, population and poverty, and many series run back decades or centuries. You build a URL from the chart's slug (the last part of its page address) and add .csv. The same slug also gives a metadata file, a zip and the chart config. OWID also documents a table catalog (Parquet files) and a site search API. The docs say these APIs are under active development.",
+ "goodFor": [
+  "Plot a long-run series, such as life expectancy by country, in your own app",
+  "Download a chart's data together with its metadata and citation text",
+  "Find the right chart slug by searching OWID, then fetch its CSV"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request to https://ourworldindata.org/grapher/{slug}.csv."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API docs state the data is CC BY 4.0, so you must give credit. Some charts use third-party data that cannot be redistributed, and their CSV request returns a 403 error.",
+  "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://ourworldindata.org",
+ "examples": [
+  {
+   "title": "Life expectancy for the United States",
+   "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&country=~USA",
+   "format": "csv",
+   "contains": "Life expectancy",
+   "returns": "CSV with columns Entity, Code, Year and Life expectancy, starting in 1880 for the United States.",
+   "tested": true,
+   "preview": "Entity,Code,Year,Life expectancy\nUnited States,USA,1880,39.41\nUnited States,USA,1890,45.21\nUnited States,USA,1901,49.3\nUnited States,USA,1902,50.5\nUnited States,USA,1903,50.6\nUnited States,USA,1904,49.6\nUnited States,USA,1905,50.3\nUnited States,USA,1906,50.1\nUnited States,USA,1907,50.2\nUnited States,USA,1908,51.9\nUnited States,USA,1909,52.8"
+  },
+  {
+   "title": "Life expectancy for Italy, 1980 to 2000",
+   "url": "https://ourworldindata.org/grapher/life-expectancy.csv?csvType=filtered&time=1980..2000&country=~ITA",
+   "format": "csv",
+   "contains": "Entity",
+   "returns": "The same CSV columns, limited to Italy and the years 1980 to 2000. The country and time filter pattern comes from the docs; I did not run this exact request.",
+   "tested": true,
+   "preview": "Entity,Code,Year,Life expectancy\nItaly,ITA,1980,74.0518\nItaly,ITA,1981,74.4385\nItaly,ITA,1982,74.9126\nItaly,ITA,1983,74.7351\nItaly,ITA,1984,75.4991\nItaly,ITA,1985,75.6068\nItaly,ITA,1986,75.9188\nItaly,ITA,1987,76.3436\nItaly,ITA,1988,76.5324\nItaly,ITA,1989,76.9269\nItaly,ITA,1990,76.9936"
+  },
+  {
+   "title": "Metadata and citation for a chart",
+   "url": "https://ourworldindata.org/grapher/life-expectancy.metadata.json",
+   "format": "json",
+   "contains": "columns",
+   "returns": "JSON with chart, columns and dateDownloaded, including source and citation text for each column. Documented, but I did not run this request.",
+   "tested": true,
+   "preview": "{\n  \"chart\": {\n    \"title\": \"Life expectancy\",\n    \"citation\": \"Riley (2005); Zijdeman et al. (2015); HMD (2025); UN WPP (2024)\",\n    \"originalChartUrl\": \"https://ourworldindata.org/grapher/life-expectancy\",\n    \"selection\": [\n      \"World\",\n      \"Americas\",\n      \"… 4 more\"\n    ]\n  },\n  \"columns\": {\n    \"Period life expectancy at birth\": {\n      \"titleShort\": \"Life expectancy\",\n      \"titleLong\": \"Life expectancy - Riley; Zijdeman et al.; HMD; UN WPP – Long-run data\",\n      \"descriptionShort\": \"Period life expectancy is the number of years the average person born …\",\n      \"descriptionKey\": \"- Across the world, people are living longer. In 1900, the global aver…\",\n      \"descriptionProcessing\": \"This chart combines data from several sources. For country-level data …\",\n      \"shortUnit\": \"years\",\n      \"unit\": \"years\",\n      \"timespan\": \"1543-2023\",\n      \"type\": \"Numeric\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "You need the chart slug first. Find it in the chart's page address, or use the site search API at https://ourworldindata.org/api/search?q=gdp.",
+  "csvType=filtered returns only what the chart shows, and country and time filters only apply this way. The default full CSV returns every country and year. The working example writes country=~USA with a ~ prefix. The docs example writes country=USA without it.",
+  "The docs contradict themselves on the default for useColumnShortNames, so set it explicitly (true or false) if your code depends on column names. Long default names are like 'Period life expectancy at birth - Sex: all - Age: 0'.",
+  "Some charts return 403 with 'Data is non-redistributable'. Documentation is thin: no rate limit or fair-use text was found, and the docs warn the APIs are under active development."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,67 @@
+{
+ "id": "hugging-face-datasets",
+ "summary": "Hugging Face hosts a very large catalogue of machine learning datasets, now far past several hundred thousand, each as a git repository with a dataset card. The Hub API lists and searches them and returns metadata such as tags, downloads, likes and licence. A second service, the dataset viewer, returns actual rows as JSON. Hugging Face publishes it. Each dataset is uploaded by a user or organisation, so size, format and quality vary widely.",
+ "goodFor": [
+  "Finding datasets by language, task, licence or popularity",
+  "Pulling a few sample rows from a dataset to prototype with, with no download",
+  "Building a browser or tracker of new and trending datasets"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed to read public datasets. Anonymous requests are limited by IP. A free account token, sent as the header Authorization: Bearer YOUR_TOKEN, doubles the limit and is needed for private or gated datasets.",
+  "signupUrl": "https://huggingface.co/join"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "Hugging Face's own terms cover the service. Each dataset carries its own licence, set by its uploader (for example cc-by-sa-4.0 for SQuAD), so check the licence field of each dataset before you use it. I could not find a Hub page that states this rule; the licences-docs URL returned 404.",
+  "termsUrl": "https://huggingface.co/terms-of-service"
+ },
+ "limits": "Anonymous: 500 Hub API requests per IP per 5-minute window; free account 1,000; paid tiers more. Going over returns HTTP 429, and responses carry RateLimit and RateLimit-Policy headers. The docs say the figures may change. I found no published limits for the d",
+ "baseUrl": "https://huggingface.co/api",
+ "examples": [
+  {
+   "title": "One dataset from the catalogue",
+   "url": "https://huggingface.co/api/datasets?limit=1",
+   "format": "json",
+   "contains": "id",
+   "returns": "A JSON array with one dataset: id, author, downloads, likes, tags, lastModified and a description.",
+   "tested": true,
+   "preview": "[\n  {\n    \"_id\": \"6b2c244850e325b303f7b270\",\n    \"id\": \"aimar00/OpenFrontier-10K\",\n    \"author\": \"aimar00\",\n    \"disabled\": false,\n    \"gated\": false,\n    \"lastModified\": \"2026-12-26T23:28:52.000Z\",\n    \"likes\": 749,\n    \"trendingScore\": 595,\n    \"private\": false,\n    \"sha\": \"9464ec5b173d51d2e70ed96beaaa9b1373d043de\",\n    \"description\": \"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tOpenFrontier-10K\\n\\t\\n\\nOpenFrontier-10K is an open, verified,…\",\n    \"downloads\": 5528,\n    \"…\": \"3 more fields\"\n  }\n]"
+  },
+  {
+   "title": "The most downloaded datasets matching a word",
+   "url": "https://huggingface.co/api/datasets?search=squad&sort=downloads&direction=-1&limit=2",
+   "format": "json",
+   "contains": "downloads",
+   "returns": "A JSON array of up to two datasets whose name matches 'squad', most downloaded first, such as rajpurkar/squad.",
+   "tested": true,
+   "preview": "[\n  {\n    \"_id\": \"621ffdd236468d709f181f95\",\n    \"id\": \"rajpurkar/squad\",\n    \"author\": \"rajpurkar\",\n    \"disabled\": false,\n    \"gated\": false,\n    \"lastModified\": \"2024-03-04T13:54:37.000Z\",\n    \"likes\": 473,\n    \"private\": false,\n    \"sha\": \"7b6d24c440a36b6815f21b70d25016731768db1f\",\n    \"description\": \"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tDataset Card for SQuAD\\n\\t\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tDataset Summary\\n\\t\\n\\nS…\",\n    \"downloads\": 162235,\n    \"paperswithcode_id\": \"squad\",\n    \"…\": \"3 more fields\"\n  },\n  {\n    \"_id\": \"63a172d681173de5e4cc0d92\",\n    \"id\": \"lmqg/qa_squadshifts_synthetic\",\n    \"author\": \"lmqg\",\n    \"disabled\": false,\n    \"gated\": false,\n    \"lastModified\": \"2023-01-15T14:25:15.000Z\",\n    \"likes\": 1,\n    \"private\": false,\n    \"sha\": \"f628640cea8e85f48246455adf44356b2fd45c32\",\n    \"citation\": \"@inproceedings{ushio-etal-2022-generative,\\n    title = \\\"{G}enerative {…\",\n  …"
+  },
+  {
+   "title": "Details of one dataset, including its licence",
+   "url": "https://huggingface.co/api/datasets/rajpurkar/squad",
+   "format": "json",
+   "contains": "cardData",
+   "returns": "One JSON object with the dataset's tags, files (siblings) and cardData, which includes the license (cc-by-sa-4.0).",
+   "tested": true,
+   "preview": "{\n  \"_id\": \"621ffdd236468d709f181f95\",\n  \"id\": \"rajpurkar/squad\",\n  \"author\": \"rajpurkar\",\n  \"sha\": \"7b6d24c440a36b6815f21b70d25016731768db1f\",\n  \"lastModified\": \"2024-03-04T13:54:37.000Z\",\n  \"private\": false,\n  \"gated\": false,\n  \"disabled\": false,\n  \"tags\": [\n    \"task_categories:question-answering\",\n    \"task_ids:extractive-qa\",\n    \"… 16 more\"\n  ],\n  \"description\": \"\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tDataset Card for SQuAD\\n\\t\\n\\n\\n\\t\\n\\t\\t\\n\\t\\n\\t\\n\\t\\tDataset Summary\\n\\t\\n\\nS…\",\n  \"paperswithcode_id\": \"squad\",\n  \"downloads\": 162235,\n  \"…\": \"7 more fields\"\n}"
+  },
+  {
+   "title": "The first row of a dataset",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=stanfordnlp/imdb&config=plain_text&split=train&offset=0&length=1",
+   "format": "json",
+   "contains": "rows",
+   "returns": "The column definitions (features) and one row of the IMDB reviews training split, with a text and a label field.",
+   "tested": true,
+   "preview": "{\n  \"features\": [\n    {\n      \"feature_idx\": 0,\n      \"name\": \"text\",\n      \"type\": {\n        \"dtype\": \"string\",\n        \"_type\": \"Value\"\n      }\n    },\n    {\n      \"feature_idx\": 1,\n      \"name\": \"label\",\n      \"type\": {\n        \"names\": [\n          \"…\"\n        ],\n        \"_type\": \"ClassLabel\"\n      }\n    }\n  ],\n  \"rows\": [\n    {\n      \"row_idx\": 0,\n      \"row\": {\n        \"text\": \"I rented I AM CURIOUS-YELLOW from my video store because of all the co…\",\n        \"label\": 0\n      },\n      \"truncated_cells\": []\n    }\n  ],\n  \"num_rows_total\": 25000,\n  \"num_rows_per_page\": 100,\n  \"partial\": false\n}"
+  }
+ ],
+ "gotchas": [
+  "The list endpoint returns 'description' as a messy truncated text with whitespace and a link, not clean prose. Use the dataset page or the card for real descriptions.",
+  "The list is paged and short by default. Set limit, and follow the Link header to get the next page.",
+  "The row-sample examples use a different host, datasets-server.huggingface.co. It needs the exact config and split names, and fails for gated datasets or those without a viewer.",
+  "Gated or private datasets return errors without a token, and some also need you to accept terms on the website first. Licences differ per dataset, and some datasets have none stated."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

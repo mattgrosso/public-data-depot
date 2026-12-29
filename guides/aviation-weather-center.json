@@ -1,0 +1,57 @@
+{
+ "id": "aviation-weather-center",
+ "summary": "The Aviation Weather Center (part of the US National Weather Service) publishes current aviation weather. It covers airport observations (METAR), airport forecasts (TAF), pilot reports (PIREPs), SIGMETs, G-AIRMETs, and airport and station information. METAR and TAF are worldwide. The database holds up to the previous 30 days.",
+ "goodFor": [
+  "Show current conditions and flight category (VFR, IFR) for a list of airports",
+  "Show the latest TAF forecast next to the latest METAR for an airport",
+  "Map pilot reports of turbulence or icing near an airport"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests to https://aviationweather.gov/api/data/. The docs ask you to set a custom User-Agent so automated filtering does not block you."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The API page has no licence of its own. The NWS disclaimer says its information is public domain and free for any lawful purpose. You may not claim it as your own, imply NWS endorsement, or present altered data as official.",
+  "termsUrl": "https://www.weather.gov/disclaimer"
+ },
+ "limits": "100 requests per minute; most endpoints return at most 400 entries; going over the limit gets you blocked (HTTP 429), so use the gzipped cache files for large pulls.",
+ "baseUrl": "https://aviationweather.gov/api/data",
+ "examples": [
+  {
+   "title": "Latest observation for one airport",
+   "url": "https://aviationweather.gov/api/data/metar?ids=KDCA&format=json",
+   "format": "json",
+   "contains": "rawOb",
+   "returns": "A JSON array with the latest METAR for Reagan National: temp, dewp, wdir, wspd, visib, altim, fltCat, clouds and rawOb.",
+   "tested": true,
+   "preview": "[\n  {\n    \"icaoId\": \"KDCA\",\n    \"receiptTime\": \"2026-12-29T16:56:38.059Z\",\n    \"obsTime\": 1798563240,\n    \"reportTime\": \"2026-12-29T16:54:00.000Z\",\n    \"temp\": 9.4,\n    \"dewp\": 1.7,\n    \"wdir\": 320,\n    \"wspd\": 6,\n    \"wgst\": 16,\n    \"visib\": \"10+\",\n    \"altim\": 1010.9,\n    \"qcField\": 4,\n    \"…\": \"9 more fields\"\n  }\n]"
+  },
+  {
+   "title": "Forecast for an airport",
+   "url": "https://aviationweather.gov/api/data/taf?ids=KDCA&format=json",
+   "format": "json",
+   "contains": "rawTAF",
+   "returns": "A one-item array with the current TAF: validTimeFrom, validTimeTo, rawTAF and an fcsts list of forecast periods.",
+   "tested": true,
+   "preview": "[\n  {\n    \"icaoId\": \"KDCA\",\n    \"dbPopTime\": \"2026-12-29T15:03:59.836Z\",\n    \"bulletinTime\": \"2026-12-29T15:03:00.000Z\",\n    \"issueTime\": \"2026-12-29T15:03:00.000Z\",\n    \"validTimeFrom\": 1798556400,\n    \"validTimeTo\": 1798653600,\n    \"rawTAF\": \"TAF KDCA 291503Z 2915/3018 VRB06KT P6SM FEW030 SCT250 FM292100 31007KT…\",\n    \"mostRecent\": 1,\n    \"remarks\": \" AMD\",\n    \"lat\": 38.8472,\n    \"lon\": -77.03453,\n    \"elev\": 4,\n    \"…\": \"3 more fields\"\n  }\n]"
+  },
+  {
+   "title": "Airport details",
+   "url": "https://aviationweather.gov/api/data/airport?ids=KDCA&format=json",
+   "format": "json",
+   "contains": "icaoId",
+   "returns": "A one-item array with name, state, lat, lon, elev and a runways list for the airport.",
+   "tested": true,
+   "preview": "[\n  {\n    \"icaoId\": \"KDCA\",\n    \"iataId\": \"DCA\",\n    \"faaId\": \"DCA\",\n    \"name\": \"WASHINGTON/RONALD REAGAN WASHINGTON NTL \",\n    \"state\": \"VA\",\n    \"country\": \"US\",\n    \"source\": \"FAA\",\n    \"type\": \"ARP\",\n    \"lat\": 38.8514,\n    \"lon\": -77.0377,\n    \"elev\": 4,\n    \"magdec\": \"11W\",\n    \"…\": \"12 more fields\"\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "The 'Using the API' text says endpoints sit under /api/site, but the OpenAPI spec and working requests use /api/data. Use /api/data.",
+  "The default format is raw text, not JSON. Add format=json (or geojson, xml) to get structured data.",
+  "metar and taf need ids or bbox, and pirep needs bbox or id plus distance. A request without them fails. A 204 status means the query was valid but matched nothing.",
+  "METAR takes hours=N to look back, but TAF has no hours parameter. Both take a date. Data goes back at most 30 days, so this is not a long-term archive."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

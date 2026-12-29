@@ -1,0 +1,55 @@
+{
+ "id": "omdb",
+ "summary": "OMDb returns facts about films, series and episodes: title, year, cast, plot, runtime, awards, poster link, and ratings from IMDb, Rotten Tomatoes and Metacritic. You look titles up by name or IMDb id, or search by keyword. It is a one-person project run by Brian Fritz. The site says its content is contributed by users and that it is not affiliated with IMDb.",
+ "goodFor": [
+  "Show a movie card (plot, cast, poster, ratings) from a title a user types",
+  "Look up a film by IMDb id and attach its Rotten Tomatoes and Metacritic scores to your own records",
+  "List every episode of a TV season for a watchlist app"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Get a free key by entering your email on the key page. The key is emailed to you, and delivery can be slow (Yahoo and Microsoft addresses especially). Send it as the apikey query parameter on every request. There is no shared demo key.",
+  "signupUrl": "https://www.omdbapi.com/apikey.aspx"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The site says its content is licensed CC BY-NC 4.0, and its terms of use bar commercial use and building a business on the data, so get written permission before any commercial use.",
+  "termsUrl": "https://www.omdbapi.com/legal.htm"
+ },
+ "limits": "The free key allows 1,000 requests a day; paid Patreon tiers raise this, but the site does not list their limits.",
+ "baseUrl": "https://www.omdbapi.com/",
+ "examples": [
+  {
+   "title": "One film by title",
+   "url": "https://www.omdbapi.com/?apikey=YOUR_KEY&t=Inception&y=2010",
+   "format": "json",
+   "contains": "imdbRating",
+   "returns": "One JSON object with Title, Year, Genre, Director, Actors, Plot, Poster, a Ratings list (IMDb, Rotten Tomatoes, Metacritic), Metascore, imdbRating and imdbID.",
+   "tested": false
+  },
+  {
+   "title": "One title by IMDb id, with the full plot",
+   "url": "https://www.omdbapi.com/?apikey=YOUR_KEY&i=tt1285016&plot=full",
+   "format": "json",
+   "contains": "Plot",
+   "returns": "The same kind of object for The Social Network, with the long plot text instead of the short one.",
+   "tested": false
+  },
+  {
+   "title": "Search titles by keyword",
+   "url": "https://www.omdbapi.com/?apikey=YOUR_KEY&s=Matrix&type=movie&page=1",
+   "format": "json",
+   "contains": "Search",
+   "returns": "A Search list of up to 10 results (Title, Year, imdbID, Type, Poster) and a totalResults count.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Search results are short. To get ratings, plot or cast, take the imdbID from a search and make a second request with i=.",
+  "Errors come back with HTTP 200 and a JSON body with Response set to False and an Error message (for example a bad key or title not found). Check Response, not the status code.",
+  "Season and Episode parameters (for example t=Game of Thrones&Season=1) are described only in the site's changelog, not in the main parameter tables. Poster requests on img.omdbapi.com are for paying patrons only.",
+  "The terms page is from 2015 and conflicts with itself in places, and it disclaims accuracy. Do not build a commercial product on this data without written permission."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

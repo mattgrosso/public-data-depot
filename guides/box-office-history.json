@@ -1,0 +1,57 @@
+{
+ "id": "box-office-history",
+ "summary": "Box Office History is a static set of JSON files holding US domestic box office: daily and weekend charts, film pages, and yearly tables, back to 1970. The site says its numbers come from archived Box Office Mojo chart pages (saved by the Internet Archive), with a few from Wikipedia and Variety, and that each number links to its source. Its index says 33,524 films, last built 2026-12-08. It has no written API reference. This guide comes from the site's files and its JavaScript.",
+ "goodFor": [
+  "Charting a film's weekend-by-weekend run and how fast it drops",
+  "Showing the top films of a given weekend or day",
+  "Building a year-by-year table of top grossing films"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key. Send a plain GET to a .json URL under https://boxofficehistory.com/api/v1/."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No terms or licence page was found (the /about page has no readable text), and the figures come from archived Box Office Mojo pages, so reuse rights are not stated.",
+  "termsUrl": "https://boxofficehistory.com/"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://boxofficehistory.com/api/v1/",
+ "examples": [
+  {
+   "title": "One film's full record",
+   "url": "https://boxofficehistory.com/api/v1/movies/darkknight.json",
+   "format": "json",
+   "contains": "weekends",
+   "returns": "The Dark Knight: id, title, year, a weekends list (rank, gross, theaters, toDate per weekend) and a daily list; about 80 KB.",
+   "tested": true,
+   "preview": "{\n  \"id\": \"darkknight\",\n  \"title\": \"The Dark Knight\",\n  \"year\": 2008,\n  \"weekends\": [\n    {\n      \"label\": \"Jul 18–20\",\n      \"year\": 2008,\n      \"weekend\": \"29\",\n      \"start\": \"2008-07-18\",\n      \"end\": \"2008-07-20\",\n      \"days\": 3,\n      \"rank\": 1,\n      \"gross\": 158411483,\n      \"change\": null,\n      \"theaters\": 4366,\n      \"theaterChange\": null,\n      \"average\": 36283,\n      \"…\": \"3 more fields\"\n    },\n    {\n      \"label\": \"Jul 25–27\",\n      \"year\": 2008,\n      \"weekend\": \"30\",\n      \"start\": \"2008-07-25\",\n      \"end\": \"2008-07-27\",\n      \"days\": 3,\n      \"rank\": 1,\n      \"gross\": 75166466,\n      \"change\": -52.5,\n      \"theaters\": 4366,\n      \"theaterChange\": null,\n      \"average\": 17216,\n      \"…\": \"3 more fields\"\n    },\n    \"… 34 more\"\n  ],\n  \"daily\": [\n    {\n      \"date\": \"2008-07-18\",\n      \"rank\": 1,\n      \"gross\": 67165092,\n      \"change\": null,\n      \"changeLastWeek\": null,\n  …"
+  },
+  {
+   "title": "Every film on one weekend chart",
+   "url": "https://boxofficehistory.com/api/v1/weekends/2008-29.json",
+   "format": "json",
+   "contains": "rows",
+   "returns": "The chart for July 18-20, 2008: key, label, start, end, rows (about 120 films), total, sources; about 32 KB.",
+   "tested": true,
+   "preview": "{\n  \"key\": \"2008-29\",\n  \"label\": \"July 18-20\",\n  \"year\": 2008,\n  \"start\": \"2008-07-18\",\n  \"end\": \"2008-07-20\",\n  \"days\": 3,\n  \"rows\": [\n    {\n      \"rank\": 1,\n      \"lastRank\": \"new\",\n      \"title\": \"The Dark Knight\",\n      \"id\": \"darkknight\",\n      \"studio\": {\n        \"abbr\": \"WB\",\n        \"id\": \"warnerbros\"\n      },\n      \"gross\": 158411483,\n      \"change\": null,\n      \"theaters\": 4366,\n      \"theaterChange\": null,\n      \"average\": 36283,\n      \"total\": 158411483,\n      \"budget\": 185000000,\n      \"…\": \"1 more fields\"\n    },\n    {\n      \"rank\": 2,\n      \"lastRank\": \"new\",\n      \"title\": \"Mamma Mia!\",\n      \"id\": \"mammamia\",\n      \"studio\": {\n        \"abbr\": \"Uni.\",\n        \"id\": \"universal\"\n      },\n      \"gross\": 27751240,\n      \"change\": null,\n      \"theaters\": 2976,\n      \"theaterChange\": null,\n      \"average\": 9325,\n      \"total\": 27751240,\n      \"budget\": 52000000,\n  …"
+  },
+  {
+   "title": "One day's chart",
+   "url": "https://boxofficehistory.com/api/v1/days/2008-07-18.json",
+   "format": "json",
+   "contains": "rows",
+   "returns": "Daily chart for 2008-07-18: date, rows (rank, title and grosses), sources; about 10 KB.",
+   "tested": true,
+   "preview": "{\n  \"date\": \"2008-07-18\",\n  \"rows\": [\n    {\n      \"rank\": 1,\n      \"yesterdayRank\": null,\n      \"title\": \"The Dark Knight\",\n      \"id\": \"darkknight\",\n      \"studio\": {\n        \"abbr\": \"Warner Bros.\",\n        \"id\": \"warnerbros\"\n      },\n      \"gross\": 67165092,\n      \"change\": null,\n      \"changeLastWeek\": null,\n      \"theaters\": 4366,\n      \"average\": 15384,\n      \"toDate\": 67165092,\n      \"day\": 1,\n      \"…\": \"1 more fields\"\n    },\n    {\n      \"rank\": 2,\n      \"yesterdayRank\": null,\n      \"title\": \"Mamma Mia!\",\n      \"id\": \"mammamia\",\n      \"studio\": {\n        \"abbr\": \"Universal\",\n        \"id\": \"universal\"\n      },\n      \"gross\": 9865440,\n      \"change\": null,\n      \"changeLastWeek\": null,\n      \"theaters\": 2976,\n      \"average\": 3315,\n      \"toDate\": 9865440,\n      \"day\": 1,\n      \"…\": \"1 more fields\"\n    },\n    \"… 37 more\"\n  ],\n  \"sources\": [\n    {\n  …"
+  }
+ ],
+ "gotchas": [
+  "There is no written API reference. The paths here come from the site's JavaScript, and only the example URLs were fetched. Other paths seen there (index/movies.json, people/..., weeks/...) were not tested.",
+  "The site's own pages (/about, /api) are rendered by JavaScript, so a plain fetch shows only the title.",
+  "Film IDs are short slugs like darkknight. Find them in the site's index files (such as index/movies.json) or in film page links. Weekend keys look like 2008-29 (year, then week number), and day keys are dates.",
+  "Film files are large (80 KB for a big release). Weekend and day files are better for small requests."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

@@ -1,0 +1,57 @@
+{
+ "id": "open-meteo",
+ "summary": "Open-Meteo serves weather data for any latitude and longitude. It covers forecasts up to 16 days ahead, hourly history from 1940 (ERA5 reanalysis), air quality, marine waves and river flood discharge. Each kind of data has its own host. The service is run by Open-Meteo in Switzerland, and the data is licensed CC BY 4.0.",
+ "goodFor": [
+  "Showing current conditions and a 7-day forecast for a location in a hobby or non-profit app",
+  "Pulling decades of daily temperature or rain for a place to chart climate trends",
+  "Adding air quality (PM2.5, PM10) or wave height to a map or dashboard"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up for the free API. Send a plain GET request with latitude and longitude. Paid commercial plans use a separate host, customer-api.open-meteo.com, with an apikey parameter."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The free API is for non-commercial use only (no ads or subscriptions), and the data is CC BY 4.0, so you must credit Open-Meteo. Air quality data also needs a credit to CAMS.",
+  "termsUrl": "https://open-meteo.com/en/terms"
+ },
+ "limits": "Free tier: under 600 calls a minute, 5,000 an hour and 10,000 a day, counted per IP address. The pricing table also lists 300,000 a month. A request with more than 10 variables or more than 2 weeks of data for one place counts as several calls.",
+ "baseUrl": "https://api.open-meteo.com/v1/forecast",
+ "examples": [
+  {
+   "title": "Current temperature for a point",
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=38.9&longitude=-77.0&current=temperature_2m",
+   "format": "json",
+   "contains": "current",
+   "returns": "JSON with a current object holding time and temperature_2m (°C), plus a current_units object.",
+   "tested": true,
+   "preview": "{\n  \"latitude\": 38.91088,\n  \"longitude\": -76.98569,\n  \"generationtime_ms\": 0.025272369384765625,\n  \"utc_offset_seconds\": 0,\n  \"timezone\": \"GMT\",\n  \"timezone_abbreviation\": \"GMT\",\n  \"elevation\": 15,\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"temperature_2m\": \"°C\"\n  },\n  \"current\": {\n    \"time\": \"2026-12-29T16:45\",\n    \"interval\": 900,\n    \"temperature_2m\": 7.6\n  }\n}"
+  },
+  {
+   "title": "Daily high temperature from the history archive",
+   "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.9&longitude=-77.0&start_date=2024-01-01&end_date=2024-01-03&daily=temperature_2m_max&timezone=auto",
+   "format": "json",
+   "contains": "temperature_2m_max",
+   "returns": "JSON with a daily object: a time array of dates and a temperature_2m_max array with one value per day.",
+   "tested": true,
+   "preview": "{\n  \"latitude\": 38.910366,\n  \"longitude\": -76.9494,\n  \"generationtime_ms\": 0.08130073547363281,\n  \"utc_offset_seconds\": -18000,\n  \"timezone\": \"America/New_York\",\n  \"timezone_abbreviation\": \"GMT-5\",\n  \"elevation\": 15,\n  \"daily_units\": {\n    \"time\": \"iso8601\",\n    \"temperature_2m_max\": \"°C\"\n  },\n  \"daily\": {\n    \"time\": [\n      \"2024-01-01\",\n      \"2024-01-02\",\n      \"… 1 more\"\n    ],\n    \"temperature_2m_max\": [\n      6.1,\n      6.5,\n      \"… 1 more\"\n    ]\n  }\n}"
+  },
+  {
+   "title": "Current fine-particle air pollution",
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=52.52&longitude=13.41&current=pm2_5",
+   "format": "json",
+   "contains": "pm2_5",
+   "returns": "JSON with a current object holding the time and the PM2.5 level in µg/m³.",
+   "tested": true,
+   "preview": "{\n  \"latitude\": 52.5,\n  \"longitude\": 13.400002,\n  \"generationtime_ms\": 0.04482269287109375,\n  \"utc_offset_seconds\": 0,\n  \"timezone\": \"GMT\",\n  \"timezone_abbreviation\": \"GMT\",\n  \"elevation\": 38,\n  \"current_units\": {\n    \"time\": \"iso8601\",\n    \"interval\": \"seconds\",\n    \"pm2_5\": \"μg/m³\"\n  },\n  \"current\": {\n    \"time\": \"2026-12-29T16:00\",\n    \"interval\": 3600,\n    \"pm2_5\": 9.3\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Each data type has its own host: api, archive-api, air-quality-api, marine-api, flood-api and geocoding-api. Using the wrong host gives an error.",
+  "daily= variables need a timezone parameter (timezone=auto works). The archive API also requires start_date and end_date.",
+  "Archive data runs about 5 days behind today. Use the forecast API with past_days for the last few days.",
+  "Commercial prices are not published, only a contact route. Hosted platforms like Vercel or Google Sheets share IP addresses and may hit the limits sooner."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

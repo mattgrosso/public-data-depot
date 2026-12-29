@@ -1,0 +1,57 @@
+{
+ "id": "internet-archive",
+ "summary": "The Internet Archive holds millions of books, films, audio recordings, software items and saved web pages. Each item has a metadata record and a list of files. You can search items and read their metadata over plain HTTP, and download the files. The Archive is a non-profit library. It publishes the developer portal at archive.org/developers.",
+ "goodFor": [
+  "Finding items in a collection (for example the Prelinger films) and listing their titles and identifiers",
+  "Reading the full metadata and file list for one item, then linking to or downloading a file",
+  "Bulk-listing every item that matches a search, using the scrape API"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key for reading public data. Keys or cookies are only for writing and for a few private user fields. The docs say every automated request must send a descriptive User-Agent header, for example `MyApp/1.0 (contact or model name)`."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The Archive says it asserts no new copyright over the material, but each item has its own rights and licence, and I could not read the terms-of-use page body, so check the item's own licence before reuse.",
+  "termsUrl": "https://archive.org/about/terms.php"
+ },
+ "limits": "No number is published; the docs say to respect rate limits, add delays for bulk work, and honour 429 responses and Retry-After headers.",
+ "baseUrl": "https://archive.org",
+ "examples": [
+  {
+   "title": "Search a collection",
+   "url": "https://archive.org/advancedsearch.php?q=collection%3Aprelinger&fl%5B%5D=identifier&rows=1&output=json",
+   "format": "json",
+   "contains": "numFound",
+   "returns": "The number of matches (numFound) and one item identifier under response.docs.",
+   "tested": true,
+   "preview": "{\n  \"responseHeader\": {\n    \"status\": 0,\n    \"QTime\": 78,\n    \"params\": {\n      \"query\": \"collection:prelinger\",\n      \"qin\": \"collection:prelinger\",\n      \"fields\": \"identifier\",\n      \"wt\": \"json\",\n      \"rows\": 1,\n      \"start\": 0\n    }\n  },\n  \"response\": {\n    \"numFound\": 10612,\n    \"start\": 0,\n    \"docs\": [\n      {\n        \"identifier\": \"11095_hm_our_first_200_feet\"\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "Metadata for one item",
+   "url": "https://archive.org/metadata/11095_hm_our_first_200_feet/metadata",
+   "format": "json",
+   "contains": "title",
+   "returns": "Just the descriptive fields of one item under result: identifier, title, mediatype, date, collection and subject.",
+   "tested": true,
+   "preview": "{\n  \"result\": {\n    \"identifier\": \"11095_hm_our_first_200_feet\",\n    \"color\": \"Color\",\n    \"contributor\": \"Prelinger Archives\",\n    \"date\": \"Unknown\",\n    \"description\": \"To come.\",\n    \"mediatype\": \"movies\",\n    \"sponsor\": \"Internet Archive\",\n    \"title\": \"Home Movie: 11095: Our First 200 Feet\",\n    \"subject\": [\n      \"home movies\",\n      \"prelinger\"\n    ],\n    \"publicdate\": \"2013-05-29 20:27:44\",\n    \"uploader\": \"jake@archive.org\",\n    \"addeddate\": \"2013-05-29 20:27:44\",\n    \"…\": \"6 more fields\"\n  }\n}"
+  },
+  {
+   "title": "List items with the scrape API",
+   "url": "https://archive.org/services/search/v1/scrape?q=collection:prelinger&fields=identifier,title&count=100",
+   "format": "json",
+   "contains": "items",
+   "returns": "The first 100 matching items with identifier and title, plus a cursor for the next page when there are more.",
+   "tested": true,
+   "preview": "{\n  \"items\": [\n    {\n      \"identifier\": \"ExtrasensoryPerceptionResearchFinding\",\n      \"title\": \"Notes on the Paranormal\"\n    },\n    {\n      \"identifier\": \"cia-readingroom-document-06803280\",\n      \"title\": \"CIA Reading Room 06803280: NOTIFICATION AND FEDERAL EMPLOYEE ANTIDISCR…\"\n    },\n    \"… 23 more\"\n  ],\n  \"count\": 25,\n  \"total\": 25\n}"
+  }
+ ],
+ "gotchas": [
+  "The developer portal documents metadata, items and downloads but not search. The search and scrape URLs here work today but are not described in the portal.",
+  "An unknown identifier does not give an error. /metadata/<id> returns an empty {}.",
+  "The scrape API rejects count below 100 with a RangeException.",
+  "Download URLs (archive.org/download/<id>/<file>) redirect to numbered servers such as ia802304.us.archive.org. The docs say not to link to those; keep the archive.org address."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

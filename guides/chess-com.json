@@ -1,0 +1,57 @@
+{
+ "id": "chess-com",
+ "summary": "Chess.com's Published-Data API is a read-only JSON API over public Chess.com data. It covers player profiles, ratings and stats, game archives (JSON and PGN), clubs, countries, tournaments, matches, leaderboards, daily puzzles and streamers. Chess.com publishes it. The docs page was last updated in April 2026.",
+ "goodFor": [
+  "Show a player's profile and current ratings in an app",
+  "Download a player's monthly game archive as PGN to analyse openings",
+  "List all titled players (GMs, IMs and so on) or a country's recently active players"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests. Set a User-Agent header that names your app and gives a contact address, because Chess.com asks for this."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The docs page gives no licence for the data. It asks you to respect Chess.com's brand and IP (board colours, piece designs, sounds) and to credit Chess.com with a visible link when you show the daily puzzle. Read the Chess.com User Agreement before you redistribute data.",
+  "termsUrl": "https://www.chess.com/news/view/published-data-api"
+ },
+ "limits": "Serial requests are unlimited. Parallel requests may be blocked with HTTP 429, and no number is published. Abusive traffic can get your whole app blocked.",
+ "baseUrl": "https://api.chess.com/pub",
+ "examples": [
+  {
+   "title": "A player's public profile",
+   "url": "https://api.chess.com/pub/player/hikaru",
+   "format": "json",
+   "contains": "player_id",
+   "returns": "Profile with username, player_id, title, country, followers, status and last_online (Unix seconds).",
+   "tested": true,
+   "preview": "{\n  \"avatar\": \"https://images.chesscomfiles.com/uploads/v1/user/15448422.88c010c1.200…\",\n  \"player_id\": 15448422,\n  \"@id\": \"https://api.chess.com/pub/player/hikaru\",\n  \"url\": \"https://www.chess.com/member/Hikaru\",\n  \"name\": \"Hikaru Nakamura\",\n  \"username\": \"hikaru\",\n  \"title\": \"GM\",\n  \"followers\": 1480626,\n  \"country\": \"https://api.chess.com/pub/country/US\",\n  \"location\": \"Florida\",\n  \"last_online\": 1798538886,\n  \"joined\": 1389043258,\n  \"…\": \"6 more fields\"\n}"
+  },
+  {
+   "title": "A player's ratings and stats",
+   "url": "https://api.chess.com/pub/player/hikaru/stats",
+   "format": "json",
+   "contains": "chess_blitz",
+   "returns": "Objects such as chess_blitz, chess_bullet, chess_rapid and chess_daily, each with the last rating, the best rating and a win/loss/draw record. Also includes fide and puzzle_rush.",
+   "tested": true,
+   "preview": "{\n  \"chess_daily\": {\n    \"last\": {\n      \"rating\": 2239,\n      \"date\": 1770563021,\n      \"rd\": 103\n    },\n    \"best\": {\n      \"rating\": 2464,\n      \"date\": 1397136740,\n      \"game\": \"https://www.chess.com/game/daily/84604826\"\n    },\n    \"record\": {\n      \"win\": 73,\n      \"loss\": 11,\n      \"draw\": 4,\n      \"time_per_move\": 32755,\n      \"timeout_percent\": 0\n    }\n  },\n  \"chess960_daily\": {\n    \"last\": {\n      \"rating\": 1231,\n      \"date\": 1444458214,\n      \"rd\": 230\n    },\n    \"best\": {\n      \"rating\": 1489,\n      \"date\": 1397073007,\n      \"game\": \"https://www.chess.com/game/daily/87191830\"\n    },\n    \"record\": {\n      \"win\": 1,\n      \"loss\": 2,\n      \"draw\": 0,\n      \"time_per_move\": 32755,\n      \"timeout_percent\": 0\n    }\n  },\n  \"chess_rapid\": {\n    \"last\": {\n      \"rating\": 2838,\n      \"date\": 1797608835,\n      \"rd\": 50\n    },\n    \"best\": {\n      \"rating\": 2927,\n  …"
+  },
+  {
+   "title": "A country's name and code",
+   "url": "https://api.chess.com/pub/country/US",
+   "format": "json",
+   "contains": "name",
+   "returns": "A small object with the country code and name. It links to the country's players and clubs.",
+   "tested": true,
+   "preview": "{\n  \"@id\": \"https://api.chess.com/pub/country/US\",\n  \"code\": \"US\",\n  \"name\": \"United States\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Send a User-Agent with your app name and contact details. A generic one risks a block.",
+  "Don't send parallel requests. Queue them one at a time and back off on HTTP 429.",
+  "Use the ETag or Last-Modified header with If-None-Match or If-Modified-Since to get a cheap 304. Most data refreshes at most every 24 hours. The leaderboards response is large, about 290,000 characters.",
+  "Usernames can change, so store player_id, which never changes. A 404 means a bad URL or no data. A 410 means the data will never come back, so stop retrying."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}
