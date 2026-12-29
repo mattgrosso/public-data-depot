@@ -94,6 +94,13 @@ work that isn't its own, and stops if `paused: true` is in config.json. Log `~/L
   Pages are grouped by first folder, so Workbench says "/sources", not which guide. When testing with a
   headless browser, add `?nousage` to every address, guide pages included (2026-12-29's numbers have Claude's
   own test visits in them).
+- **Public since 2026-12-29** (Matt: "you can go ahead and do 2 and 3"): the GitHub repo is public and renamed
+  `mattgrosso/public-data-depot` (MIT; the folder, Lambda and buckets are still `data-index`). **Everything
+  committed here is public, these notes included.** Keep secrets in `~/.config/data-index/` as before.
+  The connector is listed in the official MCP registry as `com.publicdatadepot/public-data-depot`
+  (`server.json`; `node scripts/publish-registry.mjs` after a version bump that changes the connector; ownership
+  is the TXT record on the domain, private key `~/.config/data-index/registry-key.pem`). The community list
+  awesome-remote-mcp-servers wants a Glama listing first, which needs Matt signed in at glama.ai: not done.
 - Launch plan agreed 2026-12-29: quiet groundwork now (search engines, connector, public repo), a public post in
   about two weeks when there are ~475 guides and a fortnight of nightly history. Matt posts; Claude drafts.
 

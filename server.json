@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.publicdatadepot/public-data-depot",
+  "title": "Public Data Depot",
+  "description": "Find public data sources that work: checked nightly, with a tested how-to-use guide for each.",
+  "version": "0.4.2",
+  "websiteUrl": "https://publicdatadepot.com",
+  "repository": {
+    "url": "https://github.com/mattgrosso/public-data-depot",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://publicdatadepot.com/mcp"
+    }
+  ]
+}
