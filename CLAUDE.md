@@ -101,6 +101,8 @@ work that isn't its own, and stops if `paused: true` is in config.json. Log `~/L
   (`server.json`; `node scripts/publish-registry.mjs` after a version bump that changes the connector; ownership
   is the TXT record on the domain, private key `~/.config/data-index/registry-key.pem`). The community list
   awesome-remote-mcp-servers wants a Glama listing first, which needs Matt signed in at glama.ai: not done.
+- **Google Search Console** (2026-12-29): Matt verified the domain and submitted `sitemap.xml` (129 pages read).
+  The domain's apex TXT record holds two values, Google's and the MCP registry's: an UPSERT must send both.
 - Launch plan agreed 2026-12-29: quiet groundwork now (search engines, connector, public repo), a public post in
   about two weeks when there are ~475 guides and a fortnight of nightly history. Matt posts; Claude drafts.
 
