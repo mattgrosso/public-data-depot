@@ -1,4 +1,4 @@
-// Prints the Public Data Index's own unresolved bug reports (from its bug button), newest
+// Prints Public Data Depot's own unresolved bug reports (from its bug button), newest
 // first, in the shape the house sweep (and Claude) reads.
 // --all includes resolved ones.
 import { workerApi } from './bugApi.mjs';

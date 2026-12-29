@@ -1,9 +1,9 @@
-// The Public Data Index's one Lambda (function URL).
+// Public Data Depot's one Lambda (function URL).
 //   nightly, from EventBridge: ask every source, keep the result, publish the files the site reads
 //   POST /bug, GET /resolutions?reporter=, POST /resolutions/seen      the house bug button
 //   worker token: GET /worker/bugs, POST /worker/bugs/resolve, POST /worker/check {only}, POST /worker/publish
 // State (status, history, bug reports) is in the private bucket; the published
-// files go to the site's bucket under data/v1/.
+// files go to the site's bucket under v1/.
 import { S3Client, GetObjectCommand, PutObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { addDay, publishRows, summarize } from '../lib/catalog.mjs';
 
 const BUCKET = process.env.BUCKET;
 const SITE_BUCKET = process.env.SITE_BUCKET;
-const SITE_PREFIX = process.env.SITE_PREFIX || 'data/v1/';
+const SITE_PREFIX = process.env.SITE_PREFIX || 'v1/';
 const s3 = new S3Client({});
 const sources = () => JSON.parse(readFileSync(new URL('../data/sources.json', import.meta.url), 'utf8'));
 

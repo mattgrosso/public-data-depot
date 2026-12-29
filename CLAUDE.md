@@ -1,10 +1,13 @@
-# Public Data Index
+# Public Data Depot (repo `data-index`)
 
 Started 2026-12-29 from the tracker idea "Central repository of public data". Matt: "as more and more people are
 making apps with AI … there seems like an opening … for somebody to put together all the different places that AI
 could pull data from … in an organized and clear fashion"; then "as broad a survey as you can of APIs that exist …
 for each of them, we'll need a description. And I love your idea that we need to test each of them on a regular
-basis." Profit is "not important", only worth a mention. Working name; lives at https://mattgrosso.com/data/.
+basis." Profit is "not important", only worth a mention. Lives at **https://publicdatadepot.com** (bought 2026-12-29,
+$11.81 a year at Porkbun; Matt chose the name over publicdataguide.com and a dozen others: "public data" because
+not everything listed is legally open, and nothing flowery). It spent its first morning at mattgrosso.com/data, which
+now redirects. The repo, Lambda and buckets keep the first name, data-index.
 
 **The point is the nightly test.** Lists of APIs already exist (public-apis has ~490k stars) and go stale. What this
 adds is knowing, each morning, which sources still answer. On day one the checks found: the Census API now turns
@@ -32,7 +35,10 @@ out: `DATA_CATEGORIES` in lib/catalog.mjs is the list of the community lists' se
 - **Lambda `data-index`** (function URL, role `data-index-role`, EventBridge rule `data-index-nightly` at 08:00 UTC):
   runs the check, keeps `state/status.json` and `state/history.json` (90 days) in the private bucket
   `data-index-mjg`, and publishes `v1/sources.json`, `v1/working.json`, `v1/summary.json` into the site's bucket
-  (`mattgrosso-com`, under `data/v1/`). Also the house bug button (`bugs/` in the private bucket).
+  (`publicdatadepot-com`, under `v1/`). Also the house bug button (`bugs/` in the private bucket).
+- **Hosting:** bucket `publicdatadepot-com` (private, OAC) behind CloudFront `E2I957LL36JT5Q`, cert
+  `c0b04241-…`, Route 53 zone `Z09198933TDYPDP7CI4MG`. Every response carries `Access-Control-Allow-Origin: *`
+  (SimpleCORS + the Origin-keyed cache policy), so any web app can read the JSON. Missing pages are a real 404.
 - **The site** (`web/`, plain modules, no build tool; `scripts/build.mjs` stamps it into `dist/`): one page that
   reads `v1/sources.json`. `web/render.js` is the pure half. `web/llms.txt` explains the files to a model.
 - Settings in `~/.config/data-index/config.json` (`workerToken` is secret; `apiBase` is the function URL).
@@ -58,7 +64,7 @@ out: `DATA_CATEGORIES` in lib/catalog.mjs is the list of the community lists' se
 - Sample requests and better descriptions for the ~1,900 list entries (the next real step: a few a night, written
   by a model from each documentation page and kept only if the request works).
 - A connector (MCP) so a Claude chat can search the index directly.
-- Its own domain (.com only; a purchase needs Matt's yes). More source lists (state and city portals, other
+- More source lists (state and city portals, other
   countries' statistics offices).
 - Sponsorship or a paid tier: discussed, not wanted yet.
 

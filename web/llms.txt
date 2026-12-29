@@ -1,12 +1,12 @@
-# Public Data Index
+# Public Data Depot
 
 A catalog of places to get public data (government statistics, weather, science, maps, books, film, sports and more), where every entry is checked each night. Data only: services that do things (send messages, take payments) are left out.
 
 ## Files (plain JSON, no key)
 
-- [working.json](https://mattgrosso.com/data/v1/working.json): only the sources that answered a real request for data at the last check, each with that request in `sample`. Use this to pick a source that works now.
-- [sources.json](https://mattgrosso.com/data/v1/sources.json): every source with its standing.
-- [summary.json](https://mattgrosso.com/data/v1/summary.json): counts and the time of the last check (`checkedAt`).
+- [working.json](https://publicdatadepot.com/v1/working.json): only the sources that answered a real request for data at the last check, each with that request in `sample`. Use this to pick a source that works now.
+- [sources.json](https://publicdatadepot.com/v1/sources.json): every source with its standing.
+- [summary.json](https://publicdatadepot.com/v1/summary.json): counts and the time of the last check (`checkedAt`).
 
 ## Fields
 

@@ -47,7 +47,7 @@ async function load() {
     if (!r.ok) throw new Error(String(r.status));
     data = await r.json();
     drawTop(); draw();
-  } catch { $('#list').innerHTML = '<li class="empty">The index didn’t load. Check your connection and reload.</li>'; }
+  } catch { $('#list').innerHTML = '<li class="empty">The list didn’t load. Check your connection and reload.</li>'; }
 }
 
 let typing;
