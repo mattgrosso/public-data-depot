@@ -52,7 +52,8 @@ async function load() {
 }
 
 let typing;
-$('#q').addEventListener('input', (e) => { clearTimeout(typing); typing = setTimeout(() => { view.q = e.target.value; shown = PAGE; draw(); }, 120); });
+let searched = false;
+$('#q').addEventListener('input', (e) => { clearTimeout(typing); typing = setTimeout(() => { view.q = e.target.value; shown = PAGE; draw(); if (!searched && view.q.length > 2) { searched = true; trackEvent('searched'); } }, 120); });
 $('#category').addEventListener('change', (e) => { view.category = e.target.value; shown = PAGE; draw(); });
 $('#noKey').addEventListener('change', (e) => { view.noKey = e.target.checked; shown = PAGE; draw(); });
 $('#proven').addEventListener('change', (e) => { view.proven = e.target.checked; shown = PAGE; draw(); });
@@ -68,7 +69,7 @@ $('#list').addEventListener('click', async (e) => {
 const sheets = ['#aboutSheet', '#bugSheet'];
 const sheetOpen = () => sheets.some((s) => !$(s).hidden);
 for (const s of sheets) $(s).addEventListener('click', (e) => { if (e.target === $(s)) $(s).hidden = true; });
-$('#aboutBtn').onclick = () => { $('#aboutSheet').hidden = false; };
+$('#aboutBtn').onclick = () => { $('#aboutSheet').hidden = false; trackEvent('for-ai-opened'); };
 $('#aboutClose').onclick = () => { $('#aboutSheet').hidden = true; };
 $('#bugBtn').onclick = () => { $('#bugSheet').hidden = false; $('#bugText').focus(); };
 $('#bugCancel').onclick = () => { $('#bugSheet').hidden = true; };
@@ -78,7 +79,7 @@ $('#bugSend').onclick = async () => {
   try {
     const r = await fetch(`${API}/bug`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, reporter: reporter(), appState: { build: BUILD, view: { ...view, q: view.q ? '(typed)' : '' }, checkedAt: data?.checkedAt, width: innerWidth } }) });
     if (!r.ok) throw new Error(String(r.status));
-    $('#bugText').value = ''; $('#bugSheet').hidden = true; toast('Sent. Thank you.');
+    $('#bugText').value = ''; $('#bugSheet').hidden = true; toast('Sent. Thank you.'); trackEvent('report-sent');
   } catch { toast('That didn’t send. Try again in a moment.'); }
   $('#bugSend').disabled = false;
 };

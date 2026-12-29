@@ -38,6 +38,15 @@ async function guide(id) {
 }
 const mcp = makeServer({ load, guide, version: VERSION });
 
+// How much the connector is used, counted in Workbench's Visitors tab beside the site's own visits
+// (the house usage counter: a name and a count, nothing about who). Never holds up an answer for long.
+const COUNTED = { initialize: 'connector-connected', find_data_sources: 'connector-search', get_source_guide: 'connector-guide-read', list_categories: 'connector-categories' };
+async function count(message) {
+  const names = (Array.isArray(message) ? message : [message]).map((m) => COUNTED[m?.method === 'tools/call' ? m.params?.name : m?.method]).filter(Boolean);
+  if (!process.env.HIT_URL || !names.length) return;
+  await Promise.all(names.map((event) => fetch(process.env.HIT_URL, { method: 'POST', headers: { 'content-type': 'text/plain', 'user-agent': `PublicDataDepot-Connector/${VERSION}` }, body: JSON.stringify({ app: 'data-index', event }), signal: AbortSignal.timeout(1500) }).catch(() => {})));
+}
+
 const sources = () => JSON.parse(readFileSync(new URL('../data/sources.json', import.meta.url), 'utf8'));
 
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
@@ -147,7 +156,7 @@ export const handler = async (event) => {
     let message;
     try { message = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || ''); } catch { return json(400, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); }
     if (Array.isArray(message) && message.length > 20) return json(400, { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Too many messages in one request' } });
-    const answer = await handleBody(message, mcp);
+    const [answer] = await Promise.all([handleBody(message, mcp), count(message)]);
     return answer === null ? { statusCode: 202, body: '' } : json(200, answer);
   }
   let body = {};

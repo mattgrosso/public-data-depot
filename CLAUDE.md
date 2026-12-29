@@ -84,6 +84,16 @@ work that isn't its own, and stops if `paused: true` is in config.json. Log `~/L
   Lambda rewrites it after every check, so the numbers are always last night's. `data/findings.json` is the
   hand-kept list of changes we caught (verify each on the source's own page before adding one; guides' gotchas
   are a good place to find them). This page is the story for a launch post.
+- **Usage, in Workbench's Visitors tab under `data-index`** (Matt: "I'd like to be able to keep track of how much
+  this stuff is getting used ... tracked in Workbench"). Visits from every page (front, guides, report) by the
+  house ping; Actions: `guide-opened`, `searched`, `sample-copied`, `ai-paste-copied`, `for-ai-opened`,
+  `report-opened`, `report-sent`, and from the Lambda `connector-connected`, `connector-search`,
+  `connector-guide-read`, `connector-categories` (posted to the same counter with the agent
+  `PublicDataDepot-Connector/<version>`; `HIT_URL` is read from web/usage.js at deploy). **Not counted yet:**
+  programs that fetch the JSON files directly (they never run the page's script); that needs the CDN's logs.
+  Pages are grouped by first folder, so Workbench says "/sources", not which guide. When testing with a
+  headless browser, add `?nousage` to every address, guide pages included (2026-12-29's numbers have Claude's
+  own test visits in them).
 - Launch plan agreed 2026-12-29: quiet groundwork now (search engines, connector, public repo), a public post in
   about two weeks when there are ~475 guides and a fortnight of nightly history. Matt posts; Claude drafts.
 

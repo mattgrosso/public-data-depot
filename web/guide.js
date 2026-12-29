@@ -39,4 +39,5 @@ async function checkVersion() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkVersion(); standing(); } });
 trackUsage('data-index');
+trackEvent('guide-opened');
 standing();
