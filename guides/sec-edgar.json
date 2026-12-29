@@ -1,0 +1,48 @@
+{
+ "id": "sec-edgar",
+ "summary": "SEC EDGAR is the US Securities and Exchange Commission's filing system. The JSON APIs on data.sec.gov give each company's filing history and the numbers from its financial statements, tagged in XBRL. The APIs update within seconds to a minute of a filing being published. Nightly bulk ZIP files hold the same data for every filer.",
+ "goodFor": [
+  "List a company's recent 10-K, 10-Q and 8-K filings with dates and document names",
+  "Chart one financial figure for one company over time, such as accounts payable or revenue",
+  "Compare one figure across every reporting company for a single period"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a User-Agent header that says who you are, in the form \"Company Name contact@yourdomain.com\". Requests without a real one can be blocked."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The SEC says information on sec.gov is public and may be copied or further distributed. The SEC name, EDGAR logo and seal are trademarks you can't use to suggest you are the SEC.",
+  "termsUrl": "https://www.sec.gov/privacy.htm#security"
+ },
+ "limits": "No more than 10 requests per second in total, however many machines you use. If you go over, the SEC may block you for a while. Access returns after your rate stays under the limit for 10 minutes.",
+ "baseUrl": "https://data.sec.gov",
+ "examples": [
+  {
+   "title": "A company's filing history",
+   "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+   "format": "json",
+   "contains": "filings",
+   "returns": "Apple's name, tickers and recent filings, with form type, filing date and accession number for each.",
+   "tested": true,
+   "preview": "{\n  \"cik\": \"0000320193\",\n  \"entityType\": \"operating\",\n  \"sic\": \"3571\",\n  \"sicDescription\": \"Electronic Computers\",\n  \"ownerOrg\": \"06 Technology\",\n  \"insiderTransactionForOwnerExists\": 0,\n  \"insiderTransactionForIssuerExists\": 1,\n  \"name\": \"Apple Inc.\",\n  \"tickers\": [\n    \"AAPL\"\n  ],\n  \"exchanges\": [\n    \"Nasdaq\"\n  ],\n  \"ein\": \"942404110\",\n  \"lei\": null,\n  \"…\": \"12 more fields\"\n}"
+  },
+  {
+   "title": "One financial figure for one company over time",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/AccountsPayableCurrent.json",
+   "format": "json",
+   "contains": "units",
+   "returns": "Every value Apple has reported for accounts payable, in USD, with period end date, fiscal year and the filing it came from.",
+   "tested": true,
+   "preview": "{\n  \"cik\": 320193,\n  \"taxonomy\": \"us-gaap\",\n  \"tag\": \"AccountsPayableCurrent\",\n  \"label\": \"Accounts Payable, Current\",\n  \"description\": \"Carrying value as of the balance sheet date of liabilities incurred (a…\",\n  \"entityName\": \"Apple Inc.\",\n  \"units\": {\n    \"USD\": [\n      {\n        \"end\": \"2008-09-27\",\n        \"val\": 5520000000,\n        \"accn\": \"0001193125-09-214859\",\n        \"fy\": 2009,\n        \"fp\": \"FY\",\n        \"form\": \"10-K\",\n        \"filed\": \"2009-10-27\"\n      },\n      {\n        \"end\": \"2008-09-27\",\n        \"val\": 5520000000,\n        \"accn\": \"0001193125-10-012091\",\n        \"fy\": 2009,\n        \"fp\": \"FY\",\n        \"form\": \"10-K/A\",\n        \"filed\": \"2010-01-25\",\n        \"frame\": \"CY2008Q3I\"\n      },\n      \"… 142 more\"\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "The CIK must be 10 digits with leading zeros, so Apple's 320193 becomes CIK0000320193. You can look up a CIK on the EDGAR company search.",
+  "Submissions lists only about the latest 1,000 filings in the main response. Older filings are named in the \"files\" section as extra JSON files.",
+  "data.sec.gov does not allow browser (CORS) requests. Call it from a server or script, not from front-end JavaScript.",
+  "The frames endpoint (for example /api/xbrl/frames/us-gaap/AccountsPayableCurrent/USD/CY2019Q1I.json) returns one value per company and the answer is large. The companyfacts endpoint is also large. Use the bulk ZIP files if you need all of it."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 2
+}

@@ -1,0 +1,58 @@
+{
+ "id": "usda-fooddata-central",
+ "summary": "USDA FoodData Central holds nutrient data for foods. It covers generic foods (Foundation Foods, SR Legacy, Survey/FNDDS) and the label data of packaged products (Branded Foods; a search for \"apple\" alone returns about 25,800 hits). It is published by the USDA Agricultural Research Service. The API lets you search foods and fetch one food's nutrients by its FDC ID.",
+ "goodFor": [
+  "A nutrition lookup that returns calories, protein and other nutrients for a food name",
+  "Reading nutrients and ingredients for a packaged product by search or UPC (gtinUpc field)",
+  "Comparing nutrient content across generic foods in a diet or recipe app"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Get a free key at the signup page; it is an api.data.gov key. Send it as the api_key query parameter. The shared DEMO_KEY works for trying things out and is used in the examples below.",
+  "signupUrl": "https://fdc.nal.usda.gov/api-key-signup"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The data is public domain under CC0 1.0 with no permission needed; USDA asks, but does not require, that you name FoodData Central as the source.",
+  "termsUrl": "https://fdc.nal.usda.gov/api-guide"
+ },
+ "limits": "With your own key: 1,000 requests per hour per IP address, and going over blocks the key for one hour (HTTP 429). DEMO_KEY: 30 per hour and 50 per day per IP address.",
+ "baseUrl": "https://api.nal.usda.gov/fdc/v1",
+ "examples": [
+  {
+   "title": "Search foods by name",
+   "url": "https://api.nal.usda.gov/fdc/v1/foods/search?query=apple&pageSize=1&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "foods",
+   "returns": "totalHits plus a foods array; each food has fdcId, description, dataType, brandOwner and a foodNutrients list.",
+   "tested": true,
+   "preview": "{\n  \"totalHits\": 25801,\n  \"currentPage\": 1,\n  \"totalPages\": 25801,\n  \"pageList\": [\n    1,\n    2,\n    \"… 8 more\"\n  ],\n  \"foodSearchCriteria\": {\n    \"query\": \"apple\",\n    \"generalSearchInput\": \"apple\",\n    \"pageNumber\": 1,\n    \"numberOfResultsPerPage\": 50,\n    \"pageSize\": 1,\n    \"requireAllWords\": false\n  },\n  \"foods\": [\n    {\n      \"fdcId\": 454004,\n      \"description\": \"APPLE\",\n      \"dataType\": \"Branded\",\n      \"gtinUpc\": \"867824000001\",\n      \"publishedDate\": \"2019-04-01\",\n      \"brandOwner\": \"TREECRISP 2 GO\",\n      \"ingredients\": \"CRISP APPLE.\",\n      \"marketCountry\": \"United States\",\n      \"foodCategory\": \"Pre-Packaged Fruit & Vegetables\",\n      \"modifiedDate\": \"2017-07-14\",\n      \"dataSource\": \"LI\",\n      \"servingSizeUnit\": \"g\",\n      \"…\": \"12 more fields\"\n    }\n  ],\n  \"aggregations\": {\n    \"dataType\": {\n      \"Branded\": 25664,\n      \"SR Legacy\": 89,\n      \"Survey (FNDDS)\": 42,\n  …"
+  },
+  {
+   "title": "One food by FDC ID, energy only",
+   "url": "https://api.nal.usda.gov/fdc/v1/food/454004?format=abridged&nutrients=208&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "fdcId",
+   "returns": "The record for FDC ID 454004 (a branded apple product) in the short format, limited to nutrient 208 (energy, kcal).",
+   "tested": true,
+   "preview": "{\n  \"fdcId\": 454004,\n  \"description\": \"APPLE\",\n  \"dataType\": \"Branded\",\n  \"publicationDate\": \"2019-04-01\",\n  \"brandOwner\": \"TREECRISP 2 GO\",\n  \"gtinUpc\": \"867824000001\",\n  \"foodNutrients\": [\n    {\n      \"number\": \"208\",\n      \"name\": \"Energy\",\n      \"amount\": 52,\n      \"unitName\": \"KCAL\",\n      \"derivationCode\": \"LCCS\",\n      \"derivationDescription\": \"Calculated from value per serving size measure\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "A short page of the food list",
+   "url": "https://api.nal.usda.gov/fdc/v1/foods/list?pageSize=1&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "fdcId",
+   "returns": "A list of one food in the abridged format, with fdcId, description and dataType.",
+   "tested": true,
+   "preview": "[\n  {\n    \"fdcId\": 2715733,\n    \"description\": \"A comprehensive characterization of phenolics, amino acids and other m…\",\n    \"dataType\": \"Experimental\",\n    \"publicationDate\": \"2024-10-31\",\n    \"foodNutrients\": []\n  }\n]"
+  }
+ ],
+ "gotchas": [
+  "Only the search example was run by us. The other two follow the documented endpoint paths; the format and nutrients parameters come from the OpenAPI spec, not the guide page, so check them there if a response looks odd.",
+  "The key is required on every request. Do not put your own key in public code: the guide says keys found online, such as in a repository, are deactivated.",
+  "The live DEMO_KEY response reported a limit of 10 requests, below the 30 per hour the guide states. Read the X-RateLimit-Limit and X-RateLimit-Remaining headers, and get your own key before building anything.",
+  "Without format=abridged, a single food returns a very large JSON record. In POST bodies, dataType must be an array. The machine-readable spec is at https://api.nal.usda.gov/fdc/v1/json-spec?api_key=DEMO_KEY."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

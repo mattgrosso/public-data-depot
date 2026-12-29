@@ -59,3 +59,25 @@ code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
 .notice button { margin-top: 8px; font: inherit; font-size: 14px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); }
 @media (min-width: 700px) { .sheet { place-items: center; } }
+
+.guidelink { font-size: 14px; white-space: nowrap; }
+.crumb { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.guide h1 { flex: 0 1 auto; }
+.guide h2 { font-size: 20px; margin: 30px 0 8px; }
+.guide section p, .guide section li { max-width: 68ch; }
+.guide ul { padding-left: 20px; margin: 0; } .guide li { margin: 6px 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 22px 0 0; }
+.facts > div { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+.facts dt { font-size: 12.5px; color: var(--muted); text-transform: none; } .facts dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.examples { list-style: none; padding: 0; margin: 0; }
+.example { border-top: 1px solid var(--line); padding: 16px 0; min-width: 0; }
+.example h3 { margin: 0; font-size: 17px; }
+.example .returns { margin: 10px 0 6px; } .example .tested { margin: 0 0 8px; }
+.example .badge { white-space: normal; display: inline-block; }
+details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 8px 0 0; }
+pre.paste { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; }
+button.primary { font: inherit; font-size: 15px; margin-top: 10px; background: var(--fg); color: var(--bg); border: 1px solid var(--fg); border-radius: 10px; padding: 10px 16px; cursor: pointer; }
+.guide .foot { margin-top: 34px; }
+p code, li code, dd code { background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.facts .wide { grid-column: 1 / -1; } .facts .wide dd { font-weight: 400; }

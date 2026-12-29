@@ -43,6 +43,36 @@ out: `DATA_CATEGORIES` in lib/catalog.mjs is the list of the community lists' se
   reads `v1/sources.json`. `web/render.js` is the pure half. `web/llms.txt` explains the files to a model.
 - Settings in `~/.config/data-index/config.json` (`workerToken` is secret; `apiBase` is the function URL).
 
+## Guides (0.3.0): the service
+Matt, 2026-12-29: "our service is kind of that we go in, make sure it's working, find the documentation, and tell
+the person at our site how to approach the API." So every source gets a **guide**: what's in it, how to get in,
+two to four example requests, limits, what you may do with the data (`terms.use`: anything / credit /
+noncommercial / unclear, a line Matt asked for because it's what people get wrong), gotchas, and a "Give this to
+your AI" paste (`aiPaste`, built from the guide by template, not written by the model).
+- `worker/guides.mjs` asks headless Claude (`worker/claude.mjs`: Sonnet, **WebFetch and WebSearch only**, an
+  empty folder as its working directory) to read the documentation and answer in `GUIDE_SCHEMA`. `cleanGuide`
+  trims it and drops any address that isn't on the public internet (`publicUrl`: a web page must never be able to
+  aim our checker at a private machine). Every example without `YOUR_KEY` in it is then run from the laptop.
+  `gradeGuide` keeps only examples that answered; a keyless source with none proven gets no guide (and isn't
+  retried for two weeks: `data/guide-tries.json`). Keyed sources publish with their examples marked "needs your
+  key, so we can't run it". About 50 seconds and $0.15 list price each (allowance, not a charge).
+- A guide lives in `guides/<id>.json` (committed). `yarn ingest` folds it into the catalog: the tested examples
+  become the source's `samples`, which the nightly cloud check runs, every one, every night. Any that answers
+  keeps the source Working; the guide page shows each example's own result from `v1/standings.json`.
+- `scripts/build.mjs` writes a page per guide (`/sources/<id>/`, `lib/pages.mjs`), `/guides/<id>.json`, a sitemap
+  and robots.txt. Everything from a guide is escaped; backticks become `<code>`.
+- "Something wrong on this page?" on a guide opens the front page's bug sheet with the source named (`?report=`).
+
+## The nightly loop (`worker/nightly.mjs`, launchd `com.mattgrosso.data-index`, 1:15am or next wake)
+Matt: "a loop that will run to check all the ones we have and also constantly look for new ones."
+1. Refreshes the community lists weekly. 2. **The scout** (`worker/scout.mjs`, `lib/scout.mjs`): Claude searches
+the web for one category a night (each in turn) for sources we don't list; a find is kept only if its
+documentation answers, its sample only if it returns data; kept in `data/found.txt` (curated.txt's shape, not
+marked Reviewed). 3. Guides for the next `guidesPerNight` (config.json, default 25): reviewed first, then sources
+already Working, then ones whose page loads. 4. Tests, commit, push, deploy (no version bump for a night's
+content). The 3am cloud check then tests it all. It runs once a day, skips itself when the repo has uncommitted
+work that isn't its own, and stops if `paused: true` is in config.json. Log `~/Library/Logs/data-index.log`.
+
 ## Commands
 - `yarn test`
 - `yarn check` (every source from this laptop, into data/status.json; `--only` = just the reviewed ones). Results
@@ -51,18 +81,20 @@ out: `DATA_CATEGORIES` in lib/catalog.mjs is the list of the community lists' se
   The deploy never touches `v1/`; it asks the Lambda to republish it.
 - Run the check in the cloud now: `~/aws-cli/aws --profile personal lambda invoke --function-name data-index
   --invocation-type Event --payload '{"job":"check"}' --cli-binary-format raw-in-base64-out /dev/null`
+- `yarn guides --n 10` (or `--ids a,b --redo`), `yarn scout [--category "Health"]`, `yarn nightly --force`,
+  `yarn install-worker`.
 - `yarn fetch-bug-reports` / `yarn resolve-bug-report <id> --understood … --fixed …|--silent`. The page is public,
   so reports can come from strangers.
 
 ## Honest limits (say them, don't hide them)
-- Only the reviewed entries (and list links that answer with JSON themselves) are proven by a real request. For
-  the rest, "Page loads" means only that the documentation is still there; a parked domain can pass.
+- Only sources with a guide or a hand-written entry (and list links that answer with JSON themselves) are proven
+  by a real request. For the rest, "Page loads" means only that the documentation is still there; a parked domain can pass.
 - List descriptions are the lists' own one-liners, some thin ("Adoption").
 - A source that turns our check away may still work for a person with a key.
 
 ## Not built yet
-- Sample requests and better descriptions for the ~1,900 list entries (the next real step: a few a night, written
-  by a model from each documentation page and kept only if the request works).
+- Guides for everything (the nightly loop is working through the list).
+- Keys of our own, so keyed sources' examples can be run too.
 - A connector (MCP) so a Claude chat can search the index directly.
 - More source lists (state and city portals, other
   countries' statistics offices).

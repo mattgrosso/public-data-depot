@@ -8,7 +8,7 @@ import { S3Client, GetObjectCommand, PutObjectCommand, ListObjectsV2Command } fr
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { checkAll } from '../lib/check.mjs';
-import { addDay, publishRows, summarize } from '../lib/catalog.mjs';
+import { addDay, publishRows, summarize, standingsFile } from '../lib/catalog.mjs';
 
 const BUCKET = process.env.BUCKET;
 const SITE_BUCKET = process.env.SITE_BUCKET;
@@ -42,12 +42,14 @@ const BUG_ID = /^di-[a-z0-9]+$/;
 async function publish() {
   const status = (await getJson('state/status.json')) || { sources: {} };
   const history = (await getJson('state/history.json')) || {};
-  const rows = publishRows(sources(), status, history);
+  const all = sources();
+  const rows = publishRows(all, status, history);
   const summary = summarize(rows, status.checkedAt || null);
   const pub = { CacheControl: 'no-cache' };
   await putJson(`${SITE_PREFIX}sources.json`, { ...summary, sources: rows }, SITE_BUCKET, pub);
   await putJson(`${SITE_PREFIX}working.json`, { ...summary, sources: rows.filter((r) => r.standing === 'working') }, SITE_BUCKET, pub);
   await putJson(`${SITE_PREFIX}summary.json`, summary, SITE_BUCKET, pub);
+  await putJson(`${SITE_PREFIX}standings.json`, standingsFile(all, status, history), SITE_BUCKET, pub);
   return summary;
 }
 

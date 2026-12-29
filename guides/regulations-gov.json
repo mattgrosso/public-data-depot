@@ -1,0 +1,57 @@
+{
+ "id": "regulations-gov",
+ "summary": "Regulations.gov holds US federal rulemaking records: dockets (the case files), documents (proposed rules, final rules, notices) and the public comments filed on them. The API is run by the US General Services Administration and is on version 4. The spec calls itself a work in progress. Three list endpoints return JSON in JSON:API style.",
+ "goodFor": [
+  "Find proposed rules still open for comment, by agency",
+  "Pull the public comments on a rule and search them",
+  "Track new dockets from one agency over time"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Register for a free key on the docs page. The docs say to send it in the X-Api-Key header. The api_key query parameter also works, and the docs' own examples use it. The shared key DEMO_KEY works for trying things out, and the examples below use it.",
+  "signupUrl": "https://open.gsa.gov/api/regulationsgov/#getting-started"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API page gives no licence for the data, only Terms of Participation for submitting comments, and the regulations.gov terms page would not load for me; much of it is US government records, but comments are written by the public, so check the site's terms before reuse.",
+  "termsUrl": "https://www.regulations.gov/user-notice"
+ },
+ "limits": "DEMO_KEY is limited to 30 requests per IP address per hour and 50 per day (api.data.gov); a registered key defaults to about 1,000 per hour, though Regulations.gov states no GET figure of its own, and going over returns HTTP 429 until the hour passes.",
+ "examples": [
+  {
+   "title": "Five recent documents",
+   "url": "https://api.regulations.gov/v4/documents?page[size]=5&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "data",
+   "returns": "A data list of 5 documents, each with an id and attributes such as title, documentType, postedDate and agencyId.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"type\": \"documents\",\n      \"id\": \"FAA-2022-0674-0006\",\n      \"attributes\": {\n        \"agencyId\": \"FAA\",\n        \"objectId\": \"0900006486019799\",\n        \"frDocNum\": \"2023-21673\",\n        \"documentType\": \"Rule\",\n        \"withdrawn\": false,\n        \"highlightedContent\": \"\",\n        \"commentEndDate\": null,\n        \"commentStartDate\": \"2023-10-02T04:00:00Z\",\n        \"lastModifiedDate\": \"2023-10-02T13:55:22Z\",\n        \"openForComment\": false,\n        \"withinCommentPeriod\": false,\n        \"postedDate\": \"2023-10-02T04:00:00Z\",\n        \"…\": \"4 more fields\"\n      }\n    },\n    {\n      \"type\": \"documents\",\n      \"id\": \"MCC-2023-0007-0001\",\n      \"attributes\": {\n        \"agencyId\": \"MCC\",\n        \"objectId\": \"09000064860196e3\",\n        \"frDocNum\": \"2023-21668\",\n        \"documentType\": \"Notice\",\n        \"withdrawn\": false,\n        \"highlightedContent\": \"\",\n  …"
+  },
+  {
+   "title": "Open proposed rules from one agency",
+   "url": "https://api.regulations.gov/v4/documents?filter[agencyId]=EPA&filter[documentType]=Proposed%20Rule&filter[withinCommentPeriod]=true&sort=-postedDate&page[size]=5&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "commentEndDate",
+   "returns": "Up to 5 EPA proposed rules whose comment period is still open, newest first. Built from the documented filters, not run by me.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"type\": \"documents\",\n      \"id\": \"EPA-R09-OAR-2026-4456-0001\",\n      \"attributes\": {\n        \"agencyId\": \"EPA\",\n        \"objectId\": \"09000064b97e0a3c\",\n        \"frDocNum\": \"2026-26218\",\n        \"documentType\": \"Proposed Rule\",\n        \"withdrawn\": false,\n        \"highlightedContent\": \"\",\n        \"commentEndDate\": \"2027-01-23T04:59:59Z\",\n        \"commentStartDate\": \"2026-12-23T05:00:00Z\",\n        \"lastModifiedDate\": \"2026-12-27T10:00:47Z\",\n        \"openForComment\": true,\n        \"withinCommentPeriod\": true,\n        \"postedDate\": \"2026-12-23T05:00:00Z\",\n        \"…\": \"4 more fields\"\n      }\n    },\n    {\n      \"type\": \"documents\",\n      \"id\": \"EPA-HQ-OW-2021-0791-0368\",\n      \"attributes\": {\n        \"agencyId\": \"EPA\",\n        \"objectId\": \"09000064b97e0950\",\n        \"frDocNum\": \"2026-26200\",\n        \"documentType\": \"Proposed Rule\",\n        \"withdrawn\": false,\n  …"
+  },
+  {
+   "title": "Comments that mention a word",
+   "url": "https://api.regulations.gov/v4/comments?filter[searchTerm]=water&sort=-postedDate&page[size]=5&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "postedDate",
+   "returns": "5 recent public comments matching the search term, each with an id and attributes such as title and postedDate. Built from the documented filters, not run by me.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": \"NOAA-NOS-2026-1718-5982\",\n      \"type\": \"comments\",\n      \"attributes\": {\n        \"agencyId\": \"NOAA\",\n        \"objectId\": \"09000064b97ed958\",\n        \"documentType\": \"Public Submission\",\n        \"withdrawn\": false,\n        \"highlightedContent\": \"fisheries and wildlife, including endangered sea turtles; barrier isla…\",\n        \"postedDate\": \"2026-12-29T05:00:00Z\",\n        \"lastModifiedDate\": \"2026-12-29T11:44:37Z\",\n        \"title\": \"Comment from D, Ann\"\n      }\n    },\n    {\n      \"id\": \"NOAA-NOS-2026-1718-5948\",\n      \"type\": \"comments\",\n      \"attributes\": {\n        \"agencyId\": \"NOAA\",\n        \"objectId\": \"09000064b97eee6a\",\n        \"documentType\": \"Public Submission\",\n        \"withdrawn\": false,\n        \"highlightedContent\": \"This change could weaken protections for wetlands, estuaries, fish and…\",\n        \"postedDate\": \"2026-12-29T05:00:00Z\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Page size must be 5 to 250 and page number 1 to 20, so one query returns at most 5,000 records. To go further, sort by lastModifiedDate and re-query with filter[lastModifiedDate][ge]; the docs say that filter is in beta.",
+  "The comments list gives few fields. Use /comments/{id} for one comment, and add include=attachments there to get attachment file URLs. Attachments are not included by default, and include works only on the single-item endpoints.",
+  "To list the comments on a document, filter[commentOnId] takes the document's objectId, not its documentId.",
+  "Dates are yyyy-MM-dd for postedDate, but yyyy-MM-dd HH:mm:ss for lastModifiedDate. Brackets in URLs may need encoding in some HTTP clients."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

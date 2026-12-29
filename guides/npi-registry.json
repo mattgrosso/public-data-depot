@@ -1,0 +1,56 @@
+{
+ "id": "npi-registry",
+ "summary": "The NPI Registry is the public lookup for National Provider Identifier (NPI) numbers. Every US health-care provider and organisation that bills electronically has one. Each record has a name, taxonomy (speciality), licence, and mailing and practice addresses. CMS publishes it from the NPPES system, and the API reads the live data.",
+ "goodFor": [
+  "Look up a provider's practice address and speciality by NPI number or by name",
+  "Check that a provider or clinic exists and is active, as part of a sign-up or intake form",
+  "Find providers in a city or state by speciality, such as cardiology in New York"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. Always include version=2.1."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "This is US federal government data that CMS publishes for public use. I could not load a separate terms page, because the documentation page is rendered by JavaScript, so check CMS's NPPES data-dissemination notice before relying on this.",
+  "termsUrl": "https://npiregistry.cms.hhs.gov/api-page"
+ },
+ "limits": "None published. The documentation says limit can go up to 200 per request and skip up to 1000, so one search can reach about 1,200 records.",
+ "examples": [
+  {
+   "title": "One provider in a city",
+   "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&city=washington&limit=1",
+   "format": "json",
+   "contains": "result_count",
+   "returns": "A result_count and a results array. Each result has number (the NPI), basic (name, status), addresses, and taxonomies.",
+   "tested": true,
+   "preview": "{\n  \"result_count\": 1,\n  \"results\": [\n    {\n      \"addresses\": [\n        \"…\",\n        \"…\"\n      ],\n      \"basic\": {\n        \"authorized_official_first_name\": \"BONNIE\",\n        \"authorized_official_last_name\": \"HUGHES\",\n        \"authorized_official_telephone_number\": \"5035160683\",\n        \"authorized_official_title_or_position\": \"Manager\",\n        \"certification_date\": \"2026-01-19\",\n        \"enumeration_date\": \"2026-01-19\",\n        \"last_updated\": \"2026-01-19\",\n        \"organization_name\": \"100 URBAN ENTREPRENEURS INC\",\n        \"organizational_subpart\": \"NO\",\n        \"status\": \"A\"\n      },\n      \"created_epoch\": \"1768831802000\",\n      \"endpoints\": [],\n      \"enumeration_type\": \"NPI-2\",\n      \"identifiers\": [],\n      \"last_updated_epoch\": \"1768831802000\",\n      \"number\": \"1629937412\",\n      \"other_names\": [],\n      \"practiceLocations\": [],\n      \"taxonomies\": [\n        \"…\"\n      ]\n    }\n  …"
+  },
+  {
+   "title": "Look up one NPI number",
+   "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&number=1255498432",
+   "format": "json",
+   "contains": "taxonomies",
+   "returns": "The single record for that NPI, here Cannon Falls Medical Center in Minnesota, with its addresses and taxonomy.",
+   "tested": true,
+   "preview": "{\n  \"result_count\": 1,\n  \"results\": [\n    {\n      \"addresses\": [\n        \"…\",\n        \"…\"\n      ],\n      \"basic\": {\n        \"authorized_official_credential\": \"MA, ATC\",\n        \"authorized_official_first_name\": \"ELIZABETH\",\n        \"authorized_official_last_name\": \"NIEBUR\",\n        \"authorized_official_middle_name\": \"ANN\",\n        \"authorized_official_name_prefix\": \"Ms.\",\n        \"authorized_official_name_suffix\": \"--\",\n        \"authorized_official_telephone_number\": \"6512534118\",\n        \"authorized_official_title_or_position\": \"Athletic Trainer\",\n        \"enumeration_date\": \"2007-01-03\",\n        \"last_updated\": \"2020-08-22\",\n        \"organization_name\": \"CANNON FALLS MEDICAL CENTER\",\n        \"organizational_subpart\": \"NO\",\n        \"…\": \"1 more fields\"\n      },\n      \"created_epoch\": \"1167857523000\",\n      \"endpoints\": [],\n      \"enumeration_type\": \"NPI-2\",\n      \"identifiers\": [],\n  …"
+  },
+  {
+   "title": "Cardiology providers in New York",
+   "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&taxonomy_description=cardiology&state=NY&limit=2",
+   "format": "json",
+   "contains": "addresses",
+   "returns": "Up to two matching providers with name, practice address and phone, and taxonomy.",
+   "tested": true,
+   "preview": "{\n  \"result_count\": 2,\n  \"results\": [\n    {\n      \"addresses\": [\n        \"…\",\n        \"…\"\n      ],\n      \"basic\": {\n        \"certification_date\": \"2026-07-02\",\n        \"credential\": \"pharm D\",\n        \"enumeration_date\": \"2010-04-29\",\n        \"first_name\": \"MADONA\",\n        \"last_name\": \"ATALLAH\",\n        \"last_updated\": \"2026-07-02\",\n        \"middle_name\": \"ANTOINE\",\n        \"name_prefix\": \"Miss\",\n        \"sex\": \"F\",\n        \"sole_proprietor\": \"YES\",\n        \"status\": \"A\"\n      },\n      \"created_epoch\": \"1272565923000\",\n      \"endpoints\": [],\n      \"enumeration_type\": \"NPI-1\",\n      \"identifiers\": [],\n      \"last_updated_epoch\": \"1783017302000\",\n      \"number\": \"1013234020\",\n      \"other_names\": [],\n      \"practiceLocations\": [],\n      \"taxonomies\": [\n        \"…\",\n        \"…\"\n      ]\n    },\n    {\n      \"addresses\": [\n        \"…\",\n        \"…\"\n      ],\n      \"basic\": {\n  …"
+  }
+ ],
+ "gotchas": [
+  "A search on state alone is rejected. The error reads 'Field state requires additional search criteria'. Add a city, name, or taxonomy_description.",
+  "version is required, and 2.1 is the one to use. A bad version returns an 'Unsupported Version' error.",
+  "Errors come back as HTTP 200 with an \"Errors\" array, so check the body. A search with no matches returns result_count 0 and an empty results array.",
+  "Person records and organisation records have different fields. People have first_name and last_name. Organisations have organization_name. Each record has MAILING and LOCATION addresses, and the mailing one is often not where the provider practises."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

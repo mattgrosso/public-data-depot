@@ -1,0 +1,57 @@
+{
+ "id": "fdic-bankfind",
+ "summary": "The FDIC's BankFind API covers every institution the FDIC has insured, active or closed (about 27,800 records). It has branch locations, name and merger history, quarterly financials, deposit data by branch, demographics and bank failures (4,120 records, the latest in November 2026). The FDIC publishes it. The documentation calls it a \"Beta\" API, version 0.1.0.",
+ "goodFor": [
+  "List the largest active banks in a state, with assets and city",
+  "Plot bank failures over time with their cost to the FDIC",
+  "Map branch locations for one bank, or find a bank's merger and name-change history"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed. Every endpoint accepts an optional api_key query parameter, and the docs page says users are not currently required to register for one."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API docs and swagger file state no licence or reuse terms, and the FDIC policies page I tried returned 404; this is a US government agency, so the data is likely public, but I could not confirm it.",
+  "termsUrl": "https://api.fdic.gov/banks/docs/"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api.fdic.gov/banks",
+ "examples": [
+  {
+   "title": "One institution record",
+   "url": "https://api.fdic.gov/banks/institutions?limit=1&format=json",
+   "format": "json",
+   "contains": "NAME",
+   "returns": "A JSON object with meta.total and one institution record in data (with no sort or filter it can be a closed bank), including NAME, CERT, CITY and ACTIVE.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"total\": 27839,\n    \"parameters\": {\n      \"filters\": \"\",\n      \"limit\": \"1\"\n    },\n    \"index\": {\n      \"name\": \"institutions_20261225100007\",\n      \"createTimestamp\": \"2026-12-25T13:03:35Z\"\n    }\n  },\n  \"data\": [\n    {\n      \"data\": {\n        \"ZIP\": \"04073\",\n        \"INSAGNT1\": \"BIF\",\n        \"BKCLASS\": \"SM\",\n        \"SASSER\": 0,\n        \"CHRTAGNT\": \"STATE\",\n        \"EFFDATE\": \"07/01/1981\",\n        \"SUPRV_FD\": \"02\",\n        \"DATEUPDT\": \"10/04/1990\",\n        \"CONSERVE\": \"N\",\n        \"REGAGENT2\": \"\",\n        \"STNAME\": \"Maine\",\n        \"INSAGNT2\": \"\",\n        \"…\": \"83 more fields\"\n      },\n      \"score\": 1\n    }\n  ],\n  \"totals\": {\n    \"count\": 27839\n  }\n}"
+  },
+  {
+   "title": "Largest active banks in Vermont",
+   "url": "https://api.fdic.gov/banks/institutions?filters=STNAME%3A%22Vermont%22%20AND%20ACTIVE%3A1&fields=NAME,CITY,ASSET&sort_by=ASSET&sort_order=DESC&limit=3",
+   "format": "json",
+   "contains": "ASSET",
+   "returns": "The three largest active Vermont banks by total assets (in thousands of dollars), each with NAME, CITY and ASSET.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"total\": 12,\n    \"parameters\": {\n      \"filters\": \"STNAME:\\\"Vermont\\\" AND ACTIVE:1\",\n      \"fields\": \"NAME,CITY,ASSET\",\n      \"limit\": \"3\"\n    },\n    \"index\": {\n      \"name\": \"institutions_20261225100007\",\n      \"createTimestamp\": \"2026-12-25T13:03:35Z\"\n    }\n  },\n  \"data\": [\n    {\n      \"data\": {\n        \"CITY\": \"Morrisville\",\n        \"ASSET\": 1635755,\n        \"NAME\": \"Union Bank\",\n        \"ID\": \"14158\"\n      },\n      \"score\": 0\n    },\n    {\n      \"data\": {\n        \"CITY\": \"Northfield\",\n        \"ASSET\": 1592732,\n        \"NAME\": \"Northfield Savings Bank\",\n        \"ID\": \"14140\"\n      },\n      \"score\": 0\n    },\n    \"… 1 more\"\n  ],\n  \"totals\": {\n    \"count\": 12\n  }\n}"
+  },
+  {
+   "title": "Most recent bank failures",
+   "url": "https://api.fdic.gov/banks/failures?limit=2&fields=NAME,FAILDATE,COST&sort_by=FAILDATE&sort_order=DESC",
+   "format": "json",
+   "contains": "FAILDATE",
+   "returns": "The two latest failures with NAME, FAILDATE and COST (COST can be null for recent failures).",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"total\": 4120,\n    \"parameters\": {\n      \"filters\": \"\",\n      \"fields\": \"NAME,FAILDATE,COST\",\n      \"limit\": \"2\"\n    },\n    \"index\": {\n      \"name\": \"failures_1796671769087\",\n      \"createTimestamp\": \"2026-12-07T19:29:29Z\"\n    }\n  },\n  \"data\": [\n    {\n      \"data\": {\n        \"COST\": null,\n        \"FAILDATE\": \"11/27/2026\",\n        \"NAME\": \"UNITED FIDELITY BANK FSB\",\n        \"ID\": \"4120\"\n      },\n      \"score\": 1\n    },\n    {\n      \"data\": {\n        \"COST\": 114106,\n        \"FAILDATE\": \"9/25/2026\",\n        \"NAME\": \"NANO BANC\",\n        \"ID\": \"4119\"\n      },\n      \"score\": 1\n    }\n  ],\n  \"totals\": {\n    \"count\": 4120\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "The URL in our list (banks.data.fdic.gov/api/...) now answers with a redirect to api.fdic.gov/banks/. Use the new base URL, and have your HTTP client follow redirects if you keep the old one.",
+  "Filters use Elasticsearch query-string syntax, for example STNAME:\"Vermont\" AND ACTIVE:1, and they must be URL-encoded. Ranges look like DEPDOM:[* TO 10000], and dates are yyyy-mm-dd.",
+  "Money fields such as ASSET are in thousands of dollars. Results come back wrapped in a data array, with a meta.total count.",
+  "Default page size is 10 and the maximum limit is 10,000; page through with offset. Add format=csv or download=true for files. The swagger file contradicts itself on the default limit for failures and history, so set limit yourself."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

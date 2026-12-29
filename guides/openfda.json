@@ -1,0 +1,58 @@
+{
+ "id": "openfda",
+ "summary": "openFDA is the US Food and Drug Administration's public JSON API. It covers drug labels, adverse event reports (FAERS), product recalls (drugs, devices, food), drug approvals, the NDC directory, device clearances and more. Most endpoints update regularly. For example, the food recall data was last updated 2026-12-16 and the drug event data on 2026-10-28.",
+ "goodFor": [
+  "Look up a drug's label text, warnings and ingredients",
+  "Count the most reported side effects for a drug",
+  "Check recent food, drug or device recalls"
+ ],
+ "access": {
+  "key": "none",
+  "how": "Requests work without a key. The docs say a key is required, but calls without one succeed within the lower limits. A free key is available from the \"Get your API key\" link at https://open.fda.gov/apis/authentication/. Send it as the api_key query parameter, placed first, for example ?api_key=YOUR_KEY&search=... You can also send it as the username in HTTP Basic auth. Use HTTPS.",
+  "signupUrl": "https://open.fda.gov/apis/authentication/"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Unless marked otherwise, openFDA data is public domain under CC0 1.0. Credit is requested but not required. Some data, such as GMDN device terms, is licensed separately.",
+  "termsUrl": "https://open.fda.gov/terms/"
+ },
+ "limits": "Without a key: 240 requests per minute and 1,000 per day per IP address. With a key: 240 per minute and 120,000 per day per key.",
+ "baseUrl": "https://api.fda.gov",
+ "examples": [
+  {
+   "title": "One drug label",
+   "url": "https://api.fda.gov/drug/label.json?limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "One drug label record with a meta block and a results array. Label text fields such as indications_and_usage and warnings are included.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While…\",\n    \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n    \"last_updated\": \"2026-12-29\",\n    \"results\": {\n      \"skip\": 0,\n      \"limit\": 1,\n      \"total\": 266428\n    }\n  },\n  \"results\": [\n    {\n      \"effective_time\": \"20210902\",\n      \"inactive_ingredient\": [\n        \"INACTIVE INGREDIENTS Sucrose\"\n      ],\n      \"purpose\": [\n        \"USES USES: Temporary Relief - Acne, Boils* * Claims based on tradition…\"\n      ],\n      \"keep_out_of_reach_of_children\": [\n        \"Keep this and all medication out of reach of children\"\n      ],\n      \"warnings\": [\n        \"WARNINGS This product is to be used for self-limiting conditions If sy…\"\n      ],\n      \"questions\": [\n        \"QUESTIONS OR COMMENTS www.Rxhomeo.com | 1.888.2796642 | info@rxhomeo.c…\"\n      ],\n  …"
+  },
+  {
+   "title": "Most reported side effects for aspirin",
+   "url": "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name:aspirin&count=patient.reaction.reactionmeddrapt.exact&limit=3",
+   "format": "json",
+   "contains": "term",
+   "returns": "The top 3 reaction terms in aspirin adverse event reports, each as a term and count pair (for example FATIGUE, NAUSEA, DYSPNOEA).",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While…\",\n    \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n    \"last_updated\": \"2026-10-28\"\n  },\n  \"results\": [\n    {\n      \"term\": \"FATIGUE\",\n      \"count\": 34674\n    },\n    {\n      \"term\": \"NAUSEA\",\n      \"count\": 29250\n    },\n    \"… 1 more\"\n  ]\n}"
+  },
+  {
+   "title": "One food recall",
+   "url": "https://api.fda.gov/food/enforcement.json?limit=1",
+   "format": "json",
+   "contains": "reason_for_recall",
+   "returns": "One food recall record with recalling_firm, product_description, reason_for_recall, classification, status and dates. meta.results.total gives the full count.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make decisions regarding medical care. While…\",\n    \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n    \"last_updated\": \"2026-12-16\",\n    \"results\": {\n      \"skip\": 0,\n      \"limit\": 1,\n      \"total\": 29717\n    }\n  },\n  \"results\": [\n    {\n      \"status\": \"Terminated\",\n      \"city\": \"Davie\",\n      \"state\": \"FL\",\n      \"country\": \"United States\",\n      \"classification\": \"Class II\",\n      \"openfda\": {},\n      \"product_type\": \"Food\",\n      \"event_id\": \"75272\",\n      \"recalling_firm\": \"Pharmatech LLC\",\n      \"address_1\": \"4131 SW 47th Ave Ste 1403\",\n      \"address_2\": \"\",\n      \"postal_code\": \"33314-4036\",\n      \"…\": \"13 more fields\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The docs say a key is required, but requests without one work. The no-key limit is 1,000 requests a day per IP address, so get a free key for anything beyond testing.",
+  "Every response carries a disclaimer: results are unvalidated and not for medical decisions. Adverse event reports do not prove a drug caused the reaction, and commonly used drugs appear more often.",
+  "Use .exact on a field in count queries (for example patient.reaction.reactionmeddrapt.exact). Without it, multi-word terms are split into single words.",
+  "I did not confirm the maximum limit and skip values. The full search syntax is on each endpoint's searchable-fields page, for example https://open.fda.gov/apis/drug/event/searchable-fields/."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

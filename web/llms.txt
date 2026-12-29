@@ -8,6 +8,10 @@ A catalog of places to get public data (government statistics, weather, science,
 - [sources.json](https://publicdatadepot.com/v1/sources.json): every source with its standing.
 - [summary.json](https://publicdatadepot.com/v1/summary.json): counts and the time of the last check (`checkedAt`).
 
+## Guides
+
+Sources with `guide: true` have a guide at `https://publicdatadepot.com/guides/<id>.json` (and a page at `/sources/<id>/`): what the data is, how to get in, example requests we run every night, limits, what you may do with the data (`terms.use`: anything, credit, noncommercial, unclear), gotchas, and `forYourAi`, a briefing you can read as-is.
+
 ## Fields
 
 - `name`, `category`, `description`
@@ -17,7 +21,8 @@ A catalog of places to get public data (government statistics, weather, science,
 - `standing`: `working` (answered a real request), `reachable` (documentation loads; no request tested), `blocked` (turned the check away: bot wall, login or rate limit), `broken` (answers, but not with the data it used to), `dead` (no answer)
 - `why`: what went wrong, when failing; `since`: days in a row in this standing; `upPct`: share of checked days it was up
 - `notes`: limits, licence terms, and changes we found (a key now required, an address that moved)
-- `reviewed`: written and tested by hand
+- `guide`: true when a guide exists; `use`: what you may do with the data, from the guide
+- `reviewed`: the entry was written and tested by hand
 
 ## Use
 

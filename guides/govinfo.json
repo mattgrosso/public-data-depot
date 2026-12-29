@@ -1,0 +1,58 @@
+{
+ "id": "govinfo",
+ "summary": "GovInfo is the Government Publishing Office's collection of official US federal documents. It holds congressional bills and bill status, public laws, the Federal Register, the Code of Federal Regulations, the US Code, court opinions, the budget and more. The API lists collections, lists packages (documents) added or changed since a date, and returns metadata and download links for each package. The live collection list showed about 294,000 bill packages, and new ones were added the day we tested.",
+ "goodFor": [
+  "Track newly published bills or Federal Register notices and show them in a feed",
+  "Look up one bill, law or regulation by package ID and link to its PDF, XML or text",
+  "Pull everything published in a date range for a collection such as CFR, for research or alerts"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Every request needs an api.data.gov key, sent as the api_key query parameter (an X-Api-Key header also works). Sign up for a free key at the URL below. The shared DEMO_KEY works for testing and is used in the examples here.",
+  "signupUrl": "https://api.data.gov/signup/"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "GovInfo says US Government works are in the public domain (17 U.S.C. 105) and can generally be reprinted freely, but some documents include third-party copyrighted material that needs the owner's permission.",
+  "termsUrl": "https://www.govinfo.gov/about/policies"
+ },
+ "limits": "Limits are enforced by api.data.gov and shown in the X-RateLimit-Limit and X-RateLimit-Remaining headers; DEMO_KEY showed a limit of 10 when tested, and a personal key is higher (api.data.gov's usual default is 1,000 requests per hour, which I did not confirm ",
+ "baseUrl": "https://api.govinfo.gov",
+ "examples": [
+  {
+   "title": "List all collections",
+   "url": "https://api.govinfo.gov/collections?api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "collectionCode",
+   "returns": "Every collection with collectionCode (such as BILLS or BUDGET), collectionName and packageCount.",
+   "tested": true,
+   "preview": "{\n  \"collections\": [\n    {\n      \"collectionCode\": \"ANNUALREP\",\n      \"collectionName\": \"Annual Reports\",\n      \"packageCount\": 3754,\n      \"granuleCount\": 8\n    },\n    {\n      \"collectionCode\": \"BILLS\",\n      \"collectionName\": \"Congressional Bills\",\n      \"packageCount\": 293792,\n      \"granuleCount\": null\n    },\n    \"… 40 more\"\n  ]\n}"
+  },
+  {
+   "title": "Two bills added or changed since a date",
+   "url": "https://api.govinfo.gov/collections/BILLS/2024-01-01T00:00:00Z?offsetMark=*&pageSize=2&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "packageId",
+   "returns": "A page of packages with packageId, title, dateIssued, congress, docClass and packageLink, plus a nextPage URL for the next page.",
+   "tested": true,
+   "preview": "{\n  \"count\": 293792,\n  \"message\": null,\n  \"nextPage\": \"https://api.govinfo.gov/collections/BILLS/2024-01-01T00:00:00Z?offsetM…\",\n  \"previousPage\": null,\n  \"packages\": [\n    {\n      \"congress\": \"119\",\n      \"dateIssued\": \"2026-12-28\",\n      \"docClass\": \"hr\",\n      \"lastModified\": \"2026-12-29T07:57:46Z\",\n      \"packageId\": \"BILLS-119hr231rh\",\n      \"packageLink\": \"https://api.govinfo.gov/packages/BILLS-119hr231rh/summary\",\n      \"title\": \"Colorado River Basin System Conservation Extension Act of 2025\"\n    },\n    {\n      \"congress\": \"119\",\n      \"dateIssued\": \"2026-12-28\",\n      \"docClass\": \"hr\",\n      \"lastModified\": \"2026-12-29T07:57:46Z\",\n      \"packageId\": \"BILLS-119hr181rh\",\n      \"packageLink\": \"https://api.govinfo.gov/packages/BILLS-119hr181rh/summary\",\n      \"title\": \"To amend the Endangered Species Act of 1973 to provide that artificial…\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "One CFR package published in a date range",
+   "url": "https://api.govinfo.gov/published/2024-01-01/2024-01-02?offsetMark=*&pageSize=1&collection=CFR&api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "packageId",
+   "returns": "The count of matching packages (53 when tested) and one package entry with packageId, title and packageLink.",
+   "tested": true,
+   "preview": "{\n  \"count\": 53,\n  \"message\": null,\n  \"nextPage\": \"https://api.govinfo.gov/published/2024-01-01/2024-01-02?offsetMark=AoJ…\",\n  \"previousPage\": null,\n  \"packages\": [\n    {\n      \"congress\": null,\n      \"dateIssued\": \"2024-01-01\",\n      \"docClass\": \"GPO\",\n      \"lastModified\": \"2026-12-02T06:02:17Z\",\n      \"packageId\": \"GPO-CFR-INDEX-2024\",\n      \"packageLink\": \"https://api.govinfo.gov/packages/GPO-CFR-INDEX-2024/summary\",\n      \"title\": \"CFR Index and Finding Aids, 2024\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The docs page at api.govinfo.gov/docs is a script-driven page that is nearly empty without JavaScript, so read it in a browser.",
+  "Listing endpoints return one page at a time. Start with offsetMark=* and follow the nextPage URL; the older offset parameter is not used in the examples.",
+  "The collection and published endpoints need a start date in ISO form, such as 2024-01-01T00:00:00Z. The date filters on last modified time, so old packages can reappear when they are updated.",
+  "A package summary gives metadata and links, not the document text. Fetch the PDF, XML or HTML from the download links it lists, and add your key to those requests too."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

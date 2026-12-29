@@ -1,0 +1,58 @@
+{
+ "id": "pubmed-ncbi-e-utilities",
+ "summary": "PubMed is the US National Library of Medicine's index of biomedical journal articles. It holds about 37 million citations, most with abstracts. The same E-utilities API also reaches NCBI's other databases, such as Gene, Protein, Nucleotide and Taxonomy. NCBI publishes it, and it is updated daily.",
+ "goodFor": [
+  "Find papers on a topic and list their PubMed IDs",
+  "Pull titles, authors, journals and abstracts for a list of IDs",
+  "Look up gene records, or count records in any NCBI database"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed. A free API key from your NCBI account settings raises the limit, and you pass it as the api_key query parameter. NCBI also asks you to send tool and email parameters so it can contact you if your code misbehaves.",
+  "signupUrl": "https://account.ncbi.nlm.nih.gov/"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "NLM does not claim copyright on PubMed abstracts, but journals or authors may, and NCBI asks that its disclaimer and copyright notice be shown to users of your service.",
+  "termsUrl": "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+ },
+ "limits": "3 requests per second without a key and 10 per second with a free API key. I could not re-read the rate-limit page in this session, so these figures come from NCBI's published guidance and your notes.",
+ "baseUrl": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+ "examples": [
+  {
+   "title": "Search PubMed for a term",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=asthma&retmax=1&retmode=json",
+   "format": "json",
+   "contains": "idlist",
+   "returns": "The total match count (count) and a list of PubMed IDs (idlist), limited here to one ID.",
+   "tested": true,
+   "preview": "{\n  \"header\": {\n    \"type\": \"esearch\",\n    \"version\": \"0.3\"\n  },\n  \"esearchresult\": {\n    \"count\": \"248204\",\n    \"retmax\": \"1\",\n    \"retstart\": \"0\",\n    \"idlist\": [\n      \"43249977\"\n    ],\n    \"translationset\": [\n      {\n        \"from\": \"asthma\",\n        \"to\": \"\\\"asthma\\\"[MeSH Terms] OR \\\"asthma\\\"[All Fields] OR \\\"asthmas\\\"[All Fields] …\"\n      }\n    ],\n    \"querytranslation\": \"\\\"asthma\\\"[MeSH Terms] OR \\\"asthma\\\"[All Fields] OR \\\"asthmas\\\"[All Fields] …\"\n  }\n}"
+  },
+  {
+   "title": "Summary of one article by PubMed ID",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31452104&retmode=json",
+   "format": "json",
+   "contains": "title",
+   "returns": "The title, authors, journal, publication date, pages and article IDs (such as the DOI) for the article.",
+   "tested": true,
+   "preview": "{\n  \"header\": {\n    \"type\": \"esummary\",\n    \"version\": \"0.3\"\n  },\n  \"result\": {\n    \"31452104\": {\n      \"uid\": \"31452104\",\n      \"pubdate\": \"2019\",\n      \"epubdate\": \"\",\n      \"source\": \"Methods Mol Biol\",\n      \"authors\": [\n        \"…\",\n        \"…\"\n      ],\n      \"lastauthor\": \"de Azevedo WF Jr\",\n      \"title\": \"Molegro Virtual Docker for Docking.\",\n      \"sorttitle\": \"molegro virtual docker for docking\",\n      \"volume\": \"2053\",\n      \"issue\": \"\",\n      \"pages\": \"149-167\",\n      \"lang\": [\n        \"eng\"\n      ],\n      \"…\": \"31 more fields\"\n    },\n    \"uids\": [\n      \"31452104\"\n    ]\n  }\n}"
+  },
+  {
+   "title": "Describe the Gene database",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?db=gene&retmode=json",
+   "format": "json",
+   "contains": "fieldlist",
+   "returns": "The record count, last update time and searchable fields for the Gene database.",
+   "tested": true,
+   "preview": "{\n  \"header\": {\n    \"type\": \"einfo\",\n    \"version\": \"0.3\"\n  },\n  \"einforesult\": {\n    \"dbinfo\": [\n      {\n        \"dbname\": \"gene\",\n        \"menuname\": \"Gene\",\n        \"description\": \"Gene database\",\n        \"dbbuild\": \"Build261227-2320m.1\",\n        \"count\": \"103414507\",\n        \"lastupdate\": \"2026/12/28 09:26\",\n        \"fieldlist\": [\n          \"…\"\n        ],\n        \"linklist\": [\n          \"…\"\n        ]\n      }\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "The usual flow is two steps: esearch returns IDs, then esummary or efetch turns IDs into records. Pass several IDs comma-separated in one call instead of looping.",
+  "Search results stop at 10,000 records per query. For more, narrow the query, for example by date range.",
+  "Go over the rate limit and you get HTTP 429 errors, and NCBI may block your IP. Pause between calls, or get a key.",
+  "efetch returns abstracts as text or XML, and JSON is not supported there. Use esummary if you want JSON."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

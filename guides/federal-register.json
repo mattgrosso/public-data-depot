@@ -1,0 +1,66 @@
+{
+ "id": "federal-register",
+ "summary": "The Federal Register is the US government's daily journal. It holds rules, proposed rules, notices and presidential documents, published by the Office of the Federal Register (NARA). The API returns search results and full records as JSON, with links to the HTML, PDF and XML text. Counts seen today: about 8,600 presidential documents and 3,500 hits for \"wildfire\". The official documentation pages redirected automated fetches to an \"unblock\" page, so the terms and limits below are not confirmed from the docs.",
+ "goodFor": [
+  "Tracking new rules and notices from one agency, such as EPA, by keyword or date",
+  "Listing executive orders and other presidential documents",
+  "Pulling the full text and comment deadlines of a single rule by its document number"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key, no signup. Plain GET requests to https://www.federalregister.gov/api/v1/ worked without any header. Add .json to the path."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Federal Register content is a US government work and generally public domain, but I could not read the site's own terms; a search snippet of the developer page said republishers may not use official NARA or OFR logos or seals.",
+  "termsUrl": "https://www.federalregister.gov/reader-aids/developer-resources/rest-api"
+ },
+ "limits": "None published that I could read; the documentation was blocked to me, so keep requests modest and cache results.",
+ "baseUrl": "https://www.federalregister.gov/api/v1",
+ "examples": [
+  {
+   "title": "The newest document, one record",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "A small JSON object with count, total_pages, next_page_url and a results array holding one document (title, type, publication_date, html_url, pdf_url).",
+   "tested": true,
+   "preview": "{\n  \"description\": \"All Documents\",\n  \"count\": 10000,\n  \"total_pages\": 10000,\n  \"next_page_url\": \"https://www.federalregister.gov/api/v1/documents?format=json&page=2&pe…\",\n  \"results\": [\n    {\n      \"title\": \"Promoting Technological Solutions To Combat Contraband Wireless Device…\",\n      \"type\": \"Proposed Rule\",\n      \"abstract\": \"In this document, the Federal Communications Commission (FCC or Commis…\",\n      \"document_number\": \"2026-26380\",\n      \"html_url\": \"https://www.federalregister.gov/documents/2026/12/28/2026-26380/promot…\",\n      \"pdf_url\": \"https://www.govinfo.gov/content/pkg/FR-2026-12-28/pdf/2026-26380.pdf\",\n      \"public_inspection_pdf_url\": \"https://public-inspection.federalregister.gov/2026-26380.pdf?179803352…\",\n      \"publication_date\": \"2026-12-28\",\n      \"agencies\": [\n        \"…\"\n      ],\n  …"
+  },
+  {
+   "title": "Search for a word, pick the fields",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=2&conditions[term]=wildfire&fields[]=title&fields[]=publication_date",
+   "format": "json",
+   "contains": "publication_date",
+   "returns": "Two matching documents with only title and publication_date, plus count (3,538 when tested) and paging links.",
+   "tested": true,
+   "preview": "{\n  \"description\": \"Documents matching 'wildfire'\",\n  \"count\": 3538,\n  \"total_pages\": 1769,\n  \"next_page_url\": \"https://www.federalregister.gov/api/v1/documents?conditions%5Bterm%5D=…\",\n  \"results\": [\n    {\n      \"title\": \"Use of Certain Restricted Category Aircraft for the Transport of Firef…\",\n      \"publication_date\": \"2026-09-14\"\n    },\n    {\n      \"title\": \"Notice of Request for Information; Technology Roadmap To Increase Wild…\",\n      \"publication_date\": \"2025-09-19\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Presidential documents only",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=1&conditions[type][]=PRESDOCU&fields[]=title&fields[]=document_number",
+   "format": "json",
+   "contains": "document_number",
+   "returns": "One presidential document with its title and document_number; count was 8,633 when tested.",
+   "tested": true,
+   "preview": "{\n  \"description\": \"Documents of type Presidential Document\",\n  \"count\": 8633,\n  \"total_pages\": 8633,\n  \"next_page_url\": \"https://www.federalregister.gov/api/v1/documents?conditions%5Btype%5D%…\",\n  \"results\": [\n    {\n      \"title\": \"Providing for the Closing of Executive Departments and Agencies of the…\",\n      \"document_number\": \"2026-25792\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "One full document by number",
+   "url": "https://www.federalregister.gov/api/v1/documents/2024-00001.json",
+   "format": "json",
+   "contains": "abstract",
+   "returns": "A full record: title, type, abstract, publication_date, citation, agencies, and URLs for HTML, PDF, XML and raw text.",
+   "tested": true,
+   "preview": "{\n  \"abstract\": \"In accordance with the Privacy Act of 1974, we are issuing public noti…\",\n  \"action\": \"Notice of a modified system of records.\",\n  \"agencies\": [\n    {\n      \"raw_name\": \"Social Security Administration\",\n      \"name\": \"Social Security Administration\",\n      \"id\": 470,\n      \"url\": \"https://www.federalregister.gov/agencies/social-security-administratio…\",\n      \"json_url\": \"https://www.federalregister.gov/api/v1/agencies/470\",\n      \"parent_id\": null,\n      \"slug\": \"social-security-administration\"\n    }\n  ],\n  \"body_html_url\": \"https://www.federalregister.gov/documents/full_text/html/2024/01/05/20…\",\n  \"cfr_references\": [],\n  \"citation\": \"89 FR 825\",\n  \"comment_url\": null,\n  \"comments_close_on\": null,\n  \"correction_of\": null,\n  \"corrections\": [],\n  \"dates\": \"The system of records notice (SORN) is applicable upon its publication…\",\n  \"disposition_notes\": null,\n  …"
+  }
+ ],
+ "gotchas": [
+  "The documentation pages (developers/documentation/api/v1 and the reader-aids pages) redirected my automated fetches to unblock.federalregister.gov. Open them in a browser; the API endpoints themselves answered normally.",
+  "Square brackets in parameters (conditions[term], fields[]) can break some HTTP clients. URL-encode them or use curl -g.",
+  "Search results return a long default field list. Use fields[] to ask only for what you need, and per_page to keep answers small.",
+  "Deep paging uses a cursor (search_after_cursor in next_page_url) rather than a plain page number. Follow next_page_url instead of building page numbers yourself."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

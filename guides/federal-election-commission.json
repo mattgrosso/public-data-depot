@@ -1,0 +1,58 @@
+{
+ "id": "federal-election-commission",
+ "summary": "OpenFEC is the Federal Election Commission's API for US federal campaign finance. It covers candidates, committees, filings, contributions (Schedule A), spending (Schedule B) and totals. A candidates query returned about 55,000 records when checked. The data comes from FEC filings and goes back decades. Documentation is a Swagger reference with a short description and few worked examples.",
+ "goodFor": [
+  "Look up a federal candidate or committee and its IDs",
+  "Chart receipts and disbursements for a candidate or PAC by election cycle",
+  "Find itemized contributions by state, employer or date"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Get a free api.data.gov key with the signup form on the documentation page, then add it as the api_key query parameter. The examples use the shared DEMO_KEY, which allows very few requests (the response header showed a limit of 10 when checked).",
+  "signupUrl": "https://api.data.gov/signup/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No licence is stated, and I did not read the linked terms of service. Individual contributor data from filings may not be sold or used to solicit contributions or for any commercial purpose (52 U.S.C. 30111(a)(4)).",
+  "termsUrl": "https://www.fec.gov/updates/sale-or-use-contributor-information/"
+ },
+ "limits": "The docs say a regular key allows 1,000 calls an hour, and a higher tier of 7,200 an hour is available on request; DEMO_KEY is much lower, and responses carry x-ratelimit-limit and x-ratelimit-remaining headers.",
+ "baseUrl": "https://api.open.fec.gov/v1",
+ "examples": [
+  {
+   "title": "One candidate record",
+   "url": "https://api.open.fec.gov/v1/candidates/?api_key=DEMO_KEY&per_page=1",
+   "format": "json",
+   "contains": "candidate_id",
+   "returns": "A pagination block plus one candidate with candidate_id, name, party, office, cycles and principal_committees.",
+   "tested": true,
+   "preview": "{\n  \"api_version\": \"1.0\",\n  \"pagination\": {\n    \"count\": 54979,\n    \"is_count_exact\": true,\n    \"page\": 1,\n    \"pages\": 54979,\n    \"per_page\": 1\n  },\n  \"results\": [\n    {\n      \"active_through\": 2024,\n      \"candidate_id\": \"P40014052\",\n      \"candidate_inactive\": false,\n      \"candidate_status\": \"N\",\n      \"cycles\": [\n        2024,\n        2026\n      ],\n      \"district\": \"00\",\n      \"district_number\": 0,\n      \"election_districts\": [\n        \"00\"\n      ],\n      \"election_years\": [\n        2024\n      ],\n      \"federal_funds_flag\": false,\n      \"first_file_date\": \"2023-06-24\",\n      \"has_raised_funds\": false,\n      \"…\": \"12 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Search candidates by name",
+   "url": "https://api.open.fec.gov/v1/candidates/search/?api_key=DEMO_KEY&q=sanders&per_page=1",
+   "format": "json",
+   "contains": "candidate_id",
+   "returns": "Candidates whose name matches the query, with IDs, office, party and election years.",
+   "tested": true,
+   "preview": "{\n  \"api_version\": \"1.0\",\n  \"pagination\": {\n    \"count\": 50,\n    \"is_count_exact\": true,\n    \"page\": 1,\n    \"pages\": 50,\n    \"per_page\": 1\n  },\n  \"results\": [\n    {\n      \"active_through\": 2020,\n      \"candidate_id\": \"P40002461\",\n      \"candidate_inactive\": false,\n      \"candidate_status\": \"N\",\n      \"cycles\": [\n        2004,\n        2006,\n        \"… 4 more\"\n      ],\n      \"district\": \"00\",\n      \"district_number\": 0,\n      \"election_districts\": [\n        \"00\",\n        \"00\"\n      ],\n      \"election_years\": [\n        2004,\n        2020\n      ],\n      \"federal_funds_flag\": false,\n      \"first_file_date\": \"2003-02-02\",\n      \"has_raised_funds\": false,\n      \"…\": \"13 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Itemized contributions from Vermont donors, 2024 cycle",
+   "url": "https://api.open.fec.gov/v1/schedules/schedule_a/?api_key=DEMO_KEY&per_page=1&contributor_state=VT&two_year_transaction_period=2024",
+   "format": "json",
+   "contains": "contribution_receipt_amount",
+   "returns": "One itemized contribution with donor details, amount, date and the receiving committee.",
+   "tested": true,
+   "preview": "{\n  \"api_version\": \"1.0\",\n  \"pagination\": {\n    \"count\": 925239,\n    \"is_count_exact\": false,\n    \"last_indexes\": {\n      \"last_contribution_receipt_date\": \"2024-12-31\",\n      \"last_index\": \"4061720251205983747\"\n    },\n    \"pages\": 925239,\n    \"per_page\": 1\n  },\n  \"results\": [\n    {\n      \"amendment_indicator\": \"N\",\n      \"amendment_indicator_desc\": \"NO CHANGE\",\n      \"back_reference_schedule_name\": null,\n      \"back_reference_transaction_id\": null,\n      \"candidate_first_name\": null,\n      \"candidate_id\": null,\n      \"candidate_last_name\": null,\n      \"candidate_middle_name\": null,\n      \"candidate_name\": null,\n      \"candidate_office\": null,\n      \"candidate_office_district\": null,\n      \"candidate_office_full\": null,\n      \"…\": \"69 more fields\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Results are capped at 100 per page (default 20). Use page and per_page on most endpoints.",
+  "Schedule A, B and E endpoints use keyset paging. Send the last_indexes values from the previous response (last_index and last_contribution_receipt_date) instead of a page number. The docs say little about this.",
+  "Schedule A needs a two_year_transaction_period filter in practice, and counts are approximate (is_count_exact is false).",
+  "Contributor data has legal limits on commercial use and solicitation. Read the FEC notice before building a product on it."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

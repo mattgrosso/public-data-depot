@@ -1,0 +1,58 @@
+{
+ "id": "rxnorm",
+ "summary": "RxNorm is the US National Library of Medicine's standard naming system for medicines. Each drug name, ingredient, strength and dose form gets a numeric id (an RxCUI), and brand and generic names are linked. The REST API (RxNav) lets you look up ids by name, list products for a name, and walk the links between ingredients, brands and packs. NLM refreshes the data on a regular schedule.",
+ "goodFor": [
+  "Turn a typed drug name into a standard id (RxCUI)",
+  "Find the brand and generic products for a drug, with strengths and dose forms",
+  "Find the ingredient behind a product, or match drug names from different systems"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up for the basic RxNorm API. Just send GET requests to https://rxnav.nlm.nih.gov/REST. Add .json to the resource name for JSON (the default is XML). A free UMLS/UTS API key is optional: it raises the rate limit, unlocks two functions (getProprietaryInformation and getApproximateMatch source data), and goes in an \"Authorization: Bearer YOUR_KEY\" header.",
+  "signupUrl": "https://uts.nlm.nih.gov/uts/signup-login"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Free to use, and no licence is needed for the basic RxNorm API, but NLM asks that any app using its data show this statement: \"This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is no",
+  "termsUrl": "https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html"
+ },
+ "limits": "No more than 20 requests per second per IP address; a UTS API key raises this to 100 per second.",
+ "baseUrl": "https://rxnav.nlm.nih.gov/REST",
+ "examples": [
+  {
+   "title": "Find the id for a drug name",
+   "url": "https://rxnav.nlm.nih.gov/REST/rxcui.json?name=aspirin",
+   "format": "json",
+   "contains": "rxnormId",
+   "returns": "The RxCUI for the name, in idGroup.rxnormId (a list of id strings).",
+   "tested": true,
+   "preview": "{\n  \"idGroup\": {\n    \"rxnormId\": [\n      \"1191\"\n    ]\n  }\n}"
+  },
+  {
+   "title": "Details for one id",
+   "url": "https://rxnav.nlm.nih.gov/REST/rxcui/161/properties.json",
+   "format": "json",
+   "contains": "properties",
+   "returns": "One concept: rxcui 161, name acetaminophen, tty (term type) IN, language and suppress flag.",
+   "tested": true,
+   "preview": "{\n  \"properties\": {\n    \"rxcui\": \"161\",\n    \"name\": \"acetaminophen\",\n    \"synonym\": \"\",\n    \"tty\": \"IN\",\n    \"language\": \"ENG\",\n    \"suppress\": \"N\",\n    \"umlscui\": \"\"\n  }\n}"
+  },
+  {
+   "title": "Products for a brand name",
+   "url": "https://rxnav.nlm.nih.gov/REST/drugs.json?name=lipitor",
+   "format": "json",
+   "contains": "conceptGroup",
+   "returns": "drugGroup.conceptGroup lists products by term type (for example SBD, branded drugs), each with rxcui, a name such as \"atorvastatin 80 MG Oral Tablet [Lipitor]\", and synonym.",
+   "tested": true,
+   "preview": "{\n  \"drugGroup\": {\n    \"name\": null,\n    \"conceptGroup\": [\n      {\n        \"tty\": \"BPCK\"\n      },\n      {\n        \"tty\": \"SBD\",\n        \"conceptProperties\": [\n          \"…\"\n        ]\n      }\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Responses are XML unless you add .json to the resource name (rxcui.json, not rxcui).",
+  "Name lookups are strict. rxcui?name= needs a close-to-exact name and returns an empty list otherwise. For typos or loose text, the docs show /approximateTerm.json?term=atarvastatin instead. The spellingsuggestions endpoint returned an empty list for \"asprin\" w",
+  "Empty results still return HTTP 200 with empty or missing fields (for example a conceptGroup entry with only a tty), so check for missing keys.",
+  "NLM says the RxNav suite is renamed \"RxNorm Tools\" in February 2027 and the docs site moves to https://lhncbc.nlm.nih.gov/RxNorm-Tools. It says the tools' functionality is not affected, but the documentation links will change."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

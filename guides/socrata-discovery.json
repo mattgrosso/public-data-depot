@@ -1,0 +1,58 @@
+{
+ "id": "socrata-discovery",
+ "summary": "The Socrata Discovery API is one search over the public dataset catalogs of Socrata-powered open-data portals. These include cities, states and agencies such as Chicago, New York and the CDC. It returns metadata for each dataset: name, ID, description, owning portal, columns, licence, page views and update dates. It does not return the rows. You use the dataset ID to query those from the portal's own Socrata (SODA) API. Tyler Technologies runs Socrata. The official docs page is thin and its text did not load for me, so the parameters below come from working requests.",
+ "goodFor": [
+  "Finding datasets on a topic (say, asthma or 311 calls) across many US portals at once",
+  "Listing every dataset one portal publishes, with column names and last-updated dates",
+  "Building a dataset picker that then pulls rows from each portal's SODA endpoint"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up is needed for the Discovery API. For the dataset queries it points to, Socrata app tokens are free and optional. Send one in an X-App-Token header to avoid the shared per-IP throttle.",
+  "signupUrl": "https://dev.socrata.com/docs/app-tokens.html"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no terms page for the Discovery API (dev.socrata.com/terms returned 404 and Tyler's terms page refused my fetch). Each dataset carries its own licence in metadata.license, which ranges from 'Public Domain' to 'See Terms of Use'. Check the licence per dataset.",
+  "termsUrl": "https://dev.socrata.com/docs/app-tokens.html"
+ },
+ "limits": "No numbers are published. Requests without an app token share a pool by IP address and can get HTTP 429. Requests with a token are not throttled unless judged abusive.",
+ "baseUrl": "https://api.us.socrata.com/api/catalog/v1",
+ "examples": [
+  {
+   "title": "One dataset from the catalog",
+   "url": "https://api.us.socrata.com/api/catalog/v1?limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "A results array with one dataset: resource (name, id, description, columns_name, updatedAt), metadata (domain, license), permalink and link.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"resource\": {\n        \"name\": \"Dallas Police Active Calls\",\n        \"id\": \"9fxf-t2tr\",\n        \"resource_name\": null,\n        \"parent_fxf\": [\n          \"…\"\n        ],\n        \"description\": \"<b><p>Due to technical issues the Active Calls dataset may experience …\",\n        \"attribution\": \"Dallas Police Department\",\n        \"attribution_link\": null,\n        \"contact_email\": null,\n        \"type\": \"dataset\",\n        \"updatedAt\": \"2026-12-29T16:50:02.000Z\",\n        \"createdAt\": \"2013-10-08T16:07:58.000Z\",\n        \"metadata_updated_at\": \"2023-07-07T15:17:44.000Z\",\n        \"…\": \"16 more fields\"\n      },\n      \"classification\": {\n        \"categories\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"domain_category\": \"Public Safety\",\n        \"domain_tags\": [\n          \"…\"\n        ],\n        \"domain_metadata\": [\n          \"…\"\n        ]\n  …"
+  },
+  {
+   "title": "Search datasets by keyword",
+   "url": "https://api.us.socrata.com/api/catalog/v1?q=asthma&only=datasets&limit=1",
+   "format": "json",
+   "contains": "resultSetSize",
+   "returns": "The best match for 'asthma' among datasets only, plus resultSetSize (179 when I tried it) so you can see how many matches exist.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"resource\": {\n        \"name\": \"ARCHIVED - Asthma\",\n        \"id\": \"p3cf-552g\",\n        \"resource_name\": null,\n        \"parent_fxf\": [\n          \"…\"\n        ],\n        \"description\": \"Basic Metadata\\n*Rates per 100,000 population. Age-adjusted rates per 1…\",\n        \"attribution\": \"County of San Diego\",\n        \"attribution_link\": \"http://www.sdhealthstatistics.com\",\n        \"contact_email\": null,\n        \"type\": \"dataset\",\n        \"updatedAt\": \"2025-10-07T22:20:41.000Z\",\n        \"createdAt\": \"2019-05-20T23:03:28.000Z\",\n        \"metadata_updated_at\": \"2025-10-07T22:20:41.000Z\",\n        \"…\": \"16 more fields\"\n      },\n      \"classification\": {\n        \"categories\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"domain_category\": \"Health\",\n        \"domain_tags\": [\n          \"…\"\n        ],\n        \"domain_metadata\": [\n          \"…\"\n  …"
+  },
+  {
+   "title": "Datasets from one portal (Chicago)",
+   "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cityofchicago.org&search_context=data.cityofchicago.org&only=datasets&limit=1",
+   "format": "json",
+   "contains": "resultSetSize",
+   "returns": "One dataset published by the City of Chicago portal. resultSetSize was 928 when I tried it, which is the number of datasets on that portal.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"resource\": {\n        \"name\": \"Building Permits\",\n        \"id\": \"ydr8-5enu\",\n        \"resource_name\": \"building-permits\",\n        \"parent_fxf\": [\n          \"…\"\n        ],\n        \"description\": \"Building permits issued by the City of Chicago from 2006 to the presen…\",\n        \"attribution\": \"City of Chicago\",\n        \"attribution_link\": \"http://www.cityofchicago.org\",\n        \"contact_email\": null,\n        \"type\": \"dataset\",\n        \"updatedAt\": \"2026-12-29T13:23:47.000Z\",\n        \"createdAt\": \"2011-09-30T12:00:08.000Z\",\n        \"metadata_updated_at\": \"2026-11-30T19:52:17.000Z\",\n        \"…\": \"16 more fields\"\n      },\n      \"classification\": {\n        \"categories\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"domain_category\": \"Buildings\",\n        \"domain_tags\": [\n          \"…\"\n        ],\n        \"domain_metadata\": [\n  …"
+  }
+ ],
+ "gotchas": [
+  "The docs page is mostly navigation, so the parameter list is not documented there. These worked in my requests: q, domains, search_context, only, limit. Other common ones, such as offset and order, are not confirmed here, so test them.",
+  "Use limit. Without it the API returns a default page of results, which can be large. Each result has a long description and page-view stats.",
+  "Discovery only finds datasets. To get rows, take the id and the domain from a result and call https://DOMAIN/resource/ID.json on that portal. I did not test that step. It uses SoQL parameters such as $limit and $where.",
+  "Licences differ by dataset. Some say 'Public Domain', others only 'See Terms of Use'. The CC BY-NC-SA notice on dev.socrata.com covers the documentation site, not the data. The /api/catalog/v1/domains path I tried returned 404."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

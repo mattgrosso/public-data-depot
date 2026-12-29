@@ -1,0 +1,57 @@
+{
+ "id": "open-library",
+ "summary": "Open Library is a free catalogue of books run by the Internet Archive. It has records for works, editions, authors and subjects, plus cover images, and you can look things up by title, author, ISBN or Open Library ID. The data is edited by volunteers and library imports, so quality varies from record to record.",
+ "goodFor": [
+  "Look up a book's title, authors and first publication year from an ISBN",
+  "Build a book search box that shows cover thumbnails",
+  "List an author's works with their Open Library author ID"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests. Add a User-Agent header with your app name and a contact email, for example `User-Agent: MyApp (you@example.org)`, to get a higher rate limit."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The licensing page names no licence. It says the Internet Archive asserts no new rights over the database, but some contributions may carry existing rights. Cover images have no stated licence and are meant for display, not bulk download. A link back is appreciated but not required. The docs also ba",
+  "termsUrl": "https://openlibrary.org/developers/licensing"
+ },
+ "limits": "Anonymous requests: 1 per second. With a User-Agent that has your app name and contact email: 3 per second. Cover lookups by ISBN, OCLC or LCCN: 100 per IP per 5 minutes, then 403. Violations may get you rate limited or blocked.",
+ "baseUrl": "https://openlibrary.org",
+ "examples": [
+  {
+   "title": "Search for a book by title",
+   "url": "https://openlibrary.org/search.json?q=dune&limit=1",
+   "format": "json",
+   "contains": "docs",
+   "returns": "A JSON object with a docs array of works. Each has key, title, author_name, first_publish_year and cover_i.",
+   "tested": true,
+   "preview": "{\n  \"numFound\": 49630,\n  \"start\": 0,\n  \"numFoundExact\": true,\n  \"num_found\": 49630,\n  \"documentation_url\": \"https://openlibrary.org/dev/docs/api/search\",\n  \"q\": \"dune\",\n  \"offset\": null,\n  \"docs\": [\n    {\n      \"author_key\": [\n        \"OL79034A\"\n      ],\n      \"author_name\": [\n        \"Frank Herbert\"\n      ],\n      \"cover_edition_key\": \"OL32848840M\",\n      \"cover_height\": 500,\n      \"cover_i\": 11481354,\n      \"cover_width\": 317,\n      \"ebook_access\": \"borrowable\",\n      \"edition_count\": 156,\n      \"first_publish_year\": 1965,\n      \"has_fulltext\": true,\n      \"ia\": [\n        \"isbn_9780340765906\",\n        \"diuna0000herb\",\n        \"… 17 more\"\n      ],\n      \"ia_collection\": [\n        \"California-State-Suggested-Reading\",\n        \"americana\",\n        \"… 38 more\"\n      ],\n      \"…\": \"9 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Look up an edition by ISBN",
+   "url": "https://openlibrary.org/isbn/9780140328721.json",
+   "format": "json",
+   "contains": "title",
+   "returns": "One edition record with title, publishers, number_of_pages, and keys for its work and authors. The plain /isbn/ URL redirects, so use the .json form.",
+   "tested": true,
+   "preview": "{\n  \"identifiers\": {\n    \"goodreads\": [\n      \"1507552\"\n    ],\n    \"librarything\": [\n      \"6446\"\n    ]\n  },\n  \"title\": \"Fantastic Mr. Fox\",\n  \"authors\": [\n    {\n      \"key\": \"/authors/OL34184A\"\n    }\n  ],\n  \"publish_date\": \"October 1, 1988\",\n  \"publishers\": [\n    \"Puffin\"\n  ],\n  \"covers\": [\n    15152634,\n    8739161,\n    \"… 1 more\"\n  ],\n  \"contributions\": [\n    \"Tony Ross (Illustrator)\"\n  ],\n  \"languages\": [\n    {\n      \"key\": \"/languages/eng\"\n    }\n  ],\n  \"source_records\": [\n    \"promise:bwb_daily_pallets_2021-05-13:KP-140-654\",\n    \"ia:fantasticmrfox00dahl_834\",\n    \"… 5 more\"\n  ],\n  \"local_id\": [\n    \"urn:bwbsku:KP-140-654\",\n    \"urn:sfpl:31223064402481\",\n    \"… 18 more\"\n  ],\n  \"type\": {\n    \"key\": \"/type/edition\"\n  },\n  \"first_sentence\": {\n    \"type\": \"/type/text\",\n    \"value\": \"Down in the valley there were three farms.\"\n  },\n  \"…\": \"11 more fields\"\n}"
+  },
+  {
+   "title": "Fetch an author record",
+   "url": "https://openlibrary.org/authors/OL23919A.json",
+   "format": "json",
+   "contains": "name",
+   "returns": "One author record with name, birth_date, bio and links. Use the bare author key, not the slug URL.",
+   "tested": true,
+   "preview": "{\n  \"source_records\": [\n    \"amazon:8893817055\",\n    \"amazon:4863895666\",\n    \"… 106 more\"\n  ],\n  \"name\": \"J. K. Rowling\",\n  \"bio\": {\n    \"type\": \"/type/text\",\n    \"value\": \"Joanne \\\"Jo\\\" Murray, OBE (née Rowling), better known under the pen name…\"\n  },\n  \"key\": \"/authors/OL23919A\",\n  \"personal_name\": \"J. K. Rowling\",\n  \"title\": \"OBE\",\n  \"fuller_name\": \"Joanne \\\"Jo\\\" Rowling\",\n  \"entity_type\": \"person\",\n  \"type\": {\n    \"key\": \"/type/author\"\n  },\n  \"alternate_names\": [\n    \"Joanne Rowling\",\n    \"Joanne K. Rowling\",\n    \"… 27 more\"\n  ],\n  \"links\": [\n    {\n      \"title\": \"Official Site\",\n      \"url\": \"http://www.jkrowling.com/\",\n      \"type\": {\n        \"key\": \"/type/link\"\n      }\n    }\n  ],\n  \"birth_date\": \"31 July 1965\",\n  \"…\": \"6 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Search returns works, not editions. For edition data, ask for fields like editions.key and editions.title. Each work shows only one edition.",
+  "Use the fields parameter (for example fields=key,title,author_name,cover_i) to keep answers small. fields=* is slow and the docs call it expensive.",
+  "The docs say the search response shape is not guaranteed to be stable, and their own examples spell the count as both num_found and numFound. Check a live response before you code against it.",
+  "Do not bulk download or make hundreds of single-book requests. Use search.json for batches, cache responses, and use the monthly data dumps for large jobs. Cover URLs are https://covers.openlibrary.org/b/id/COVER_I-M.jpg, and a missing cover gives a blank imag"
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

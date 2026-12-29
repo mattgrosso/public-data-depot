@@ -1,0 +1,67 @@
+{
+ "id": "bureau-of-labor-statistics",
+ "summary": "The Bureau of Labor Statistics (BLS) publishes US labor and price statistics as time series. These include the Consumer Price Index (CPI), unemployment, payroll jobs, wages and producer prices, with breakdowns by area and industry. Each series has an ID, and the API returns monthly, quarterly or annual values for it, going back decades. The data is free to use. A key is optional but raises the limits.",
+ "goodFor": [
+  "Charting inflation (CPI) or the unemployment rate over time",
+  "Pulling the latest jobs, wage or price figure into a dashboard",
+  "Finding which BLS series exist by listing surveys and popular series"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for simple GET requests, and you get the lower limits. A free key raises the limits and unlocks extras. Register at the signup URL and the key is emailed to you. The docs show the key as a `registrationkey` field in POST requests, and they show no GET example that carries it.",
+  "signupUrl": "https://data.bls.gov/registrationEngine/"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "BLS says everything it publishes is in the public domain and free to use without permission, though it asks you to cite the Bureau of Labor Statistics as the source.",
+  "termsUrl": "https://www.bls.gov/opub/copyright-information.htm"
+ },
+ "limits": "Without a key: 25 requests a day, 25 series and 10 years per request. With a free key: 500 requests a day, 50 series and 20 years per request. Both tiers: 50 requests per 10 seconds.",
+ "baseUrl": "https://api.bls.gov/publicAPI/v2",
+ "examples": [
+  {
+   "title": "Consumer Price Index, all items (recent years)",
+   "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
+   "format": "json",
+   "contains": "seriesID",
+   "returns": "Monthly CPI-U index values for the US city average, newest first, each with year, period (M01 to M12), periodName and value. By default it covers the last few years.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"REQUEST_SUCCEEDED\",\n  \"responseTime\": 23,\n  \"message\": [],\n  \"Results\": {\n    \"series\": [\n      {\n        \"seriesID\": \"CUUR0000SA0\",\n        \"data\": [\n          \"…\"\n        ]\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "US unemployment rate for a chosen span",
+   "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/LNS14000000?startyear=2024&endyear=2025",
+   "format": "json",
+   "contains": "periodName",
+   "returns": "Monthly seasonally adjusted unemployment rate (percent) for 2024 and 2025. A month can have value \"-\" and a footnote, for example October 2025, which has no data because of the 2025 lapse in appropriations.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"REQUEST_SUCCEEDED\",\n  \"responseTime\": 17,\n  \"message\": [],\n  \"Results\": {\n    \"series\": [\n      {\n        \"seriesID\": \"LNS14000000\",\n        \"data\": [\n          \"…\"\n        ]\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "Most popular series IDs",
+   "url": "https://api.bls.gov/publicAPI/v2/timeseries/popular",
+   "format": "json",
+   "contains": "seriesID",
+   "returns": "A list of commonly requested series IDs (CPI, payroll jobs, average hourly earnings and others) to use as a starting point.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"REQUEST_SUCCEEDED\",\n  \"responseTime\": 7,\n  \"message\": [],\n  \"Results\": {\n    \"series\": [\n      {\n        \"seriesID\": \"CUUR0000SA0\"\n      },\n      {\n        \"seriesID\": \"CES0000000001\"\n      },\n      \"… 23 more\"\n    ]\n  }\n}"
+  },
+  {
+   "title": "List of BLS surveys",
+   "url": "https://api.bls.gov/publicAPI/v2/surveys",
+   "format": "json",
+   "contains": "survey_abbreviation",
+   "returns": "Each survey's abbreviation and name, for example AP for CPI average prices.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"REQUEST_SUCCEEDED\",\n  \"responseTime\": 9,\n  \"message\": [],\n  \"Results\": {\n    \"survey\": [\n      {\n        \"survey_abbreviation\": \"AP\",\n        \"survey_name\": \"Consumer Price Index - Average Price Data\"\n      },\n      {\n        \"survey_abbreviation\": \"BD\",\n        \"survey_name\": \"Business Employment Dynamics\"\n      },\n      \"… 69 more\"\n    ]\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "A request returns data only for series IDs you already know. The IDs are coded: the prefix gives the survey, such as CU for CPI or LNS for unemployment, and the rest encodes area, item and adjustment. Use the /popular and /surveys endpoints or the BLS series-I",
+  "Values come back as strings, newest first. Some months have value \"-\" with a footnote, so check footnotes before you chart.",
+  "Without a key you are on the older v1 limits. You can't get net/percent changes, annual averages or the series catalog. Asking for several series at once or setting options such as calculations needs a POST to /timeseries/data/ with a JSON body.",
+  "The docs disagree on the year span: one page says 20 years, the FAQ says 10 for unregistered use. Keep unkeyed requests to 10 years or less. Registration must be renewed at least once a year."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

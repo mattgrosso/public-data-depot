@@ -1,0 +1,57 @@
+{
+ "id": "openfema",
+ "summary": "OpenFEMA is FEMA's public API. It covers US disaster declarations since 1953, plus assistance paid to individuals and public bodies, flood insurance (NFIP) claims and policies, and hazard mitigation grants. Each dataset is its own endpoint with a version number in the path. FEMA publishes it and keeps it current.",
+ "goodFor": [
+  "Listing disaster declarations by state, year or incident type",
+  "Totting up flood insurance claim payments by state or year",
+  "Tracking FEMA aid approved per disaster"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests. FEMA suggests a User-Agent header with your app name and a contact, but does not require it."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Free to use, but FEMA asks you to cite the endpoint with its version and the access date, and to state \"This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA\"; you may not re-identify individuals or use the data to decide a person's eligibility for ben",
+  "termsUrl": "https://www.fema.gov/about/openfema/terms-conditions"
+ },
+ "limits": "200 requests per 5 minutes per IP (100 for NFIP claims, NFIP policies, IHP valid registrations and IPAWS alerts), and 2 concurrent requests per IP; going over returns HTTP 429 and repeat offenders may be blocked.",
+ "baseUrl": "https://www.fema.gov/api/open/",
+ "examples": [
+  {
+   "title": "One disaster declaration",
+   "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$top=1",
+   "format": "json",
+   "contains": "disasterNumber",
+   "returns": "A metadata object and a DisasterDeclarationsSummaries array with one record (disasterNumber, state, declarationType, incidentType, declarationDate and more).",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"skip\": 0,\n    \"select\": null,\n    \"rundate\": \"2026-12-29T16:49:26.654Z\",\n    \"top\": 1,\n    \"filter\": \"\",\n    \"format\": \"json\",\n    \"metadata\": true,\n    \"orderby\": \"\",\n    \"entityname\": \"DisasterDeclarationsSummaries\",\n    \"version\": \"v2\",\n    \"url\": \"/api/open/v2/DisasterDeclarationsSummaries?$top=1\",\n    \"count\": 0\n  },\n  \"DisasterDeclarationsSummaries\": [\n    {\n      \"femaDeclarationString\": \"FM-5542-CT\",\n      \"disasterNumber\": 5542,\n      \"state\": \"CT\",\n      \"declarationType\": \"FM\",\n      \"declarationDate\": \"2024-10-24T00:00:00.000Z\",\n      \"fyDeclared\": 2025,\n      \"incidentType\": \"Fire\",\n      \"declarationTitle\": \"HAWTHORNE FIRE\",\n      \"ihProgramDeclared\": false,\n      \"iaProgramDeclared\": false,\n      \"paProgramDeclared\": true,\n      \"hmProgramDeclared\": true,\n      \"…\": \"17 more fields\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "Texas declarations, two fields, with a total count",
+   "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$filter=state%20eq%20%27TX%27&$select=disasterNumber,declarationTitle,declarationDate&$top=2&$count=true",
+   "format": "json",
+   "contains": "declarationTitle",
+   "returns": "Two Texas records with only the selected fields; metadata.count gives the total number of matching rows (5453 when tested).",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"skip\": 0,\n    \"select\": \"disasterNumber, declarationTitle, declarationDate\",\n    \"rundate\": \"2026-12-29T16:49:23.799Z\",\n    \"top\": 2,\n    \"filter\": \"state eq 'TX'\",\n    \"format\": \"json\",\n    \"metadata\": true,\n    \"orderby\": \"\",\n    \"entityname\": \"DisasterDeclarationsSummaries\",\n    \"version\": \"v2\",\n    \"url\": \"/api/open/v2/DisasterDeclarationsSummaries?$filter=state%20eq%20%27TX%…\",\n    \"count\": 5453\n  },\n  \"DisasterDeclarationsSummaries\": [\n    {\n      \"disasterNumber\": 4935,\n      \"declarationTitle\": \"SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING\",\n      \"declarationDate\": \"2026-09-01T00:00:00.000Z\"\n    },\n    {\n      \"disasterNumber\": 4935,\n      \"declarationTitle\": \"SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, AND FLOODING\",\n      \"declarationDate\": \"2026-09-01T00:00:00.000Z\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "A flood insurance claim",
+   "url": "https://www.fema.gov/api/open/v3/NfipClaims?$top=1&$select=state,yearOfLoss,amountPaidOnBuildingClaim",
+   "format": "json",
+   "contains": "amountPaidOnBuildingClaim",
+   "returns": "One NFIP claim with state, yearOfLoss and amountPaidOnBuildingClaim.",
+   "tested": true,
+   "preview": "{\n  \"metadata\": {\n    \"skip\": 0,\n    \"select\": \"state, yearOfLoss, amountPaidOnBuildingClaim\",\n    \"rundate\": \"2026-12-29T16:51:01.053Z\",\n    \"top\": 1,\n    \"filter\": \"\",\n    \"format\": \"json\",\n    \"metadata\": true,\n    \"orderby\": \"\",\n    \"entityname\": \"NfipClaims\",\n    \"version\": \"v3\",\n    \"url\": \"/api/open/v3/NfipClaims?$top=1&$select=state,yearOfLoss,amountPaidOnBu…\",\n    \"count\": 0\n  },\n  \"NfipClaims\": [\n    {\n      \"state\": \"WV\",\n      \"yearOfLoss\": 1978,\n      \"amountPaidOnBuildingClaim\": 1200\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "The default page size is 1,000 rows and the maximum is 10,000 ($top). Larger results are cut off without warning. Page with $skip, and add $count=true on the first request only, since it slows queries. Without it metadata.count is 0.",
+  "Entity names are case sensitive and the version is part of the path. The flood claims data is NfipClaims at v3, not FimaNfipClaims, which returns 404. Check the exact name on each dataset's page at https://www.fema.gov/about/openfema/data-sets.",
+  "Retired dataset versions return only a deprecation notice for 3 months, then 404 a week later. Pin a version and re-check the data-sets page now and then.",
+  "DisasterDeclarationsSummaries has one row per designated area, so a single disaster number repeats. For bulk pulls use $format=csv, jsonl or parquet; do not add .csv to the path, because parameters after an extension are ignored."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

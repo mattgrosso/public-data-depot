@@ -1,0 +1,58 @@
+{
+ "id": "cdc-open-data",
+ "summary": "CDC Open Data is the CDC's data portal at data.cdc.gov, run on the Socrata platform. It holds thousands of datasets: causes of death, vaccinations, disease surveillance and health surveys. Each dataset is a table you can query as JSON, CSV or XML. Many are updated on a schedule, but some, like the COVID-19 deaths by sex and age table, were frozen years ago.",
+ "goodFor": [
+  "Charting deaths by cause and state over time",
+  "Building a search box that finds CDC datasets by keyword",
+  "Pulling surveillance or survey tables into a dashboard or notebook"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for basic use. Requests without a token share a throttling pool by IP address. For steadier use, register a free app token in your Socrata profile and send it as the X-App-Token header or the $$app_token parameter.",
+  "signupUrl": "https://dev.socrata.com/docs/app-tokens.html"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The datasets I checked are labelled \"Public Domain U.S. Government\" (US government works). Each dataset has its own licence field, so check it for any you use.",
+  "termsUrl": "https://www.usa.gov/government-works"
+ },
+ "limits": "Without an app token, throttling is by IP address and the limit is not published; you get HTTP 429 if throttled. Requests with an app token are not throttled unless abusive.",
+ "baseUrl": "https://data.cdc.gov/resource/",
+ "examples": [
+  {
+   "title": "Find CDC datasets",
+   "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cdc.gov&limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "One dataset from the catalog, with its name, id (the four-by-four code used in resource URLs), description, columns and update dates.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"resource\": {\n        \"name\": \"Provisional COVID-19 Deaths by Sex and Age\",\n        \"id\": \"9bhg-hcku\",\n        \"resource_name\": null,\n        \"parent_fxf\": [\n          \"…\"\n        ],\n        \"description\": \"Effective September 27, 2023, this dataset will no longer be updated. …\",\n        \"attribution\": \"NCHS/DVS\",\n        \"attribution_link\": \"https://www.cdc.gov/nchs/nvss/vsrr/covid_weekly/index.htm\",\n        \"contact_email\": \"cdcinfo@cdc.gov\",\n        \"type\": \"dataset\",\n        \"updatedAt\": \"2026-12-14T21:26:15.000Z\",\n        \"createdAt\": \"2020-05-01T16:01:23.000Z\",\n        \"metadata_updated_at\": \"2026-12-14T21:26:15.000Z\",\n        \"…\": \"16 more fields\"\n      },\n      \"classification\": {\n        \"categories\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"domain_category\": \"National Center for Health Statistics\",\n  …"
+  },
+  {
+   "title": "Search the catalog by keyword",
+   "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cdc.gov&q=vaccination&only=datasets&limit=3",
+   "format": "json",
+   "contains": "id",
+   "returns": "Up to three datasets matching 'vaccination', each with an id you can use in the next kind of request.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"resource\": {\n        \"name\": \"COVID-19 Vaccine Distribution Allocations by Jurisdiction - Janssen\",\n        \"id\": \"w9zu-fywh\",\n        \"resource_name\": null,\n        \"parent_fxf\": [\n          \"…\"\n        ],\n        \"description\": \"New weekly allocations of doses are posted every Tuesday.  Beginning t…\",\n        \"attribution\": \"HHS ASPA\",\n        \"attribution_link\": null,\n        \"contact_email\": \"media@hhs.gov\",\n        \"type\": \"dataset\",\n        \"updatedAt\": \"2026-09-10T00:28:44.000Z\",\n        \"createdAt\": \"2021-02-26T21:31:08.000Z\",\n        \"metadata_updated_at\": \"2026-09-10T00:28:44.000Z\",\n        \"…\": \"16 more fields\"\n      },\n      \"classification\": {\n        \"categories\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"domain_category\": \"Vaccinations\",\n        \"domain_tags\": [\n          \"…\"\n        ],\n  …"
+  },
+  {
+   "title": "Rows from a dataset, with a filter",
+   "url": "https://data.cdc.gov/resource/bi63-dtpu.json?$select=state,deaths&$where=year=2017 AND cause_name='Suicide'&$order=deaths DESC&$limit=3",
+   "format": "json",
+   "contains": "deaths",
+   "returns": "Three rows of state and deaths from the Leading Causes of Death dataset: United States, California, Texas for 2017. Values come back as strings.",
+   "tested": true,
+   "preview": "[\n  {\n    \"state\": \"United States\",\n    \"deaths\": \"47173\"\n  },\n  {\n    \"state\": \"California\",\n    \"deaths\": \"4312\"\n  },\n  \"… 1 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "Dataset requests use the pattern https://data.cdc.gov/resource/ID.json. Find the ID through the catalog search, or from the dataset's page on data.cdc.gov. Spaces and quotes in $where must be URL-encoded when you send them from code.",
+  "Without $limit you get 1,000 rows by default. Use $limit and $offset to page.",
+  "Every value comes back as a string, including numbers, so convert them yourself.",
+  "Some datasets are retired or no longer updated, for example the Provisional COVID-19 Deaths by Sex and Age table, which stopped on 2023-09-27. Check data_updated_at in the catalog result before relying on one."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

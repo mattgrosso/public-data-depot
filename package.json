@@ -1,6 +1,6 @@
 {
   "name": "data-index",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,6 +10,10 @@
     "check": "node scripts/check.mjs",
     "build": "node scripts/build.mjs",
     "deploy": "yarn -s test && node scripts/ingest.mjs && node scripts/build.mjs && sh scripts/deploy-lambda.sh && sh scripts/deploy-site.sh",
+    "guides": "node worker/guides.mjs",
+    "scout": "node worker/scout.mjs",
+    "nightly": "node worker/nightly.mjs",
+    "install-worker": "sh scripts/install-worker.sh",
     "fetch-bug-reports": "node scripts/fetch-bug-reports.mjs",
     "resolve-bug-report": "node scripts/resolve-bug-report.mjs"
   }

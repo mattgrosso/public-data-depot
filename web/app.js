@@ -1,4 +1,4 @@
-import { esc, STANDINGS, standingWord, KEY_WORDS, filterSources, categoriesOf, troubleLine, whenWords } from './render.js';
+import { esc, STANDINGS, standingWord, KEY_WORDS, USE_WORDS, filterSources, categoriesOf, troubleLine, whenWords } from './render.js';
 import { trackUsage, trackEvent } from './usage.js';
 
 const BUILD = '__BUILD__';
@@ -6,7 +6,7 @@ const API = '__API__';
 const $ = (s) => document.querySelector(s);
 const PAGE = 60;
 let data = null; let shown = PAGE;
-const view = { q: '', category: '', standing: '', noKey: false, proven: false };
+const view = { q: '', category: '', standing: '', noKey: false, proven: false, guided: false };
 
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 const reporter = () => { let id = store.get('pdi.reporter'); if (!id) { id = Math.random().toString(36).slice(2, 12); store.set('pdi.reporter', id); } return id; };
@@ -14,10 +14,11 @@ function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = f
 
 function rowHtml(r) {
   const trouble = troubleLine(r);
-  const meta = [esc(r.category), KEY_WORDS[r.key] || '', r.https === false ? 'No HTTPS' : ''].filter(Boolean).join(' · ');
+  const meta = [esc(r.category), KEY_WORDS[r.key] || '', USE_WORDS[r.use] || '', r.https === false ? 'No HTTPS' : ''].filter(Boolean).join(' · ');
+  const href = r.guide ? `sources/${esc(r.id)}/` : esc(r.docs);
   return `<li>
-    <div class="row-head"><h3><a href="${esc(r.docs)}" rel="noopener nofollow" target="_blank">${esc(r.name)}</a></h3>
-      <span class="badge ${esc(r.standing)}">${esc(standingWord(r.standing))}</span>${r.reviewed ? '<span class="reviewed">Reviewed</span>' : ''}</div>
+    <div class="row-head"><h3><a href="${href}"${r.guide ? '' : ' rel="noopener nofollow" target="_blank"'}>${esc(r.name)}</a></h3>
+      <span class="badge ${esc(r.standing)}">${esc(standingWord(r.standing))}</span>${r.guide ? `<a class="guidelink" href="${href}">How to use it →</a>` : ''}</div>
     <p class="desc">${esc(r.description)}</p>
     <p class="meta">${meta}${r.notes ? ` · ${esc(r.notes)}` : ''}</p>
     ${trouble ? `<p class="trouble ${r.standing === 'dead' ? 'dead' : ''}">${esc(trouble)}</p>` : ''}
@@ -36,7 +37,7 @@ function draw() {
 }
 
 function drawTop() {
-  $('#lede').textContent = `${data.total.toLocaleString()} places to get public data. Every one was checked ${whenWords(data.checkedAt)}.`;
+  $('#lede').textContent = `${data.total.toLocaleString()} places to get public data${data.guides ? `, ${data.guides.toLocaleString()} with a guide to using them` : ''}. Every one was checked ${whenWords(data.checkedAt)}.`;
   $('#tally').innerHTML = STANDINGS.filter(([k]) => data[k]).map(([k, word, title]) => `<button type="button" data-standing="${k}" title="${esc(title)}" aria-pressed="false"><b>${data[k].toLocaleString()}</b> ${esc(word.toLowerCase())}</button>`).join('');
   $('#category').innerHTML = `<option value="">Every category</option>${categoriesOf(data.sources).map(([c, n]) => `<option value="${esc(c)}">${esc(c)} (${n})</option>`).join('')}`;
 }
@@ -55,6 +56,7 @@ $('#q').addEventListener('input', (e) => { clearTimeout(typing); typing = setTim
 $('#category').addEventListener('change', (e) => { view.category = e.target.value; shown = PAGE; draw(); });
 $('#noKey').addEventListener('change', (e) => { view.noKey = e.target.checked; shown = PAGE; draw(); });
 $('#proven').addEventListener('change', (e) => { view.proven = e.target.checked; shown = PAGE; draw(); });
+$('#guided').addEventListener('change', (e) => { view.guided = e.target.checked; shown = PAGE; draw(); });
 $('#tally').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; view.standing = view.standing === b.dataset.standing ? '' : b.dataset.standing; shown = PAGE; draw(); });
 $('#more').addEventListener('click', () => { shown += PAGE; draw(); });
 $('#list').addEventListener('click', async (e) => {
@@ -104,6 +106,10 @@ async function checkVersion() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkVersion(); load(); } });
 setInterval(checkVersion, 5 * 60 * 1000);
+
+// A guide page's "Something wrong on this page?" lands here with the source named.
+const about = new URLSearchParams(location.search).get('report');
+if (about && /^[a-z0-9-]{1,80}$/.test(about)) { $('#bugSheet').hidden = false; $('#bugText').value = `About the ${about} guide: `; $('#bugText').focus(); }
 
 trackUsage('data-index');
 load(); checkVersion(); showResolutions();

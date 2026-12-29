@@ -29,6 +29,7 @@
       <input id="q" type="search" placeholder="Search: weather, census, recipes, chess…" autocomplete="off" aria-label="Search the depot">
       <select id="category" aria-label="Category"><option value="">Every category</option></select>
       <label class="tick"><input id="noKey" type="checkbox"> No key needed</label>
+      <label class="tick"><input id="guided" type="checkbox"> Has a guide</label>
       <label class="tick"><input id="proven" type="checkbox"> Answered a real request</label>
     </div>
     <div id="count" class="count"></div>
@@ -36,7 +37,7 @@
     <button id="more" class="more" type="button" hidden>Show more</button>
   </main>
   <footer class="wrap foot">
-    <p>Entries marked <b>Reviewed</b> were written and tested by hand. The rest come from the community lists <a href="https://github.com/public-apis/public-apis">public-apis</a> and <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a> (MIT) and <a href="https://apis.guru/">APIs.guru</a> (CC0), and are checked the same way each night.</p>
+    <p>Guides are written by Claude from each source’s own documentation, and every example that can be run without a key is run by us each night. Sources without a guide yet come from the community lists <a href="https://github.com/public-apis/public-apis">public-apis</a> and <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a> (MIT) and <a href="https://apis.guru/">APIs.guru</a> (CC0); for those we check each night that the documentation still loads.</p>
     <button id="stamp" class="stamp" type="button"></button>
   </footer>
 
@@ -48,6 +49,7 @@
         <dt><a href="v1/working.json">v1/working.json</a></dt><dd>Only the sources that answered a real request for data at the last check, each with that request. Start here.</dd>
         <dt><a href="v1/sources.json">v1/sources.json</a></dt><dd>Every source with its standing: <code>working</code>, <code>reachable</code> (documentation loads, no request tested), <code>blocked</code>, <code>broken</code> or <code>dead</code>.</dd>
         <dt><a href="v1/summary.json">v1/summary.json</a></dt><dd>The counts and when the last check ran.</dd>
+        <dt>guides/<i>id</i>.json</dt><dd>A source’s guide: how to get in, tested example requests, limits, what you may do with the data, and a ready-made briefing for a model. Rows with <code>guide: true</code> have one.</dd>
         <dt><a href="llms.txt">llms.txt</a></dt><dd>The same explanation, written for a model to read.</dd>
       </dl>
       <p class="muted">Each row: <code>name</code>, <code>category</code>, <code>description</code>, <code>docs</code>, <code>key</code> (none, key, oauth, unknown), <code>sample</code> (a request that worked), <code>standing</code>, <code>why</code> (when failing), <code>since</code> (days in this standing), <code>notes</code>.</p>

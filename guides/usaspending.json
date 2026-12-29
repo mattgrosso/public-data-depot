@@ -1,0 +1,56 @@
+{
+ "id": "usaspending",
+ "summary": "USAspending is the US government's official record of federal spending: contracts, grants, loans and other awards, plus agency budget figures. It is run by the US Department of the Treasury. The API is public and has no key. Award data goes back to fiscal year 2001 for most types, and the site updates it often. The API's own pages are thin: they list endpoints but say little about terms or limits.",
+ "goodFor": [
+  "Show how much a federal agency obligated in a fiscal year",
+  "List every top-level federal agency with its budget authority and spending to date",
+  "Compare federal award totals by state or by recipient"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. Most of the award search endpoints need a POST with a JSON body, so check the method before you build around one."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "I found no terms or licence page on the API site. The data is published by the US federal government as public information, so it is treated as open. Check usaspending.gov before you rely on that for a commercial product."
+ },
+ "limits": "None published.",
+ "baseUrl": "https://api.usaspending.gov/api/v2/",
+ "examples": [
+  {
+   "title": "All top-level federal agencies",
+   "url": "https://api.usaspending.gov/api/v2/references/toptier_agencies/",
+   "format": "json",
+   "contains": "agency_name",
+   "returns": "A results list of agencies, each with agency_name, toptier_code, abbreviation, obligated_amount, outlay_amount and budget_authority_amount.",
+   "tested": true,
+   "preview": "{\n  \"results\": [\n    {\n      \"agency_id\": 1525,\n      \"toptier_code\": \"247\",\n      \"abbreviation\": \"AAHC\",\n      \"agency_name\": \"400 Years of African-American History Commission\",\n      \"congressional_justification_url\": null,\n      \"active_fy\": \"2026\",\n      \"active_fq\": \"4\",\n      \"outlay_amount\": 0,\n      \"obligated_amount\": 0,\n      \"budget_authority_amount\": 0,\n      \"current_total_budget_authority_amount\": 14142952299307.62,\n      \"percentage_of_total_budget_authority\": 0,\n      \"…\": \"1 more fields\"\n    },\n    {\n      \"agency_id\": 1146,\n      \"toptier_code\": \"310\",\n      \"abbreviation\": \"USAB\",\n      \"agency_name\": \"Access Board\",\n      \"congressional_justification_url\": \"https://www.access-board.gov/cj\",\n      \"active_fy\": \"2026\",\n      \"active_fq\": \"4\",\n      \"outlay_amount\": 11479245.99,\n      \"obligated_amount\": 9669384.32,\n      \"budget_authority_amount\": 13203111.6,\n  …"
+  },
+  {
+   "title": "One agency's profile",
+   "url": "https://api.usaspending.gov/api/v2/agency/012/",
+   "format": "json",
+   "contains": "toptier_code",
+   "returns": "Name, abbreviation, mission, website and subtier agency count for the Department of Agriculture (toptier code 012).",
+   "tested": true,
+   "preview": "{\n  \"fiscal_year\": 2027,\n  \"toptier_code\": \"012\",\n  \"name\": \"Department of Agriculture\",\n  \"abbreviation\": \"USDA\",\n  \"agency_id\": 95,\n  \"icon_filename\": \"USDA.jpg\",\n  \"mission\": \"We provide leadership on food, agriculture, natural resources, rural d…\",\n  \"website\": \"https://www.usda.gov/\",\n  \"congressional_justification_url\": \"https://www.usda.gov/cj\",\n  \"about_agency_data\": null,\n  \"subtier_agency_count\": 32,\n  \"def_codes\": [],\n  \"…\": \"1 more fields\"\n}"
+  },
+  {
+   "title": "An agency's award totals for a fiscal year",
+   "url": "https://api.usaspending.gov/api/v2/agency/012/awards/?fiscal_year=2024",
+   "format": "json",
+   "contains": "obligations",
+   "returns": "Fiscal year, transaction_count, total obligations and latest_action_date for that agency's awards in 2024.",
+   "tested": true,
+   "preview": "{\n  \"fiscal_year\": 2024,\n  \"latest_action_date\": \"2024-09-30T00:00:00\",\n  \"toptier_code\": \"012\",\n  \"transaction_count\": 1672986,\n  \"obligations\": 173231241024.13,\n  \"messages\": []\n}"
+  }
+ ],
+ "gotchas": [
+  "Many useful endpoints, such as award search, are POST with a JSON body. Opening them in a browser or sending a GET fails.",
+  "Agencies are identified by a toptier_code like 012, which you get from the toptier_agencies list. Take it from there instead of guessing.",
+  "Fiscal years run October to September. The agency profile returned fiscal_year 2027 on 2026-12-29, so pass fiscal_year yourself when you need a specific year.",
+  "Version 1 of the API is deprecated. Use the /api/v2/ paths only. I found no rate limits in the docs, so cache results and don't send bursts."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

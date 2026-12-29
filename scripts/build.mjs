@@ -3,7 +3,8 @@
 // looked at locally; the deploy leaves v1/ to the Lambda.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync, copyFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { publishRows, summarize } from '../lib/catalog.mjs';
+import { publishRows, summarize, standingsFile } from '../lib/catalog.mjs';
+import { guidePage, guideJson, sitemap } from '../lib/pages.mjs';
 const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const pkg = JSON.parse(read('package.json'));
@@ -18,6 +19,18 @@ for (const f of readdirSync(new URL('web', root))) {
   else copyFileSync(new URL(`web/${f}`, root), new URL(`dist/${f}`, root));
 }
 writeFileSync(new URL('dist/build.json', root), JSON.stringify({ version: pkg.version, builtAt, stamp }));
+// A page and a JSON file for every source that has a guide.
+const catalog = JSON.parse(read('data/sources.json'));
+const guided = catalog.filter((s) => s.guide);
+mkdirSync(new URL('dist/guides', root), { recursive: true });
+for (const s of guided) {
+  const g = JSON.parse(read(`guides/${s.id}.json`));
+  mkdirSync(new URL(`dist/sources/${s.id}`, root), { recursive: true });
+  writeFileSync(new URL(`dist/sources/${s.id}/index.html`, root), guidePage(s, g, stamp));
+  writeFileSync(new URL(`dist/guides/${s.id}.json`, root), JSON.stringify(guideJson(s, g)));
+}
+writeFileSync(new URL('dist/sitemap.xml', root), sitemap(guided.map((s) => s.id), builtAt.slice(0, 10)));
+writeFileSync(new URL('dist/robots.txt', root), 'User-agent: *\nAllow: /\nSitemap: https://publicdatadepot.com/sitemap.xml\n');
 if (existsSync(new URL('data/status.json', root))) {
   const status = JSON.parse(read('data/status.json'));
   const history = existsSync(new URL('data/history.json', root)) ? JSON.parse(read('data/history.json')) : {};
@@ -26,5 +39,6 @@ if (existsSync(new URL('data/status.json', root))) {
   writeFileSync(new URL('dist/v1/sources.json', root), JSON.stringify({ ...summary, sources: rows }));
   writeFileSync(new URL('dist/v1/working.json', root), JSON.stringify({ ...summary, sources: rows.filter((r) => r.standing === 'working') }));
   writeFileSync(new URL('dist/v1/summary.json', root), JSON.stringify(summary));
+  writeFileSync(new URL('dist/v1/standings.json', root), JSON.stringify(standingsFile(JSON.parse(read('data/sources.json')), status, history)));
 }
-console.log(`built ${stamp}`);
+console.log(`built ${stamp}: ${guided.length} guide pages`);

@@ -1,0 +1,55 @@
+{
+ "id": "us-census-bureau",
+ "summary": "The Census Bureau Data API serves population, housing, income and business statistics for the US, states, counties, tracts, block groups and more. It covers the decennial census, the American Community Survey (ACS, 1-year and 5-year) and dozens of other surveys. The Census Bureau publishes it. The ACS 5-year data goes up to 2024, and the 2020 decennial census is also available.",
+ "goodFor": [
+  "Show median income, population or rent for any county or tract on a map",
+  "Compare states or counties on age, race, education or housing from ACS tables",
+  "Fill a region page with 2020 census counts for a state or county"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free key and add it to every request as the query parameter `key`, for example `&key=YOUR_KEY`. Requests without a key get an HTML \"Missing Key\" page with HTTP 200, not a JSON error. The Census Bureau publishes no shared demo key.",
+  "signupUrl": "https://api.census.gov/data/key_signup.html"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "You must show \"This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.\" prominently in your app, and you may not use the data to identify any person or business.",
+  "termsUrl": "https://www.census.gov/data/developers/about/terms-of-service.html"
+ },
+ "limits": "The docs publish no daily or per-IP request limit (the terms only say access may be limited and abusive use may be blocked), but a query can name at most 50 variables.",
+ "baseUrl": "https://api.census.gov/data",
+ "examples": [
+  {
+   "title": "Population of every state (ACS 5-year)",
+   "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B01001_001E&for=state:*&key=YOUR_KEY",
+   "format": "json",
+   "contains": "B01001_001E",
+   "returns": "An array of arrays. The first row is the headers (NAME, B01001_001E, state). Each later row is one state with its total population, as strings.",
+   "tested": false
+  },
+  {
+   "title": "Median household income for each county in California",
+   "url": "https://api.census.gov/data/2024/acs/acs5?get=NAME,B19013_001E&for=county:*&in=state:06&key=YOUR_KEY",
+   "format": "json",
+   "contains": "B19013_001E",
+   "returns": "One row per California county with its name, median household income in dollars, and the state and county codes.",
+   "tested": false
+  },
+  {
+   "title": "2020 census total population by state",
+   "url": "https://api.census.gov/data/2020/dec/dhc?get=NAME,P1_001N&for=state:*&key=YOUR_KEY",
+   "format": "json",
+   "contains": "P1_001N",
+   "returns": "One row per state with its name and its 2020 decennial census population count.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "A missing or bad key returns an HTML page, not JSON, and often with HTTP 200. Check that the response parses as JSON before using it.",
+  "Every value comes back as a string, and the first row is the column names. Missing values are null. Large negative numbers such as -888888888 are placeholders, not real data.",
+  "Geography goes in `for=` and its parents in `in=`, for example `for=county:*&in=state:06`. Codes are zero-padded strings. Use %20 for spaces in geography names. Tracts need both `in=state:..` and `in=county:..`.",
+  "Variable codes like B19013_001E are hard to guess. Look them up in the dataset's variables.json, for example https://api.census.gov/data/2024/acs/acs5/variables.json. Add `_001M` style codes to get the margin of error. The full catalogue at https://api.census."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

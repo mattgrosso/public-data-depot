@@ -1,0 +1,57 @@
+{
+ "id": "data-gov-catalog",
+ "summary": "The data.gov catalog lists datasets that US agencies publish, plus some state, city, county and university datasets. Each record holds a title, description, publisher, keywords, licence and links to the files or APIs. It does not hold the data itself. The General Services Administration (GSA) runs it, and the reference is at resources.data.gov/catalog-api/.",
+ "goodFor": [
+  "Finding which agency publishes data on a topic, such as water or climate",
+  "Building a dataset search box that links to the original download",
+  "Listing a publisher's datasets with their licences and last-harvested dates"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key for https://catalog.data.gov/search; just send a GET request. A second API at https://api.gsa.gov/technology/datagov/v4/ is documented and needs an api.data.gov key in an X-Api-Key header. I did not test it with a key or with DEMO_KEY."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "Data.gov only catalogs metadata and does not host the data. Each record carries its own licence in dcat.license, and non-federal datasets have their own terms. I found no site-wide licence for the API itself.",
+  "termsUrl": "https://data.gov/privacy-policy/"
+ },
+ "limits": "No limit is published for catalog.data.gov/search. The keyed v4 API allows 1,000 requests per hour per key, and DEMO_KEY allows 30 per hour and 50 per day per IP address. Going over returns HTTP 429.",
+ "baseUrl": "https://catalog.data.gov",
+ "examples": [
+  {
+   "title": "Search the catalog for a topic",
+   "url": "https://catalog.data.gov/search?q=water&per_page=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "One matching dataset record in results, plus an after cursor. Each record has title, description, publisher, organization, keyword, dcat and has_download.",
+   "tested": true,
+   "preview": "{\n  \"after\": \"Wzg3LjY1OTI0LDI4LCI1OGQzMmEyMS05ZDYyLTQ0ZmMtYWM1Yy1iNzQ0OWRhZWRlYzgiXQ…\",\n  \"results\": [\n    {\n      \"_score\": 87.65924,\n      \"_sort\": [\n        87.65924,\n        28,\n        \"… 1 more\"\n      ],\n      \"access_level\": \"public\",\n      \"dcat\": {\n        \"@type\": \"dcat:Dataset\",\n        \"accessLevel\": \"public\",\n        \"contactPoint\": \"…\",\n        \"description\": \"Amount of water produced by month and by source and the water delivere…\",\n        \"distribution\": [\n          \"…\"\n        ],\n        \"identifier\": \"f4d572d2-252b-4019-8820-e0782f132508\",\n        \"issued\": \"2024-05-23T16:31:09.807663\",\n        \"keyword\": [\n          \"…\"\n        ],\n        \"license\": \"http://www.opendefinition.org/licenses/cc-by\",\n        \"modified\": \"2026-10-13T21:49:09.968713\",\n        \"publisher\": \"…\",\n        \"theme\": [\n          \"…\"\n        ],\n        \"…\": \"1 more fields\"\n      },\n  …"
+  },
+  {
+   "title": "Search only public datasets",
+   "url": "https://catalog.data.gov/search?q=climate&per_page=2&access_level=public",
+   "format": "json",
+   "contains": "access_level",
+   "returns": "Two climate datasets, all with access_level public, plus an after cursor for the next page and a sort field.",
+   "tested": true,
+   "preview": "{\n  \"after\": \"Wzc4LjkwODAzLDk2LCJkYWVlNTU2Yy0wZDRmLTQ0ZGMtOTg2OC1iMDQ4ZDVmOTBiOWIiXQ…\",\n  \"results\": [\n    {\n      \"_score\": 81.30908,\n      \"_sort\": [\n        81.30908,\n        132,\n        \"… 1 more\"\n      ],\n      \"access_level\": \"public\",\n      \"dcat\": {\n        \"@type\": \"dcat:Dataset\",\n        \"accessLevel\": \"public\",\n        \"contactPoint\": \"…\",\n        \"description\": \"This dataset rates all projects in the capital budget with their clima…\",\n        \"distribution\": [\n          \"…\"\n        ],\n        \"identifier\": \"https://data.cityofnewyork.us/api/views/c99a-c5ux\",\n        \"issued\": \"2025-07-28\",\n        \"keyword\": [\n          \"…\"\n        ],\n        \"landingPage\": \"https://data.cityofnewyork.us/d/c99a-c5ux\",\n        \"modified\": \"2026-08-11\",\n        \"publisher\": \"…\",\n        \"theme\": [\n          \"…\"\n        ],\n        \"…\": \"1 more fields\"\n      },\n  …"
+  },
+  {
+   "title": "Sort by popularity",
+   "url": "https://catalog.data.gov/search?q=census&per_page=3&sort=popularity",
+   "format": "json",
+   "contains": "popularity",
+   "returns": "Three census datasets, most popular first. Sort is documented as relevance, popularity, distance or last_harvested_date; I did not run this exact request.",
+   "tested": true,
+   "preview": "{\n  \"after\": \"WzM2MiwzLjMwNDMwOSwiMjI1YmQxN2ItNzk0Mi00YjNiLTkyMzctZjM5MzllMTEyZGM0Il…\",\n  \"results\": [\n    {\n      \"_score\": 48.76886,\n      \"_sort\": [\n        795,\n        48.76886,\n        \"… 1 more\"\n      ],\n      \"access_level\": \"public\",\n      \"dcat\": {\n        \"@type\": \"Dataset\",\n        \"accessLevel\": \"public\",\n        \"bureauCode\": [\n          \"…\"\n        ],\n        \"contactPoint\": [\n          \"…\"\n        ],\n        \"description\": \"The Company Census File contains records for active, inactive, and pen…\",\n        \"distribution\": [\n          \"…\"\n        ],\n        \"identifier\": \"https://data.transportation.gov/api/views/az4n-8mr2\",\n        \"keyword\": [\n          \"…\"\n        ],\n        \"landingPage\": \"…\",\n        \"modified\": \"2026-12-28\",\n        \"publisher\": \"…\",\n        \"rights\": [\n          \"…\"\n        ],\n        \"…\": \"1 more fields\"\n      },\n  …"
+  }
+ ],
+ "gotchas": [
+  "The page at data.gov/developers/apis/ still describes the old CKAN address (/api/3/action/...). A test request to package_search returned 404. Use /search instead.",
+  "Paging uses a cursor, not page numbers. Copy the after value from the response into after= and keep every other parameter the same.",
+  "Results can include records with access_level non-public. Add access_level=public if you only want open data.",
+  "Check dcat.license on each record before reusing a dataset, because licences differ by publisher. The documentation lists filters (org_id, org_type, keyword, spatial_filter) that I did not test."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

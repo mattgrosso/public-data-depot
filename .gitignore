@@ -3,3 +3,6 @@ dist
 lambda.zip
 raw/apis-guru.json
 .DS_Store
+data/status.json
+data/history.json
+data/guide-log.txt

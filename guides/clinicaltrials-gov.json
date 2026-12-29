@@ -1,0 +1,57 @@
+{
+ "id": "clinicaltrials-gov",
+ "summary": "ClinicalTrials.gov is the US National Library of Medicine's registry of clinical studies run around the world. The stats endpoint reported about 618,000 studies on 2026-12-29. Each record has the condition, treatment, status, sponsor, sites and, where reported, results. The v2 API is a plain JSON REST API, updated daily.",
+ "goodFor": [
+  "Find recruiting trials for a condition, or near a city, for a patient-facing search tool",
+  "Count or chart studies by condition, phase, sponsor or status over time",
+  "Look up one study by its NCT number to show its status and sites"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to the v2 API. I confirmed this with live requests."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The terms page (current version not readable here) asks you to name ClinicalTrials.gov as the source, show when you pulled the data and say if you changed it. It also warns that some records may carry third-party or non-US copyright, so this is not a clean public-domain grant.",
+  "termsUrl": "https://clinicaltrials.gov/about-site/terms-conditions"
+ },
+ "limits": "No limit confirmed from the official pages, which need JavaScript to read; secondary sources say about 50 requests per minute per IP, and you may get HTTP 429 if you go over.",
+ "baseUrl": "https://clinicaltrials.gov/api/v2",
+ "examples": [
+  {
+   "title": "One study, full record",
+   "url": "https://clinicaltrials.gov/api/v2/studies?pageSize=1",
+   "format": "json",
+   "contains": "protocolSection",
+   "returns": "One study with all its modules (identification, status, design, eligibility, locations) plus a nextPageToken. The record is large.",
+   "tested": true,
+   "preview": "{\n  \"studies\": [\n    {\n      \"protocolSection\": {\n        \"identificationModule\": \"…\",\n        \"statusModule\": \"…\",\n        \"sponsorCollaboratorsModule\": \"…\",\n        \"oversightModule\": \"…\",\n        \"descriptionModule\": \"…\",\n        \"conditionsModule\": \"…\",\n        \"designModule\": \"…\",\n        \"armsInterventionsModule\": \"…\",\n        \"outcomesModule\": \"…\",\n        \"eligibilityModule\": \"…\",\n        \"contactsLocationsModule\": \"…\"\n      },\n      \"derivedSection\": {\n        \"miscInfoModule\": \"…\",\n        \"interventionBrowseModule\": \"…\"\n      },\n      \"hasResults\": false\n    }\n  ],\n  \"nextPageToken\": \"ZVQtvJSFx_E2wRk2CJf6_LLggIrMPd8od6-r2_ASmz2XtA\"\n}"
+  },
+  {
+   "title": "Recruiting asthma trials, three fields only",
+   "url": "https://clinicaltrials.gov/api/v2/studies?query.cond=asthma&filter.overallStatus=RECRUITING&fields=NCTId,BriefTitle,OverallStatus&pageSize=2",
+   "format": "json",
+   "contains": "briefTitle",
+   "returns": "Two recruiting asthma studies with nctId, briefTitle and overallStatus, plus a nextPageToken for the next page.",
+   "tested": true,
+   "preview": "{\n  \"studies\": [\n    {\n      \"protocolSection\": {\n        \"identificationModule\": \"…\",\n        \"statusModule\": \"…\"\n      }\n    },\n    {\n      \"protocolSection\": {\n        \"identificationModule\": \"…\",\n        \"statusModule\": \"…\"\n      }\n    }\n  ],\n  \"nextPageToken\": \"ZVQtvJSFx_E2wRk2CJf6_LLggIrMPd8od7KrgP4TmDaXtA\"\n}"
+  },
+  {
+   "title": "One study by NCT number",
+   "url": "https://clinicaltrials.gov/api/v2/studies/NCT04000165?fields=NCTId,BriefTitle,OverallStatus",
+   "format": "json",
+   "contains": "overallStatus",
+   "returns": "A single study, NCT04000165 (a sickle cell disease dose-finding study), with its title and status (COMPLETED).",
+   "tested": true,
+   "preview": "{\n  \"protocolSection\": {\n    \"identificationModule\": {\n      \"nctId\": \"NCT04000165\",\n      \"briefTitle\": \"A Dose-Finding Study of AG-348 in Sickle Cell Disease\"\n    },\n    \"statusModule\": {\n      \"overallStatus\": \"COMPLETED\"\n    }\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Full records are big (the average is about 17 KB, some are over 3 MB). Use the fields parameter and a small pageSize to keep answers short.",
+  "Paging uses a token, not page numbers. Copy nextPageToken from one response into pageToken on the next request. Add countTotal=true to get totalCount on the first page.",
+  "With format=csv the fields parameter uses different column names, and NCTId is rejected. Stay on JSON unless you have checked the CSV names.",
+  "The old classic API (api/v1 and the study_fields query) now returns 404. Use only /api/v2/. The API is at version 2.0.5 and the data is refreshed daily."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 3
+}

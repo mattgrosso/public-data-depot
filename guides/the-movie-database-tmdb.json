@@ -1,0 +1,63 @@
+{
+ "id": "the-movie-database-tmdb",
+ "summary": "TMDb is a large community-built database of films and TV shows. It holds titles, overviews, cast and crew, release dates, ratings, posters, backdrops and streaming availability by country. TMDb publishes it, and anyone with a free account can use the API.",
+ "goodFor": [
+  "A movie search box with poster thumbnails and release years",
+  "A 'what's trending this week' list of films",
+  "A detail page with cast, trailers and where to stream, using one request"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Make a free TMDb account, accept the API terms, then request a key at the API page in account settings. Send it as the query parameter api_key, or send the 'API Read Access Token' as a header: Authorization: Bearer TOKEN. There is no shared demo key.",
+  "signupUrl": "https://www.themoviedb.org/settings/api"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The free licence does not allow commercial use (that needs a written agreement with TMDb), you must show the TMDb logo and a notice that TMDb does not endorse your app, and you may not cache TMDb data for more than 6 months.",
+  "termsUrl": "https://www.themoviedb.org/api-terms-of-use"
+ },
+ "limits": "The old 40-per-10-seconds limit was removed in 2019. The docs now say limits sit around 40 requests per second, may change at any time, and return HTTP 429 when hit.",
+ "baseUrl": "https://api.themoviedb.org/3",
+ "examples": [
+  {
+   "title": "Search for a movie by title",
+   "url": "https://api.themoviedb.org/3/search/movie?query=Alien&api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "results",
+   "returns": "A page of matches with id, title, release_date, overview and poster_path, plus total_results and total_pages.",
+   "tested": false
+  },
+  {
+   "title": "Movies trending this week",
+   "url": "https://api.themoviedb.org/3/trending/movie/week?language=en-US&api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "poster_path",
+   "returns": "A page of about 20 trending movies, each with id, title, release_date, vote_average and a relative poster_path.",
+   "tested": false
+  },
+  {
+   "title": "One movie with its videos and cast in a single request",
+   "url": "https://api.themoviedb.org/3/movie/11?append_to_response=videos,credits&api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "runtime",
+   "returns": "Details for movie 11 (title, overview, runtime, genres, imdb_id, release_date), with videos and credits added as extra keys.",
+   "tested": false
+  },
+  {
+   "title": "Where a movie can be streamed, by country",
+   "url": "https://api.themoviedb.org/3/movie/11/watch/providers?api_key=YOUR_KEY",
+   "format": "json",
+   "contains": "flatrate",
+   "returns": "A results object keyed by country code (such as US), with flatrate, rent and buy lists of providers.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Image fields such as poster_path are only a file name like /abc.jpg, and can be null. Build the full URL as https://image.tmdb.org/t/p/w500 plus the path. Get valid sizes and the base URL from GET /3/configuration.",
+  "The free key is for non-commercial use only. A paid app, or a chatbot or AI product built on TMDb data, needs a separate written licence. The terms also reserve machine-learning training use.",
+  "Streaming data comes from JustWatch, and you must credit JustWatch wherever you show it. Its link field points to a TMDb page, not to the streaming service.",
+  "Text defaults to en-US. Pass language (for example language=fr-FR) for other languages. Use append_to_response (up to 20 items) to cut several calls down to one."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

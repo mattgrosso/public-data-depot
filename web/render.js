@@ -9,23 +9,25 @@ export const STANDINGS = [
   ['dead', 'Not answering', 'No answer, a missing page, or a server error.'],
 ];
 export const standingWord = (s) => (STANDINGS.find((x) => x[0] === s) || [s, 'Not checked yet'])[1];
+export const USE_WORDS = { anything: 'Use for anything', credit: 'Credit required', noncommercial: 'Non-commercial only', unclear: 'Terms unclear' };
 export const KEY_WORDS = { none: 'No key needed', key: 'Free key needed', oauth: 'Sign-in needed', unknown: 'Key: not known' };
 
 const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const RANK = { working: 0, reachable: 1, blocked: 2, broken: 3, dead: 4, unchecked: 5 };
 
 /** The sources that match what is typed and ticked: reviewed and working ones first, then by name. */
-export function filterSources(rows, { q = '', category = '', standing = '', noKey = false, proven = false } = {}) {
+export function filterSources(rows, { q = '', category = '', standing = '', noKey = false, proven = false, guided = false } = {}) {
   const words = fold(q).split(/\s+/).filter(Boolean);
   return rows.filter((r) => {
     if (category && r.category !== category) return false;
     if (standing && r.standing !== standing) return false;
     if (noKey && r.key !== 'none') return false;
     if (proven && r.standing !== 'working') return false;
+    if (guided && !r.guide) return false;
     if (!words.length) return true;
     const hay = fold(`${r.name} ${r.description} ${r.category} ${r.notes || ''}`);
     return words.every((w) => hay.includes(w));
-  }).sort((a, b) => (b.reviewed ? 1 : 0) - (a.reviewed ? 1 : 0) || RANK[a.standing] - RANK[b.standing] || a.name.localeCompare(b.name));
+  }).sort((a, b) => (b.guide ? 1 : 0) - (a.guide ? 1 : 0) || (b.reviewed ? 1 : 0) - (a.reviewed ? 1 : 0) || RANK[a.standing] - RANK[b.standing] || a.name.localeCompare(b.name));
 }
 
 export function categoriesOf(rows) {

@@ -1,0 +1,66 @@
+{
+ "id": "tvmaze",
+ "summary": "TVmaze holds TV show data: shows, seasons, episodes, air dates, cast, crew, people and daily schedules. It is a community-edited database run by TVmaze. The public API is free and returns JSON. Data is licensed CC BY-SA, so you must credit TVmaze and share adapted data under the same terms.",
+ "goodFor": [
+  "A 'what's on tonight' schedule page for a country",
+  "A show page with episode list, air dates and cast",
+  "Lookup of a show by name, or by IMDb or TheTVDB ID"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://api.tvmaze.com. A User-Agent that names your app is not required but is strongly recommended."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API data is licensed CC BY-SA: free for any purpose if you credit TVmaze (a link back is enough) and follow the ShareAlike rule.",
+  "termsUrl": "https://www.tvmaze.com/api"
+ },
+ "limits": "At least 20 calls per 10 seconds per IP address; over that you may get HTTP 429, so pause and retry.",
+ "baseUrl": "https://api.tvmaze.com",
+ "examples": [
+  {
+   "title": "Search shows by name",
+   "url": "https://api.tvmaze.com/search/shows?q=survivor",
+   "format": "json",
+   "contains": "score",
+   "returns": "A list of matches, each with a score and a show object (id, name, premiered, status, network, url).",
+   "tested": true,
+   "preview": "[\n  {\n    \"score\": 0.89874834,\n    \"show\": {\n      \"id\": 114,\n      \"url\": \"https://www.tvmaze.com/shows/114/survivor\",\n      \"name\": \"Survivor\",\n      \"type\": \"Reality\",\n      \"language\": \"English\",\n      \"genres\": [\n        \"Adventure\"\n      ],\n      \"status\": \"Running\",\n      \"runtime\": 120,\n      \"averageRuntime\": 68,\n      \"premiered\": \"2000-05-31\",\n      \"ended\": null,\n      \"officialSite\": \"http://www.cbs.com/shows/survivor/\",\n      \"…\": \"11 more fields\"\n    }\n  },\n  {\n    \"score\": 0.8831564,\n    \"show\": {\n      \"id\": 35708,\n      \"url\": \"https://www.tvmaze.com/shows/35708/survivor\",\n      \"name\": \"Survivor\",\n      \"type\": \"Reality\",\n      \"language\": \"English\",\n      \"genres\": [],\n      \"status\": \"Ended\",\n      \"runtime\": 60,\n      \"averageRuntime\": 60,\n      \"premiered\": \"2001-05-21\",\n      \"ended\": \"2002-05-29\",\n      \"officialSite\": null,\n      \"…\": \"11 more fields\"\n    }\n  },\n  …"
+  },
+  {
+   "title": "One show with its cast included",
+   "url": "https://api.tvmaze.com/singlesearch/shows?q=survivor&embed=cast",
+   "format": "json",
+   "contains": "_embedded",
+   "returns": "The single best-matching show, with a cast list under _embedded.",
+   "tested": true,
+   "preview": "{\n  \"id\": 114,\n  \"url\": \"https://www.tvmaze.com/shows/114/survivor\",\n  \"name\": \"Survivor\",\n  \"type\": \"Reality\",\n  \"language\": \"English\",\n  \"genres\": [\n    \"Adventure\"\n  ],\n  \"status\": \"Running\",\n  \"runtime\": 120,\n  \"averageRuntime\": 68,\n  \"premiered\": \"2000-05-31\",\n  \"ended\": null,\n  \"officialSite\": \"http://www.cbs.com/shows/survivor/\",\n  \"…\": \"12 more fields\"\n}"
+  },
+  {
+   "title": "US TV schedule for one day",
+   "url": "https://api.tvmaze.com/schedule?country=US&date=2026-12-30",
+   "format": "json",
+   "contains": "airtime",
+   "returns": "Episodes airing that day, each with name, season, number, airtime and the parent show.",
+   "tested": true,
+   "preview": "[\n  {\n    \"id\": 3860061,\n    \"url\": \"https://www.tvmaze.com/episodes/3860061/abc-world-news-now-2026-12-29-…\",\n    \"name\": \"Episode 257\",\n    \"season\": 2026,\n    \"number\": 257,\n    \"type\": \"regular\",\n    \"airdate\": \"2026-12-29\",\n    \"airtime\": \"02:00\",\n    \"airstamp\": \"2026-12-30T07:00:00+00:00\",\n    \"runtime\": 60,\n    \"rating\": {\n      \"average\": null\n    },\n    \"image\": null,\n    \"…\": \"3 more fields\"\n  },\n  {\n    \"id\": 3873964,\n    \"url\": \"https://www.tvmaze.com/episodes/3873964/morning-joe-2026-12-30-episode…\",\n    \"name\": \"Episode 254\",\n    \"season\": 2026,\n    \"number\": 254,\n    \"type\": \"regular\",\n    \"airdate\": \"2026-12-30\",\n    \"airtime\": \"06:00\",\n    \"airstamp\": \"2026-12-30T11:00:00+00:00\",\n    \"runtime\": 180,\n    \"rating\": {\n      \"average\": null\n    },\n    \"image\": null,\n    \"…\": \"3 more fields\"\n  },\n  \"… 46 more\"\n]"
+  },
+  {
+   "title": "Episode list for a show",
+   "url": "https://api.tvmaze.com/shows/1/episodes",
+   "format": "json",
+   "contains": "airdate",
+   "returns": "Every episode of show 1 with id, name, season, number and airdate.",
+   "tested": true,
+   "preview": "[\n  {\n    \"id\": 1,\n    \"url\": \"https://www.tvmaze.com/episodes/1/under-the-dome-1x01-pilot\",\n    \"name\": \"Pilot\",\n    \"season\": 1,\n    \"number\": 1,\n    \"type\": \"regular\",\n    \"airdate\": \"2013-06-24\",\n    \"airtime\": \"22:00\",\n    \"airstamp\": \"2013-06-25T02:00:00+00:00\",\n    \"runtime\": 60,\n    \"rating\": {\n      \"average\": 7\n    },\n    \"image\": {\n      \"medium\": \"https://static.tvmaze.com/uploads/images/medium_landscape/1/4388.jpg\",\n      \"original\": \"https://static.tvmaze.com/uploads/images/original_untouched/1/4388.jpg\"\n    },\n    \"…\": \"2 more fields\"\n  },\n  {\n    \"id\": 2,\n    \"url\": \"https://www.tvmaze.com/episodes/2/under-the-dome-1x02-the-fire\",\n    \"name\": \"The Fire\",\n    \"season\": 1,\n    \"number\": 2,\n    \"type\": \"regular\",\n    \"airdate\": \"2013-07-01\",\n    \"airtime\": \"22:00\",\n    \"airstamp\": \"2013-07-02T02:00:00+00:00\",\n    \"runtime\": 60,\n    \"rating\": {\n      \"average\": 6.8\n    },\n  …"
+  }
+ ],
+ "gotchas": [
+  "Responses are cached for up to 60 minutes, so edits can take an hour to show up.",
+  "The schedule only covers shows tied to a country through a network or local web channel. Global streamers such as Netflix are left out.",
+  "singlesearch returns one show only. If several shows share a name, which one you get is undefined.",
+  "Lookup by external ID (/lookup/shows?imdb=...) answers with a 301 redirect, so make sure your HTTP client follows redirects."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}

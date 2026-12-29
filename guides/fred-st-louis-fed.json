@@ -1,0 +1,55 @@
+{
+ "id": "fred-st-louis-fed",
+ "summary": "FRED is run by the Federal Reserve Bank of St. Louis. It holds more than 800,000 economic time series from US and international sources: interest rates, GDP, inflation, unemployment, housing and more. Some series go back many decades. You ask for a series by its ID (for example UNRATE) and get dated values back. These docs cover version 1 of the API. A version 2 exists for bulk release-level retrieval.",
+ "goodFor": [
+  "Show the latest US unemployment rate, GDP or mortgage rate in an app or dashboard",
+  "Chart the history of an economic series",
+  "Search for the series ID of an indicator by keyword"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Free, but a key is required. Log in (or create an account) at the FRED account site and request a key at the signup URL. The key is a 32-character lowercase alphanumeric string. Send it as the api_key query parameter. The docs publish no shared demo key that works.",
+  "signupUrl": "https://fredaccount.stlouisfed.org/apikeys"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "You must show this notice prominently: \"This product uses the FRED API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.\" Some series are owned by third parties and are copyrighted, so for anything beyond personal use you must get permission from the data owner.",
+  "termsUrl": "https://fred.stlouisfed.org/docs/api/terms_of_use.html"
+ },
+ "limits": "The documentation pages I read give no numbers. The terms say the Fed may set or change limits on bandwidth or number of requests at its discretion.",
+ "baseUrl": "https://api.stlouisfed.org/fred",
+ "examples": [
+  {
+   "title": "The latest unemployment rate",
+   "url": "https://api.stlouisfed.org/fred/series/observations?series_id=UNRATE&api_key=YOUR_KEY&file_type=json&sort_order=desc&limit=1",
+   "format": "json",
+   "contains": "observations",
+   "returns": "One observation for the US unemployment rate: an observations array with date and value (the value is a string).",
+   "tested": false
+  },
+  {
+   "title": "Series details for real GNP",
+   "url": "https://api.stlouisfed.org/fred/series?series_id=GNPCA&api_key=YOUR_KEY&file_type=json",
+   "format": "json",
+   "contains": "seasonal_adjustment",
+   "returns": "Metadata only, with fields id, title, observation_start, observation_end, frequency, units, seasonal_adjustment and last_updated.",
+   "tested": false
+  },
+  {
+   "title": "Search for series by keyword",
+   "url": "https://api.stlouisfed.org/fred/series/search?search_text=mortgage+rate&api_key=YOUR_KEY&file_type=json&limit=5",
+   "format": "json",
+   "contains": "seriess",
+   "returns": "Up to 5 matching series, each with id, title, frequency, units and popularity. Use the id in the observations request.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The default format is XML. Add file_type=json to get JSON.",
+  "Observation values come back as strings. The docs I read do not describe missing values, so check for empty or non-numeric values before parsing.",
+  "The series endpoint returns metadata only. Use series/observations for the numbers, and set limit or observation_start, because the default limit is 100000 rows.",
+  "Frequency conversion only goes to a lower frequency. Asking for daily data from a monthly series returns an error."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 0
+}

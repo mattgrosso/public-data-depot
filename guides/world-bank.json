@@ -1,0 +1,66 @@
+{
+ "id": "world-bank",
+ "summary": "The World Bank Indicators API serves about 16,000 development indicators (population, GDP, poverty, health, education) for countries, regions and income groups. Most are yearly and many go back to 1960. The main source is World Development Indicators, compiled from national statistics offices and international agencies and republished by the World Bank. A check on 2026-12-29 showed the population series last updated 2026-12-16.",
+ "goodFor": [
+  "Charting a country's population or GDP over time",
+  "Ranking all countries on one indicator for a single year",
+  "Building a country lookup with region, income level and capital city"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. The docs say API keys and other authentication are no longer needed. Send a plain GET request and always include v2 in the path."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The World Bank licenses its datasets under CC BY 4.0 by default, so give credit and note any changes, but some datasets carry other licences (labelled on each dataset) and the site's general terms ban excessive or abusive API use.",
+  "termsUrl": "https://datacatalog.worldbank.org/public-licenses"
+ },
+ "limits": "No numeric limit is published; the terms only forbid \"excessive or abusive\" request volume, and a URL can be at most 4,000 characters with up to 60 indicators per call.",
+ "baseUrl": "https://api.worldbank.org/v2",
+ "examples": [
+  {
+   "title": "Population of one country",
+   "url": "https://api.worldbank.org/v2/country/US/indicator/SP.POP.TOTL?format=json&per_page=1",
+   "format": "json",
+   "contains": "value",
+   "returns": "A paging header, then one row with country, year (date) and value; here the latest US population (341,784,857 for 2025).",
+   "tested": true,
+   "preview": "[\n  {\n    \"page\": 1,\n    \"pages\": 66,\n    \"per_page\": 1,\n    \"total\": 66,\n    \"sourceid\": \"2\",\n    \"lastupdated\": \"2026-12-16\"\n  },\n  [\n    {\n      \"indicator\": {\n        \"id\": \"SP.POP.TOTL\",\n        \"value\": \"Population, total\"\n      },\n      \"country\": {\n        \"id\": \"US\",\n        \"value\": \"United States\"\n      },\n      \"countryiso3code\": \"USA\",\n      \"date\": \"2025\",\n      \"value\": 341784857,\n      \"unit\": \"\",\n      \"obs_status\": \"\",\n      \"decimal\": 0\n    }\n  ]\n]"
+  },
+  {
+   "title": "One indicator for every country in one year",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=2022&per_page=2",
+   "format": "json",
+   "contains": "countryiso3code",
+   "returns": "Two rows of 2022 population (page 1 of 133). The 'all' list includes regions such as Africa Eastern and Southern, not only countries.",
+   "tested": true,
+   "preview": "[\n  {\n    \"page\": 1,\n    \"pages\": 133,\n    \"per_page\": 2,\n    \"total\": 266,\n    \"sourceid\": \"2\",\n    \"lastupdated\": \"2026-12-16\"\n  },\n  [\n    {\n      \"indicator\": {\n        \"id\": \"SP.POP.TOTL\",\n        \"value\": \"Population, total\"\n      },\n      \"country\": {\n        \"id\": \"ZH\",\n        \"value\": \"Africa Eastern and Southern\"\n      },\n      \"countryiso3code\": \"AFE\",\n      \"date\": \"2022\",\n      \"value\": 731821393,\n      \"unit\": \"\",\n      \"obs_status\": \"\",\n      \"decimal\": 0\n    },\n    {\n      \"indicator\": {\n        \"id\": \"SP.POP.TOTL\",\n        \"value\": \"Population, total\"\n      },\n      \"country\": {\n        \"id\": \"ZI\",\n        \"value\": \"Africa Western and Central\"\n      },\n      \"countryiso3code\": \"AFW\",\n      \"date\": \"2022\",\n      \"value\": 496366058,\n      \"unit\": \"\",\n      \"obs_status\": \"\",\n      \"decimal\": 0\n    }\n  ]\n]"
+  },
+  {
+   "title": "Facts about a country",
+   "url": "https://api.worldbank.org/v2/country/BR?format=json",
+   "format": "json",
+   "contains": "incomeLevel",
+   "returns": "Brazil's ISO codes, region, income level, lending type, capital city, longitude and latitude.",
+   "tested": true,
+   "preview": "[\n  {\n    \"page\": 1,\n    \"pages\": 1,\n    \"per_page\": \"50\",\n    \"total\": 1\n  },\n  [\n    {\n      \"id\": \"BRA\",\n      \"iso2Code\": \"BR\",\n      \"name\": \"Brazil\",\n      \"region\": {\n        \"id\": \"LCN\",\n        \"iso2code\": \"ZJ\",\n        \"value\": \"Latin America & Caribbean \"\n      },\n      \"adminregion\": {\n        \"id\": \"LAC\",\n        \"iso2code\": \"XJ\",\n        \"value\": \"Latin America & Caribbean (excluding high income)\"\n      },\n      \"incomeLevel\": {\n        \"id\": \"UMC\",\n        \"iso2code\": \"XT\",\n        \"value\": \"Upper middle income\"\n      },\n      \"lendingType\": {\n        \"id\": \"IBD\",\n        \"iso2code\": \"XF\",\n        \"value\": \"IBRD\"\n      },\n      \"capitalCity\": \"Brasilia\",\n      \"longitude\": \"-47.9292\",\n      \"latitude\": \"-15.7801\"\n    }\n  ]\n]"
+  },
+  {
+   "title": "What an indicator means",
+   "url": "https://api.worldbank.org/v2/indicator/NY.GDP.MKTP.CD?format=json",
+   "format": "json",
+   "contains": "sourceNote",
+   "returns": "The name (GDP, current US$), source, topic and a written definition for the indicator.",
+   "tested": true,
+   "preview": "[\n  {\n    \"page\": 1,\n    \"pages\": 1,\n    \"per_page\": \"50\",\n    \"total\": 1\n  },\n  [\n    {\n      \"id\": \"NY.GDP.MKTP.CD\",\n      \"name\": \"GDP (current US$)\",\n      \"unit\": \"\",\n      \"source\": {\n        \"id\": \"2\",\n        \"value\": \"World Development Indicators\"\n      },\n      \"sourceNote\": \"Gross domestic product is the total income earned through the producti…\",\n      \"sourceOrganization\": \"Country official statistics, National Statistical Organizations and/or…\",\n      \"topics\": [\n        \"…\"\n      ]\n    }\n  ]\n]"
+  }
+ ],
+ "gotchas": [
+  "Always put v2 in the path. Version 1 was switched off on 19 June 2020.",
+  "The JSON reply is a two-item array: item 0 is paging info (page, pages, per_page, total), item 1 is the data. Default page size is 50, so loop over pages or raise per_page. The docs state no maximum.",
+  "Add format=json. The docs list XML as the default format, though I did not see that stated outright.",
+  "Values can be null for years without data. Use mrnev=5 (most recent non-empty values) or date=2015:2020 for ranges. The 'all' country list mixes countries with aggregates like regions and income groups, and the recent years of a series are often missing."
+ ],
+ "writtenAt": "2026-12-29",
+ "proven": 4
+}
