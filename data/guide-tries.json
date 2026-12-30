@@ -50,5 +50,9 @@
  "usajobs": {
   "at": "2026-12-29T17:28:44.340Z",
   "reason": "no usable examples [blocked answers 401] [blocked answers 401] [blocked answers 401]"
+ },
+ "census-ev": {
+  "at": "2026-12-30T06:18:26.274Z",
+  "reason": "none of its 3 examples answered [dead server error 503] [dead server error 503] [dead server error 503]"
  }
 }

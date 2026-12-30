@@ -1,0 +1,57 @@
+{
+ "id": "blazephoenix",
+ "summary": "BlazePhoenix is a DEX aggregator on Base, Ethereum, Optimism, Arbitrum and Robinhood Chain. Its API does not return quotes itself. It builds the `eth_call` for you to run on your own RPC node. It then decodes the node's answer into a quote and swap calldata. It also serves a versioned contract registry, ABIs, and fill counts read from on-chain Swap events. The docs are thin on detail, and the live contract version is 1.0.0. The OpenAPI file says 2.0.0, which is still pending.",
+ "goodFor": [
+  "Building a swap quote flow where you run the eth_call on your own node and decode it with the API",
+  "Looking up current BlazePhoenix contract addresses (quoter, router, hub, solver) per chain",
+  "Fetching contract ABIs and per-chain fill counts"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. CORS is open. Plain GET requests work. You need your own RPC node for the actual quote."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The provider says the API is free, with no key, and commercial use is permitted; its datasets (such as stats) are CC BY 4.0, and its site text is CC BY-NC-ND 4.0.",
+  "termsUrl": "https://blazephoenix.xyz/license.json"
+ },
+ "limits": "The provider's licence file says \\\"no rate limit\\\"; no other limits are published.",
+ "baseUrl": "https://blazephoenix.xyz",
+ "examples": [
+  {
+   "title": "Contract registry",
+   "url": "https://blazephoenix.xyz/api/deployments",
+   "format": "json",
+   "contains": "versions",
+   "returns": "Versioned list of contract addresses (core, hub, solver, router, quoter) per chain; 1.0.0 is live, 2.0.0 is pending.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"schema\": 1,\n  \"updatedAt\": \"2026-09-25\",\n  \"versions\": [\n    {\n      \"version\": \"2.0.0\",\n      \"status\": \"pending\",\n      \"source\": \"blazephoenixxyz-crypto/Blaze-Phoenix-Dex@f746a48\",\n      \"notes\": \"Final generation: Core, Hub, Solver, Quoter (previewAndEncode, batchQu…\",\n      \"chains\": {\n        \"10\": \"…\",\n        \"4663\": \"…\",\n        \"8453\": \"…\",\n        \"42161\": \"…\"\n      }\n    },\n    {\n      \"version\": \"1.0.0\",\n      \"status\": \"live\",\n      \"notes\": \"The generation live on chain since launch.\",\n      \"chains\": {\n        \"1\": \"…\",\n        \"10\": \"…\",\n        \"4663\": \"…\",\n        \"8453\": \"…\",\n        \"42161\": \"…\"\n      }\n    }\n  ],\n  \"active\": {\n    \"1\": {\n      \"version\": \"1.0.0\",\n      \"contracts\": {\n        \"core\": \"0x0000000000000000000000000000000000000000\",\n        \"hub\": \"0xc4FA9a5720fe3294D3AA9fc427E2a760591E57ae\",\n  …"
+  },
+  {
+   "title": "Prepare a WETH to USDC quote on Base",
+   "url": "https://blazephoenix.xyz/api/quote/prepare?chain=base&in=WETH&out=USDC&amountIn=1000000000000000000",
+   "format": "json",
+   "contains": "rpcRequest",
+   "returns": "The eth_call (previewPlan on the quoter) to run on your own Base node, plus the request object to send to POST /api/quote/decode with the node's result.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"mode\": \"prepare\",\n  \"chainId\": 8453,\n  \"protocolVersion\": \"1.0.0\",\n  \"contracts\": {\n    \"quoter\": \"0x4cEF0615614B212895F45Aa1D4833B16666E18d3\",\n    \"router\": \"0x2a779f9Be49aac57495A8B6467Cc325a8a47Eb9f\"\n  },\n  \"call\": {\n    \"to\": \"0x4cEF0615614B212895F45Aa1D4833B16666E18d3\",\n    \"data\": \"0x49d5f197000000000000000000000000420000000000000000000000000000000000…\",\n    \"function\": \"previewPlan\",\n    \"signature\": \"previewPlan(address tIn, address tOut, uint256 amountIn)\"\n  },\n  \"rpcRequest\": {\n    \"jsonrpc\": \"2.0\",\n    \"id\": 1,\n    \"method\": \"eth_call\",\n    \"params\": [\n      {\n        \"to\": \"0x4cEF0615614B212895F45Aa1D4833B16666E18d3\",\n        \"data\": \"0x49d5f197000000000000000000000000420000000000000000000000000000000000…\"\n      },\n      \"latest\"\n    ]\n  },\n  \"curl\": \"curl -s \\\"$RPC_URL\\\" -H 'content-type: application/json' -d '{\\\"jsonrpc\\\":…\",\n  \"crossCheck\": {\n  …"
+  },
+  {
+   "title": "Fills per chain",
+   "url": "https://blazephoenix.xyz/api/stats",
+   "format": "json",
+   "contains": "totalFills",
+   "returns": "Fill counts per chain over a recent block window, from on-chain Swap events. At last check every chain showed 0 fills.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"updatedAt\": 1798611449354,\n  \"note\": \"fills = Swap events on the Router over the recent block window — repro…\",\n  \"chainsOk\": 5,\n  \"chainsTotal\": 5,\n  \"coverage\": 1,\n  \"measured\": true,\n  \"totalFills\": 0,\n  \"totalSurplusPayouts\": 0,\n  \"chains\": [\n    {\n      \"chainId\": 8453,\n      \"name\": \"Base\",\n      \"router\": \"0x2a779f9Be49aac57495A8B6467Cc325a8a47Eb9f\",\n      \"windowBlocks\": 9000,\n      \"windowHoursApprox\": 0.5,\n      \"ok\": true,\n      \"protocolVersion\": \"1.0.0\",\n      \"fills\": 0,\n      \"uniqueTraders\": 0,\n      \"surplusPayouts\": 0,\n      \"surplusBasis\": \"Surplus events\",\n      \"latestBlock\": 77105349\n    },\n    {\n      \"chainId\": 1,\n      \"name\": \"Ethereum\",\n      \"router\": \"0xE1aE5f49013920CF71De8CED4043e14C4d63416b\",\n      \"windowBlocks\": 3000,\n      \"windowHoursApprox\": 10.1,\n      \"ok\": true,\n      \"protocolVersion\": \"1.0.0\",\n      \"fills\": 0,\n  …"
+  }
+ ],
+ "gotchas": [
+  "There is no price in the GET response. Run the returned rpcRequest on your own node, then POST { request, result } to /api/quote/decode. The old /api/quote and /api/quote/batch relays are retired and return 400 rpc_required.",
+  "`in` and `out` accept only ETH, WETH or USDC as names. Anything else must be a 0x address. amountIn is an integer string in base units (1e18 = 1 WETH) and must be at most 2^128-1. On version 1.x, in=ETH needs wrapping to WETH first.",
+  "Version mismatch: the OpenAPI file and ABI endpoint describe generation 2.0.0, but only 1.0.0 is live. The `core` address is all zeros in 1.0.0. Read /api/deployments for what is actually live.",
+  "Stats are a short recent window (about 30 minutes on Base) and showed zero fills. The site says it is not yet audited. /api/badge and /solvency are listed as planned and not deployed."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

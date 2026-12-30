@@ -3977,6 +3977,63 @@
   ]
  },
  {
+  "id": "imdb-non-commercial-datasets",
+  "name": "IMDb Non-Commercial Datasets",
+  "url": "https://data.imdb.com/non-commercial-datasets",
+  "description": "IMDb publishes seven gzipped tab-separated files (title basics, alternate titles, crew, episodes, principals, ratings, and name basics), refreshed daily. They are for personal and non-commercial use under IMDb's terms. The page shows only the download host, https://datasets.imdbws.com/, and does not",
+  "category": "Film, TV & anime",
+  "auth": "none",
+  "notes": "Found 2026-12-30.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "movielens-datasets-grouplens",
+  "name": "MovieLens Datasets (GroupLens)",
+  "url": "https://grouplens.org/datasets/movielens/",
+  "description": "GroupLens Research publishes MovieLens movie rating datasets as zip files, from 100K ratings to 32M ratings (87,585 movies), plus Tag Genome relevance scores. The page links the files directly with no login or key. It says to read each README for the usage licence and that public redistribution is t",
+  "category": "Film, TV & anime",
+  "auth": "none",
+  "notes": "Found 2026-12-30.",
+  "sample": {
+   "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+   "format": "csv",
+   "contains": "ratings"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "cnc-open-data-statistics-france",
+  "name": "CNC Open Data Statistics (France)",
+  "url": "https://www.cnc.fr/-/statistiques-par-secteur-open-dat-1",
+  "description": "France's national cinema centre (CNC) lists about 58 statistical Excel files by sector, covering cinema attendance, approved films, production, distribution, television audiences, video and games, and short films. The page says the files are .xls, but most links are actually .xlsx. It shows no API a",
+  "category": "Film, TV & anime",
+  "auth": "none",
+  "notes": "Found 2026-12-30.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "kobis-open-api-korean-film-council",
+  "name": "KOBIS Open API (Korean Film Council)",
+  "url": "https://www.kobis.or.kr/kobisopenapi/homepg/main/main.do",
+  "description": "The Korean Film Council (KOFIC) runs this API for daily, weekly and weekend box office, movie lists and details, film companies, and film people. It returns XML or JSON over REST or SOAP, and you must register and issue a key. The docs I read show no REST endpoint URL and no rate limits.",
+  "category": "Film, TV & anime",
+  "auth": "key",
+  "notes": "Found 2026-12-30.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
   "id": "axolotl",
   "name": "Axolotl",
   "url": "https://theaxolotlapi.netlify.app/",
@@ -4206,7 +4263,7 @@
   "id": "randomdog",
   "name": "RandomDog",
   "url": "https://random.dog/woof.json",
-  "description": "Random pictures of dogs",
+  "description": "RandomDog returns a link to a random dog picture, GIF or video from a collection of about 1,000 files hosted on random.dog. It is run by one person (AdenFlorian) and the code is on GitHub.",
   "category": "Animals & nature",
   "auth": "none",
   "https": true,
@@ -4214,6 +4271,25 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://random.dog/woof.json",
+    "format": "json",
+    "contains": "url"
+   },
+   {
+    "url": "https://random.dog/woof.json?filter=mp4,webm",
+    "format": "json",
+    "contains": "fileSizeBytes"
+   },
+   {
+    "url": "https://random.dog/woof.json?include=gif",
+    "format": "json",
+    "contains": "url"
+   }
   ]
  },
  {
@@ -4763,13 +4839,32 @@
   "id": "face-shape-guide-lookup",
   "name": "Face Shape Guide Lookup",
   "url": "https://myfaceshapechart.com/openapi.json",
-  "description": "Read-only lookup for published face-shape guide records",
+  "description": "A small read-only API for the published face-shape guides on myfaceshapechart.com. You can search guides by keyword or fetch one by its slug. Each guide has a title, description, URL and, for single lookups, the full guide text as Markdown.",
   "category": "Art & museums",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://myfaceshapechart.com/api/agent/health",
+    "format": "json",
+    "contains": "read_only"
+   },
+   {
+    "url": "https://myfaceshapechart.com/api/agent?query=round%20jaw",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://myfaceshapechart.com/api/agent?slug=face-shape-chart",
+    "format": "json",
+    "contains": "content_markdown"
+   }
   ]
  },
  {
@@ -5116,13 +5211,32 @@
   "id": "bayan",
   "name": "Bayan",
   "url": "https://bayan.alwa7i.com/api",
-  "description": "Arabic Islamic encyclopedia: hadith with grades and takhrij, Quran with tafsir, narrators",
+  "description": "Bayan is an Arabic Islamic site with a JSON API. It serves hadith from nine books (Bukhari, Muslim, Abu Dawud and others) with grade, chain, narrators and takhrij.",
   "category": "Books & words",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://bayan.alwa7i.com/api/hadith/sahih-al-bukhari?number=1",
+    "format": "json",
+    "contains": "grade"
+   },
+   {
+    "url": "https://bayan.alwa7i.com/api/quran/2/255",
+    "format": "json",
+    "contains": "tafsir"
+   },
+   {
+    "url": "https://bayan.alwa7i.com/api/search?q=%D8%A5%D9%86%D9%85%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA",
+    "format": "json",
+    "contains": "hadith"
+   }
   ]
  },
  {
@@ -6143,13 +6257,37 @@
   "id": "alphagrowth",
   "name": "AlphaGrowth",
   "url": "https://alphagrowth.io/openapi.json",
-  "description": "Crypto project metrics, community growth, funding rounds, investors, chains, fees and DAO treasuries",
+  "description": "AlphaGrowth publishes free crypto data through a read-only JSON API under /api/v1.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": false,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://alphagrowth.io/api/v1/chains?page=1",
+    "format": "json",
+    "contains": "tvl_usd"
+   },
+   {
+    "url": "https://alphagrowth.io/api/v1/categories?query=lending",
+    "format": "json",
+    "contains": "slug"
+   },
+   {
+    "url": "https://alphagrowth.io/api/v1/projects/community?slug=uniswap&network=twitter&days=3",
+    "format": "json",
+    "contains": "change_7d_pct"
+   },
+   {
+    "url": "https://alphagrowth.io/api/v1/projects/funding?slug=uniswap",
+    "format": "json",
+    "contains": "investors"
+   }
   ]
  },
  {
@@ -6355,13 +6493,32 @@
   "id": "blazephoenix",
   "name": "BlazePhoenix",
   "url": "https://blazephoenix.xyz/api",
-  "description": "On-chain DEX aggregator quotes and route execution data",
+  "description": "BlazePhoenix is a DEX aggregator on Base, Ethereum, Optimism, Arbitrum and Robinhood Chain. Its API does not return quotes itself. It builds the `eth_call` for you to run on your own RPC node.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://blazephoenix.xyz/api/deployments",
+    "format": "json",
+    "contains": "versions"
+   },
+   {
+    "url": "https://blazephoenix.xyz/api/quote/prepare?chain=base&in=WETH&out=USDC&amountIn=1000000000000000000",
+    "format": "json",
+    "contains": "rpcRequest"
+   },
+   {
+    "url": "https://blazephoenix.xyz/api/stats",
+    "format": "json",
+    "contains": "totalFills"
+   }
   ]
  },
  {
@@ -6381,7 +6538,7 @@
   "id": "block-lottos",
   "name": "Block Lottos",
   "url": "https://blocklottos.com/openapi.json",
-  "description": "On-chain lottery, draw history, jackpot and advertising endpoints",
+  "description": "Block Lottos runs two on-chain lotteries: one on Polygon, paid in POL, and one on Base, paid in USDC. The API gives the live jackpot, site stats, recent draw results, draw proofs and a wallet's tickets.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
@@ -6389,6 +6546,25 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://blocklottos.com/api/jackpot.php?chain=base",
+    "format": "json",
+    "contains": "jackpot_usdc"
+   },
+   {
+    "url": "https://blocklottos.com/api/stats.php?chain=polygon",
+    "format": "json",
+    "contains": "next_draw_timestamp"
+   },
+   {
+    "url": "https://blocklottos.com/api/lottery/draw-history?chain=polygon&limit=1",
+    "format": "json",
+    "contains": "winning_numbers"
+   }
   ]
  },
  {
@@ -6768,13 +6944,22 @@
   "id": "corpstacking",
   "name": "CorpStacking",
   "url": "https://www.corpstacking.com/feed.json",
-  "description": "Corporate, government and ETF Bitcoin, Ethereum and Solana treasury disclosures",
+  "description": "CorpStacking tracks Bitcoin, Ethereum, Solana and XRP held by public companies, governments and ETFs. Each item is a buy, sell or reported change in holdings. Most items link to the SEC filing or press release they came from.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://www.corpstacking.com/feed.json",
+    "format": "json",
+    "contains": "items"
+   }
   ]
  },
  {
@@ -8040,7 +8225,7 @@
   "id": "czech-national-bank",
   "name": "Czech National Bank",
   "url": "https://www.cnb.cz/cs/financni_trhy/devizovy_trh/kurzy_devizoveho_trhu/denni_kurz.xml",
-  "description": "A collection of exchange rates",
+  "description": "The Czech National Bank (ČNB) publishes the official daily koruna (CZK) exchange rates for about 30 currencies. The rates are fixed once per working day.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
@@ -8048,6 +8233,25 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.cnb.cz/cnbapi/exrates/daily?lang=EN",
+    "format": "json",
+    "contains": "rates"
+   },
+   {
+    "url": "https://api.cnb.cz/cnbapi/exrates/daily?date=2026-12-29&lang=EN",
+    "format": "json",
+    "contains": "currencyCode"
+   },
+   {
+    "url": "https://api.cnb.cz/cnbapi/exrates/daily-currency-month?currency=EUR&yearMonth=2026-11",
+    "format": "json",
+    "contains": "rate"
+   }
   ]
  },
  {
@@ -12520,7 +12724,7 @@
   "id": "l2-calendar",
   "name": "L2 Calendar",
   "url": "https://l2calendar.com/api/servers",
-  "description": "Lineage 2 private servers list with names, websites, chronicles, rates and opening dates",
+  "description": "L2 Calendar lists upcoming Lineage 2 private servers. Each entry has a name, website, rate, chronicle, opening date and time, a description, and labels such as PVP or Low rate.",
   "category": "Games & comics",
   "auth": "none",
   "https": true,
@@ -12528,6 +12732,25 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://l2calendar.com/api/servers",
+    "format": "json",
+    "contains": "opening_date"
+   },
+   {
+    "url": "https://l2calendar.com/api/servers?chronicle=interlude",
+    "format": "json",
+    "contains": "chronicle"
+   },
+   {
+    "url": "https://l2calendar.com/api/servers?chronicle=c1-c4",
+    "format": "json",
+    "contains": "slug"
+   }
   ]
  },
  {
@@ -14171,13 +14394,27 @@
   "id": "ipgeo",
   "name": "IPGEO",
   "url": "https://api.techniknews.net/ipgeo/",
-  "description": "Unlimited free IP Address API with useful information",
+  "description": "IPGEO is a free IP address lookup API run by TechnikNews.",
   "category": "Maps & places",
   "auth": "none",
   "https": true,
   "cors": null,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.techniknews.net/ipgeo/8.8.8.8",
+    "format": "json",
+    "contains": "countryCode"
+   },
+   {
+    "url": "https://api.techniknews.net/ipgeo/",
+    "format": "json",
+    "contains": "status"
+   }
   ]
  },
  {
@@ -14699,7 +14936,7 @@
   "id": "postcodedata-nl",
   "name": "PostcodeData.nl",
   "url": "http://api.postcodedata.nl/v1/postcode/?postcode=1211EP&streetnumber=60&ref=domeinnaam.nl&type=json",
-  "description": "Provide geolocation data based on postcode for Dutch addresses",
+  "description": "PostcodeData.nl turns a Dutch postcode and house number into a street, city, municipality, province and coordinates. It returns latitude/longitude and Rijksdriehoek (RD) x/y.",
   "category": "Maps & places",
   "auth": "none",
   "https": false,
@@ -14707,6 +14944,15 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "http://api.postcodedata.nl/v1/postcode/?postcode=1211EP&streetnumber=60&ref=example.org&type=json",
+    "format": "json",
+    "contains": "street"
+   }
   ]
  },
  {
@@ -17409,7 +17655,7 @@
   "id": "longevity-world-cup",
   "name": "Longevity World Cup",
   "url": "https://longevityworldcup.com/api/data/athletes",
-  "description": "Public biological age competition data with biomarkers and rankings",
+  "description": "Longevity World Cup is a public competition for lowering biological age. Its API returns about 270 athletes with dated blood biomarkers, PhenoAge and Bortz age results, divisions, countries, placements and badges.",
   "category": "Health",
   "auth": "none",
   "https": true,
@@ -17417,6 +17663,25 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://longevityworldcup.com/api/data/divisions",
+    "format": "json",
+    "contains": "Open"
+   },
+   {
+    "url": "https://longevityworldcup.com/api/data/flags",
+    "format": "json",
+    "contains": "United States"
+   },
+   {
+    "url": "https://longevityworldcup.com/api/data/athletes",
+    "format": "json",
+    "contains": "AthleteSlug"
+   }
   ]
  },
  {
@@ -17923,13 +18188,22 @@
   "id": "devitjobs-uk",
   "name": "DevITjobs UK",
   "url": "https://devitjobs.uk/job_feed.xml",
-  "description": "Jobs with GraphQL",
+  "description": "DevITjobs UK is a UK tech job board. It publishes its current job adverts as one XML feed, refreshed through the day (last modified a few hours before this check). The feed is not GraphQL, despite what the list says.",
   "category": "Jobs",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://devitjobs.uk/job_feed.xml",
+    "format": "xml",
+    "contains": "job"
+   }
   ]
  },
  {
@@ -19322,13 +19596,32 @@
   "id": "10ml-fragrance-index",
   "name": "10ML Fragrance Index",
   "url": "https://mcp.10ml.com/openapi.json",
-  "description": "Perfume knowledge: notes, accords, families, similar scents, houses, guides. By 10ML",
+  "description": "A read-only JSON API over the 10ML Fragrance Index, a perfume database run by the retailer 10ML. It holds 6,000+ perfumes and 249 houses.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://mcp.10ml.com/api/v1/perfumes?q=vanilla&limit=1",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://mcp.10ml.com/api/v1/perfumes/paris-corner-ciao-citrus",
+    "format": "json",
+    "contains": "similar"
+   },
+   {
+    "url": "https://mcp.10ml.com/api/v1/perfumes?gender=men&season=summer&style=fresh&limit=3",
+    "format": "json",
+    "contains": "filters"
+   }
   ]
  },
  {
@@ -19466,13 +19759,32 @@
   "id": "austinsdomain",
   "name": "AustinsDomain",
   "url": "https://austinsdomain.com/api/v1/",
-  "description": "Read-only JSON feeds for AI agents: live TV listings, AI service status, site changes",
+  "description": "AustinsDomain is a site built for AI agents.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://austinsdomain.com/api/v1/ai-status.json",
+    "format": "json",
+    "contains": "services"
+   },
+   {
+    "url": "https://austinsdomain.com/api/v1/whats-on.json?type=tv&category=news&limit=3",
+    "format": "json",
+    "contains": "tv"
+   },
+   {
+    "url": "https://austinsdomain.com/api/v1/changes.json",
+    "format": "json",
+    "contains": "next_poll_url"
+   }
   ]
  },
  {
@@ -19624,13 +19936,32 @@
   "id": "close-knit",
   "name": "Close Knit",
   "url": "https://getcloseknit.com/openapi.json",
-  "description": "Neighbourhoods and homes in London and England: sale prices, rents, crime, schools, flood risk",
+  "description": "Close Knit is a UK neighbourhood data API run by Close Knit. It covers London in depth and all of England's nine regions.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": false,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://getcloseknit.com/api/v1/search?q=SW1A&limit=2",
+    "format": "json",
+    "contains": "geographyId"
+   },
+   {
+    "url": "https://getcloseknit.com/api/v1/areas/uk:lsoa:E01004736/safety",
+    "format": "json",
+    "contains": "regionPercentile"
+   },
+   {
+    "url": "https://getcloseknit.com/api/v1/areas/uk:lsoa:E01004736/flood",
+    "format": "json",
+    "contains": "surfaceWater"
+   }
   ]
  },
  {
@@ -21283,13 +21614,32 @@
   "id": "macrostrat",
   "name": "Macrostrat",
   "url": "https://macrostrat.org/api",
-  "description": "Geologic maps, rock columns and stratigraphy data",
+  "description": "Macrostrat is a geology database run by the University of Wisconsin-Madison. It holds rock columns, stratigraphic units, geologic map polygons, lithology and time-interval definitions, and links to Paleobiology Database fossil collections.",
   "category": "Science & space",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://macrostrat.org/api/v2/geologic_units/map?lat=43.07&lng=-89.4&scale=large",
+    "format": "json",
+    "contains": "strat_name"
+   },
+   {
+    "url": "https://macrostrat.org/api/v2/columns?col_id=17&response=long",
+    "format": "json",
+    "contains": "col_name"
+   },
+   {
+    "url": "https://macrostrat.org/api/v2/units?col_id=17&response=short&format=csv",
+    "format": "csv",
+    "contains": "unit_name"
+   }
   ]
  },
  {
@@ -22349,13 +22699,32 @@
   "id": "nopunt",
   "name": "NoPunt",
   "url": "https://www.nopunt.com/api/picks.json",
-  "description": "Weekly NFL game picks with model win probability, confidence tier and spread",
+  "description": "NoPunt publishes weekly NFL game picks from its own model. Each pick has a pick team, a win probability, a confidence tier (S, A+, A, B, C) and a predicted margin. The latest slate is at one URL.",
   "category": "Sports",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://www.nopunt.com/api/picks.json",
+    "format": "json",
+    "contains": "picks"
+   },
+   {
+    "url": "https://www.nopunt.com/api/picks/2026/1.json",
+    "format": "json",
+    "contains": "result"
+   },
+   {
+    "url": "https://www.nopunt.com/api/health",
+    "format": "json",
+    "contains": "status"
+   }
   ]
  },
  {
@@ -23202,13 +23571,27 @@
   "id": "connectmeguru",
   "name": "ConnectMeGuru",
   "url": "https://www.connectmeguru.com/api/mcp",
-  "description": "Search and purchase prepaid travel eSIM data plans across 190+ countries",
+  "description": "ConnectMeGuru runs a Model Context Protocol (MCP) gateway over HTTP for travel eSIM data plans. It also serves a support knowledge base, promo coupons and checkout links.",
   "category": "Transport",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://www.connectmeguru.com/api/mcp",
+    "format": "json",
+    "contains": "supportedTools"
+   },
+   {
+    "url": "https://www.connectmeguru.com/api/mcp?countryCode=Japan",
+    "format": "json",
+    "contains": "get_esim_catalog"
+   }
   ]
  },
  {
@@ -24834,13 +25217,32 @@
   "id": "galaxy-movies",
   "name": "Galaxy Movies",
   "url": "https://galaxymovies.app/api/streaming-changes?provider=netflix",
-  "description": "Daily arrivals and departures per US streaming service",
+  "description": "Galaxy Movies publishes a JSON feed of what is arriving on and leaving each US streaming service. For one provider it returns four lists: coming soon, recently added, recently left, and leaving soon. Titles are identified by TMDB ID.",
   "category": "Film, TV & anime",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://www.galaxymovies.app/api/streaming-changes?provider=netflix",
+    "format": "json",
+    "contains": "leavingSoon"
+   },
+   {
+    "url": "https://www.galaxymovies.app/api/streaming-changes?provider=hulu",
+    "format": "json",
+    "contains": "addedCount"
+   },
+   {
+    "url": "https://www.galaxymovies.app/api/streaming-changes?provider=disney-plus",
+    "format": "json",
+    "contains": "tmdbId"
+   }
   ]
  },
  {
@@ -26491,13 +26893,32 @@
   "id": "openchainbench",
   "name": "OpenChainBench",
   "url": "https://openchainbench.com/api/openapi.json",
-  "description": "Open dataset of crypto infrastructure benchmarks: RPC latency, oracles, bridges, prediction markets",
+  "description": "OpenChainBench publishes live benchmarks of crypto infrastructure: RPC latency for about 250 chains, price-data providers, bridges, oracles and prediction markets. The site started in April 2026. RPCs are probed every 60 to 120 seconds.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://openchainbench.com/api/citable",
+    "format": "json",
+    "contains": "benchmarks"
+   },
+   {
+    "url": "https://openchainbench.com/api/stat/ethereum-rpc?tier=public",
+    "format": "json",
+    "contains": "unit"
+   },
+   {
+    "url": "https://openchainbench.com/api/compare/alchemy/quicknode",
+    "format": "json",
+    "contains": "totalWins"
+   }
   ]
  },
  {
@@ -26933,13 +27354,27 @@
   "id": "mypayslip-lk",
   "name": "MyPayslip.lk",
   "url": "https://mypayslip.lk/openapi.json",
-  "description": "Sri Lanka APIT, EPF, ETF, stamp duty and net salary calculations",
+  "description": "MyPayslip.lk is a small API with one endpoint. It takes a monthly gross salary in Sri Lankan rupees (LKR). It returns the payslip breakdown: APIT income tax, employee EPF (8%), stamp duty and net pay.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://mypayslip.lk/api/calc?salary=200000",
+    "format": "json",
+    "contains": "netSalary"
+   },
+   {
+    "url": "https://mypayslip.lk/api/calc?salary=350000&epfBase=150000",
+    "format": "json",
+    "contains": "epfEtfEarningsBase"
+   }
   ]
  },
  {
@@ -26985,13 +27420,32 @@
   "id": "predscope",
   "name": "PredScope",
   "url": "https://predscope.com/api/markets.json",
-  "description": "Free prediction market odds and analytics data from Polymarket",
+  "description": "PredScope republishes Polymarket prediction market data as two static JSON files: the top 100 active markets and a list of about 97 resolved events. It refreshes every 10 minutes.",
   "category": "Money & markets",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://predscope.com/api/resolved.json",
+    "format": "json",
+    "contains": "events"
+   },
+   {
+    "url": "https://predscope.com/api/markets.json",
+    "format": "json",
+    "contains": "markets"
+   },
+   {
+    "url": "https://predscope.com/api/openapi.json",
+    "format": "json",
+    "contains": "openapi"
+   }
   ]
  },
  {
@@ -27739,13 +28193,22 @@
   "id": "devitjobs",
   "name": "DevITjobs",
   "url": "https://devitjobs.us/api/jobsLight",
-  "description": "Jobs for software developers",
+  "description": "DevITjobs is a job board for software developers. Its jobsLight endpoint returns the current job listings as one JSON array, with company, location, salary, tech tags and a link to apply. It is published by DevITjobs.",
   "category": "Jobs",
   "auth": "none",
   "https": true,
   "cors": null,
   "origins": [
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://devitjobs.com/api/jobsLight",
+    "format": "json",
+    "contains": "jobUrl"
+   }
   ]
  },
  {

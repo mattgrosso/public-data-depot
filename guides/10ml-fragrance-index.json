@@ -1,0 +1,58 @@
+{
+ "id": "10ml-fragrance-index",
+ "summary": "A read-only JSON API over the 10ML Fragrance Index, a perfume database run by the retailer 10ML. It holds 6,000+ perfumes and 249 houses. Each perfume has accords, a family, a note pyramid, similar scents, alternatives from other houses and an editor's description. It also covers notes, houses and guides.",
+ "goodFor": [
+  "A perfume finder that filters by notes, season, occasion or style",
+  "A 'smells like X, but cheaper' suggester using the similar and alternatives endpoints",
+  "A glossary page that explains perfume notes and lists houses"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up is needed for GET requests. A free optional key comes from POST https://mcp.10ml.com/api/v1/keys, for tools like Zapier that need one. Send it as an X-API-Key header or as Authorization: Bearer. A key that is not valid gets a 401, so leave the header off if you have no key.",
+  "signupUrl": "https://mcp.10ml.com/api/v1/keys"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Commercial use and caching are allowed and free, but you must show a visible credit, \"Data: 10ML Fragrance Index\", linking to https://10ml.com/perfume-api wherever the data appears.",
+  "termsUrl": "https://mcp.10ml.com/terms"
+ },
+ "limits": "No fixed rate limit; keep a polite pace, cache results (responses carry a five-minute cache header) and email contact@10ml.com before heavy volume.",
+ "baseUrl": "https://mcp.10ml.com/api/v1",
+ "examples": [
+  {
+   "title": "Search perfumes by text",
+   "url": "https://mcp.10ml.com/api/v1/perfumes?q=vanilla&limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "One matching perfume with id, name, house, family, accords, key_notes and character, plus total and next_cursor for paging.",
+   "tested": true,
+   "preview": "{\n  \"total\": 2220,\n  \"results\": [\n    {\n      \"id\": \"tom-ford-private-blend-tobacco-vanille-edp\",\n      \"name\": \"Tobacco Vanille\",\n      \"house\": \"Tom Ford\",\n      \"year\": 2007,\n      \"gender\": \"unisex\",\n      \"family\": \"Tobacco vanilla\",\n      \"accords\": [\n        \"tobacco\",\n        \"vanilla\",\n        \"… 1 more\"\n      ],\n      \"key_notes\": [\n        \"vanilla\",\n        \"cocoa\",\n        \"… 2 more\"\n      ],\n      \"character\": \"A rich, creamy pipe tobacco swirled with vanilla, cocoa and dried frui…\",\n      \"links\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ],\n      \"profile\": \"full\"\n    }\n  ],\n  \"filters\": {},\n  \"relaxed\": false,\n  \"source\": \"10ML Fragrance Index\",\n  \"next_cursor\": \"bzE\"\n}"
+  },
+  {
+   "title": "Full profile of one perfume",
+   "url": "https://mcp.10ml.com/api/v1/perfumes/paris-corner-ciao-citrus",
+   "format": "json",
+   "contains": "similar",
+   "returns": "The perfume, its house info and five similar perfumes. Use the id from a search result.",
+   "tested": true,
+   "preview": "{\n  \"found\": true,\n  \"exact\": true,\n  \"perfume\": {\n    \"id\": \"paris-corner-ciao-citrus\",\n    \"name\": \"Ciao Citrus\",\n    \"house\": \"Paris Corner\",\n    \"gender\": \"unisex\",\n    \"family\": \"Citrus floral\",\n    \"accords\": [\n      \"citrus\",\n      \"fresh\",\n      \"… 1 more\"\n    ],\n    \"key_notes\": [\n      \"orange blossom\",\n      \"lily of the valley\",\n      \"… 3 more\"\n    ],\n    \"character\": \"Grapefruit and bergamot over orange blossom and lily of the valley, dr…\",\n    \"links\": [\n      {\n        \"type\": \"try\",\n        \"title\": \"Try it at 10ML\",\n        \"url\": \"https://10ml.com/search?q=Paris%20Corner%20Ciao%20Citrus&utm_source=mc…\"\n      },\n      {\n        \"type\": \"note\",\n        \"title\": \"Grapefruit on 10ML\",\n        \"url\": \"https://10ml.com/notes/grapefruit?utm_source=mcp&utm_medium=ai-assista…\"\n      }\n    ],\n    \"profile\": \"core\"\n  },\n  \"house_info\": {\n    \"name\": \"Paris Corner\",\n  …"
+  },
+  {
+   "title": "Filter by audience, season and style",
+   "url": "https://mcp.10ml.com/api/v1/perfumes?gender=men&season=summer&style=fresh&limit=3",
+   "format": "json",
+   "contains": "filters",
+   "returns": "Up to three fresh summer perfumes for men, with the filters that were applied.",
+   "tested": true,
+   "preview": "{\n  \"total\": 850,\n  \"results\": [\n    {\n      \"id\": \"le-labo-another-13-edp\",\n      \"name\": \"Another 13\",\n      \"house\": \"Le Labo\",\n      \"year\": 2010,\n      \"gender\": \"unisex\",\n      \"family\": \"Musky\",\n      \"accords\": [\n        \"musky\",\n        \"woody\",\n        \"… 1 more\"\n      ],\n      \"key_notes\": [\n        \"ambrette\",\n        \"jasmine\",\n        \"… 3 more\"\n      ],\n      \"character\": \"A skin-hugging ambroxan and musk that smells like a rich, slightly min…\",\n      \"links\": [\n        \"…\",\n        \"…\",\n        \"… 1 more\"\n      ],\n      \"profile\": \"full\"\n    },\n    {\n      \"id\": \"creed-aventus-edp\",\n      \"name\": \"Aventus\",\n      \"house\": \"Creed\",\n      \"year\": 2010,\n      \"gender\": \"men\",\n      \"family\": \"Chypre fruity\",\n      \"accords\": [\n        \"fruity\",\n        \"woody\",\n        \"… 1 more\"\n      ],\n      \"key_notes\": [\n        \"birch\",\n        \"jasmine\",\n        \"… 3 more\"\n      ],\n  …"
+  }
+ ],
+ "gotchas": [
+  "The perfume id is a slug like paris-corner-ciao-citrus. Get it from a search result's id field, and don't guess it.",
+  "The limit parameter is capped: 20 for perfumes, 15 for similar, 10 for alternatives, 50 for houses. Page with next_cursor.",
+  "List parameters such as notes_include and accords take comma-separated values, for example notes_include=oud,sandalwood.",
+  "Other endpoints are /similar?perfume=, /alternatives?perfume=, /notes/{id}, /houses, /houses/{id} and /guides?q=. I checked their parameters in the OpenAPI file but only ran the perfume requests. Search results can also be 'relaxed' partial matches, so check t"
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

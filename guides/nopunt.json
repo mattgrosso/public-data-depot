@@ -1,0 +1,57 @@
+{
+ "id": "nopunt",
+ "summary": "NoPunt publishes weekly NFL game picks from its own model. Each pick has a pick team, a win probability, a confidence tier (S, A+, A, B, C) and a predicted margin. The latest slate is at one URL. Past weeks (season 2026 is live) come with final scores and a win/loss result. The same site also serves team stats, power rankings, playoff odds and player stats.",
+ "goodFor": [
+  "Show this week's NFL model picks with win probability and tier in a widget or bot",
+  "Track the model's hit rate by tier using past weeks and their results",
+  "Build a pick'em or confidence-pool helper from the confidence values"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET. CORS is open, so you can call it from a browser. Fantasy, player-props and CSV export endpoints need a paid Pro account and return 403 without one."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The public JSON endpoints are free for personal, research and non-commercial use; a paid product or service needs written permission, you must credit nopunt.com and link back, and you may not resell the data or redistribute odds, lines or prices as a feed or dataset.",
+  "termsUrl": "https://www.nopunt.com/terms"
+ },
+ "limits": "The docs page says 60 requests per minute. Responses are cached (5 minutes for the latest picks, 24 hours for past weeks), and the terms ask you to copy the data into your own store instead of polling heavily.",
+ "baseUrl": "https://www.nopunt.com",
+ "examples": [
+  {
+   "title": "The latest slate of picks",
+   "url": "https://www.nopunt.com/api/picks.json",
+   "format": "json",
+   "contains": "picks",
+   "returns": "The most recent week (season, week, slate_state) with a picks array of about 16 games, each with game_id, pick_team, pick_side, tier, confidence, predicted_margin and kickoff_at.",
+   "tested": true,
+   "preview": "{\n  \"season\": 2026,\n  \"week\": 17,\n  \"generated_at\": \"2026-12-30T06:22:59.461Z\",\n  \"slate_state\": \"upcoming\",\n  \"publication\": \"early_read\",\n  \"final_picks_at\": \"2026-12-30T13:00:00.000Z\",\n  \"tier\": \"public\",\n  \"picks\": [\n    {\n      \"game_id\": \"2026_17_BUF_MIA\",\n      \"away_team\": \"BUF\",\n      \"home_team\": \"MIA\",\n      \"pick_team\": \"BUF\",\n      \"pick_side\": \"AWAY\",\n      \"tier\": \"S\",\n      \"confidence\": 0.851755,\n      \"predicted_margin\": -14.1,\n      \"kickoff_at\": \"2027-01-03T18:00:00+00:00\",\n      \"captured_at\": \"2026-12-21T11:03:54.629Z\",\n      \"capture_status\": \"before_kickoff\",\n      \"capture_note\": null\n    },\n    {\n      \"game_id\": \"2026_17_PHI_SF\",\n      \"away_team\": \"PHI\",\n      \"home_team\": \"SF\",\n      \"pick_team\": \"SF\",\n      \"pick_side\": \"HOME\",\n      \"tier\": \"S\",\n      \"confidence\": 0.82498,\n      \"predicted_margin\": 12.6,\n      \"kickoff_at\": \"2027-01-03T21:25:00+00:00\",\n  …"
+  },
+  {
+   "title": "Picks and results for a past week",
+   "url": "https://www.nopunt.com/api/picks/2026/1.json",
+   "format": "json",
+   "contains": "result",
+   "returns": "Season 2026, week 1 picks. Each pick also has a result object with away_score, home_score, correct (true, false, or null on a tie) and profit.",
+   "tested": true,
+   "preview": "{\n  \"season\": 2026,\n  \"week\": 1,\n  \"generated_at\": \"2026-12-30T06:23:00.950Z\",\n  \"slate_state\": \"final\",\n  \"publication\": \"published\",\n  \"final_picks_at\": \"2026-09-09T13:00:00.000Z\",\n  \"tier\": \"public\",\n  \"picks\": [\n    {\n      \"game_id\": \"2026_01_CLE_JAX\",\n      \"away_team\": \"CLE\",\n      \"home_team\": \"JAX\",\n      \"pick_team\": \"JAX\",\n      \"pick_side\": \"HOME\",\n      \"tier\": \"A+\",\n      \"confidence\": 0.789865,\n      \"predicted_margin\": 10.9,\n      \"kickoff_at\": \"2026-09-13T17:00:00+00:00\",\n      \"captured_at\": \"2026-09-09T17:11:21.451Z\",\n      \"capture_status\": \"before_kickoff\",\n      \"capture_note\": \"edits before Sep 24 not tracked\",\n      \"…\": \"1 more fields\"\n    },\n    {\n      \"game_id\": \"2026_01_DEN_KC\",\n      \"away_team\": \"DEN\",\n      \"home_team\": \"KC\",\n      \"pick_team\": \"DEN\",\n      \"pick_side\": \"AWAY\",\n      \"tier\": \"A+\",\n      \"confidence\": 0.762664,\n  …"
+  },
+  {
+   "title": "Service health check",
+   "url": "https://www.nopunt.com/api/health",
+   "format": "json",
+   "contains": "status",
+   "returns": "A short status object: HTTP 200 when ok (or ok in the offseason with no data), 503 when degraded or stale.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\"\n}"
+  }
+ ],
+ "gotchas": [
+  "/api/picks.json takes no parameters. ?week= and ?season= are ignored and you always get the latest slate. For another week use /api/picks/{season}/{week}.json (week 1 to 18, regular season only; 404 if there are no picks).",
+  "predicted_margin is relative to the home team: positive means home wins by that much. For an AWAY pick, multiply by -1 to see it from the pick's side. The docs say it is informational and not a betting signal.",
+  "confidence is the win probability of the picked side (0 to 1). When slate_state is upcoming and publication is early_read, picks can still change before final_picks_at.",
+  "The result object only appears on the per-week endpoint, not on /api/picks.json. correct is null on a tie. Profit is priced at a vig-free implied moneyline, so the docs say it is not achievable profit."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

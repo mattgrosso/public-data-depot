@@ -1,0 +1,48 @@
+{
+ "id": "mypayslip-lk",
+ "summary": "MyPayslip.lk is a small API with one endpoint. It takes a monthly gross salary in Sri Lankan rupees (LKR). It returns the payslip breakdown: APIT income tax, employee EPF (8%), stamp duty and net pay. It also returns employer EPF (12%) and ETF (3%), plus annual totals. It uses the rates effective from 1 April 2025, which the site applies to tax year 2026/27. The answers are estimates, and the site says to confirm them with payroll or the IRD.",
+ "goodFor": [
+  "A net-salary or take-home pay calculator for Sri Lankan employees",
+  "Employer cost estimates: EPF 12% and ETF 3% on top of gross pay",
+  "Checking APIT, EPF and stamp duty figures in an HR or payroll tool"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. The OpenAPI file declares no security. Send a plain GET request."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The API and site state no licence or terms of use. The widget page asks you to keep its visible 'Powered by MyPayslip.lk' link, and only the GitHub reference code is MIT-licensed.",
+  "termsUrl": "https://mypayslip.lk/methodology/"
+ },
+ "limits": "None published for the API. The privacy page mentions daily limits on some features, but it doesn't say whether /api/calc is limited.",
+ "baseUrl": "https://mypayslip.lk",
+ "examples": [
+  {
+   "title": "Payslip for a 200,000 LKR monthly salary",
+   "url": "https://mypayslip.lk/api/calc?salary=200000",
+   "format": "json",
+   "contains": "netSalary",
+   "returns": "JSON with deductions (apit 3000, epfEmployee8pct 16000, stampDuty 25), netSalary 180975, employerContributions (EPF 24000, ETF 6000) and annual totals.",
+   "tested": true,
+   "preview": "{\n  \"currency\": \"LKR\",\n  \"period\": \"monthly\",\n  \"taxYear\": \"2026/27\",\n  \"taxTableVersion\": \"2025/26\",\n  \"ratesEffectiveFrom\": \"2025-04-01\",\n  \"input\": {\n    \"grossSalary\": 200000,\n    \"epfEtfEarningsBase\": 200000,\n    \"basicSalary\": 200000,\n    \"nonContributoryEarnings\": 0\n  },\n  \"deductions\": {\n    \"apit\": 3000,\n    \"epfEmployee8pct\": 16000,\n    \"stampDuty\": 25,\n    \"total\": 19025\n  },\n  \"netSalary\": 180975,\n  \"employerContributions\": {\n    \"epfEmployer12pct\": 24000,\n    \"etf3pct\": 6000\n  },\n  \"annual\": {\n    \"grossSalary\": 2400000,\n    \"apit\": 36000,\n    \"netSalary\": 2171700\n  },\n  \"notes\": [\n    \"APIT for 2026/27 uses the rates effective from 1 April 2025: first Rs.…\",\n    \"EPF and ETF use statutory total-monthly-earnings definitions, includin…\",\n    \"… 1 more\"\n  ],\n  \"source\": \"https://mypayslip.lk\",\n  \"…\": \"2 more fields\"\n}"
+  },
+  {
+   "title": "Salary where only part of the pay counts for EPF/ETF",
+   "url": "https://mypayslip.lk/api/calc?salary=350000&epfBase=150000",
+   "format": "json",
+   "contains": "epfEtfEarningsBase",
+   "returns": "Same shape. EPF and ETF are worked out on 150,000, and the other 200,000 is listed as nonContributoryEarnings. APIT is 32500 and netSalary is 305475.",
+   "tested": true,
+   "preview": "{\n  \"currency\": \"LKR\",\n  \"period\": \"monthly\",\n  \"taxYear\": \"2026/27\",\n  \"taxTableVersion\": \"2025/26\",\n  \"ratesEffectiveFrom\": \"2025-04-01\",\n  \"input\": {\n    \"grossSalary\": 350000,\n    \"epfEtfEarningsBase\": 150000,\n    \"basicSalary\": 150000,\n    \"nonContributoryEarnings\": 200000\n  },\n  \"deductions\": {\n    \"apit\": 32500,\n    \"epfEmployee8pct\": 12000,\n    \"stampDuty\": 25,\n    \"total\": 44525\n  },\n  \"netSalary\": 305475,\n  \"employerContributions\": {\n    \"epfEmployer12pct\": 18000,\n    \"etf3pct\": 4500\n  },\n  \"annual\": {\n    \"grossSalary\": 4200000,\n    \"apit\": 390000,\n    \"netSalary\": 3665700\n  },\n  \"notes\": [\n    \"APIT for 2026/27 uses the rates effective from 1 April 2025: first Rs.…\",\n    \"EPF and ETF use statutory total-monthly-earnings definitions, includin…\",\n    \"… 1 more\"\n  ],\n  \"source\": \"https://mypayslip.lk\",\n  \"…\": \"2 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Salary is monthly gross in LKR. The response is monthly, with an annual block added.",
+  "Use epfBase when the EPF-eligible pay is less than gross. If you leave it out, EPF and ETF are worked out on the full gross salary. The older 'basic' parameter still exists but is deprecated.",
+  "taxYear says 2026/27, but taxTableVersion says 2025/26. The site says the latest IRD tables are labelled 2025/26 and uses the rates effective from 1 April 2025.",
+  "A missing or invalid salary returns HTTP 400 with an error message. The API covers regular primary employment only, and every response says it is an estimate."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 2
+}

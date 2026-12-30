@@ -1,0 +1,57 @@
+{
+ "id": "l2-calendar",
+ "summary": "L2 Calendar lists upcoming Lineage 2 private servers. Each entry has a name, website, rate, chronicle, opening date and time, a description, and labels such as PVP or Low rate. One endpoint returns a plain JSON list of about 50 current and upcoming servers. The site is an independent directory run by L2 Calendar. It has no formal API documentation, so what follows comes from testing the endpoint.",
+ "goodFor": [
+  "Show a countdown or calendar of upcoming Lineage 2 server openings",
+  "List new servers for one chronicle, such as Interlude",
+  "Alert players when a low-rate server opens soon"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. A browser-like User-Agent worked in testing."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The terms page (updated November 2026) has no licence, API-use or attribution clause, so reuse rights are unclear; it only says the site is independent and not tied to NCSOFT.",
+  "termsUrl": "https://l2calendar.com/terms"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://l2calendar.com/api",
+ "examples": [
+  {
+   "title": "All listed servers",
+   "url": "https://l2calendar.com/api/servers",
+   "format": "json",
+   "contains": "opening_date",
+   "returns": "A JSON array of about 50 servers with public_ref, name, website_url, rate, opening_date, opening_time, opening_datetime_utc, description, is_vip, chronicle {name, slug} and labels.",
+   "tested": true,
+   "preview": "[\n  {\n    \"public_ref\": \"872467ebecda11f1\",\n    \"name\": \"L2C3 — Lineage 2 C3: Rise of the Darkness\",\n    \"website_url\": \"https://l2c3.mintshard.ru/\",\n    \"rate\": \"x1\",\n    \"opening_date\": \"2026-12-05\",\n    \"opening_time\": \"00:00:00\",\n    \"opening_datetime_utc\": \"2026-12-04T17:00:00.000Z\",\n    \"description\": \"L2C3 — Lineage 2 C3: Rise of the Darkness. Родное ядро и клиент C3, ре…\",\n    \"is_vip\": true,\n    \"vip_level\": 4,\n    \"multiproff\": false,\n    \"multicraft\": false,\n    \"…\": \"3 more fields\"\n  },\n  {\n    \"public_ref\": \"bf76ca2df0b111f1\",\n    \"name\": \"Menaris Eternal\",\n    \"website_url\": \"https://menaris.net/lineage2?src=tl-l2calendar\",\n    \"rate\": \"x1\",\n    \"opening_date\": \"2026-12-18\",\n    \"opening_time\": \"18:00:00\",\n    \"opening_datetime_utc\": \"2026-12-18T18:00:00.000Z\",\n    \"description\": \"€400 for the first clan to reach clan level 5\\n€600 for the first clan …\",\n    \"is_vip\": true,\n  …"
+  },
+  {
+   "title": "Only Interlude servers",
+   "url": "https://l2calendar.com/api/servers?chronicle=interlude",
+   "format": "json",
+   "contains": "chronicle",
+   "returns": "The same array filtered so every item has chronicle.slug equal to interlude.",
+   "tested": true,
+   "preview": "[\n  {\n    \"public_ref\": \"bf76ca2df0b111f1\",\n    \"name\": \"Menaris Eternal\",\n    \"website_url\": \"https://menaris.net/lineage2?src=tl-l2calendar\",\n    \"rate\": \"x1\",\n    \"opening_date\": \"2026-12-18\",\n    \"opening_time\": \"18:00:00\",\n    \"opening_datetime_utc\": \"2026-12-18T18:00:00.000Z\",\n    \"description\": \"€400 for the first clan to reach clan level 5\\n€600 for the first clan …\",\n    \"is_vip\": true,\n    \"vip_level\": 4,\n    \"multiproff\": false,\n    \"multicraft\": false,\n    \"…\": \"3 more fields\"\n  },\n  {\n    \"public_ref\": \"b45192e3fe1111f1\",\n    \"name\": \"L2ApeX\",\n    \"website_url\": \"https://l2apex.online/\",\n    \"rate\": \"x1200\",\n    \"opening_date\": \"2027-01-01\",\n    \"opening_time\": \"12:00:00\",\n    \"opening_datetime_utc\": \"2027-01-01T10:00:00.000Z\",\n    \"description\": \"Lineage II Interlude x1200. Free to play, no wipes, no pay-to-win. Ope…\",\n    \"is_vip\": true,\n    \"vip_level\": 4,\n  …"
+  },
+  {
+   "title": "Only C1-C4 servers",
+   "url": "https://l2calendar.com/api/servers?chronicle=c1-c4",
+   "format": "json",
+   "contains": "slug",
+   "returns": "The same array filtered to the C1-C4 chronicle (slug c1-c4).",
+   "tested": true,
+   "preview": "[\n  {\n    \"public_ref\": \"872467ebecda11f1\",\n    \"name\": \"L2C3 — Lineage 2 C3: Rise of the Darkness\",\n    \"website_url\": \"https://l2c3.mintshard.ru/\",\n    \"rate\": \"x1\",\n    \"opening_date\": \"2026-12-05\",\n    \"opening_time\": \"00:00:00\",\n    \"opening_datetime_utc\": \"2026-12-04T17:00:00.000Z\",\n    \"description\": \"L2C3 — Lineage 2 C3: Rise of the Darkness. Родное ядро и клиент C3, ре…\",\n    \"is_vip\": true,\n    \"vip_level\": 4,\n    \"multiproff\": false,\n    \"multicraft\": false,\n    \"…\": \"3 more fields\"\n  },\n  {\n    \"public_ref\": \"f9e69610014b11f2\",\n    \"name\": \"L2PIT\",\n    \"website_url\": \"https://l2pit.ru/\",\n    \"rate\": \"10\",\n    \"opening_date\": \"2026-12-30\",\n    \"opening_time\": \"18:00:00\",\n    \"opening_datetime_utc\": \"2026-12-30T13:00:00.000Z\",\n    \"description\": \"\",\n    \"is_vip\": true,\n    \"vip_level\": 4,\n    \"multiproff\": false,\n    \"multicraft\": false,\n    \"…\": \"3 more fields\"\n  },\n  …"
+  }
+ ],
+ "gotchas": [
+  "There is no API documentation page. /api and /api/docs return 404, so the fields and filters here come from testing.",
+  "The limit parameter is ignored. You always get the whole list, so cut it down in your own code. There is no pagination or total count.",
+  "Only the chronicle filter was confirmed to work, using slugs seen in the data (c1-c4, interlude, epilogue). Other filters are untested.",
+  "The rate field is free text and inconsistent (\"x1\", \"x20\", \"10\"). Descriptions are written by server owners, may be in Russian or other languages, and VIP entries are paid placements. Use opening_datetime_utc for dates."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

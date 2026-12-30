@@ -1,0 +1,56 @@
+{
+ "id": "longevity-world-cup",
+ "summary": "Longevity World Cup is a public competition for lowering biological age. Its API returns about 270 athletes with dated blood biomarkers, PhenoAge and Bortz age results, divisions, countries, placements and badges. It also has an event feed and calculator endpoints. The site's operators publish it.",
+ "goodFor": [
+  "A leaderboard or ranking page for biological age athletes",
+  "Charts of biomarker values or age reduction by division or country",
+  "A feed of competition events such as new ranks, badges and joins"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key, login or header is needed. The OpenAPI spec says no authentication is required and CORS is open to any origin."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The OpenAPI spec and llms.txt give no licence or terms of service; they only ask you to respect robots.txt and cite the site's canonical HTML pages.",
+  "termsUrl": "https://longevityworldcup.com/llms.txt"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://longevityworldcup.com",
+ "examples": [
+  {
+   "title": "List of divisions",
+   "url": "https://longevityworldcup.com/api/data/divisions",
+   "format": "json",
+   "contains": "Open",
+   "returns": "A short JSON array of division names such as Men's, Women's and Open.",
+   "tested": true,
+   "preview": "[\n  \"Men's\",\n  \"Women's\",\n  \"… 1 more\"\n]"
+  },
+  {
+   "title": "List of countries and flags",
+   "url": "https://longevityworldcup.com/api/data/flags",
+   "format": "json",
+   "contains": "United States",
+   "returns": "A short JSON array of flag or country names that athletes can represent.",
+   "tested": true,
+   "preview": "[\n  \"Cyberspace\",\n  \"Abkhazia\",\n  \"… 399 more\"\n]"
+  },
+  {
+   "title": "All athletes",
+   "url": "https://longevityworldcup.com/api/data/athletes",
+   "format": "json",
+   "contains": "AthleteSlug",
+   "returns": "A large JSON array (about 650 KB) of athletes with Name, Division, Flag, AthleteSlug, CurrentPlacement, Biomarkers, LowestPhenoAge and LowestBortzAge.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "The athletes endpoint has no query parameters, paging or filters. You get every athlete in one large response (about 650 KB), so filter on your side and cache it.",
+  "The athlete records include personal data, such as full dates of birth and a MediaContact field that held email addresses in the sample. Do not republish contact fields. The site's own llms.txt says it does not expose private contact addresses, which does not ",
+  "/api/events also returns the full history with no paging or limit. Skip event Type 13 (TestResultAccepted) in anything you share, and escape the Text field before putting it in HTML.",
+  "The API has no licence or terms, and the docs say the athletes endpoint may gain fields over time. My own request got a Cloudflare 522 timeout once, though a later fetch worked, so add retries."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

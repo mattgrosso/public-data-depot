@@ -1,0 +1,57 @@
+{
+ "id": "openchainbench",
+ "summary": "OpenChainBench publishes live benchmarks of crypto infrastructure: RPC latency for about 250 chains, price-data providers, bridges, oracles and prediction markets. The site started in April 2026. RPCs are probed every 60 to 120 seconds. Each benchmark has a current leader, rankings, a 24-hour series and a ready-made citation. Daily snapshots let you pin a number to a date.",
+ "goodFor": [
+  "Pick the fastest free public RPC endpoint for a chain, or compare Alchemy and Quicknode head to head",
+  "Show a live leaderboard or sparkline of crypto infrastructure performance on a dashboard",
+  "Cite a benchmark number with a frozen daily snapshot URL"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed. Call the URLs directly. An optional key (starts with ocb_, sent as 'Authorization: Bearer ocb_...') raises the limits; request one at the API access page.",
+  "signupUrl": "https://openchainbench.com/api-access"
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API spec and the data are licensed CC BY 4.0, so you may use them, including commercially, if you give credit.",
+  "termsUrl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "limits": "Without a key, 30 to 120 requests per minute per IP depending on the route; with a key, 600 per minute per route (60 on /api/llm-context, 120 on /api/og); a 429 carries a Retry-After header.",
+ "baseUrl": "https://openchainbench.com",
+ "examples": [
+  {
+   "title": "List every benchmark with its current leader",
+   "url": "https://openchainbench.com/api/citable",
+   "format": "json",
+   "contains": "benchmarks",
+   "returns": "About 250 benchmarks, each with slug, title, unit, value, leader, asOf and an api link to its detail.",
+   "tested": true
+  },
+  {
+   "title": "One benchmark in detail: public Ethereum RPC latency",
+   "url": "https://openchainbench.com/api/stat/ethereum-rpc?tier=public",
+   "format": "json",
+   "contains": "unit",
+   "returns": "Title, unit (ms), rankings, sparkline and citation for the free public Ethereum RPC endpoints.",
+   "tested": true,
+   "preview": "{\n  \"slug\": \"ethereum-rpc\",\n  \"title\": \"Ethereum RPC endpoints: free public URLs and private API-key providers…\",\n  \"subtitle\": \"HTTP round-trip latency for eth_getBlockByNumber against every free, n…\",\n  \"category\": \"RPCs\",\n  \"metric\": \"RPC latency\",\n  \"unit\": \"ms\",\n  \"status\": \"live\",\n  \"higherIsBetter\": false,\n  \"filters\": null,\n  \"cohorts\": [\n    {\n      \"tier\": \"public\",\n      \"label\": \"Public, no key\",\n      \"headline\": true,\n      \"url\": \"https://openchainbench.com/benchmarks/ethereum-rpc\",\n      \"api\": \"https://openchainbench.com/api/stat/ethereum-rpc\",\n      \"sentence\": \"Willow has the lowest median latency of the 11 free public Ethereum RP…\",\n      \"leader\": {\n        \"name\": \"Willow\",\n        \"slug\": \"willow\",\n        \"value\": 29.3051\n      },\n      \"measured\": 11,\n      \"rankings\": [\n        \"…\",\n        \"…\",\n        \"… 9 more\"\n      ]\n    },\n    {\n      \"tier\": \"keyed\",\n  …"
+  },
+  {
+   "title": "Compare two providers head to head",
+   "url": "https://openchainbench.com/api/compare/alchemy/quicknode",
+   "format": "json",
+   "contains": "totalWins",
+   "returns": "Win counts for each provider and the list of benchmarks where both appear.",
+   "tested": true,
+   "preview": "{\n  \"a\": {\n    \"slug\": \"alchemy\",\n    \"name\": \"Alchemy\"\n  },\n  \"b\": {\n    \"slug\": \"quicknode\",\n    \"name\": \"Quicknode\"\n  },\n  \"totalWins\": {\n    \"a\": 10,\n    \"b\": 0,\n    \"tie\": 0\n  },\n  \"shared\": [\n    {\n      \"slug\": \"arc-rpc\",\n      \"title\": \"Arc RPC endpoints: free public URLs and private API-key providers by l…\",\n      \"category\": \"RPCs\",\n      \"metric\": \"RPC latency\",\n      \"unit\": \"ms\",\n      \"higherIsBetter\": false,\n      \"aValue\": 11.6984,\n      \"bValue\": 57.1039,\n      \"winner\": \"a\",\n      \"delta\": -45.4055,\n      \"pageUrl\": \"https://openchainbench.com/benchmarks/arc-rpc\",\n      \"asOf\": \"2026-12-25T00:48:46.957Z\"\n    },\n    {\n      \"slug\": \"rpc-cost\",\n      \"title\": \"Cheapest RPC provider, priced per workload across 19 providers\",\n      \"category\": \"RPCs\",\n      \"metric\": \"Monthly cost, dapp mix at 10M requests\",\n      \"unit\": \"usd\",\n      \"higherIsBetter\": false,\n  …"
+  }
+ ],
+ "gotchas": [
+  "Slugs are not documented in one place. Get them from /api/citable (the slug field) before calling /api/stat/{slug}.",
+  "RPC benchmarks (<chain>-rpc) rank free public endpoints and private keyed providers separately. Use tier=public (the default) or tier=keyed; other tier values return 400.",
+  "Unknown slugs or unknown chain, region, kind or venue values return 404.",
+  "Responses are large for the index and some stat records. Use /api/freshness for a light check of when each benchmark last updated. Calls with a key are not edge-cached, so cache them yourself."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

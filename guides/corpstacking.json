@@ -1,0 +1,40 @@
+{
+ "id": "corpstacking",
+ "summary": "CorpStacking tracks Bitcoin, Ethereum, Solana and XRP held by public companies, governments and ETFs. Each item is a buy, sell or reported change in holdings. Most items link to the SEC filing or press release they came from. The public JSON feed shows the latest items and needs no key. The fuller REST API (v1) needs a paid key. The site's own pricing table lists the Free plan as having no API access.",
+ "goodFor": [
+  "Showing the latest corporate crypto treasury moves in a small dashboard or alert",
+  "Looking up which company reported a change in BTC or SOL holdings, with a link to the SEC filing",
+  "Finding a company's slug, ticker and token for follow-up lookups in the paid API"
+ ],
+ "access": {
+  "key": "none",
+  "how": "The feed at /feed.json needs no key. The REST API at /api/v1 needs a paid plan (Pro is $9/mo). Create a key at the sign-up URL. It starts with cs_live_ and goes in an x-api-key header. The docs say keys in the query string are not accepted.",
+  "signupUrl": "https://www.corpstacking.com/settings/api"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "You may quote or cite figures with a link to corpstacking.com. Bulk copying, redistribution, resale (including inside a product or widget) and training a model on the data need a paid licence. The small downloadable files (XRP funds CSV/JSON, mNAV CSV) are CC BY-NC 4.0.",
+  "termsUrl": "https://www.corpstacking.com/licensing"
+ },
+ "limits": "The feed has no published limit. The API is limited per plan: Pro 60 requests/min and 1,000/month, Pro+ 300/min and 10,000/month, API Pro 2,000/min and 500,000/month. Over-limit requests get a 429 with a Retry-After header.",
+ "baseUrl": "https://www.corpstacking.com",
+ "examples": [
+  {
+   "title": "Latest treasury moves (no key)",
+   "url": "https://www.corpstacking.com/feed.json",
+   "format": "json",
+   "contains": "items",
+   "returns": "A JSON Feed 1.1 document. Each entry in items has title, content_text, date_published, external_url (the SEC filing) and a _corpstacking object with company, token, event_type, token_amount and total_holdings_after.",
+   "tested": true,
+   "preview": "{\n  \"version\": \"https://jsonfeed.org/version/1.1\",\n  \"title\": \"CorpStacking — Corporate Crypto Treasury Moves\",\n  \"home_page_url\": \"https://www.corpstacking.com\",\n  \"feed_url\": \"https://www.corpstacking.com/feed.json\",\n  \"description\": \"Corporate, government and ETF Bitcoin, Ethereum, Solana and XRP treasu…\",\n  \"user_comment\": \"This is a JSON Feed of corporate crypto treasury activity. Subscribe i…\",\n  \"_rights\": \"Cite any figure with a link to corpstacking.com. Bulk copying, redistr…\",\n  \"language\": \"en-US\",\n  \"icon\": \"https://www.corpstacking.com/icons/512\",\n  \"favicon\": \"https://www.corpstacking.com/icons/96\",\n  \"authors\": [\n    {\n      \"name\": \"CorpStacking\",\n      \"url\": \"https://www.corpstacking.com\"\n    }\n  ],\n  \"items\": [\n    {\n      \"id\": \"https://www.corpstacking.com/feed/3b736c61-eb94-4c5e-bf95-37682b1a1bf8\",\n      \"url\": \"https://www.corpstacking.com/treasuries/cemtrex\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "The feed takes no filters or paging that I could find. You get the latest items and filter them yourself.",
+  "The API key goes in the x-api-key header, not the URL. The keyed example URLs above need that header added.",
+  "Many items are a change in a reported total, not a single trade. Some token_amount and total_holdings_after values are null, so check before doing arithmetic.",
+  "The free feed is for reading and citing. Putting the data in a product, republishing it or training a model on it needs a paid licence, so check with them first. It is unclear whether the CC BY-NC terms cover API exports."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 1
+}

@@ -1,0 +1,66 @@
+{
+ "id": "alphagrowth",
+ "summary": "AlphaGrowth publishes free crypto data through a read-only JSON API under /api/v1. It covers projects, chains, categories, funding rounds, investors, fees and revenue, yields, stablecoins, volumes, prices, grants and community growth (X, Telegram, Discord, Reddit). The data is compiled by AlphaGrowth (Aquifer DAO LLC). Each response has a source block with an as_of date and how often the data updates.",
+ "goodFor": [
+  "Track a project's follower growth on X, Telegram, Discord and Reddit over up to 90 days",
+  "List chains ranked by TVL, or protocols ranked by daily fees and revenue",
+  "Look up a project's funding rounds and investors, or search DeFi yield pools by chain and token"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed. Plain GET requests to https://alphagrowth.io/api/v1 work. The terms say keys may be added at any time."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "You may use and republish the data with the credit \"Data: AlphaGrowth (alphagrowth.io)\", but you may not resell it as a standalone database or remove the source block; the licence is revocable.",
+  "termsUrl": "https://alphagrowth.io/terms"
+ },
+ "limits": "60 requests per minute per IP address, which may change. Responses carry a Retry-After header when you are limited (HTTP 429).",
+ "baseUrl": "https://alphagrowth.io/api/v1",
+ "examples": [
+  {
+   "title": "Chains ranked by TVL",
+   "url": "https://alphagrowth.io/api/v1/chains?page=1",
+   "format": "json",
+   "contains": "tvl_usd",
+   "returns": "A page of 50 chains with slug, tvl_usd, market_cap_usd, price_usd, projects_count and 1d/7d TVL change.",
+   "tested": true,
+   "preview": "{\n  \"chains\": [\n    {\n      \"chain_slug\": \"eth\",\n      \"market_cap_usd\": 192757921068,\n      \"name\": \"Ethereum\",\n      \"page\": \"https://alphagrowth.io/ethereum\",\n      \"price_usd\": 1575.47,\n      \"projects_count\": 11620,\n      \"slug\": \"ethereum\",\n      \"tvl_change_1d_pct\": -1.5,\n      \"tvl_change_7d_pct\": 2.08,\n      \"tvl_usd\": 73699133193\n    },\n    {\n      \"chain_slug\": \"solana\",\n      \"market_cap_usd\": 35901179151,\n      \"name\": \"Solana\",\n      \"page\": \"https://alphagrowth.io/solana\",\n      \"price_usd\": 60.16,\n      \"projects_count\": 1556,\n      \"slug\": \"solana\",\n      \"tvl_change_1d_pct\": -0.34,\n      \"tvl_change_7d_pct\": 0.34,\n      \"tvl_usd\": 8155311632\n    },\n    \"… 48 more\"\n  ],\n  \"page\": 1,\n  \"per_page\": 50,\n  \"source\": {\n    \"cite_as\": \"Data: AlphaGrowth (alphagrowth.io)\",\n    \"contact\": \"https://alphagrowth.io/contact-us/?ask_service=tvl_growth&ask_tool=cha…\",\n  …"
+  },
+  {
+   "title": "Project categories matching a word",
+   "url": "https://alphagrowth.io/api/v1/categories?query=lending",
+   "format": "json",
+   "contains": "slug",
+   "returns": "Categories whose name or slug contains the text, with slug, projects_count, tvl_usd, market_cap_usd and 30d changes.",
+   "tested": true,
+   "preview": "{\n  \"categories\": [\n    {\n      \"market_cap_change_30d_pct\": -15.82,\n      \"market_cap_usd\": 5123540039.43,\n      \"name\": \"Lending\",\n      \"page\": \"https://alphagrowth.io/categories/projects/lending\",\n      \"projects_count\": 928,\n      \"slug\": \"lending\",\n      \"top_level\": true,\n      \"tvl_change_30d_pct\": -8.65,\n      \"tvl_usd\": 77825498001.96\n    },\n    {\n      \"market_cap_change_30d_pct\": -24.97,\n      \"market_cap_usd\": 547756,\n      \"name\": \"NFT Lending\",\n      \"page\": \"https://alphagrowth.io/categories/projects/nft-lending\",\n      \"projects_count\": 78,\n      \"slug\": \"nft-lending\",\n      \"top_level\": true,\n      \"tvl_change_30d_pct\": 8.77,\n      \"tvl_usd\": 10576807.04\n    },\n    \"… 3 more\"\n  ],\n  \"page\": 1,\n  \"per_page\": 50,\n  \"source\": {\n    \"cite_as\": \"Data: AlphaGrowth (alphagrowth.io)\",\n    \"contact\": \"https://alphagrowth.io/contact-us/?ask_service=tvl_growth&ask_tool=cat…\",\n  …"
+  },
+  {
+   "title": "Uniswap's X followers for 3 days",
+   "url": "https://alphagrowth.io/api/v1/projects/community?slug=uniswap&network=twitter&days=3",
+   "format": "json",
+   "contains": "change_7d_pct",
+   "returns": "Current follower count, 1d/7d/30d percent changes and a daily history list for the chosen network.",
+   "tested": true,
+   "preview": "{\n  \"as_of\": \"2026-12-29T19:00:00Z\",\n  \"days\": 3,\n  \"networks\": {\n    \"twitter\": {\n      \"change_1d_pct\": 0,\n      \"change_30d_pct\": -0.39,\n      \"change_7d_pct\": 0.01,\n      \"current\": 1475203,\n      \"history\": [\n        \"…\",\n        \"…\"\n      ]\n    }\n  },\n  \"project\": {\n    \"name\": \"Uniswap DAO | UEII\",\n    \"page\": \"https://alphagrowth.io/uniswap\",\n    \"slug\": \"uniswap\",\n    \"symbol\": \"UNI\"\n  },\n  \"source\": {\n    \"as_of\": \"2026-12-29T19:00:00Z\",\n    \"cite_as\": \"Data: AlphaGrowth (alphagrowth.io)\",\n    \"contact\": \"https://alphagrowth.io/contact-us/?ask_service=tvl_growth&ask_tool=pro…\",\n    \"description\": \"AlphaGrowth runs deposit growth programs for chains and protocols: htt…\",\n    \"freshness\": {\n      \"as_of\": \"2026-12-29T19:00:00Z\",\n      \"data\": \"social following\",\n      \"updated\": \"daily\"\n    },\n    \"name\": \"AlphaGrowth\",\n    \"page\": \"https://alphagrowth.io/uniswap/community\",\n  …"
+  },
+  {
+   "title": "Funding and investors for a project",
+   "url": "https://alphagrowth.io/api/v1/projects/funding?slug=uniswap",
+   "format": "json",
+   "contains": "investors",
+   "returns": "The project's investors (name, slug, page) and its funding rounds, with a link to the company page.",
+   "tested": true,
+   "preview": "{\n  \"company_page\": \"https://alphagrowth.io/uniswap/company\",\n  \"investors\": [\n    {\n      \"name\": \"A_capital\",\n      \"page\": \"https://alphagrowth.io/investors/a_capital/\",\n      \"slug\": \"a_capital\"\n    },\n    {\n      \"name\": \"Andreessen Horowitz\",\n      \"page\": \"https://alphagrowth.io/investors/andreessen-horowitz/\",\n      \"slug\": \"andreessen-horowitz\"\n    },\n    \"… 3 more\"\n  ],\n  \"project\": {\n    \"name\": \"Uniswap DAO | UEII\",\n    \"page\": \"https://alphagrowth.io/uniswap\",\n    \"slug\": \"uniswap\",\n    \"symbol\": \"UNI\"\n  },\n  \"rounds\": [\n    {\n      \"amount_usd\": 11000000,\n      \"announced_on\": \"2020-08-07\",\n      \"announcement_url\": \"https://uniswap.org/blog/uniswap-raise\",\n      \"type\": \"Series A\",\n      \"valuation_usd\": null\n    },\n    {\n      \"amount_usd\": 165000000,\n      \"announced_on\": \"2022-10-13\",\n      \"announcement_url\": \"https://uniswap.org/blog/bringing-web3-to-everyone\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Most endpoints take a project slug, name or ticker. /projects/funding and /projects/community return an error such as {\"error\":\"slug is required\"} without one. /projects/find searches for slugs.",
+  "Lists show 50 rows per page. Use the page parameter.",
+  "Responses are cached for about 5 minutes. Data updates daily or hourly depending on the endpoint, so check the as_of field.",
+  "The terms let AlphaGrowth change, limit or end access at any time. Keep the source block and show the credit line in your app."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 4
+}

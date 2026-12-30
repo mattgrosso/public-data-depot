@@ -1,0 +1,57 @@
+{
+ "id": "macrostrat",
+ "summary": "Macrostrat is a geology database run by the University of Wisconsin-Madison. It holds rock columns, stratigraphic units, geologic map polygons, lithology and time-interval definitions, and links to Paleobiology Database fossil collections. The v2 JSON API covers mostly North America and the deep ocean, with geologic maps from many sources.",
+ "goodFor": [
+  "Look up the bedrock formation and age under any latitude and longitude",
+  "List the rock units and lithologies in a stratigraphic column",
+  "Build a geologic-time or rock-type lookup from the definitions routes"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://macrostrat.org/api/v2/. Add format=csv to some routes for CSV."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "All data are CC BY 4.0, so you must credit Macrostrat (cite: Peters, S.E. et al., Macrostrat: a platform for geological data integration and deep-time research, macrostrat.org, with the access date).",
+  "termsUrl": "https://macrostrat.org/api/meta"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://macrostrat.org/api/v2",
+ "examples": [
+  {
+   "title": "Bedrock map unit at a point (Madison, Wisconsin)",
+   "url": "https://macrostrat.org/api/v2/geologic_units/map?lat=43.07&lng=-89.4&scale=large",
+   "format": "json",
+   "contains": "strat_name",
+   "returns": "One geologic map unit with name, description, age range in millions of years (t_age, b_age), color and source reference.",
+   "tested": true,
+   "preview": "{\n  \"success\": {\n    \"v\": 2,\n    \"license\": \"CC-BY 4.0\",\n    \"data\": [\n      {\n        \"map_id\": 934954,\n        \"source_id\": 6,\n        \"name\": \"Wonewoc Formation (Cw)\",\n        \"strat_name\": \"Wonewoc Formation\",\n        \"lith\": \"\",\n        \"descrip\": \"Quartz sandstone, medium grained, brownish yellow to white, with mediu…\",\n        \"comments\": \"\",\n        \"macro_units\": [\n          \"…\"\n        ],\n        \"strat_names\": [\n          \"…\"\n        ],\n        \"liths\": [\n          \"…\"\n        ],\n        \"t_int_id\": 122,\n        \"t_int_age\": 486.85,\n        \"…\": \"9 more fields\"\n      }\n    ],\n    \"refs\": {\n      \"6\": \"Brown, B.A., Peters, R.M., Massie-Ferch, K. Preliminary Bedrock Geolog…\"\n    }\n  }\n}"
+  },
+  {
+   "title": "One stratigraphic column with details",
+   "url": "https://macrostrat.org/api/v2/columns?col_id=17&response=long",
+   "format": "json",
+   "contains": "col_name",
+   "returns": "Column 17 (south-central Ohio) with location, number of units, thickness, age span, lithologies and references.",
+   "tested": true,
+   "preview": "{\n  \"success\": {\n    \"v\": 2,\n    \"license\": \"CC-BY 4.0\",\n    \"data\": [\n      {\n        \"col_id\": 17,\n        \"col_name\": \"South-central, Ohio\",\n        \"col_group\": \"Southern Appalachians\",\n        \"col_group_id\": 17,\n        \"group_col_id\": \"16.00\",\n        \"lat\": \"39.39700\",\n        \"lng\": \"-82.82800\",\n        \"col_area\": \"13348.1\",\n        \"project_id\": 1,\n        \"col_type\": \"column\",\n        \"status_code\": \"active\",\n        \"refs\": [\n          \"…\"\n        ],\n        \"…\": \"15 more fields\"\n      }\n    ],\n    \"refs\": {\n      \"1\": \"Childs, O.E. Correlation of stratigraphic units of North America; COSU…\"\n    }\n  }\n}"
+  },
+  {
+   "title": "Units in a column as CSV",
+   "url": "https://macrostrat.org/api/v2/units?col_id=17&response=short&format=csv",
+   "format": "csv",
+   "contains": "unit_name",
+   "returns": "One row per rock unit in column 17, with formation and group names, top and bottom ages (t_age, b_age), and thickness.",
+   "tested": true,
+   "preview": "unit_id,section_id,col_id,project_id,col_area,unit_name,strat_name_id,Mbr,Fm,Gp,SGp,t_age,b_age,max_thick,min_thick,outcrop,pbdb_collections…\n476,78,17,1,13348.094,\"Pottsville Gp\",2619,\"\",\"\",\"Pottsville\",\"\",312,320.1,125,0,\"surface\",8,34\r\n477,79,17,1,13348.094,\"Maxville Limestone\",3704,\"\",\"Maxville Limestone\",\"\",\"\",341.375,349.5,1,0,\"surface\",5,13\r\n478,79,17,1,13348.094,\"Logan Fm\",1156,\"\",\"Logan\",\"\",\"\",349.5,352.42,60,15,\"both\",5,16\r\n479,79,17,1,13348.094,\"Cuyahoga Fm\",485,\"\",\"Cuyahoga\",\"\",\"\",352.42,353.34,105,75,\"both\",0,0\r\n480,79,17,1,13348.094,\"Sunbury Shale\",4242,\"\",\"Sunbury Shale\",\"Pocono\",\"\",353.34,354.26,6,4,\"\",0,0\r\n481,79,17,1,13348.094,\"Berea Sandstone\",3248,\"\",\"Berea Sandstone\",\"Pocono\",\"\",354.26,357.02,12,6,\"\",0,0\r\n482,79,17,1,13348.094,\"Bedford Shale\",4039,\"\",\"Bedford Shale\",\"\",\"\",357.02,358.86,27,20,\"\",0,0\r\n483,79,17,1,13348.094,\"Ohio Shale\",4174,\"\",\"Ohio Shale\",\"\",\"\",358.86"
+  }
+ ],
+ "gotchas": [
+  "Responses are wrapped in success.data. Ages are in millions of years ago.",
+  "The documentation page at /api is only a short JSON route list. Look at each route (for example /api/v2/units) to find its parameters.",
+  "Use response=long on columns and units for full fields. The default is short. Unfiltered queries on units or columns can return very large answers, so add filters or limit.",
+  "Map units come at different scales (tiny, small, medium, large). Coverage and detail vary by place, so a point may return nothing or only a coarse unit."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

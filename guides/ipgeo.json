@@ -1,0 +1,47 @@
+{
+ "id": "ipgeo",
+ "summary": "IPGEO is a free IP address lookup API run by TechnikNews. Give it an IPv4 address and it returns JSON with the country, region, city, postal code, coordinates, timezone, currency, ISP, organisation, AS number, reverse DNS, and flags for mobile, proxy and hosting. There is no documentation page: the documentation URL just returns a lookup for the caller's own IP. The details below come from testing the endpoint, not from published docs.",
+ "goodFor": [
+  "Show a visitor's country, city and timezone from their IP",
+  "Flag proxy, hosting or mobile traffic in a signup or login check",
+  "Find the ISP, organisation and AS number behind an address"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send a plain GET request. Put an IP address after /ipgeo/ to look it up, or leave it off to look up the caller's own IP."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no terms, licence or attribution policy on the site or in a web search, so check with the operator before building anything commercial."
+ },
+ "limits": "None published. The list calls it \"unlimited\", but I found no written rate limit or fair-use policy.",
+ "baseUrl": "https://api.techniknews.net/ipgeo/",
+ "examples": [
+  {
+   "title": "Look up one IP address",
+   "url": "https://api.techniknews.net/ipgeo/8.8.8.8",
+   "format": "json",
+   "contains": "countryCode",
+   "returns": "One JSON object with status, continent, country, countryCode, regionName, city, zip, lat, lon, timezone, currency, isp, org, as, reverse, mobile, proxy, hosting, ip and cached. For 8.8.8.8 it gives Ashburn, Virginia, Google LLC.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"success\",\n  \"continent\": \"North America\",\n  \"country\": \"United States\",\n  \"countryCode\": \"US\",\n  \"regionName\": \"Virginia\",\n  \"city\": \"Ashburn\",\n  \"zip\": \"20149\",\n  \"lat\": 39.03,\n  \"lon\": -77.5,\n  \"timezone\": \"America/New_York\",\n  \"currency\": \"USD\",\n  \"isp\": \"Google LLC\",\n  \"…\": \"9 more fields\"\n}"
+  },
+  {
+   "title": "Look up the caller's own IP",
+   "url": "https://api.techniknews.net/ipgeo/",
+   "format": "json",
+   "contains": "status",
+   "returns": "The same JSON object, for the IP address the request came from. It is the only call that needs no address.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"success\",\n  \"continent\": \"North America\",\n  \"country\": \"United States\",\n  \"countryCode\": \"US\",\n  \"regionName\": \"District of Columbia\",\n  \"city\": \"Washington\",\n  \"zip\": \"20011\",\n  \"lat\": 38.9522,\n  \"lon\": -77.0253,\n  \"timezone\": \"America/New_York\",\n  \"currency\": \"USD\",\n  \"isp\": \"Verizon Business\",\n  \"…\": \"8 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "There is no documentation. The docs URL is itself a live endpoint, so the fields and any error format are known only from sample responses.",
+  "Terms and rate limits are not published. Don't assume 'unlimited' is guaranteed. Cache results and avoid bursts.",
+  "Responses include a cached flag and a cacheTimestamp (Unix seconds) when the answer came from the provider's cache, so data may be stale.",
+  "Geolocation is approximate. The proxy and hosting flags are guesses, and 8.8.8.8 comes back with proxy:true. Don't use them as the only test for blocking users."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 2
+}

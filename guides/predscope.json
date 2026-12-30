@@ -1,0 +1,57 @@
+{
+ "id": "predscope",
+ "summary": "PredScope republishes Polymarket prediction market data as two static JSON files: the top 100 active markets and a list of about 97 resolved events. It refreshes every 10 minutes. The active markets file is empty right now, though the resolved file has data.",
+ "goodFor": [
+  "Looking up who won big resolved prediction markets, such as elections, with their trading volume",
+  "Building a small dashboard of market odds, once the active markets file has data again",
+  "Teaching or demoing JSON parsing with a no-key API that allows browser requests"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. The docs say CORS is enabled, so browser code on any domain can call it."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The API page says free for any use, commercial, academic or personal, and asks you to credit PredScope when you publish analysis. The Terms of Service ban automated scraping without written consent and say the market data belongs to its owners, so ask the site before building anything large.",
+  "termsUrl": "https://predscope.com/guide/terms-of-service"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://predscope.com/api",
+ "examples": [
+  {
+   "title": "Resolved events and their winners",
+   "url": "https://predscope.com/api/resolved.json",
+   "format": "json",
+   "contains": "events",
+   "returns": "A meta block (total_resolved, total_volume, category counts) and an events array. Each event has title, winner, volume, end_date and category.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"source\": \"PredScope\",\n    \"description\": \"Resolved prediction market events with outcomes\",\n    \"data_source\": \"Polymarket Gamma API\",\n    \"update_frequency\": \"10 minutes\",\n    \"total_resolved\": 97,\n    \"total_volume\": 31292083012.862156,\n    \"categories\": {\n      \"politics\": 21,\n      \"sports\": 23,\n      \"finance\": 16,\n      \"crypto\": 5,\n      \"other\": 32\n    }\n  },\n  \"events\": [\n    {\n      \"title\": \"World Cup Winner \",\n      \"winner\": \"Spain\",\n      \"volume\": 4327988659.658008,\n      \"end_date\": \"2026-07-20\",\n      \"category\": \"sports\"\n    },\n    {\n      \"title\": \"Presidential Election Winner 2024\",\n      \"winner\": \"Donald Trump\",\n      \"volume\": 3686335059.295466,\n      \"end_date\": \"2024-11-05\",\n      \"category\": \"politics\"\n    },\n    \"… 38 more\"\n  ]\n}"
+  },
+  {
+   "title": "Top active markets",
+   "url": "https://predscope.com/api/markets.json",
+   "format": "json",
+   "contains": "markets",
+   "returns": "A meta block and a markets array. Each market should have title, slug, volume, volume_24h, liquidity, categories and outcomes with probability. The array was empty with total_markets 0 when checked on 2026-12-30.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"source\": \"PredScope\",\n    \"data_source\": \"Polymarket Gamma API\",\n    \"update_frequency\": \"10 minutes\",\n    \"total_markets\": 0\n  },\n  \"markets\": []\n}"
+  },
+  {
+   "title": "The OpenAPI spec",
+   "url": "https://predscope.com/api/openapi.json",
+   "format": "json",
+   "contains": "openapi",
+   "returns": "The OpenAPI 3.0.3 description of both endpoints and their fields.",
+   "tested": true,
+   "preview": "{\n  \"openapi\": \"3.0.3\",\n  \"info\": {\n    \"title\": \"PredScope Prediction Market API\",\n    \"description\": \"Free, open API for live prediction market data. Returns odds, volumes,…\",\n    \"version\": \"1.0.0\",\n    \"contact\": {\n      \"name\": \"PredScope\",\n      \"url\": \"https://predscope.com\",\n      \"email\": \"predscopelab@gmail.com\"\n    },\n    \"license\": {\n      \"name\": \"MIT\",\n      \"url\": \"https://opensource.org/licenses/MIT\"\n    }\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://predscope.com\",\n      \"description\": \"Production\"\n    }\n  ],\n  \"paths\": {\n    \"/api/markets.json\": {\n      \"get\": {\n        \"operationId\": \"getMarkets\",\n        \"summary\": \"Get live prediction market data\",\n        \"description\": \"Returns the top 100 active prediction markets with live odds, volumes,…\",\n        \"tags\": [\n          \"…\"\n        ],\n        \"responses\": \"…\"\n      }\n    },\n    \"/api/resolved.json\": {\n  …"
+  }
+ ],
+ "gotchas": [
+  "The URL in our list, markets.json, returned 200 with an empty markets list (total_markets 0) when checked on 2026-12-30. Code should handle an empty array. resolved.json works.",
+  "There are no query parameters. You can't filter, sort or page. Each file is downloaded whole, so filter on your side.",
+  "In resolved.json some winner values are question text, not an outcome, and some end_date values are empty strings. Clean the data before using it.",
+  "Rate limits are not documented, and the site's terms restrict automated extraction. Cache responses and don't poll more than once every 10 minutes, since the data only changes that often. The spec is at /api/openapi.json. The root /openapi.json gives 404."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

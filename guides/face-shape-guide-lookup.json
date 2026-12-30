@@ -1,0 +1,57 @@
+{
+ "id": "face-shape-guide-lookup",
+ "summary": "A small read-only API for the published face-shape guides on myfaceshapechart.com. You can search guides by keyword or fetch one by its slug. Each guide has a title, description, URL and, for single lookups, the full guide text as Markdown. The site's own publisher runs it. It is a small set of guides, not a large dataset.",
+ "goodFor": [
+  "Show face-shape styling guides (haircuts, glasses, beards, earrings) in an app",
+  "Search guides by keyword and link to the source pages",
+  "Pull the Markdown text of one guide for a chatbot to answer from"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request to /api/agent with either query or slug."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No terms, licence or attribution text was found on the site or in the OpenAPI file, so check with the site (hello@myfaceshapechart.com) before reusing guide text.",
+  "termsUrl": "https://myfaceshapechart.com/privacy"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://myfaceshapechart.com",
+ "examples": [
+  {
+   "title": "Check the service is up",
+   "url": "https://myfaceshapechart.com/api/agent/health",
+   "format": "json",
+   "contains": "read_only",
+   "returns": "A tiny status object: ok, service, version and read_only.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"service\": \"site_lookup\",\n  \"version\": \"0.2.0\",\n  \"read_only\": true\n}"
+  },
+  {
+   "title": "Search guides by keyword",
+   "url": "https://myfaceshapechart.com/api/agent?query=round%20jaw",
+   "format": "json",
+   "contains": "results",
+   "returns": "A count and a results list (about 8) with id, title, description, url and source_url for each guide.",
+   "tested": true,
+   "preview": "{\n  \"query\": \"round jaw\",\n  \"count\": 8,\n  \"results\": [\n    {\n      \"id\": \"contour-for-round-face\",\n      \"title\": \"contour for round face\",\n      \"description\": \"Map round-face contour as an outer shadow corridor, then test the ear …\",\n      \"url\": \"https://myfaceshapechart.com/contour-for-round-face\",\n      \"source_url\": \"https://myfaceshapechart.com/contour-for-round-face\"\n    },\n    {\n      \"id\": \"earrings-for-round-face\",\n      \"title\": \"earrings for round face\",\n      \"description\": \"Choose earrings for a round face by mapping length, cheek clearance, t…\",\n      \"url\": \"https://myfaceshapechart.com/earrings-for-round-face\",\n      \"source_url\": \"https://myfaceshapechart.com/earrings-for-round-face\"\n    },\n    \"… 6 more\"\n  ],\n  \"source_url\": \"https://myfaceshapechart.com/face-shape-chart\",\n  \"note\": \"Search results are bounded to the site's published public guides.\"\n}"
+  },
+  {
+   "title": "Read one guide by slug",
+   "url": "https://myfaceshapechart.com/api/agent?slug=face-shape-chart",
+   "format": "json",
+   "contains": "content_markdown",
+   "returns": "One result object with id, title, description, url, source_url, content_markdown and provenance. It is about 12 KB.",
+   "tested": true,
+   "preview": "{\n  \"result\": {\n    \"id\": \"face-shape-chart\",\n    \"title\": \"Face Shape Chart\",\n    \"description\": \"Run the detector to get ratios you can compare with this chart.\",\n    \"url\": \"https://myfaceshapechart.com/face-shape-chart\",\n    \"source_url\": \"https://myfaceshapechart.com/face-shape-chart\",\n    \"content_markdown\": \"# Face Shape Chart: How to Read Your Result\\n\\nUse a face shape chart in…\",\n    \"provenance\": \"Generated from the matching src/content Markdown file during the site …\"\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Send exactly one of query or slug, not both. A missing or invalid value returns 400, and an unknown slug returns 404.",
+  "query is limited to 120 characters. slug must be lowercase words joined by hyphens, up to 80 characters.",
+  "Search results return only summaries. Take the id from a result and use it as the slug to get the full text.",
+  "The API is version 0.2.0 and the documentation is only an OpenAPI file, so fields may change. Searches seem to match loosely: 'round jaw' also returned guides for square and diamond faces."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

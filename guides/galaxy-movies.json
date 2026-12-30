@@ -1,0 +1,57 @@
+{
+ "id": "galaxy-movies",
+ "summary": "Galaxy Movies publishes a JSON feed of what is arriving on and leaving each US streaming service. For one provider it returns four lists: coming soon, recently added, recently left, and leaving soon. Titles are identified by TMDB ID. The feed needs no key, but anonymous callers get at most 25 items per list, and the terms limit it to evaluation and light use.",
+ "goodFor": [
+  "A 'leaving Netflix soon' watch-before-it's-gone list",
+  "A weekly digest of new arrivals on a chosen streaming service",
+  "Joining titles to TMDB by tmdbId for posters and details"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed. Send a plain GET with a provider parameter. Optional Bearer data keys exist, but they are issued by hand and are not a commercial licence."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The feed is for evaluation, prototypes and light integrations. It is not a bulk data licence, the attribution in the response must stay with any republished output, and resale, redistribution or commercial use needs a separate written agreement.",
+  "termsUrl": "https://www.galaxymovies.app/terms"
+ },
+ "limits": "120 requests per hour per IP, after which you get a 429 with a Retry-After header; anonymous responses are capped at 25 items per list.",
+ "baseUrl": "https://www.galaxymovies.app/api/streaming-changes",
+ "examples": [
+  {
+   "title": "Netflix arrivals and departures",
+   "url": "https://www.galaxymovies.app/api/streaming-changes?provider=netflix",
+   "format": "json",
+   "contains": "leavingSoon",
+   "returns": "Lists named coming, added, left and leavingSoon. Each item has tmdbId, tmdbType, title and src, and some have a date or year. The response also has counts, updatedAt and an attribution field.",
+   "tested": true,
+   "preview": "{\n  \"label\": \"Netflix\",\n  \"provider\": \"netflix\",\n  \"source\": \"Netflix\",\n  \"updatedAt\": 1798525847186,\n  \"coming\": [\n    {\n      \"tmdbId\": 277010,\n      \"tmdbType\": \"tv\",\n      \"title\": \"The Later Daters\",\n      \"date\": \"2026-12-30\",\n      \"season\": 1,\n      \"src\": \"wm\"\n    },\n    {\n      \"tmdbId\": 243200,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Old Dog, New Tricks\",\n      \"date\": \"2027-01-01\",\n      \"season\": 2,\n      \"src\": \"wm\"\n    },\n    \"… 21 more\"\n  ],\n  \"added\": [\n    {\n      \"tmdbId\": 224021,\n      \"tmdbType\": \"tv\",\n      \"title\": \"The Åre Murders\",\n      \"year\": 2025,\n      \"popularity\": 38.8893,\n      \"src\": \"diff\"\n    },\n    {\n      \"tmdbId\": 339439,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Midnight Diner 6\",\n      \"year\": 2026,\n      \"popularity\": 37.9689,\n      \"src\": \"diff\"\n    },\n    \"… 23 more\"\n  ],\n  \"left\": [\n    {\n      \"tmdbId\": 98,\n      \"tmdbType\": \"movie\",\n  …"
+  },
+  {
+   "title": "Hulu arrivals and departures",
+   "url": "https://www.galaxymovies.app/api/streaming-changes?provider=hulu",
+   "format": "json",
+   "contains": "addedCount",
+   "returns": "The same shape for Hulu, including the true totals in comingCount, addedCount, leftCount and leavingSoonCount.",
+   "tested": true,
+   "preview": "{\n  \"label\": \"Hulu\",\n  \"provider\": \"hulu\",\n  \"source\": \"Hulu\",\n  \"updatedAt\": 1798525845742,\n  \"coming\": [\n    {\n      \"tmdbId\": 248172,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Baywatch\",\n      \"date\": \"2027-01-03\",\n      \"season\": 1,\n      \"src\": \"wm\"\n    },\n    {\n      \"tmdbId\": 226637,\n      \"tmdbType\": \"tv\",\n      \"title\": \"High Potential\",\n      \"date\": \"2027-01-05\",\n      \"season\": 3,\n      \"src\": \"wm\"\n    },\n    \"… 9 more\"\n  ],\n  \"added\": [\n    {\n      \"tmdbId\": 1450527,\n      \"tmdbType\": \"movie\",\n      \"title\": \"Forbidden Fruits\",\n      \"year\": 2026,\n      \"popularity\": 13.0357,\n      \"src\": \"diff\"\n    },\n    {\n      \"tmdbId\": 218194,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Saint X\",\n      \"year\": 2023,\n      \"popularity\": 9.2735,\n      \"src\": \"diff\"\n    },\n    \"… 8 more\"\n  ],\n  \"left\": [],\n  \"leavingSoon\": [\n    {\n      \"tmdbId\": 624789,\n      \"tmdbType\": \"movie\",\n  …"
+  },
+  {
+   "title": "Disney+ arrivals and departures",
+   "url": "https://www.galaxymovies.app/api/streaming-changes?provider=disney-plus",
+   "format": "json",
+   "contains": "tmdbId",
+   "returns": "The same shape for Disney+. Other provider values include amazon-prime-video, max, peacock, paramount-plus, apple-tv and all.",
+   "tested": true,
+   "preview": "{\n  \"label\": \"Disney+\",\n  \"provider\": \"disney-plus\",\n  \"source\": \"Disney+\",\n  \"updatedAt\": 1798525856114,\n  \"coming\": [\n    {\n      \"tmdbId\": 138503,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Your Friendly Neighborhood Spider-Man\",\n      \"date\": \"2027-01-13\",\n      \"season\": 2,\n      \"src\": \"wm\"\n    }\n  ],\n  \"added\": [\n    {\n      \"tmdbId\": 71359,\n      \"tmdbType\": \"tv\",\n      \"title\": \"Home Town\",\n      \"year\": 2016,\n      \"popularity\": 6.273,\n      \"src\": \"diff\"\n    },\n    {\n      \"tmdbId\": 1530282,\n      \"tmdbType\": \"movie\",\n      \"title\": \"Girl in the Cellar\",\n      \"year\": 2025,\n      \"popularity\": 3.6766,\n      \"src\": \"diff\"\n    },\n    \"… 12 more\"\n  ],\n  \"left\": [\n    {\n      \"tmdbId\": 8698,\n      \"tmdbType\": \"movie\",\n      \"title\": \"The League of Extraordinary Gentlemen\",\n      \"year\": 2003,\n      \"popularity\": 7.6475,\n      \"src\": \"diff\"\n    },\n    {\n      \"tmdbId\": 137043,\n  …"
+  }
+ ],
+ "gotchas": [
+  "The URL in our list redirects (308) from galaxymovies.app to www.galaxymovies.app. Use the www address or follow redirects.",
+  "Each list is cut to 25 items for anonymous callers. Read the *Count fields (such as leavingSoonCount) for the real totals.",
+  "The only documented parameter is provider. There is no date filter, so you get the current snapshot and no history.",
+  "The terms limit use to evaluation and light integrations, so check them before building a commercial product. The feed also depends on third-party sources: TMDB, JustWatch and Watchmode."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

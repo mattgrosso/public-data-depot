@@ -1,0 +1,38 @@
+{
+ "id": "postcodedata-nl",
+ "summary": "PostcodeData.nl turns a Dutch postcode and house number into a street, city, municipality, province and coordinates. It returns latitude/longitude and Rijksdriehoek (RD) x/y. The old documentation URL still answers, but the main site (www.postcodedata.nl) now redirects to a 404 page on free.bedrijfsdata.nl. I found no current reference, terms or rate-limit page, so treat the service as thinly documented and possibly unmaintained.",
+ "goodFor": [
+  "Geocoding a Dutch address from postcode and house number",
+  "Filling in street and city in a checkout or sign-up form",
+  "Placing Dutch addresses on a map using lat/lon or RD coordinates"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key. Send a plain GET. The endpoint expects a `ref` parameter (the old docs use your domain name, e.g. ref=example.org) and `type=json`."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not find any terms or licence page, because the provider's site no longer loads, so check before commercial or heavy use."
+ },
+ "limits": "None published.",
+ "baseUrl": "http://api.postcodedata.nl/v1/postcode/",
+ "examples": [
+  {
+   "title": "Look up one address",
+   "url": "http://api.postcodedata.nl/v1/postcode/?postcode=1211EP&streetnumber=60&ref=example.org&type=json",
+   "format": "json",
+   "contains": "street",
+   "returns": "Status \"ok\" and a details list with street, city, municipality, province, postcode, rd_x, rd_y, lat and lon (Stationsstraat, Hilversum for this address). I ran this request (with the documentation's own ref value) and it worked.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"details\": [\n    {\n      \"street\": \"Stationsstraat\",\n      \"city\": \"Hilversum\",\n      \"municipality\": \"Hilversum\",\n      \"province\": \"Noord-Holland\",\n      \"postcode\": \"1211 EP\",\n      \"pnum\": \"1211\",\n      \"pchar\": \"EP\",\n      \"rd_x\": \"140707.47566666666666666667\",\n      \"rd_y\": \"471005.06166666666666666667\",\n      \"lat\": \"52.2269378842251\",\n      \"lon\": \"5.1780191356884\"\n    }\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "Only the first example was run, and with the documentation's ref value rather than example.org. The second is the same request shape with different values, so check its result.",
+  "The service uses plain http. I did not test https, and a browser app on an https page may block the call as mixed content.",
+  "All numbers come back as strings, including lat, lon, rd_x and rd_y, and rd_x/rd_y have many decimals. Convert them yourself.",
+  "The provider's main site redirects to a 404 page, so there is no current reference. Error responses and rate limits are undocumented. Add a fallback in case the API disappears."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 1
+}

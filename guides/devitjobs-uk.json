@@ -1,0 +1,37 @@
+{
+ "id": "devitjobs-uk",
+ "summary": "DevITjobs UK is a UK tech job board. It publishes its current job adverts as one XML feed, refreshed through the day (last modified a few hours before this check). The feed is not GraphQL, despite what the list says. I found no API reference, terms page or rate limits.",
+ "goodFor": [
+  "Showing a list of current UK developer jobs with salary and location",
+  "Counting jobs by city, region or job type",
+  "Building a job alert that watches for new postings by company or title"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET to the feed URL. The response allows any origin (access-control-allow-origin: *)."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no terms or licence for the feed, and third-party directories do not settle it. Each job links back to its own page, so credit DevITjobs and ask them before republishing listings."
+ },
+ "limits": "None published.",
+ "baseUrl": "https://devitjobs.uk",
+ "examples": [
+  {
+   "title": "The full current job feed",
+   "url": "https://devitjobs.uk/job_feed.xml",
+   "format": "xml",
+   "contains": "job",
+   "returns": "An XML <jobs> list. Each <job> has id, title, company, city, region, country, salary, jobtype, pubdate, link and an HTML description. I read the first job's fields, but I could not check the total size or job count.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "It is not GraphQL. The only thing I could confirm is a single XML file. Other directories describe JSON or GraphQL endpoints, and I could not verify any.",
+  "There are no documented filters or paging. I could not test whether a parameter like ?limit is ignored, so assume you get the whole feed each time and filter it yourself.",
+  "Dates are written DD.MM.YYYY, for example 25.12.2026. Salary is free text such as '£30,000 - 50,000 per year', not numbers. Every value is wrapped in CDATA, and the description is HTML.",
+  "Other paths on the site, such as /robots.txt, returned a Cloudflare 'Attention Required' block page to my command-line requests. Heavy or scripted use could be blocked, so cache the feed and fetch it sparingly."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 1
+}

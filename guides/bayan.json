@@ -1,0 +1,57 @@
+{
+ "id": "bayan",
+ "summary": "Bayan is an Arabic Islamic site with a JSON API. It serves hadith from nine books (Bukhari, Muslim, Abu Dawud and others) with grade, chain, narrators and takhrij. It also serves Quran verses with excerpts from several tafsir books, narrator notes, and site articles. It is published by bayan.alwa7i.com. Content is almost all Arabic.",
+ "goodFor": [
+  "Look up a hadith by book and number and show its grade and narrators",
+  "Show a Quran verse with tafsir excerpts from Ibn Kathir, al-Tabari, al-Sa'di and Ibn Ashur",
+  "Search Arabic phrases across verses, hadith and articles"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send plain GET requests to https://bayan.alwa7i.com/api/... and get JSON back."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "Hadith book texts come from OpenITI under CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike), and every text must be shown with the source name Bayan and its link; Quran text is from Tanzil and must be reproduced unchanged with credit.",
+  "termsUrl": "https://bayan.alwa7i.com/api"
+ },
+ "limits": "120 requests per minute and 5,000 per day per IP address; a 503 with a Retry-After header means wait that many seconds and retry.",
+ "baseUrl": "https://bayan.alwa7i.com",
+ "examples": [
+  {
+   "title": "A hadith by its book number",
+   "url": "https://bayan.alwa7i.com/api/hadith/sahih-al-bukhari?number=1",
+   "format": "json",
+   "contains": "grade",
+   "returns": "Bukhari hadith no. 1 with text, chain, grade (label and basis), narrators, citation, licence and link.",
+   "tested": true,
+   "preview": "{\n  \"book\": \"sahih-al-bukhari\",\n  \"bookTitle\": \"صحيح البخاري\",\n  \"number\": 1,\n  \"seq\": 3,\n  \"citation\": \"صحيح البخاري (البخاري، ت ٢٥٦هـ: ١/٦، ح ١)\",\n  \"chapter\": \"كتاب بدء الوحي › كيف كان بدء الوحي إلى رسول الله صلى الله عليه وسلم؟\",\n  \"chain\": \"حدثنا الحميدي عبد الله بن الزبير، قال: حدثنا سفيان، قال: حدثنا يحيى بن…\",\n  \"text\": \"إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى دنيا ي…\",\n  \"fullText\": \"حدثنا الحميدي عبد الله بن الزبير، قال: حدثنا سفيان، قال: حدثنا يحيى بن…\",\n  \"grade\": {\n    \"label\": \"صحيح\",\n    \"basis\": \"أخرجه البخاري في «صحيحه».\"\n  },\n  \"gradeNote\": \"درجة الحديث التفصيلية، وعلله في «المسند المصنف المعلل»، وأحوال رواته: …\",\n  \"takhrij\": [],\n  \"…\": \"6 more fields\"\n}"
+  },
+  {
+   "title": "A Quran verse with tafsir",
+   "url": "https://bayan.alwa7i.com/api/quran/2/255",
+   "format": "json",
+   "contains": "tafsir",
+   "returns": "Surah 2, verse 255 (Ayat al-Kursi): Arabic text and a tafsir array with book, citation, text, truncated flag and link.",
+   "tested": true,
+   "preview": "{\n  \"surah\": 2,\n  \"ayah\": 255,\n  \"reference\": \"سورة البقرة · الآية ٢٥٥\",\n  \"text\": \"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ …\",\n  \"textSource\": \"Tanzil (tanzil.net)\",\n  \"tafsir\": [\n    {\n      \"book\": \"تيسير الكريم الرحمن (تفسير السعدي)\",\n      \"citation\": \"تيسير الكريم الرحمن (تفسير السعدي) (السعدي، ت ١٣٧٦هـ: البقرة ٢٥٥)\",\n      \"text\": \"هذه الآية الكريمة أعظم آيات القرآن وأفضلها وأجلها، وذلك لما اشتملت علي…\",\n      \"truncated\": true,\n      \"license\": \"OpenITI — CC BY-NC-SA 4.0\",\n      \"link\": \"https://bayan.alwa7i.com/passage/tafsir-al-saadi/136?utm_source=api&ut…\"\n    },\n    {\n      \"book\": \"تفسير القرآن العظيم (تفسير ابن كثير)\",\n      \"citation\": \"تفسير القرآن العظيم (تفسير ابن كثير) (ابن كثير، ت ٧٧٤هـ: ١/٦٧٢)\",\n      \"text\": \"هذه آية الكرسي ولها شأن عظيم قد صح الحديث عن رسول الله صلى الله عليه و…\",\n      \"truncated\": true,\n  …"
+  },
+  {
+   "title": "Search across hadith, verses and articles",
+   "url": "https://bayan.alwa7i.com/api/search?q=%D8%A5%D9%86%D9%85%D8%A7%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A8%D8%A7%D9%84%D9%86%D9%8A%D8%A7%D8%AA",
+   "format": "json",
+   "contains": "hadith",
+   "returns": "Matches for the Arabic phrase 'innama al-a'mal bil-niyyat': arrays of verses, hadith (citation, number, seq, text, api link) and articles.",
+   "tested": true,
+   "preview": "{\n  \"query\": \"إنما الأعمال بالنيات\",\n  \"verses\": [],\n  \"hadith\": [\n    {\n      \"citation\": \"صحيح البخاري (البخاري، ت ٢٥٦هـ: ١/٦، ح ١)\",\n      \"number\": 1,\n      \"seq\": 3,\n      \"text\": \"إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى دنيا ي…\",\n      \"api\": \"https://bayan.alwa7i.com/api/hadith/sahih-al-bukhari/3\",\n      \"link\": \"https://bayan.alwa7i.com/hadith/sahih-al-bukhari/n/1?utm_source=api&ut…\"\n    }\n  ],\n  \"articles\": [],\n  \"link\": \"https://bayan.alwa7i.com/search?q=%D8%A5%D9%86%D9%85%D8%A7%20%D8%A7%D9…\",\n  \"source\": \"البيان — bayan.alwa7i.com\",\n  \"terms\": \"يُعرض كل نص مع مصدره «البيان» ورابطه (link) بجانبه. نصوص الكتب من مشرو…\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Hadith has two paths: /api/hadith/{book}?number=N uses the number as cited, while /api/hadith/{book}/{seq} uses position in the book. They differ (Bukhari no. 1 has seq 3), and search results link to the seq form.",
+  "The data licence is non-commercial (CC BY-NC-SA 4.0), so it does not suit commercial apps. You must also show the Bayan source name and each item's link.",
+  "Arabic values in q and name must be URL-encoded. Tafsir texts can be cut short (truncated: true); the full text is on the linked page.",
+  "The narrator endpoint returns only a link and a short note. The rank and criticism details are on the linked web page, not in the JSON. Content is mostly Arabic, and the docs are a single JSON index with no separate reference."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

@@ -1,0 +1,36 @@
+{
+ "id": "devitjobs",
+ "summary": "DevITjobs is a job board for software developers. Its jobsLight endpoint returns the current job listings as one JSON array, with company, location, salary, tech tags and a link to apply. It is published by DevITjobs. The .us address now redirects to devitjobs.com. The page has no written documentation, and I could not find a terms page.",
+ "goodFor": [
+  "A feed of developer job listings with salary ranges",
+  "Charting pay or job counts by tech stack, city or experience level",
+  "A map of tech jobs using the latitude and longitude fields"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup. Send a plain GET request. The old devitjobs.us address redirects (301) to devitjobs.com, so follow redirects (curl -L)."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no terms, licence or API policy for this endpoint, so check with DevITjobs before building anything commercial or public."
+ },
+ "limits": "None published. Responses are cached for an hour (cache-control max-age=3600), so asking more often gains nothing.",
+ "examples": [
+  {
+   "title": "All current job listings",
+   "url": "https://devitjobs.com/api/jobsLight",
+   "format": "json",
+   "contains": "jobUrl",
+   "returns": "A JSON array of about 1.4 MB. Each job has name, company, workplace, jobType, expLevel, annualSalaryFrom, annualSalaryTo, actualCity, techCategory, filterTags, activeFrom and redirectJobUrl.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "There is only one request and no documented parameters. I did not test filters or paging, so filter the array in your own code.",
+  "The answer is large (about 1.4 MB) and not small-by-default. Fetch it once, cache it, and work from the copy.",
+  "Some entries are partner listings (isPartner true, for example from Indeed) and include Canadian cities. Not every job is a US job.",
+  "Fields vary between jobs. Some have no salary, and some have deactivatedOn dates in the past, so check activeFrom and deactivatedOn before showing a job as open."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 1
+}

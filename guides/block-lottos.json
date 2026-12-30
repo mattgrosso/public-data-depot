@@ -1,0 +1,57 @@
+{
+ "id": "block-lottos",
+ "summary": "Block Lottos runs two on-chain lotteries: one on Polygon, paid in POL, and one on Base, paid in USDC. The API gives the live jackpot, site stats, recent draw results, draw proofs and a wallet's tickets. The same API also handles banner advertising and ticket-building. About 43 Polygon draws have been completed so far, so the history is short. It is published by the Block Lottos site.",
+ "goodFor": [
+  "A jackpot or next-draw countdown widget for the Polygon or Base game",
+  "A past-winning-numbers viewer built on draw history",
+  "A wallet page that shows a user's tickets for the current draw"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key, no signup. Send plain GET requests. The OpenAPI spec lists no required auth for the read endpoints. Only some affiliate calls use an optional Bearer token."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The spec lists its licence as \"Public\" and links to the Terms of Use page, but that page says nothing about API data use, attribution or commercial use.",
+  "termsUrl": "https://blocklottos.com/terms"
+ },
+ "limits": "Only the advertising endpoints state limits (2 requests per minute per IP for GETs, 10 per minute for POSTs). No limits are published for jackpot, stats or draw history.",
+ "baseUrl": "https://blocklottos.com",
+ "examples": [
+  {
+   "title": "Current jackpot on Base",
+   "url": "https://blocklottos.com/api/jackpot.php?chain=base",
+   "format": "json",
+   "contains": "jackpot_usdc",
+   "returns": "The live Base jackpot, the 100 USDC minimum winner payout, and the payable winner_payout_usdc.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"chain\": \"base\",\n  \"network\": \"Base Mainnet\",\n  \"jackpot\": 0,\n  \"onchain_jackpot\": 0,\n  \"minimum_winner_payout\": 100,\n  \"winner_payout\": 100,\n  \"higher_live_jackpot_applies\": true,\n  \"jackpot_units\": \"0\",\n  \"currency\": \"USDC\",\n  \"contract\": \"0xe5a9cF597ec65523BD71a8433B620eB1F3Eb0d0a\",\n  \"timestamp\": 1798611517,\n  \"…\": \"4 more fields\"\n}"
+  },
+  {
+   "title": "Site stats for the Polygon game",
+   "url": "https://blocklottos.com/api/stats.php?chain=polygon",
+   "format": "json",
+   "contains": "next_draw_timestamp",
+   "returns": "Current draw number, draws completed, jackpot, contract address and next_draw_timestamp (Unix seconds).",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"chain\": \"polygon\",\n  \"network\": \"Polygon Mainnet\",\n  \"draw_number\": 44,\n  \"public_draw_id\": 44,\n  \"contract_draw_id\": 30,\n  \"draws_completed\": 43,\n  \"contract_draws_completed\": 30,\n  \"jackpot\": 0,\n  \"onchain_jackpot\": 0,\n  \"minimum_winner_payout\": 100,\n  \"winner_payout\": 100,\n  \"…\": \"9 more fields\"\n}"
+  },
+  {
+   "title": "Latest completed draw",
+   "url": "https://blocklottos.com/api/lottery/draw-history?chain=polygon&limit=1",
+   "format": "json",
+   "contains": "winning_numbers",
+   "returns": "The most recent completed draw: draw_id, winning_numbers (6 numbers), jackpot, jackpot_won, winners and draw_timestamp.",
+   "tested": true,
+   "preview": "{\n  \"status\": \"ok\",\n  \"chain\": \"polygon\",\n  \"network\": \"Polygon Mainnet\",\n  \"draws\": [\n    {\n      \"draw_id\": 29,\n      \"contract_draw_id\": 29,\n      \"public_draw_id\": 43,\n      \"winning_numbers\": [\n        1,\n        19,\n        \"… 4 more\"\n      ],\n      \"jackpot\": 0,\n      \"jackpot_units\": \"0\",\n      \"currency\": \"POL\",\n      \"jackpot_won\": false,\n      \"rolled_over\": true,\n      \"winners\": [],\n      \"winner_count\": 0,\n      \"prize_per_winner\": 0,\n      \"…\": \"8 more fields\"\n    }\n  ],\n  \"current_draw_id\": 30,\n  \"contract_current_draw_id\": 30,\n  \"public_current_draw_id\": 44,\n  \"source\": \"on_chain\",\n  \"minimum_winner_payout\": 100,\n  \"winner_payout_currency\": \"POL\",\n  \"higher_live_jackpot_applies\": true\n}"
+  }
+ ],
+ "gotchas": [
+  "The OpenAPI file is large, and the spec covers ticket building and ad purchases as well as data. Only the GET endpoints are plain reads. The POST endpoints prepare unsigned on-chain transactions.",
+  "The jackpot is often 0 on-chain. The payable winner amount is then the published 100 minimum (100 POL on Polygon, 100 USDC on Base), so read winner_payout, not only jackpot.",
+  "Polygon is the default chain. Currency fields differ by chain: jackpot_pol or jackpot_usdc, and winner_payout_pol or winner_payout_usdc.",
+  "draw-history allows limit 1 to 10 only. The public draw number is higher than the contract draw id (for example, public 43 is contract 29), so don't mix the two. Timestamps are Unix seconds."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}

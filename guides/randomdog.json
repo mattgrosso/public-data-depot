@@ -1,0 +1,57 @@
+{
+ "id": "randomdog",
+ "summary": "RandomDog returns a link to a random dog picture, GIF or video from a collection of about 1,000 files hosted on random.dog. It is run by one person (AdenFlorian) and the code is on GitHub. The documentation is a short README, not a full reference.",
+ "goodFor": [
+  "Show a random dog photo on a page or in a bot",
+  "Pick a random dog image for a placeholder or loading screen",
+  "List all dog file names to build a gallery"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send a plain GET request. The server sends Access-Control-Allow-Origin: *, so browser code can call it directly."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The code is MIT licensed, but I found no terms for the dog images or the hosted API, so check before commercial use.",
+  "termsUrl": "https://github.com/AdenFlorian/random.dog"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://random.dog",
+ "examples": [
+  {
+   "title": "One random dog as JSON",
+   "url": "https://random.dog/woof.json",
+   "format": "json",
+   "contains": "url",
+   "returns": "A small object with url (link to the file) and fileSizeBytes.",
+   "tested": true,
+   "preview": "{\n  \"fileSizeBytes\": 1520810,\n  \"url\": \"https://random.dog/e9e42395-e3ec-4c1b-81ab-3506693e2efc.JPG\"\n}"
+  },
+  {
+   "title": "A random dog that is not a video",
+   "url": "https://random.dog/woof.json?filter=mp4,webm",
+   "format": "json",
+   "contains": "fileSizeBytes",
+   "returns": "Same object, but the file is never an mp4 or webm, so it is safe to put in an img tag.",
+   "tested": true,
+   "preview": "{\n  \"fileSizeBytes\": 52594,\n  \"url\": \"https://random.dog/a3242397-ade0-4887-93bd-5390853b7f55.jpg\"\n}"
+  },
+  {
+   "title": "A random GIF only",
+   "url": "https://random.dog/woof.json?include=gif",
+   "format": "json",
+   "contains": "url",
+   "returns": "Same object, but the url always ends in .gif.",
+   "tested": true,
+   "preview": "{\n  \"fileSizeBytes\": 2148664,\n  \"url\": \"https://random.dog/c6f5f13e-1c2c-4779-991e-ccaf46441454.gif\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The result is a random file, and it can be an mp4 or webm video. Add filter=mp4,webm if you only want images.",
+  "filter removes the listed extensions. include keeps only the listed ones. Do not mix them up.",
+  "GET /woof returns just the file name, and GET /doggos returns a JSON list of every file name (a large response, around 45 KB). Build a file URL as https://random.dog/FILENAME.",
+  "The README does not describe the response fields, limits or terms. The fields above come from live responses. The service has one maintainer and no stated uptime promise."
+ ],
+ "writtenAt": "2026-12-30",
+ "proven": 3
+}
