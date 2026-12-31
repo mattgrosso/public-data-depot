@@ -1,0 +1,55 @@
+{
+ "id": "aviation-radiation-api",
+ "summary": "Aviation Radiation API from Amentum estimates cosmic-ray radiation dose at altitude. It gives dose rate at a point, dose along a planned route between airports, and dose from recorded ADS-B flight tracks. It uses the CARI-7 and NAIRAS models. The listing at APIs.guru is stale (v1.5.0, no paths); the live spec is v2.0.0 at avrad.amentum.io/openapi.json.",
+ "goodFor": [
+  "Estimating the radiation dose (in microsieverts) for a flight between two airports",
+  "Looking up cosmic radiation dose rate at a given altitude, place and hour",
+  "Tracking crew or aircraft exposure from recorded flights by ICAO address"
+ ],
+ "access": {
+  "key": "key",
+  "how": "A key is required. Register at developer.amentum.io, which offers a 14-day free trial, then send the key in a request header named API-Key. No shared demo key is published.",
+  "signupUrl": "https://developer.amentum.io/register"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No terms of service or data licence was found; the spec only disclaims liability for losses, and the service is paid after the trial, so check with Amentum before commercial or redistributed use.",
+  "termsUrl": "https://www.amentum.io/avrad"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://avrad.amentum.io",
+ "examples": [
+  {
+   "title": "Dose rate at a point",
+   "url": "https://avrad.amentum.io/point?altitude=11&latitude=30&longitude=30&year=2019&month=12&day=1&utc=3&particle=total",
+   "format": "json",
+   "contains": "dose rate",
+   "returns": "A 'dose rate' object with value, units (uSv/hr), is_prediction, is_sep and model. Send the header API-Key: YOUR_KEY.",
+   "tested": false
+  },
+  {
+   "title": "Dose for a planned route",
+   "url": "https://avrad.amentum.io/route?origin=YSSY&destination=KLAX&year=2019&month=5&day=21&altitude=10.1&duration=5",
+   "format": "json",
+   "contains": "dose",
+   "returns": "A 'dose' object with value, units (uSv), date, origin, destination and model. Send the header API-Key: YOUR_KEY. Destination also accepts 'lat,lon'.",
+   "tested": false
+  },
+  {
+   "title": "Dose from a recorded flight track",
+   "url": "https://avrad.amentum.io/flighttrack?year=2026&month=4&day=14&icao_address=7C8071&model=cari7",
+   "format": "json",
+   "contains": "waypoints",
+   "returns": "A list of flights, each with a dose object and waypoints (latitude, longitude, utc_time, dose_rate, altitude). Send the header API-Key: YOUR_KEY.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The APIs.guru record (v1.5.0) has no paths and points to a dead host (cosmicrays.amentum.space). Use the live spec at https://avrad.amentum.io/openapi.json instead.",
+  "The key goes in a header named API-Key, not in the URL. A plain browser GET will fail.",
+  "After the 14-day trial it is paid: about $240 a month for point and route, and $390 per aircraft per month (10-aircraft minimum) for flighttrack.",
+  "/cari7/effective_dose and /route/effective_dose are deprecated; use /point and /route. The docs page at amentum.io/avrad_docs is only a stub, and I did not run these requests myself."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

@@ -1,0 +1,55 @@
+{
+ "id": "balldontlie-2",
+ "summary": "balldontlie serves NBA data: teams, players and games, plus stats and other endpoints on paid plans. It also covers other sports leagues. The list entry points to an old APIs.guru spec that describes the legacy keyless /api/v1 URLs. Those now return 404. The current API is at api.balldontlie.io and needs a key.",
+ "goodFor": [
+  "A team lookup or roster browser for NBA teams and players",
+  "A game schedule and scores page filtered by season, date or team",
+  "A player search box that finds players by name"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free key, then send it in an Authorization header with the bare key and no \"Bearer\" prefix, for example: curl -H \"Authorization: YOUR_KEY\" URL. There is no shared demo key.",
+  "signupUrl": "https://app.balldontlie.io/signup"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The terms say \"You may use our data for any lawful personal or commercial purpose\", with no credit required. You may not share or resell your API key, evade rate limits, or imply the data is official league data. The data is provided as is.",
+  "termsUrl": "https://www.balldontlie.io/terms.html"
+ },
+ "limits": "The free tier allows 5 requests per minute and only the Teams, Players and Games endpoints. Paid tiers allow 60 or 600 per minute. Going over the limit returns HTTP 429.",
+ "baseUrl": "https://api.balldontlie.io",
+ "examples": [
+  {
+   "title": "All NBA teams",
+   "url": "https://api.balldontlie.io/v1/teams",
+   "format": "json",
+   "contains": "full_name",
+   "returns": "A data array of teams, each with id, abbreviation, city, conference, division, full_name and name.",
+   "tested": false
+  },
+  {
+   "title": "Search players by name",
+   "url": "https://api.balldontlie.io/v1/players?search=lebron&per_page=5",
+   "format": "json",
+   "contains": "first_name",
+   "returns": "Up to 5 players matching the search, with id, first_name, last_name, position and a team object, plus a meta block with next_cursor.",
+   "tested": false
+  },
+  {
+   "title": "Games for one team in one season",
+   "url": "https://api.balldontlie.io/v1/games?seasons%5B%5D=2023&team_ids%5B%5D=1&per_page=5",
+   "format": "json",
+   "contains": "home_team_score",
+   "returns": "Up to 5 games for team 1 in the 2023 season, with date, home and visitor teams, scores, status and season.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The APIs.guru spec lists old paths like https://balldontlie.io/api/v1/teams. These return 404 now. Use https://api.balldontlie.io/v1/... instead.",
+  "The APIs.guru spec has no response schemas, no key information and no licence. The real documentation is at https://docs.balldontlie.io.",
+  "Stats and other endpoints beyond Teams, Players and Games need a paid plan. Some use /nba/v1 or /v2 paths instead of /v1.",
+  "Lists are paged by cursor. per_page defaults to 25 and caps at 100. Pass meta.next_cursor back as cursor to get the next page. Array parameters use brackets, such as seasons[]=2023, which you should URL-encode as seasons%5B%5D=2023."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

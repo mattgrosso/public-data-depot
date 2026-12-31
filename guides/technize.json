@@ -1,0 +1,57 @@
+{
+ "id": "technize",
+ "summary": "Technize publishes read-only JSON answers about laptop upgrades: whether RAM is socketed or soldered, whether an SSD is NVMe, and which battery part numbers show up. The data comes from linuxhw hardware reports, which are field observations rather than manufacturer guarantees. A few models are also checked by hand against published specs. The current snapshot is dated 2026-12-03.",
+ "goodFor": [
+  "A RAM upgrade checker that says whether a laptop model has socketed or soldered memory, how many slots it has, and what memory type",
+  "An SSD upgrade helper that shows whether a model has NVMe storage and which PCIe link was seen",
+  "A battery part-number lookup that lists the most-reported part numbers, cell makers and capacities for each battery slot"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://www.technize.com/api/v1/. Look up a model id with the search endpoint first, then use that id in the record endpoints."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "CC BY 4.0: you may reuse the data if you quote each record's `attribution` line and link its `url`.",
+  "termsUrl": "https://www.technize.com/api/v1/openapi.json"
+ },
+ "limits": "None published; the documentation asks you to cache responses on your side because answers are already cached at the CDN.",
+ "baseUrl": "https://www.technize.com/api/v1",
+ "examples": [
+  {
+   "title": "Find a model id by name",
+   "url": "https://www.technize.com/api/v1/search/?tool=ram-upgrade&q=t480",
+   "format": "json",
+   "contains": "results",
+   "returns": "Up to 25 matches, best first. Each has id, name, url and api. Use the id in the record endpoints.",
+   "tested": true,
+   "preview": "{\n  \"tool\": \"ram-upgrade\",\n  \"query\": \"t480\",\n  \"total\": 2,\n  \"results\": [\n    {\n      \"id\": \"lenovo-thinkpad-t480\",\n      \"name\": \"Lenovo ThinkPad T480\",\n      \"url\": \"https://www.technize.com/tools/ram-upgrade/lenovo-thinkpad-t480/\",\n      \"api\": \"https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/\"\n    },\n    {\n      \"id\": \"lenovo-thinkpad-t480s\",\n      \"name\": \"Lenovo ThinkPad T480S\",\n      \"url\": \"https://www.technize.com/laptops/lenovo/thinkpad-t480s/\",\n      \"api\": \"https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480s/\"\n    }\n  ]\n}"
+  },
+  {
+   "title": "RAM facts for a ThinkPad T480",
+   "url": "https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/",
+   "format": "json",
+   "contains": "verdict",
+   "returns": "A verdict (socketed, soldered or mixed), a one-sentence summary, and facts such as memorySlots, memoryType, configurationsSeen and cpusSeen, plus evidence and an attribution line.",
+   "tested": true,
+   "preview": "{\n  \"tool\": \"ram-upgrade\",\n  \"id\": \"lenovo-thinkpad-t480\",\n  \"name\": \"Lenovo ThinkPad T480\",\n  \"vendor\": \"Lenovo\",\n  \"model\": \"ThinkPad T480\",\n  \"url\": \"https://www.technize.com/tools/ram-upgrade/lenovo-thinkpad-t480/\",\n  \"api\": \"https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/\",\n  \"verdict\": \"socketed\",\n  \"summary\": \"Field reports observed socketed DDR4 memory in the Lenovo ThinkPad T48…\",\n  \"facts\": {\n    \"memorySlots\": 2,\n    \"maxRamGb\": null,\n    \"largestObservedRamGb\": 32,\n    \"largestFactoryConfigGb\": null,\n    \"memoryType\": \"DDR4\",\n    \"memorySpeedMts\": 2400,\n    \"emptySlotReportShare\": 0.38,\n    \"configurationsSeen\": [\n      {\n        \"totalRamGb\": 16,\n        \"reports\": 112\n      },\n      {\n        \"totalRamGb\": 32,\n        \"reports\": 67\n      },\n      \"… 2 more\"\n    ],\n    \"cpusSeen\": [\n      {\n        \"name\": \"Intel Core i5-8350U\",\n        \"reports\": 75\n  …"
+  },
+  {
+   "title": "Battery part numbers for a ThinkPad T480",
+   "url": "https://www.technize.com/api/v1/battery-replacement/lenovo-thinkpad-t480/",
+   "format": "json",
+   "contains": "partNumbers",
+   "returns": "Battery count and, for each slot (front, rear), the part numbers, cell makers, capacities in Wh, voltage and chemistry seen in reports.",
+   "tested": true,
+   "preview": "{\n  \"tool\": \"battery-replacement\",\n  \"id\": \"lenovo-thinkpad-t480\",\n  \"name\": \"Lenovo ThinkPad T480\",\n  \"vendor\": \"Lenovo\",\n  \"model\": \"ThinkPad T480\",\n  \"url\": \"https://www.technize.com/tools/battery-replacement/lenovo-thinkpad-t48…\",\n  \"api\": \"https://www.technize.com/api/v1/battery-replacement/lenovo-thinkpad-t4…\",\n  \"verdict\": \"multiple-batteries\",\n  \"summary\": \"Hardware reports identify 2 battery slots in the Lenovo ThinkPad T480;…\",\n  \"facts\": {\n    \"batteryCount\": 2,\n    \"batteries\": [\n      {\n        \"key\": \"rear\",\n        \"position\": \"Rear\",\n        \"reports\": 222,\n        \"partNumbers\": [\n          \"…\"\n        ],\n        \"manufacturers\": [\n          \"…\"\n        ],\n        \"capacitiesWh\": [\n          \"…\"\n        ],\n        \"voltageV\": 11.4,\n        \"chemistry\": \"Li-poly\"\n      },\n      {\n        \"key\": \"front\",\n        \"position\": \"Front\",\n        \"reports\": 210,\n  …"
+  }
+ ],
+ "gotchas": [
+  "You need a model id before you can fetch a record. Ids are lowercase words joined by hyphens, like lenovo-thinkpad-t480. Get them from /search/ rather than guessing.",
+  "Search needs both `tool` (ram-upgrade, ssd-upgrade or battery-replacement) and `q` of at least 2 characters. Missing or bad values return 400. An unknown id returns 404. Both come back as JSON with `error` and `message`.",
+  "Many facts are field observations, not limits. Largest RAM seen, drives seen, capacities seen and part numbers are not compatibility lists. Fields like maxRamGb, m2Slots and sataBays are null unless the model was checked by hand.",
+  "Each record's `summary` is worded to be quoted as is. The `attribution` line is what CC BY 4.0 asks you to show. I checked the documentation only; the example requests are built from it, and I did not confirm the record endpoints live."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

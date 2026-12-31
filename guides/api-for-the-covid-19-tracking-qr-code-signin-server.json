@@ -1,0 +1,53 @@
+{
+ "id": "api-for-the-covid-19-tracking-qr-code-signin-server",
+ "summary": "This is the OpenAPI description of a small contact-tracing sign-in server. It was written for one author's open-source project, qrCodeSigninServer, and is listed in the APIs.guru catalogue (added 2020, last updated 2021). Visitors sign in by QR code with a name, phone and optional email, and staff list and manage those records. It is not a public dataset. The main server, http://c19qrserver.local, only resolves on a local network where someone runs the software, and the only other server is a SwaggerHub mock.",
+ "goodFor": [
+  "Learning the shape of a QR-code check-in and contact-tracing API",
+  "Testing a client against the SwaggerHub mock server",
+  "Using the spec as a template for your own sign-in service"
+ ],
+ "access": {
+  "key": "key",
+  "how": "There is no public signup. You need a running copy of the server and an account on it. POST your email, password and source (iOS, android or web) to /login. The reply includes a token, which you send in a header named `token` on every other request. Only /login is open without a token."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The spec has no licence, terms of service or contact. Check the author's GitHub repo (aijaz/qrCodeSigninServer), which I did not read, for the software's licence. The sign-in records are private visitor data, so there is no open dataset to reuse."
+ },
+ "limits": "None published.",
+ "baseUrl": "https://virtserver.swaggerhub.com/aijaz/QRCodeSigninServer/1.1",
+ "examples": [
+  {
+   "title": "List recent sign-ins (mock server)",
+   "url": "https://virtserver.swaggerhub.com/aijaz/QRCodeSigninServer/1.1/signins?return_count=5",
+   "format": "json",
+   "contains": "name",
+   "returns": "An array of up to 5 sign-in objects (id, name, phone, email, dt), newest first. I could not run this request. It needs a `token` header and the mock may not answer.",
+   "tested": false
+  },
+  {
+   "title": "One sign-in by ID (mock server)",
+   "url": "https://virtserver.swaggerhub.com/aijaz/QRCodeSigninServer/1.1/signin/1",
+   "format": "json",
+   "contains": "phone",
+   "returns": "A single sign-in object with id, name, phone, email and dt. Unverified. It needs a `token` header.",
+   "tested": false
+  },
+  {
+   "title": "List staff users (mock server)",
+   "url": "https://virtserver.swaggerhub.com/aijaz/QRCodeSigninServer/1.1/users",
+   "format": "json",
+   "contains": "read_only",
+   "returns": "An array of user records with id, name, email, admin and read_only. Unverified. It needs a `token` header.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The main server, c19qrserver.local, is a local-network name. It will not resolve from the public internet, and it uses plain HTTP.",
+  "Every request except POST /login needs a `token` header. There is no demo key.",
+  "I did not run the example URLs. The SwaggerHub mock may be offline or may return only sample data, and the spec was last updated in 2021.",
+  "Most of the API is POST, PUT and DELETE. Only /signins, /signin/{id}, /users and /user/{id} are GET. The spec has errors too: PUT /signin/{id} is documented as returning a user record."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

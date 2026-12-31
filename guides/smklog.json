@@ -1,0 +1,57 @@
+{
+ "id": "smklog",
+ "summary": "SMKlog is a US parcel shipping API from SMKLOG-2022 LLC. It returns live rates from USPS, UPS, FedEx and (for Germany and Australia) DHL Express. You can describe an item in plain words and it estimates the box and weight. The main rate call is a POST, not a GET. The free GET endpoints cover a monthly price index (Newark, NJ to five US cities), billable (dimensional) weight, holiday send-by dates and shipping restrictions. SMKlog sells the labels on its own site. The API only prices them and hands a payment link to a human.",
+ "goodFor": [
+  "Show live shipping rates for an item typed in plain words (POST /quote)",
+  "Work out the billable weight of a box under USPS, UPS and FedEx rules",
+  "Chart monthly parcel price trends from the open price index"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key for /quote or the GET endpoints. A bearer token from an OAuth client (register at /oauth/register) is only needed to create or update a payment session by your own external_id, to send a request with an Idempotency-Key, or to list your sessions."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The price index is published as open data under CC BY 4.0 (credit required). I found no separate licence for live quotes, and the Terms of Service cover use of the service and label purchases.",
+  "termsUrl": "https://smklog.com/terms"
+ },
+ "limits": "About 80 quote requests per hour per client. Quotes cost real carrier calls, so cache results and don't poll. A 429 response carries Retry-After and RateLimit-Reset headers.",
+ "baseUrl": "https://quote-api.smklog.com",
+ "examples": [
+  {
+   "title": "Billable weight of a box",
+   "url": "https://quote-api.smklog.com/billable-weight?length_in=12&width_in=9&height_in=5&weight_lb=7",
+   "format": "json",
+   "contains": "billable_weight_lb",
+   "returns": "The box size, actual weight and the USPS, UPS and FedEx dimensional and billable weights, each with the rule used.",
+   "tested": true,
+   "preview": "{\n  \"box_in\": [\n    12,\n    9,\n    \"… 1 more\"\n  ],\n  \"actual_weight_lb\": 7,\n  \"rounded_weight_lb\": 7,\n  \"length_plus_girth_in\": 40,\n  \"carriers\": [\n    {\n      \"carrier\": \"USPS\",\n      \"side_rounding\": \"up\",\n      \"cubic_inches\": 540,\n      \"dimensional_weight_lb\": null,\n      \"billable_weight_lb\": 7,\n      \"billed_by_size\": false,\n      \"rule\": \"Length x width x height / 139, each side rounded up to a whole inch, o…\"\n    },\n    {\n      \"carrier\": \"UPS\",\n      \"side_rounding\": \"up\",\n      \"cubic_inches\": 540,\n      \"dimensional_weight_lb\": 4,\n      \"billable_weight_lb\": 7,\n      \"billed_by_size\": false,\n      \"rule\": \"Length x width x height / 139, each side rounded up to a whole inch, o…\"\n    },\n    \"… 1 more\"\n  ],\n  \"limits\": {\n    \"within_parcel_limits\": true,\n    \"parcel_rule\": \"Up to 150 lb, 108 in on the longest side and 165 in of length plus gir…\",\n  …"
+  },
+  {
+   "title": "Latest monthly parcel price index",
+   "url": "https://quote-api.smklog.com/price-index",
+   "format": "json",
+   "contains": "basket_average",
+   "returns": "The latest month (December 2026 when checked): the average price, carrier win counts, and cells for six box sizes to five cities, each with every service's price and delivery window. Adding ?month=2026-11 returned November.",
+   "tested": true,
+   "preview": "{\n  \"month\": \"2026-12\",\n  \"label\": \"December 2026\",\n  \"captured_on\": \"2026-12-14\",\n  \"origin\": \"Newark, NJ (07102)\",\n  \"basket_average\": 25.61,\n  \"carrier_wins\": {\n    \"USPS\": 3,\n    \"UPS\": 15,\n    \"FedEx\": 12\n  },\n  \"cells\": [\n    {\n      \"box\": \"Book box\",\n      \"dims\": \"8 x 5 x 1.5 in\",\n      \"weight\": \"1 lb\",\n      \"to\": \"Atlanta, GA\",\n      \"to_zip\": \"30303\",\n      \"cheapest\": {\n        \"carrier\": \"USPS\",\n        \"service\": \"Ground Advantage\",\n        \"amount\": 10.3,\n        \"delivery_window\": \"4-5 business days\"\n      },\n      \"services\": [\n        \"…\",\n        \"…\",\n        \"… 3 more\"\n      ]\n    },\n    {\n      \"box\": \"Book box\",\n      \"dims\": \"8 x 5 x 1.5 in\",\n      \"weight\": \"1 lb\",\n      \"to\": \"Chicago, IL\",\n      \"to_zip\": \"60601\",\n      \"cheapest\": {\n        \"carrier\": \"USPS\",\n        \"service\": \"Ground Advantage\",\n        \"amount\": 10.3,\n  …"
+  },
+  {
+   "title": "What SMKlog will not ship",
+   "url": "https://quote-api.smklog.com/shipping-restrictions",
+   "format": "json",
+   "contains": "prohibited",
+   "returns": "Prohibited categories with examples, plus conditional items such as lithium batteries. It also gives a link to the policy page.",
+   "tested": true,
+   "preview": "{\n  \"policy_page\": \"https://smklog.com/shipping-restrictions\",\n  \"summary\": \"SMKlog sells parcel labels only for shipments that are lawful, eligibl…\",\n  \"prohibited\": [\n    {\n      \"category\": \"Weapons\",\n      \"examples\": \"Firearms, guns, firearm parts, firearm accessories, ammunition, gunpow…\"\n    },\n    {\n      \"category\": \"Drugs and unidentified substances\",\n      \"examples\": \"Marijuana, THC, synthetic cannabis, kratom, hemp products, controlled …\"\n    },\n    \"… 5 more\"\n  ],\n  \"restricted\": [\n    {\n      \"category\": \"Batteries and electronics\",\n      \"examples\": \"Lithium ion batteries, lithium metal batteries, power banks, loose bat…\"\n    },\n    {\n      \"category\": \"Medicine and health products\",\n      \"examples\": \"Prescription medicine, over-the-counter medicine, supplements, vitamin…\"\n    },\n    \"… 3 more\"\n  ],\n  …"
+  }
+ ],
+ "gotchas": [
+  "The headline feature, rates from a plain-words item description, is a POST to /quote with a JSON body (product, quantity, from_postal_code, to_postal_code). It is not a GET. I did not run it. The spec's example is {\"product\":\"Yamaha FG800 acoustic guitar in a ",
+  "/billable-weight takes inches and pounds (length_in, width_in, height_in, weight_lb). Sending the metric names from /quote (length_cm, weight_kg) returns a missing_required_fields error.",
+  "The API does not sell labels. Buying happens on smklog.com. Origins must be in the US, and destinations are the US, Canada, the UK, Germany or Australia.",
+  "The holiday-deadlines endpoint returned an empty carriers list on 2026-12-31 because the 2026 season is over. The spec says the openapi version is 1.7.0 while /status reported 1.5.0."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

@@ -1,0 +1,38 @@
+{
+ "id": "randomfox",
+ "summary": "RandomFox is a small public API that returns one randomly chosen fox photo each time you call it. The reply is JSON with a link to a JPEG hosted on randomfox.ca and a link to that photo's page. It is run by one person, and there is no real documentation page. The /floof/ address just returns the API response.",
+ "goodFor": [
+  "Showing a random fox picture in a demo or placeholder UI",
+  "Testing an app's image loading with a free, no-signup JSON API",
+  "A 'new fox' button in a hobby project or chat bot"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup. Send a plain GET request to https://randomfox.ca/floof/."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no terms, licence or image credits for the photos, so check with the site owner before using them in anything public or commercial."
+ },
+ "limits": "None published.",
+ "baseUrl": "https://randomfox.ca",
+ "examples": [
+  {
+   "title": "One random fox picture",
+   "url": "https://randomfox.ca/floof/",
+   "format": "json",
+   "contains": "image",
+   "returns": "A JSON object with `image` (a direct URL to a JPEG such as https://randomfox.ca/images/51.jpg) and `link` (the web page for that photo, such as https://randomfox.ca/?i=51).",
+   "tested": true,
+   "preview": "{\n  \"image\": \"https://randomfox.ca/images/1.jpg\",\n  \"link\": \"https://randomfox.ca/?i=1\"\n}"
+  }
+ ],
+ "gotchas": [
+  "There is only one endpoint, with no parameters. The documentation URL is the endpoint itself, so there is no reference, terms or rate-limit page to read.",
+  "Slashes in the JSON are escaped (https:\\/\\/randomfox.ca\\/images\\/51.jpg). A normal JSON parser handles this. Plain string matching will not.",
+  "The photo set is small and fixed, so repeats are common. Photo numbers I saw were 51, 76 and 90. I could not confirm the total count.",
+  "No licence or credit information is given for the photos. The main site also shows ads, and it is run by an individual, so don't build anything that depends on it staying up."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 1
+}

@@ -1,0 +1,66 @@
+{
+ "id": "veabird",
+ "summary": "Veabird publishes ski and beach trip data as a JSON API. It covers beach resorts (sargassum seaweed forecasts, waves, sea temperature, UV, crowds, hurricane threats from NOAA, tides, travel advisories) and ski resorts (snow score, 7-day snowfall, terrain, passes). It also has point weather forecasts, long-range outlooks and trip planning. The list says 1,900+ resorts. A beach search for \"tulum\" returned 15 matches. The OpenAPI spec (v2.3.0) defines the inputs but not the response fields, so check a real response before you code against it.",
+ "goodFor": [
+  "A beach trip picker that shows today's sargassum level, waves and sea temperature for a resort",
+  "A ski resort page with a 7-day snowfall forecast, terrain mix and nearest airport",
+  "A hurricane watch widget that lists active Atlantic storms and which beach resorts they threaten"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send a plain GET request. The spec and the live responses show no key, header or login."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Free to use with a visible \"Data: Veabird\" credit and a link to veabird.com. Forecasts are modeled estimates, not safety guidance. I did not read the full terms page.",
+  "termsUrl": "https://veabird.com/terms/"
+ },
+ "limits": "None published. The spec and docs list no rate limits, so cache results and keep request volume modest.",
+ "baseUrl": "https://veabird.com/api/v1",
+ "examples": [
+  {
+   "title": "Search beach resorts",
+   "url": "https://veabird.com/api/v1/beach/resorts?query=tulum&limit=1",
+   "format": "json",
+   "contains": "resorts",
+   "returns": "A list of matching beach resorts. Each has id, name, lat and lon, and a today object with score, sargassum, waveFt, sstF and uv. It also has a page link and an attribution string.",
+   "tested": true,
+   "preview": "{\n  \"generated\": \"2026-12-31T00:19:43.188Z\",\n  \"total\": 15,\n  \"resorts\": [\n    {\n      \"id\": \"catalonia-royal-tulum\",\n      \"name\": \"Catalonia Royal Tulum (Xpu-Há)\",\n      \"city\": \"Xpu-Há, MX\",\n      \"region\": \"mx_rm\",\n      \"lat\": 20.464,\n      \"lon\": -87.26,\n      \"today\": {\n        \"score\": 66,\n        \"sargassum\": \"Very high\",\n        \"sargassumScore\": 78,\n        \"tmaxF\": 79,\n        \"sstF\": 81,\n        \"waveFt\": 2.2,\n        \"uv\": 5.9,\n        \"crowd\": \"Very busy\",\n        \"tropical\": \"none\",\n        \"advisoryLevel\": 2\n      },\n      \"photo\": \"https://static.cupid.travel/hotels/151744908.jpg\",\n      \"photoSmall\": \"https://wsrv.nl/?url=static.cupid.travel%2Fhotels%2F151744908.jpg&w=48…\",\n      \"page\": \"https://veabird.com/resort/catalonia-royal-tulum/\"\n    }\n  ],\n  \"attribution\": \"Data: Veabird (https://veabird.com/). Modeled forecasts, not safety gu…\"\n}"
+  },
+  {
+   "title": "Snow conditions at a ski resort",
+   "url": "https://veabird.com/api/v1/ski/conditions?resort=Breckenridge",
+   "format": "json",
+   "contains": "gatewayAirport",
+   "returns": "Resort details (id, elevations, terrain mix, passes, gateway airport). The docs say it also has today's 0-100 ski score and 7 days of summit snowfall and temperature.",
+   "tested": true,
+   "preview": "{\n  \"resort\": {\n    \"id\": \"breckenridge\",\n    \"name\": \"Breckenridge\",\n    \"country\": \"US\",\n    \"region\": \"Colorado\",\n    \"lat\": 39.4817,\n    \"lon\": -106.0384,\n    \"baseFt\": 9600,\n    \"summitFt\": 12842,\n    \"verticalFt\": 3242,\n    \"terrain\": {\n      \"beginner\": 23,\n      \"intermediate\": 43,\n      \"advanced\": 34,\n      \"basis\": \"share of mapped run length (OpenSkiMap / OpenStreetMap); advanced incl…\",\n      \"runs\": 154,\n      \"lifts\": 35,\n      \"pisteMiles\": 69\n    },\n    \"passes\": [\n      \"Epic Pass\"\n    ],\n    \"gatewayAirport\": {\n      \"code\": \"DEN\",\n      \"name\": \"Denver International Airport\",\n      \"city\": \"Denver\",\n      \"country\": \"US\",\n      \"driveHours\": 2\n    },\n    \"…\": \"5 more fields\"\n  },\n  \"conditions\": {\n    \"updated\": \"2026-12-31T00:49:39.077Z\",\n    \"today\": {\n      \"skiable\": false,\n      \"note\": \"Not enough snow to ski yet (or closed for the season).\"\n    },\n  …"
+  },
+  {
+   "title": "Sargassum forecast for a beach resort",
+   "url": "https://veabird.com/api/v1/beach/sargassum?resort=catalonia-royal-tulum&weeks=2",
+   "format": "json",
+   "contains": "next16",
+   "returns": "A next16 array of daily entries (date, score, level, afterCleanup, source), plus a weekly outlook. Use an id from the resort search.",
+   "tested": true,
+   "preview": "{\n  \"resort\": {\n    \"id\": \"catalonia-royal-tulum\",\n    \"name\": \"Catalonia Royal Tulum (Xpu-Há)\",\n    \"city\": \"Xpu-Há, MX\",\n    \"exposure\": 1,\n    \"facing\": 120\n  },\n  \"next16\": [\n    {\n      \"date\": \"2026-12-31\",\n      \"score\": 78,\n      \"level\": \"Very high\",\n      \"afterCleanup\": \"Moderate\",\n      \"source\": \"week-ahead model (satellite + drift)\"\n    },\n    {\n      \"date\": \"2027-01-01\",\n      \"score\": 81,\n      \"level\": \"Very high\",\n      \"afterCleanup\": \"High\",\n      \"source\": \"week-ahead model (satellite + drift)\"\n    },\n    \"… 14 more\"\n  ],\n  \"weekly\": [\n    {\n      \"weekOf\": \"2027-01-16\",\n      \"score\": 83,\n      \"level\": \"Very high\"\n    },\n    {\n      \"weekOf\": \"2027-01-23\",\n      \"score\": 79,\n      \"level\": \"Very high\"\n    }\n  ],\n  \"cleanup\": {\n    \"barriers\": \"Floating barriers along portions of Playa del Carmen, Puerto Morelos, …\",\n  …"
+  },
+  {
+   "title": "Active hurricanes",
+   "url": "https://veabird.com/api/v1/beach/hurricanes",
+   "format": "json",
+   "contains": "storms",
+   "returns": "A storms array (empty when no Atlantic storm is active) and outlookAreas with 2-day and 7-day development odds.",
+   "tested": true,
+   "preview": "{\n  \"generated\": \"2026-12-31T00:19:02.699Z\",\n  \"storms\": [],\n  \"outlookAreas\": [\n    {\n      \"layer\": \"Graphical Tropical Weather Outlook > Seven-Day Outlook > Seven-Day: Cu…\",\n      \"properties\": {\n        \"basin\": \"Atlantic\",\n        \"prob2day\": \"0%\",\n        \"risk2day\": \"nearZero\",\n        \"prob7day\": \"0%\",\n        \"risk7day\": \"nearZero\"\n      },\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      }\n    },\n    {\n      \"layer\": \"Graphical Tropical Weather Outlook > Seven-Day Outlook > Seven-Day: Po…\",\n      \"properties\": {\n        \"basin\": \"Atlantic\",\n        \"prob2day\": \"0%\",\n        \"risk2day\": \"nearZero\",\n        \"prob7day\": \"0%\",\n        \"risk7day\": \"nearZero\",\n        \"st_area(shape)\": 0.03574373639745673\n      },\n      \"geometry\": {\n        \"type\": \"MultiPolygon\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      }\n    }\n  ],\n  …"
+  }
+ ],
+ "gotchas": [
+  "The OpenAPI spec says every response is a free-form JSON object. It gives no field names, so read a live response before you code against it.",
+  "Resource lookups take a resort id or name. The id (such as catalonia-royal-tulum or breckenridge) is safer. Get ids from /beach/resorts or /ski/resorts first.",
+  "The spec lists /beach/sargassum and /ski/conditions with a required resort parameter. A missing one returns an {error} object.",
+  "The credit \"Data: Veabird\" must be visible in your app. Responses include an attribution field you can reuse. The forecasts are modeled estimates, so do not present them as safety advice."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 4
+}

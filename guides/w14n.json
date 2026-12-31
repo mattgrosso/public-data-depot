@@ -1,0 +1,57 @@
+{
+ "id": "w14n",
+ "summary": "w14n serves partial samples of Brazilian open data. It has company profiles by CNPJ, counts of active establishments per CNAE activity code by state and municipality, and coordinates for municipalities and postal codes (CEP). The data is a snapshot from July–August 2026, published by w14n.dev. It is a sample, not the full register.",
+ "goodFor": [
+  "Look up a Brazilian company's status, size and main activity from its CNPJ",
+  "Map where an activity, such as soybean farming, is concentrated by state or municipality",
+  "Turn a municipality name or a CEP into coordinates and an IBGE code"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed now. The docs say \"None required during test period\", and the terms say w14n may add registration, an access key or paid plans at any time."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The terms say the public datasets are under ODbL 1.0, which requires attribution and share-alike for derived databases, but the API service, code and documentation are not covered by that licence.",
+  "termsUrl": "https://w14n.dev/terms"
+ },
+ "limits": "10 requests per 10 seconds per client IP. Going over returns HTTP 429 with a Retry-After header, and the terms forbid getting around the limit, for example by rotating IPs.",
+ "baseUrl": "https://api.w14n.dev/v1",
+ "examples": [
+  {
+   "title": "Look up a company by CNPJ",
+   "url": "https://api.w14n.dev/v1/company/00043463000483",
+   "format": "json",
+   "contains": "legal_name",
+   "returns": "One company profile: legal_name, status, opened_on, company_size, main_activity (CNAE code and name), location and share_capital.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"api_version\": \"1\",\n    \"dataset\": \"company_profiles_export_sectors\",\n    \"data_as_of\": \"2026-08\",\n    \"snapshot_note\": \"Compiled from Brazilian Federal Revenue (Receita Federal) open CNPJ da…\",\n    \"scope\": \"registered_commercial_entities_only\",\n    \"coverage\": \"partial_sample\",\n    \"source\": \"Receita Federal do Brasil - CNPJ open data\",\n    \"generated_at\": \"2026-12-31T06:21:43.719Z\",\n    \"lookup_key\": \"00043463000483\",\n    \"matched_by\": \"cnpj\"\n  },\n  \"data\": {\n    \"cnpj\": \"00043463000483\",\n    \"legal_name\": \"PANABRA MINERACAO AGROPASTORIL LTDA\",\n    \"trade_name\": null,\n    \"legal_nature\": {\n      \"code\": \"2062\",\n      \"description_en\": \"Limited liability business company\",\n      \"description_pt\": \"Sociedade Empresária Limitada\"\n    },\n    \"status\": {\n      \"code\": \"02\",\n      \"description_en\": \"Active\"\n    },\n    \"establishment_type\": \"branch\",\n  …"
+  },
+  {
+   "title": "Soybean establishments by state",
+   "url": "https://api.w14n.dev/v1/analytics/cnae/0115600/states",
+   "format": "json",
+   "contains": "municipalities_count",
+   "returns": "One row per state for CNAE 0115600 (soybean cultivation), with corporate, individual_or_rural_producer, other and total counts, plus municipalities_count.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"api_version\": \"1\",\n    \"dataset\": \"active_establishments_snapshot\",\n    \"data_as_of\": \"2026-08\",\n    \"snapshot_note\": \"Compiled from Brazilian Federal Revenue (Receita Federal) open CNPJ da…\",\n    \"scope\": \"active_registered_establishments_snapshot\",\n    \"coverage\": \"partial_sample\",\n    \"source\": \"Receita Federal do Brasil - CNPJ open data\",\n    \"generated_at\": \"2026-12-31T06:21:44.964Z\"\n  },\n  \"data\": {\n    \"cnae\": {\n      \"code\": \"0115600\",\n      \"description_en\": \"Soybean cultivation\"\n    },\n    \"states\": [\n      {\n        \"state\": \"MT\",\n        \"corporate\": 2626,\n        \"individual_or_rural_producer\": 412,\n        \"other\": 14,\n        \"total\": 3052,\n        \"municipalities_count\": 120\n      },\n      {\n        \"state\": \"GO\",\n        \"corporate\": 1528,\n        \"individual_or_rural_producer\": 167,\n        \"other\": 10,\n        \"total\": 1705,\n  …"
+  },
+  {
+   "title": "Coordinates of a municipality",
+   "url": "https://api.w14n.dev/v1/geo/municipality?name=Sorriso&state=MT",
+   "format": "json",
+   "contains": "ibge_code",
+   "returns": "Name, state, lat, lng and ibge_code (5107925) for Sorriso, MT.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"api_version\": \"1\",\n    \"dataset\": \"br_municipalities\",\n    \"data_as_of\": \"2026\",\n    \"snapshot_note\": \"Brazilian municipalities geographic coordinates, slugs, and Federal Di…\",\n    \"scope\": \"brazilian_municipalities_and_df_regions\",\n    \"coverage\": \"national\",\n    \"source\": \"IBGE (Instituto Brasileiro de Geografia e Estatística) & OpenStreetMap…\",\n    \"generated_at\": \"2026-12-31T06:21:46.236Z\"\n  },\n  \"data\": {\n    \"name\": \"Sorriso\",\n    \"slug\": \"sorriso\",\n    \"state\": \"MT\",\n    \"kind\": \"municipality\",\n    \"lat\": -12.5425,\n    \"lng\": -55.7211,\n    \"ibge_code\": \"5107925\"\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Coverage is a partial sample. A missing CNPJ or CNAE does not mean it doesn't exist.",
+  "The data is a snapshot from July–August 2026. Companies that closed or changed afterwards may still show as active.",
+  "The list says there is no key, and that is true today. The terms reserve the right to require one or charge later, so don't hard-code that assumption.",
+  "The CEP endpoint uses 2022 Census addresses. Newer CEPs, PO boxes and large-user CEPs fall back to a coarser area, so check the approximate flag. Company share_capital can be null when it is zero or not reported."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

@@ -1,0 +1,46 @@
+{
+ "id": "movielens-datasets-grouplens",
+ "summary": "MovieLens is a set of movie rating datasets from GroupLens Research at the University of Minnesota. They come as zip files of CSV or text tables, from 100,000 ratings up to 32 million ratings (87,585 movies). There is also a Tag Genome set of tag relevance scores for movies. It is a file download, not an API. The ml-latest files were last updated in 2018, and the 32M set is the one GroupLens recommends for new research.",
+ "goodFor": [
+  "Training or testing a movie recommender with real ratings",
+  "Teaching data science with a small, clean ratings table (ml-latest-small is about 1 MB)",
+  "Studying how people tag and rate films, using tag applications and Tag Genome scores"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or login. Send a plain GET to a zip URL on files.grouplens.org, then unzip it. The documentation page lists every file."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The page sends you to each dataset's README for the licence. As I recall that text, it bars commercial or revenue-bearing use without permission, and it asks for acknowledgement in publications. I could not read the README today, so check it yourself. The page also says public redistribution is typi",
+  "termsUrl": "https://grouplens.org/datasets/movielens/"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://files.grouplens.org/datasets/movielens/",
+ "examples": [
+  {
+   "title": "The small education dataset (about 1 MB)",
+   "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+   "format": "csv",
+   "contains": "ratings.csv",
+   "returns": "A zip of CSV files with about 100,000 ratings, 3,600 tag applications and 9,000 movies from about 600 users. It was last updated in 2018.",
+   "tested": true
+  },
+  {
+   "title": "The 100K ratings dataset (about 5 MB)",
+   "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+   "format": "csv",
+   "contains": "u.data",
+   "returns": "A zip of the classic 100,000-rating set: 1,000 users and 1,700 movies, as plain-text tables.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "The ml-latest and ml-latest-small sets are for learning and development only. The page says not to report research results from them, and it says they change over time. The page recommends ml-32m for new research.",
+  "The files are big. ml-32m is 239 MB, ml-latest is 335 MB, and the 2021 Tag Genome zip is 1.8 GB. Start with ml-latest-small.",
+  "Read the README inside each zip before use. The licence is there, not on the documentation page. The page also says public redistribution is typically not permitted, so don't re-host the files in your app.",
+  "I could not read the README files today, because the fetch tool rejected the files.grouplens.org certificate. Treat the licence summary above as unverified. The zip, ml-100k and md5 URLs are taken from the documentation page. Only ml-latest-small.zip was confi"
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 2
+}

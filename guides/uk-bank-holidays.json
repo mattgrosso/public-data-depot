@@ -1,0 +1,57 @@
+{
+ "id": "uk-bank-holidays",
+ "summary": "Official UK bank holiday dates for England and Wales, Scotland and Northern Ireland, published by GOV.UK. Each holiday has a title, date, notes and a bunting flag. The feed starts in 2021 (the Scotland file does) and runs a year or two into the future. It is a few small files, not a query API.",
+ "goodFor": [
+  "Skip weekends and holidays when calculating UK business days or delivery dates",
+  "Show the next bank holiday for a user's UK nation in a calendar or dashboard",
+  "Subscribe a calendar app to a nation's holidays using the .ics feed"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "GOV.UK content is under the Open Government Licence v3.0, which allows reuse including commercial use if you acknowledge the source; GOV.UK gives no guarantee of accuracy.",
+  "termsUrl": "https://www.gov.uk/help/terms-conditions"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://www.gov.uk",
+ "examples": [
+  {
+   "title": "Holidays for all three nations",
+   "url": "https://www.gov.uk/bank-holidays.json",
+   "format": "json",
+   "contains": "events",
+   "returns": "Three keys (england-and-wales, scotland, northern-ireland), each with division and an events list of title, date, notes and bunting.",
+   "tested": true,
+   "preview": "{\n  \"england-and-wales\": {\n    \"division\": \"england-and-wales\",\n    \"events\": [\n      {\n        \"title\": \"New Year’s Day\",\n        \"date\": \"2021-01-01\",\n        \"notes\": \"\",\n        \"bunting\": true\n      },\n      {\n        \"title\": \"Good Friday\",\n        \"date\": \"2021-04-02\",\n        \"notes\": \"\",\n        \"bunting\": false\n      },\n      \"… 73 more\"\n    ]\n  },\n  \"scotland\": {\n    \"division\": \"scotland\",\n    \"events\": [\n      {\n        \"title\": \"New Year’s Day\",\n        \"date\": \"2021-01-01\",\n        \"notes\": \"\",\n        \"bunting\": true\n      },\n      {\n        \"title\": \"2nd January\",\n        \"date\": \"2021-01-04\",\n        \"notes\": \"Substitute day\",\n        \"bunting\": true\n      },\n      \"… 83 more\"\n    ]\n  },\n  \"northern-ireland\": {\n    \"division\": \"northern-ireland\",\n    \"events\": [\n      {\n        \"title\": \"New Year’s Day\",\n        \"date\": \"2021-01-01\",\n        \"notes\": \"\",\n  …"
+  },
+  {
+   "title": "Scotland only",
+   "url": "https://www.gov.uk/bank-holidays/scotland.json",
+   "format": "json",
+   "contains": "division",
+   "returns": "One nation: division plus events, e.g. 2nd January with notes 'Substitute day'.",
+   "tested": true,
+   "preview": "{\n  \"division\": \"scotland\",\n  \"events\": [\n    {\n      \"title\": \"New Year’s Day\",\n      \"date\": \"2021-01-01\",\n      \"notes\": \"\",\n      \"bunting\": true\n    },\n    {\n      \"title\": \"2nd January\",\n      \"date\": \"2021-01-04\",\n      \"notes\": \"Substitute day\",\n      \"bunting\": true\n    },\n    \"… 83 more\"\n  ]\n}"
+  },
+  {
+   "title": "Northern Ireland only",
+   "url": "https://www.gov.uk/bank-holidays/northern-ireland.json",
+   "format": "json",
+   "contains": "events",
+   "returns": "A smaller feed with just Northern Ireland's holidays, same fields.",
+   "tested": true,
+   "preview": "{\n  \"division\": \"northern-ireland\",\n  \"events\": [\n    {\n      \"title\": \"New Year’s Day\",\n      \"date\": \"2021-01-01\",\n      \"notes\": \"\",\n      \"bunting\": true\n    },\n    {\n      \"title\": \"St Patrick’s Day\",\n      \"date\": \"2021-03-17\",\n      \"notes\": \"\",\n      \"bunting\": true\n    },\n    \"… 91 more\"\n  ]\n}"
+  }
+ ],
+ "gotchas": [
+  "There are no query parameters. You cannot filter by year or date, so download the file and filter it yourself.",
+  "The combined file uses the key england-and-wales, while the per-nation files are england-and-wales.json, scotland.json and northern-ireland.json.",
+  "Dates are plain YYYY-MM-DD strings. Substitute days are listed on the moved date and marked in notes.",
+  "The documentation is thin. The only reference is a link on the bank holidays page, and no schema or rate limits are published. Cache the file rather than fetching it on every request."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

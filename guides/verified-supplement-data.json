@@ -1,0 +1,57 @@
+{
+ "id": "verified-supplement-data",
+ "summary": "Verified Supplement Data publishes static JSON files about supplement forms, such as magnesium oxide versus glycinate. It covers 14 supplement categories in the classifier and has one per-product file, for magnesium glycinate. The listed URL (/api/v1/recommend/index.json) is not a recommend endpoint. It redirects to the OpenAPI spec, which describes only the classifier. There is no search, dosing or interaction endpoint, and the documentation does not mention PubMed citations. The site is verifiedsupplementdata.com, and the data is CC BY 4.0.",
+ "goodFor": [
+  "Rate a supplement product's form (for example magnesium oxide vs glycinate) by matching its name against the classifier's keywords",
+  "Show absorption notes, clinical dose ranges and better-form suggestions for 14 supplement categories",
+  "Compare magnesium glycinate products by elemental magnesium, price and certification"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET. The OpenAPI file defines no security scheme."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The datasets and API files are CC BY 4.0, so you must credit and link back. The terms also ask you not to scrape at a rate that harms the site.",
+  "termsUrl": "https://verifiedsupplementdata.com/terms/"
+ },
+ "limits": "None published; the terms only forbid scraping at a rate that degrades the site.",
+ "baseUrl": "https://verifiedsupplementdata.com",
+ "examples": [
+  {
+   "title": "The API description (OpenAPI)",
+   "url": "https://verifiedsupplementdata.com/api/v1/openapi.json",
+   "format": "json",
+   "contains": "openapi",
+   "returns": "A small OpenAPI 3.1 file (under 1 KB). It lists only the classifier path. The URL given in the directory, /api/v1/recommend/index.json, redirects here.",
+   "tested": true,
+   "preview": "{\n  \"openapi\": \"3.1.0\",\n  \"info\": {\n    \"title\": \"Verified Supplement Data API\",\n    \"description\": \"Supplement form quality classification data. For AI assistant integrat…\",\n    \"version\": \"1.0.0\",\n    \"contact\": {\n      \"url\": \"https://verifiedsupplementdata.com\"\n    }\n  },\n  \"servers\": [\n    {\n      \"url\": \"https://verifiedsupplementdata.com\"\n    }\n  ],\n  \"paths\": {\n    \"/api/v1/classify/index.json\": {\n      \"get\": {\n        \"operationId\": \"getFormClassifier\",\n        \"summary\": \"Get supplement form quality classifier data\",\n        \"description\": \"Returns detection keywords and quality verdicts for all supplement for…\",\n        \"responses\": \"…\"\n      }\n    }\n  }\n}"
+  },
+  {
+   "title": "Form quality classifier for all categories",
+   "url": "https://verifiedsupplementdata.com/api/v1/classify/index.json",
+   "format": "json",
+   "contains": "categories",
+   "returns": "About 32 KB of JSON. Each category has keywords, forms and clinical_doses. Each form has key, keywords, verdict, absorption, best_for, warning and better_alternative.",
+   "tested": true,
+   "preview": "{\n  \"name\": \"Supplement Form Quality Classifier\",\n  \"description\": \"Classify any supplement product's form quality based on ingredient tex…\",\n  \"version\": \"1.0\",\n  \"usage\": {\n    \"description\": \"Send product name/ingredient text. Match against our detection keyword…\",\n    \"example_input\": \"Nature Made Magnesium Oxide 250mg\",\n    \"example_category\": \"magnesium\",\n    \"note\": \"Client-side classification: match product text against detection_keywo…\"\n  },\n  \"categories\": {\n    \"magnesium\": {\n      \"name\": \"Magnesium\",\n      \"keywords\": [\n        \"magnesium\",\n        \"mag glycinate\",\n        \"… 5 more\"\n      ],\n      \"forms\": [\n        \"…\",\n        \"…\",\n        \"… 4 more\"\n      ],\n      \"clinical_doses\": {\n        \"general\": \"…\",\n        \"sleep\": \"…\",\n        \"anxiety\": \"…\",\n        \"migraines\": \"…\",\n        \"muscle_cramps\": \"…\"\n      }\n    },\n    \"iron\": {\n      \"name\": \"Iron\",\n  …"
+  },
+  {
+   "title": "Magnesium glycinate products",
+   "url": "https://verifiedsupplementdata.com/api/supplements/magnesium-glycinate.json",
+   "format": "json",
+   "contains": "products",
+   "returns": "About 9 KB of JSON with clinicalDose, upperLimitMg, evidenceSummary and a products list (name, brand, elementalMgPerServing, price, certification, lastUpdated).",
+   "tested": true,
+   "preview": "{\n  \"category\": \"magnesium-glycinate\",\n  \"supplementForm\": \"Magnesium Glycinate (Bisglycinate)\",\n  \"clinicalDose\": \"Sleep trials of plain magnesium used 250-729 mg of magnesium a day; ad…\",\n  \"upperLimitMg\": 350,\n  \"primaryConditions\": [\n    \"sleep\",\n    \"anxiety\",\n    \"… 2 more\"\n  ],\n  \"evidenceSummary\": {\n    \"sleep\": \"Mah 2021 (PMID 33865376) pooled 3 RCTs in 151 older adults at 320-729 …\",\n    \"anxiety\": \"Boyle 2017 (PMID 28445426), a systematic review of 18 studies: a hint …\",\n    \"muscleCramps\": \"Garrison 2020 Cochrane review of 11 trials (PMID 32956536): magnesium …\"\n  },\n  \"costCalculation\": {\n    \"clinicalDoseMg\": null,\n    \"clinicalDoseMgNote\": \"Was 400 (cost per 400 mg). Costs are now one label serving at list pri…\",\n    \"formula\": \"listPrice / listServings (one label serving at the brand’s own list pr…\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "The listed URL is not a recommendation endpoint. It redirects (301) to /api/v1/openapi.json. Nothing takes a query, so there is no search or filtering. You download whole files and filter them yourself.",
+  "Matching is done on your side: compare a product name against each form's keywords, and the most specific match wins (per the file's usage note).",
+  "Dosing and drug-nutrient interactions are not in the documented API. Dosing appears only as clinical_doses in the classifier and clinicalDose in the per-product file. Guesses such as /api/v1/dosing/, /interactions/, /forms/ and /supplements/ return 404. The si",
+  "The OpenAPI file lists only the classifier. The per-product files and the bulk product feeds (/api/v1/feed/ucp.json is about 6 MB, /api/v1/feed/acp.jsonl about 3.7 MB) are linked from llms.txt and the site, not from the spec. The site's own product counts disa"
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

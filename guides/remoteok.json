@@ -1,0 +1,47 @@
+{
+ "id": "remoteok",
+ "summary": "RemoteOK publishes its current remote job listings as one JSON feed. Each job has a company, position, tags, location, salary range (when given), HTML description and apply link. It holds only the live listings, not an archive. The feed is run by Remote OK, and the documentation is a single page with no reference.",
+ "goodFor": [
+  "A remote-jobs feed filtered by skill tag, such as python or rust",
+  "A small job alert or newsletter that lists new remote roles",
+  "Charting which tags and salary ranges show up most in remote listings"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a plain GET request. Use a descriptive User-Agent, because some sites block empty or default ones; this is a precaution, and the docs do not say it is required."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The feed's own legal notice says to link back to Remote OK with a followed link (no nofollow) and name Remote OK as the source, or API access may be suspended; the logo needs written permission.",
+  "termsUrl": "https://remoteok.com/api"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://remoteok.com/api",
+ "examples": [
+  {
+   "title": "All current remote jobs",
+   "url": "https://remoteok.com/api",
+   "format": "json",
+   "contains": "legal",
+   "returns": "A JSON array of roughly 880 KB. The first element is a notice object with last_updated and legal. The rest are jobs with slug, id, date, company, position, tags, location, salary_min, salary_max, apply_url and url.",
+   "tested": true
+  },
+  {
+   "title": "Jobs tagged python",
+   "url": "https://remoteok.com/api?tag=python",
+   "format": "json",
+   "contains": "tags",
+   "returns": "The same array shape, narrowed to jobs whose tags include python. The sample I read was about 170 KB and every job I could read had the python tag.",
+   "tested": true,
+   "preview": "[\n  {\n    \"last_updated\": 1798695129,\n    \"legal\": \"API Terms of Service: Please link back (with follow, and without nofol…\"\n  },\n  {\n    \"slug\": \"remote-technical-support-engineer-contract-certifyos-1138829\",\n    \"id\": \"1138829\",\n    \"epoch\": 1796860825,\n    \"date\": \"2026-12-10T00:00:25+00:00\",\n    \"company\": \"CertifyOS\",\n    \"company_logo\": \"\",\n    \"position\": \"Technical Support Engineer Contract\",\n    \"tags\": [\n      \"customer support\",\n      \"jira\",\n      \"… 13 more\"\n    ],\n    \"description\": \"<p style=\\\"min-height:1.5em\\\"><strong>About CertifyOS</strong></p><p sty…\",\n    \"location\": \"Bengaluru\",\n    \"apply_url\": \"https://remoteOK.com/remote-jobs/remote-technical-support-engineer-con…\",\n    \"salary_min\": 0,\n    \"…\": \"3 more fields\"\n  },\n  \"… 19 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "The response is large even when filtered (the full feed was about 880 KB). There is no documented page size or limit parameter, so cut the list down in your own code.",
+  "The first array element is not a job. It is the legal notice, so skip index 0 before you read job fields.",
+  "The docs page lists no query parameters, no rate limits and no reference. The tag filter works in practice, but it is not documented. I could not test other filters, so treat any others as unverified.",
+  "salary_min and salary_max are 0 when the poster gave no salary, not a real zero. The description field is raw HTML. The separate terms page (remoteok.com/terms) returned 404, so the only terms I found are in the feed itself."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 2
+}

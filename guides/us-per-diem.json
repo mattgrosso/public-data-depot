@@ -1,0 +1,66 @@
+{
+ "id": "us-per-diem",
+ "summary": "US government travel per diem rates from the GSA (General Services Administration). It covers lodging by month and meals and incidentals (M&IE) for the 48 contiguous states and DC, for FY2026 and FY2027 (345 or 346 destinations each). It also works out trip totals with the 75% first and last day rule. A third party wraps the GSA data in a small free JSON API. It is not run by GSA.",
+ "goodFor": [
+  "Look up the maximum lodging and meal rate for a ZIP code or state",
+  "Estimate a business trip's total per diem cost between two dates",
+  "Show the M&IE tier table with meal breakdowns"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no sign-up. Send plain GET requests to the base URL. CORS is enabled, so browsers can call it directly."
+ },
+ "terms": {
+  "use": "anything",
+  "line": "The data is a US government work from GSA (public domain per the API's own description) and each response cites its source; the wrapper has no formal licence page, and results are described as planning estimates, not tax advice.",
+  "termsUrl": "https://narwhalthepong.github.io/gumroad-license-check/free-tax-finance-api"
+ },
+ "limits": "No number published; it runs on a free hosting plan, so keep request rates reasonable and use /v1/trip/batch (up to 50 items) for bulk work.",
+ "baseUrl": "https://us-per-diem-api.narwhalapis.workers.dev",
+ "examples": [
+  {
+   "title": "Rates for a ZIP code",
+   "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/rates?zip=10001",
+   "format": "json",
+   "contains": "lodging_max",
+   "returns": "New York City rates for the default fiscal year: monthly lodging (189 to 358 dollars) and an M&IE breakdown (total 92).",
+   "tested": true,
+   "preview": "{\n  \"fiscal_year\": 2027,\n  \"match\": \"zip\",\n  \"results\": [\n    {\n      \"id\": \"2027-NY-266\",\n      \"fiscal_year\": 2027,\n      \"state\": \"NY\",\n      \"destination_id\": 266,\n      \"city\": \"New York City\",\n      \"county\": \"Bronx / Kings / New York / Queens / Richmond\",\n      \"standard_rate\": false,\n      \"lodging_seasonal\": true,\n      \"lodging_min\": 189,\n      \"lodging_max\": 358,\n      \"lodging_by_month\": {\n        \"Jan\": 189,\n        \"Feb\": 189,\n        \"Mar\": 296,\n        \"Apr\": 296,\n        \"May\": 296,\n        \"Jun\": 296,\n        \"Jul\": 250,\n        \"Aug\": 250,\n        \"Sep\": 358,\n        \"Oct\": 358,\n        \"Nov\": 358,\n        \"Dec\": 358\n      },\n      \"mie\": {\n        \"total\": 92,\n        \"breakfast\": 23,\n        \"lunch\": 26,\n        \"dinner\": 38,\n        \"incidentals\": 5,\n        \"first_last_day\": 69\n      }\n    }\n  ],\n  \"source\": \"https://www.gsa.gov/travel/plan-book/per-diem-rates\"\n}"
+  },
+  {
+   "title": "All rates for a state",
+   "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/rates?state=VT",
+   "format": "json",
+   "contains": "standard_rate",
+   "returns": "Six Vermont results (Burlington, Stowe, Montpelier and others, plus the standard rate), each with lodging range and M&IE.",
+   "tested": true,
+   "preview": "{\n  \"fiscal_year\": 2027,\n  \"match\": \"state\",\n  \"results\": [\n    {\n      \"id\": \"2027-VT-381\",\n      \"fiscal_year\": 2027,\n      \"state\": \"VT\",\n      \"destination_id\": 381,\n      \"city\": \"White River Junction\",\n      \"county\": \"Windsor\",\n      \"standard_rate\": false,\n      \"lodging_seasonal\": true,\n      \"lodging_min\": 134,\n      \"lodging_max\": 172,\n      \"lodging_by_month\": {\n        \"Jan\": 134,\n        \"Feb\": 134,\n        \"Mar\": 134,\n        \"Apr\": 134,\n        \"May\": 134,\n        \"Jun\": 172,\n        \"Jul\": 172,\n        \"Aug\": 172,\n        \"Sep\": 172,\n        \"Oct\": 172,\n        \"Nov\": 134,\n        \"Dec\": 134\n      },\n      \"mie\": {\n        \"total\": 86,\n        \"breakfast\": 22,\n        \"lunch\": 23,\n        \"dinner\": 36,\n        \"incidentals\": 5,\n        \"first_last_day\": 64.5\n      }\n    },\n    {\n      \"id\": \"2027-VT-0\",\n      \"fiscal_year\": 2027,\n      \"state\": \"VT\",\n  …"
+  },
+  {
+   "title": "The M&IE tier table",
+   "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/mie",
+   "format": "json",
+   "contains": "first_last_day",
+   "returns": "Five M&IE tiers (68 to 92 dollars) with breakfast, lunch, dinner, incidentals and the 75% first/last day amount.",
+   "tested": true,
+   "preview": "{\n  \"fiscal_year\": 2027,\n  \"tiers\": [\n    {\n      \"total\": 68,\n      \"breakfast\": 16,\n      \"lunch\": 19,\n      \"dinner\": 28,\n      \"incidentals\": 5,\n      \"first_last_day\": 51\n    },\n    {\n      \"total\": 74,\n      \"breakfast\": 18,\n      \"lunch\": 20,\n      \"dinner\": 31,\n      \"incidentals\": 5,\n      \"first_last_day\": 55.5\n    },\n    \"… 3 more\"\n  ],\n  \"note\": \"first_last_day is 75% of the M&IE total, used for the day travel start…\",\n  \"source\": \"https://www.gsa.gov/travel/plan-book/per-diem-rates/mie-breakdown\"\n}"
+  },
+  {
+   "title": "Trip total for a date range",
+   "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/trip?zip=10001&start=2026-11-10&end=2026-11-12",
+   "format": "json",
+   "contains": "total",
+   "returns": "Lodging plus M&IE total for a New York trip; the provider's guide says about 946 dollars for 2 nights.",
+   "tested": true,
+   "preview": "{\n  \"start\": \"2026-11-10\",\n  \"end\": \"2026-11-12\",\n  \"days\": 3,\n  \"nights\": 2,\n  \"area\": {\n    \"city\": \"New York City\",\n    \"county\": \"Bronx / Kings / New York / Queens / Richmond\",\n    \"state\": \"NY\",\n    \"standard_rate\": false\n  },\n  \"totals\": {\n    \"lodging_max\": 716,\n    \"mie\": 230,\n    \"meal_deductions\": 0,\n    \"per_diem_max\": 946\n  },\n  \"days_detail\": [\n    {\n      \"date\": \"2026-11-10\",\n      \"fiscal_year\": 2027,\n      \"area\": \"New York City\",\n      \"mie_rate\": 92,\n      \"mie_base\": 69,\n      \"meals_provided\": [],\n      \"meal_deduction\": 0,\n      \"mie\": 69,\n      \"lodging_night\": true,\n      \"lodging\": 358,\n      \"total\": 427\n    },\n    {\n      \"date\": \"2026-11-11\",\n      \"fiscal_year\": 2027,\n      \"area\": \"New York City\",\n      \"mie_rate\": 92,\n      \"mie_base\": 92,\n      \"meals_provided\": [],\n      \"meal_deduction\": 0,\n      \"mie\": 92,\n      \"lodging_night\": true,\n  …"
+  }
+ ],
+ "gotchas": [
+  "Without fy, /v1/rates uses fiscal year 2027, not 2026. Pass fy=2026 for rates from before 1 October 2026.",
+  "Alaska, Hawaii, US territories and foreign (OCONUS) rates are not covered.",
+  "The data was last fetched on 2026-10-20 (see /v1/meta), so check that date against the current GSA rates before relying on it.",
+  "/v1/trip needs start and end dates (YYYY-MM-DD). Cities with several rate areas use area_index to choose one (default 0)."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 4
+}

@@ -1,0 +1,57 @@
+{
+ "id": "vpsgrade",
+ "summary": "VPSGrade publishes prices for VPS (virtual server) plans from many hosting providers. Each plan has specs, a first-term price, a renewal price, and a 3-year cost. It also has dated price history with a source for each point, and a feed of recent price changes. The data is published by VPSGrade (vpsgrade.com) as a read-only JSON API. The spec says history goes back to 2023. Unknown values are null.",
+ "goodFor": [
+  "A VPS finder that filters by price, RAM, vCPU and region",
+  "A true-cost calculator that compares first-term price against renewal over 1 to 3 years",
+  "A price-drop watcher using the changes feed and per-plan price history"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no signup. Send plain GET requests to the base URL. CORS is open, so browsers can call it directly."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The data is CC BY 4.0: cite \"Source: VPSGrade (vpsgrade.com), checked <date>\" and link to vpsgrade.com.",
+  "termsUrl": "https://vpsgrade.com/openapi.json"
+ },
+ "limits": "60 requests a minute per client; over that you get a 429 with a Retry-After header. Responses are cached for 5 minutes.",
+ "baseUrl": "https://vpsgrade.com/wp-json/vg/v1",
+ "examples": [
+  {
+   "title": "Cheapest plans with at least 2 GB RAM under 5 a month",
+   "url": "https://vpsgrade.com/wp-json/vg/v1/plans?max_price=5&min_ram=2&sort=price&limit=3",
+   "format": "json",
+   "contains": "plans",
+   "returns": "A count, a total and a list of plans. Each has slug, provider, specs, price (first_monthly, renew_monthly, y3_cost), grade and sources.",
+   "tested": true,
+   "preview": "{\n  \"count\": 2,\n  \"total\": 2,\n  \"filters\": {\n    \"max_price\": 5,\n    \"min_ram\": 2,\n    \"sort\": \"price\",\n    \"limit\": 3\n  },\n  \"plans\": [\n    {\n      \"slug\": \"interserver-1-slice\",\n      \"name\": \"InterServer 1 Slice\",\n      \"provider\": \"InterServer\",\n      \"plan\": \"1 Slice\",\n      \"specs\": {\n        \"vcpu\": 1,\n        \"ram_gb\": 2,\n        \"storage_gb\": 40,\n        \"storage_type\": \"SSD\",\n        \"traffic_tb\": 2,\n        \"locations\": null,\n        \"region_label\": \"US\"\n      },\n      \"price\": {\n        \"currency\": \"USD\",\n        \"first_monthly\": 3,\n        \"renew_monthly\": 3,\n        \"term_months\": 1,\n        \"y3_cost\": 108\n      },\n      \"score\": 67,\n      \"grade\": \"C+\",\n      \"reviewed\": true,\n      \"available\": true,\n      \"checked\": \"2026-12-22\",\n      \"review_url\": \"https://vpsgrade.com/reviews/interserver-vps-review/\",\n      \"…\": \"3 more fields\"\n    },\n    {\n  …"
+  },
+  {
+   "title": "Price history for one plan",
+   "url": "https://vpsgrade.com/wp-json/vg/v1/price-history/hetzner-cx23?from=2024-01-01",
+   "format": "json",
+   "contains": "points",
+   "returns": "Dated price points, oldest first. Each has d, price_first, price_renew, currency, source_type and source_url.",
+   "tested": true,
+   "preview": "{\n  \"plan\": {\n    \"slug\": \"hetzner-cx23\",\n    \"name\": \"Hetzner CX23\",\n    \"review_url\": \"https://vpsgrade.com/reviews/hetzner-vps-review/\",\n    \"api_url\": \"https://vpsgrade.com/wp-json/vg/v1/plans/hetzner-cx23\"\n  },\n  \"filters\": {\n    \"from\": \"2024-01-01\"\n  },\n  \"count\": 51,\n  \"source_types\": {\n    \"check\": \"VPSGrade check of the official page\",\n    \"api\": \"Provider price data\",\n    \"archive\": \"Archived list price\",\n    \"dataset\": \"Third-party dataset\"\n  },\n  \"points\": [\n    {\n      \"d\": \"2024-01-04\",\n      \"price_first\": 5.35,\n      \"price_renew\": 5.35,\n      \"currency\": \"EUR\",\n      \"term_months\": 1,\n      \"source_type\": \"archive\",\n      \"source_label\": \"Archived list price (Internet Archive)\",\n      \"source_name\": \"Internet Archive\",\n      \"source_url\": \"https://web.archive.org/web/20240104164046/https://www.hetzner.com/clo…\",\n      \"archive_record\": null,\n  …"
+  },
+  {
+   "title": "Three-year cost of two plans side by side",
+   "url": "https://vpsgrade.com/wp-json/vg/v1/compare?p=hetzner-cx23,hostinger-kvm-1&y=3&cur=USD",
+   "format": "json",
+   "contains": "verdict",
+   "returns": "True cost of each plan over 3 years in USD, with value metrics, winners and a verdict.",
+   "tested": true,
+   "preview": "{\n  \"years\": 3,\n  \"months\": 36,\n  \"currency\": \"USD\",\n  \"rate\": {\n    \"base\": \"USD\",\n    \"INR\": 93.68,\n    \"EUR\": 0.94366,\n    \"date\": \"2026-12-30\",\n    \"source\": \"European Central Bank via frankfurter.app\",\n    \"stale\": false\n  },\n  \"plans\": [\n    {\n      \"slug\": \"hetzner-cx23\",\n      \"id\": 7,\n      \"name\": \"Hetzner CX23\",\n      \"provider\": \"Hetzner\",\n      \"plan\": \"CX23\",\n      \"logo\": \"https://vpsgrade.com/wp-content/uploads/vpsgrade/logos/hetzner.svg\",\n      \"grade\": \"A+\",\n      \"score\": 91,\n      \"listed\": false,\n      \"review_url\": \"https://vpsgrade.com/reviews/hetzner-vps-review/\",\n      \"avail\": false,\n      \"soldout\": \"Not available when checked, 22 Dec 2026\",\n      \"…\": \"10 more fields\"\n    },\n    {\n      \"slug\": \"hostinger-kvm-1\",\n      \"id\": 8,\n      \"name\": \"Hostinger KVM 1\",\n      \"provider\": \"Hostinger\",\n      \"plan\": \"KVM 1\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "I could not run the example requests in this session, so they are built from the OpenAPI spec and not tested. The slugs hetzner-cx23 and hostinger-kvm-1 come from the spec's own examples; confirm them against /plans.",
+  "Prices are in each plan's own currency unless you pass currency=USD, INR or EUR (cur on /compare). Converted prices use a dated ECB rate. Prices exclude VAT/GST.",
+  "These are published prices that VPSGrade checked, not measured performance. Check the checked date on each plan, and expect null for values it does not know.",
+  "The CC BY 4.0 licence applies to the data, so show the attribution line in your app. The licence is stated in the OpenAPI document; I found no separate terms page."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

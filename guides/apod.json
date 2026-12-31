@@ -1,0 +1,54 @@
+{
+ "id": "apod",
+ "summary": "APOD is NASA's Astronomy Picture of the Day. The API returns one entry per day: title, date, a written explanation, the image or video URL, and a copyright credit when there is one. The archive starts on 1995-06-16 and runs to today. NASA publishes it through api.nasa.gov. The APIs.guru listing is a copy of NASA's old Swagger file, last updated in 2021, and it has little detail.",
+ "goodFor": [
+  "A 'picture of the day' widget or daily wallpaper",
+  "Browsing or sampling the APOD archive by date range or at random",
+  "Pairing space images with their explanation text in a news or education app"
+ ],
+ "access": {
+  "key": "key",
+  "how": "A key is required. Send it as the api_key query parameter. NASA's shared key DEMO_KEY works for testing but has tight limits. For real use, sign up for a free personal key at the signup URL. It is emailed to you.",
+  "signupUrl": "https://api.nasa.gov/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "NASA says its content is generally public domain, but many APOD images carry a copyright credit from the photographer, so check the copyright field before reusing an image. I could not open the api.nasa.gov terms page to confirm.",
+  "termsUrl": "https://apod.nasa.gov/apod/lib/about_apod.html"
+ },
+ "limits": "NASA publishes 1,000 requests per hour for a personal key. DEMO_KEY is limited to 30 requests per hour and 50 per day per IP address. Going over returns HTTP 429.",
+ "examples": [
+  {
+   "title": "Today's picture",
+   "url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY",
+   "format": "json",
+   "contains": "explanation",
+   "returns": "One object for today with date, title, explanation, media_type, url, hdurl (images only) and copyright (sometimes).",
+   "tested": false
+  },
+  {
+   "title": "The picture for one date",
+   "url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&date=2024-01-01",
+   "format": "json",
+   "contains": "title",
+   "returns": "One object for 2024-01-01 with the same fields as above.",
+   "tested": false
+  },
+  {
+   "title": "A small date range",
+   "url": "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&start_date=2024-01-01&end_date=2024-01-03",
+   "format": "json",
+   "contains": "media_type",
+   "returns": "An array of three objects, one per day from 2024-01-01 to 2024-01-03.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "I tried the live API from here and got a 503 'upstream connect error' once. I then lost shell access and could not retry. The examples are built from NASA's documented parameters, not from a response I saw.",
+  "DEMO_KEY runs out fast. Use your own free key for anything beyond a quick test.",
+  "Some days are videos, not images. Check media_type: for 'video', url is usually a YouTube embed link and there is no hdurl. Add thumbs=true to get a thumbnail_url for videos.",
+  "The other parameters are count (random entries, cannot be combined with date or a date range) and concept_tags (mentioned in the old spec; NASA's current docs do not describe it). The APIs.guru page is a thin 2021 copy, so use NASA's own docs at https://github"
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

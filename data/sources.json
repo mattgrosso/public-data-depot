@@ -3923,18 +3923,27 @@
   "id": "ticket-fairy-public-events-api",
   "name": "Ticket Fairy public events API",
   "url": "https://www.ticketfairy.com/developers",
-  "description": "Live public events listed on the Ticket Fairy ticketing platform: name, start date, timezone, starting price, venue and URL. Filters cover search text, country, state, date window and brand. The page states a limit of 120 requests per minute per client address.",
+  "description": "Live public events from the Ticket Fairy ticketing platform. Each event has a name, start date, timezone, starting price, venue, description and event URL. Ticket Fairy publishes it.",
   "category": "Events",
   "auth": "none",
   "notes": "Found 2026-12-29.",
-  "sample": {
-   "url": "https://www.ticketfairy.com/api/v1/events/listing?search=festival&section_type=upcoming&sort=start_date&order=asc&size=20",
-   "format": "json",
-   "contains": "events"
-  },
   "curated": false,
   "origins": [
    "scout"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://www.ticketfairy.com/api/v1/events/listing?search=festival&section_type=upcoming&sort=start_date&order=asc&size=20",
+    "format": "json",
+    "contains": "displayName"
+   },
+   {
+    "url": "https://www.ticketfairy.com/api/v1/events/listing?country=US&section_type=upcoming&sort=start_date&order=asc&size=5",
+    "format": "json",
+    "contains": "startingPrice"
+   }
   ]
  },
  {
@@ -3993,18 +4002,27 @@
   "id": "movielens-datasets-grouplens",
   "name": "MovieLens Datasets (GroupLens)",
   "url": "https://grouplens.org/datasets/movielens/",
-  "description": "GroupLens Research publishes MovieLens movie rating datasets as zip files, from 100K ratings to 32M ratings (87,585 movies), plus Tag Genome relevance scores. The page links the files directly with no login or key. It says to read each README for the usage licence and that public redistribution is t",
+  "description": "MovieLens is a set of movie rating datasets from GroupLens Research at the University of Minnesota. They come as zip files of CSV or text tables, from 100,000 ratings up to 32 million ratings (87,585 movies).",
   "category": "Film, TV & anime",
   "auth": "none",
   "notes": "Found 2026-12-30.",
-  "sample": {
-   "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
-   "format": "csv",
-   "contains": "ratings"
-  },
   "curated": false,
   "origins": [
    "scout"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-latest-small.zip",
+    "format": "csv",
+    "contains": "ratings.csv"
+   },
+   {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "format": "csv",
+    "contains": "u.data"
+   }
   ]
  },
  {
@@ -4028,6 +4046,49 @@
   "category": "Film, TV & anime",
   "auth": "key",
   "notes": "Found 2026-12-30.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "canadian-nutrient-file-api",
+  "name": "Canadian Nutrient File API",
+  "url": "https://produits-sante.canada.ca/api/documentation/cnf-documentation-en.html",
+  "description": "The Canadian Nutrient File, the standard reference database of nutrient amounts in foods commonly eaten in Canada. Endpoints cover foods, nutrient names, groups, sources, nutrient amounts, serving sizes, refuse amounts and yields, in English or French. The docs page does not name a publisher or a li",
+  "category": "Food & drink",
+  "auth": "none",
+  "notes": "Found 2026-12-31.",
+  "sample": {
+   "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/food/?lang=en&type=json",
+   "format": "json"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "food-hygiene-rating-scheme-fhrs-api",
+  "name": "Food Hygiene Rating Scheme (FHRS) API",
+  "url": "https://api.ratings.food.gov.uk/Help",
+  "description": "Hygiene ratings for restaurants, pubs, cafés, takeaways, hotels and food shops in England, Wales, Northern Ireland and Scotland, from the UK Food Standards Agency. It has lookup endpoints and an establishments search with filters, spatial queries, paging and sorting. Every request needs an x-api-ver",
+  "category": "Food & drink",
+  "auth": "none",
+  "notes": "Found 2026-12-31.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "swedish-food-composition-database-livsmedelsverket",
+  "name": "Swedish Food Composition Database (Livsmedelsverket)",
+  "url": "https://www.livsmedelsverket.se/en/about-us/open-data/food-composition-data/",
+  "description": "About 2,500 foods with values for over 50 nutrients each, plus FoodEx2 and LanguaL classifications and raw-commodity information. The Swedish Food Agency publishes it as a JSON REST API under CC BY 4.0, with a Swagger UI. The page lists paths such as /api/v1/livsmedel but gives no full example URL,",
+  "category": "Food & drink",
+  "auth": "none",
+  "notes": "Found 2026-12-31.",
   "curated": false,
   "origins": [
    "scout"
@@ -4309,7 +4370,7 @@
   "id": "randomfox",
   "name": "RandomFox",
   "url": "https://randomfox.ca/floof/",
-  "description": "Random pictures of foxes",
+  "description": "RandomFox is a small public API that returns one randomly chosen fox photo each time you call it. The reply is JSON with a link to a JPEG hosted on randomfox.ca and a link to that photo's page.",
   "category": "Animals & nature",
   "auth": "none",
   "https": true,
@@ -4317,6 +4378,15 @@
   "origins": [
    "public-apis",
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://randomfox.ca/floof/",
+    "format": "json",
+    "contains": "image"
+   }
   ]
  },
  {
@@ -6165,13 +6235,32 @@
   "id": "uk-bank-holidays",
   "name": "UK Bank Holidays",
   "url": "https://www.gov.uk/bank-holidays.json",
-  "description": "Bank holidays in England and Wales, Scotland and Northern Ireland",
+  "description": "Official UK bank holiday dates for England and Wales, Scotland and Northern Ireland, published by GOV.UK. Each holiday has a title, date, notes and a bunting flag.",
   "category": "Calendar & holidays",
   "auth": "none",
   "https": true,
   "cors": null,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.gov.uk/bank-holidays.json",
+    "format": "json",
+    "contains": "events"
+   },
+   {
+    "url": "https://www.gov.uk/bank-holidays/scotland.json",
+    "format": "json",
+    "contains": "division"
+   },
+   {
+    "url": "https://www.gov.uk/bank-holidays/northern-ireland.json",
+    "format": "json",
+    "contains": "events"
+   }
   ]
  },
  {
@@ -17159,13 +17248,37 @@
   "id": "us-per-diem",
   "name": "US Per Diem",
   "url": "https://us-per-diem-api.narwhalapis.workers.dev",
-  "description": "GSA lodging and M&IE per diem rates for US cities by ZIP, state and fiscal year",
+  "description": "US government travel per diem rates from the GSA (General Services Administration). It covers lodging by month and meals and incidentals (M&IE) for the 48 contiguous states and DC, for FY2026 and FY2027 (345 or 346 destinations each).",
   "category": "Government",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "anything",
+  "samples": [
+   {
+    "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/rates?zip=10001",
+    "format": "json",
+    "contains": "lodging_max"
+   },
+   {
+    "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/rates?state=VT",
+    "format": "json",
+    "contains": "standard_rate"
+   },
+   {
+    "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/mie",
+    "format": "json",
+    "contains": "first_last_day"
+   },
+   {
+    "url": "https://us-per-diem-api.narwhalapis.workers.dev/v1/trip?zip=10001&start=2026-11-10&end=2026-11-12",
+    "format": "json",
+    "contains": "total"
+   }
   ]
  },
  {
@@ -18488,13 +18601,27 @@
   "id": "remoteok",
   "name": "RemoteOK",
   "url": "https://remoteok.com/api",
-  "description": "Remote job board for digital nomads",
+  "description": "RemoteOK publishes its current remote job listings as one JSON feed. Each job has a company, position, tags, location, salary range (when given), HTML description and apply link. It holds only the live listings, not an archive.",
   "category": "Jobs",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://remoteok.com/api",
+    "format": "json",
+    "contains": "legal"
+   },
+   {
+    "url": "https://remoteok.com/api?tag=python",
+    "format": "json",
+    "contains": "tags"
+   }
   ]
  },
  {
@@ -20940,13 +21067,32 @@
   "id": "technize",
   "name": "Technize",
   "url": "https://www.technize.com/api/v1/openapi.json",
-  "description": "Laptop RAM, SSD and battery upgrade facts per model, from linuxhw hardware reports, CC BY 4.0",
+  "description": "Technize publishes read-only JSON answers about laptop upgrades: whether RAM is socketed or soldered, whether an SSD is NVMe, and which battery part numbers show up.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.technize.com/api/v1/search/?tool=ram-upgrade&q=t480",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://www.technize.com/api/v1/ram-upgrade/lenovo-thinkpad-t480/",
+    "format": "json",
+    "contains": "verdict"
+   },
+   {
+    "url": "https://www.technize.com/api/v1/battery-replacement/lenovo-thinkpad-t480/",
+    "format": "json",
+    "contains": "partNumbers"
+   }
   ]
  },
  {
@@ -21150,13 +21296,32 @@
   "id": "vpsgrade",
   "name": "VPSGrade",
   "url": "https://vpsgrade.com/openapi.json",
-  "description": "VPS plan prices, renewals, 1 to 3 year cost and dated price history back to 2023, with sources",
+  "description": "VPSGrade publishes prices for VPS (virtual server) plans from many hosting providers. Each plan has specs, a first-term price, a renewal price, and a 3-year cost.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://vpsgrade.com/wp-json/vg/v1/plans?max_price=5&min_ram=2&sort=price&limit=3",
+    "format": "json",
+    "contains": "plans"
+   },
+   {
+    "url": "https://vpsgrade.com/wp-json/vg/v1/price-history/hetzner-cx23?from=2024-01-01",
+    "format": "json",
+    "contains": "points"
+   },
+   {
+    "url": "https://vpsgrade.com/wp-json/vg/v1/compare?p=hetzner-cx23,hostinger-kvm-1&y=3&cur=USD",
+    "format": "json",
+    "contains": "verdict"
+   }
   ]
  },
  {
@@ -21176,13 +21341,32 @@
   "id": "w14n",
   "name": "w14n",
   "url": "https://api.w14n.dev/v1",
-  "description": "Brazilian company profiles by CNPJ, CNAE establishment counts and municipality coordinates",
+  "description": "w14n serves partial samples of Brazilian open data. It has company profiles by CNPJ, counts of active establishments per CNAE activity code by state and municipality, and coordinates for municipalities and postal codes (CEP).",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://api.w14n.dev/v1/company/00043463000483",
+    "format": "json",
+    "contains": "legal_name"
+   },
+   {
+    "url": "https://api.w14n.dev/v1/analytics/cnae/0115600/states",
+    "format": "json",
+    "contains": "municipalities_count"
+   },
+   {
+    "url": "https://api.w14n.dev/v1/geo/municipality?name=Sorriso&state=MT",
+    "format": "json",
+    "contains": "ibge_code"
+   }
   ]
  },
  {
@@ -22016,13 +22200,32 @@
   "id": "toolalize",
   "name": "Toolalize",
   "url": "https://toolalize.com/openapi.json",
-  "description": "Unit and live currency conversion with NIST SI factors, no key needed",
+  "description": "Toolalize is a small web API for converting units (17 categories such as length, weight, temperature, energy and data) and currencies. Unit factors are said to follow NIST SP 811 and BIPM SI.",
   "category": "Science & space",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://toolalize.com/api/convert?value=10&from=cm&to=in",
+    "format": "json",
+    "contains": "result"
+   },
+   {
+    "url": "https://toolalize.com/api/convert/currency?value=100&from=USD&to=EUR",
+    "format": "json",
+    "contains": "rate"
+   },
+   {
+    "url": "https://toolalize.com/api/rates",
+    "format": "json",
+    "contains": "rates"
+   }
   ]
  },
  {
@@ -23202,13 +23405,32 @@
   "id": "tourneyradar",
   "name": "TourneyRadar",
   "url": "https://tourneyradar-api.vercel.app",
-  "description": "Upcoming chess tournaments from 140+ national federations worldwide",
+  "description": "TourneyRadar is a free REST API for over-the-board chess tournaments.",
   "category": "Sports",
   "auth": "none",
   "https": true,
   "cors": null,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://tourneyradar-api.vercel.app/v1/tournaments?country=IN&upcoming=true&limit=5",
+    "format": "json",
+    "contains": "country_code"
+   },
+   {
+    "url": "https://tourneyradar-api.vercel.app/v1/search?q=open&limit=2",
+    "format": "json",
+    "contains": "hasMore"
+   },
+   {
+    "url": "https://tourneyradar-api.vercel.app/v1/stats",
+    "format": "json",
+    "contains": "byCategory"
+   }
   ]
  },
  {
@@ -23968,26 +24190,59 @@
   "id": "routeanyday",
   "name": "RouteAnyDay",
   "url": "https://routeanyday.com/v1/openapi.json",
-  "description": "Live flight, hotel, Airbnb, tour and city/airport search with OpenAPI 3.1 schema",
+  "description": "RouteAnyDay is a travel search API run by RouteAnyDay. It covers flights, hotels, Airbnb stays, tours, restaurants, eSIM plans and a lookup for cities and airports. Almost every search endpoint is a POST with a JSON body.",
   "category": "Transport",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://routeanyday.com/v1/places?q=paris&limit=2",
+    "format": "json",
+    "contains": "places"
+   },
+   {
+    "url": "https://routeanyday.com/v1/places?q=JFK&limit=3",
+    "format": "json",
+    "contains": "places"
+   },
+   {
+    "url": "https://routeanyday.com/v1/places?q=tokyo&country=JP&limit=3",
+    "format": "json",
+    "contains": "places"
+   }
   ]
  },
  {
   "id": "rush-hour-planner",
   "name": "Rush Hour Planner",
   "url": "https://rushhourplanner.com/openapi.json",
-  "description": "Hourly drive-time forecast and best departure for road routes in the US, UK and Canada",
+  "description": "Rush Hour Planner gives an hourly drive-time forecast for a road route in the US, UK or Canada. It returns the next 24 hours, or a chosen day up to 7 days ahead, plus the best departure time. It is run by the site rushhourplanner.com.",
   "category": "Transport",
   "auth": "none",
   "https": true,
   "cors": null,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://rushhourplanner.com/api/forecast?from=New+York%2C+NY&to=Boston%2C+MA",
+    "format": "json",
+    "contains": "best_departure"
+   },
+   {
+    "url": "https://rushhourplanner.com/api/forecast?from=Manchester&to=Heathrow+Airport&date=tomorrow",
+    "format": "json",
+    "contains": "departures"
+   }
   ]
  },
  {
@@ -24021,13 +24276,32 @@
   "id": "smklog",
   "name": "SMKlog",
   "url": "https://smklog.com/openapi.json",
-  "description": "Live parcel shipping rates and labels from a plain-words item description",
+  "description": "SMKlog is a US parcel shipping API from SMKLOG-2022 LLC. It returns live rates from USPS, UPS, FedEx and (for Germany and Australia) DHL Express. You can describe an item in plain words and it estimates the box and weight.",
   "category": "Transport",
   "auth": "none",
   "https": true,
   "cors": false,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://quote-api.smklog.com/billable-weight?length_in=12&width_in=9&height_in=5&weight_lb=7",
+    "format": "json",
+    "contains": "billable_weight_lb"
+   },
+   {
+    "url": "https://quote-api.smklog.com/price-index",
+    "format": "json",
+    "contains": "basket_average"
+   },
+   {
+    "url": "https://quote-api.smklog.com/shipping-restrictions",
+    "format": "json",
+    "contains": "prohibited"
+   }
   ]
  },
  {
@@ -26436,13 +26710,37 @@
   "id": "veabird",
   "name": "Veabird",
   "url": "https://veabird.com/api/v1",
-  "description": "Beach (sargassum, waves, hurricanes) and ski snow forecasts for 1,900+ resorts, no key",
+  "description": "Veabird publishes ski and beach trip data as a JSON API.",
   "category": "Weather & environment",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://veabird.com/api/v1/beach/resorts?query=tulum&limit=1",
+    "format": "json",
+    "contains": "resorts"
+   },
+   {
+    "url": "https://veabird.com/api/v1/ski/conditions?resort=Breckenridge",
+    "format": "json",
+    "contains": "gatewayAirport"
+   },
+   {
+    "url": "https://veabird.com/api/v1/beach/sargassum?resort=catalonia-royal-tulum&weeks=2",
+    "format": "json",
+    "contains": "next16"
+   },
+   {
+    "url": "https://veabird.com/api/v1/beach/hurricanes",
+    "format": "json",
+    "contains": "storms"
+   }
   ]
  },
  {
@@ -28167,13 +28465,32 @@
   "id": "verified-supplement-data",
   "name": "Verified Supplement Data",
   "url": "https://verifiedsupplementdata.com/api/v1/recommend/index.json",
-  "description": "Supplement dosing, form comparisons and drug-nutrient interactions with PubMed citations",
+  "description": "Verified Supplement Data publishes static JSON files about supplement forms, such as magnesium oxide versus glycinate. It covers 14 supplement categories in the classifier and has one per-product file, for magnesium glycinate.",
   "category": "Health",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-api-lists"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://verifiedsupplementdata.com/api/v1/openapi.json",
+    "format": "json",
+    "contains": "openapi"
+   },
+   {
+    "url": "https://verifiedsupplementdata.com/api/v1/classify/index.json",
+    "format": "json",
+    "contains": "categories"
+   },
+   {
+    "url": "https://verifiedsupplementdata.com/api/supplements/magnesium-glycinate.json",
+    "format": "json",
+    "contains": "products"
+   }
   ]
  },
  {
@@ -28800,13 +29117,15 @@
   "id": "aviation-radiation-api",
   "name": "Aviation Radiation API",
   "url": "https://api.apis.guru/v2/specs/amentum.space:aviation_radiation/1.5.0.json",
-  "description": "Our atmosphere protects us from a hostile space radiation environment comprising high energy particles of solar and intergalactic origin.",
+  "description": "Aviation Radiation API from Amentum estimates cosmic-ray radiation dose at altitude. It gives dose rate at a point, dose along a planned route between airports, and dose from recorded ADS-B flight tracks.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/amentum.space/aviation_radiation/1.5.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "gravity-api",
@@ -28860,13 +29179,15 @@
   "id": "balldontlie-2",
   "name": "balldontlie",
   "url": "https://api.apis.guru/v2/specs/balldontlie.io/1.0.0.json",
-  "description": "",
+  "description": "balldontlie serves NBA data: teams, players and games, plus stats and other endpoints on paid plans. It also covers other sports leagues. The list entry points to an old APIs.guru spec that describes the legacy keyless /api/v1 URLs.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/balldontlie.io/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "anything"
  },
  {
   "id": "bbc-nitro-api",
@@ -28920,13 +29241,15 @@
   "id": "api-for-the-covid-19-tracking-qr-code-signin-server",
   "name": "API for the COVID-19 Tracking QR Code Signin Server.",
   "url": "https://api.apis.guru/v2/specs/c19qrserver.local/1.1.json",
-  "description": "This is the API for the COVID-19 Contact Tracing QRCode Signin Server",
+  "description": "This is the OpenAPI description of a small contact-tracing sign-in server. It was written for one author's open-source project, qrCodeSigninServer, and is listed in the APIs.guru catalogue (added 2020, last updated 2021).",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/c19qrserver.local/1.1/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "canada-holidays-api",
@@ -29160,13 +29483,15 @@
   "id": "authorized-partner-api-specification",
   "name": "Authorized Partner API Specification",
   "url": "https://api.apis.guru/v2/specs/digitallocker.gov.in:authpartner/1.0.0.json",
-  "description": "To access files in user’s DigiLocker account from your application, you must first obtain user’s authorization.",
+  "description": "This is the OpenAPI spec for India's DigiLocker \"Authorized Partner\" API, published by the DigiLocker team (Government of India).",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "oauth",
   "spec": "https://api.apis.guru/v2/specs/digitallocker.gov.in/authpartner/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "digitalnz-api",
@@ -29400,12 +29725,31 @@
   "id": "bc-gov-news-api-service-1-0",
   "name": "BC Gov News API Service 1.0",
   "url": "https://api.apis.guru/v2/specs/gov.bc.ca:news/1.0.json",
-  "description": "News API",
+  "description": "News releases, stories and fact sheets from the Government of British Columbia, Canada. It also holds the ministries, ministers, sectors, services, tags, themes, newsletters and homepage slides that organise them.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/gov.bc.ca/news/1.0/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://news.api.gov.bc.ca/api/Ministries/office-of-the-premier?api-version=1.0",
+    "format": "json",
+    "contains": "name"
+   },
+   {
+    "url": "https://news.api.gov.bc.ca/api/Posts/Latest/home/default?api-version=1.0&count=3",
+    "format": "json",
+    "contains": "publishDate"
+   },
+   {
+    "url": "https://news.api.gov.bc.ca/api/Ministries?api-version=1.0",
+    "format": "json",
+    "contains": "isActive"
+   }
   ]
  },
  {
@@ -29580,13 +29924,15 @@
   "id": "apod",
   "name": "APOD",
   "url": "https://api.apis.guru/v2/specs/nasa.gov:apod/1.0.0.json",
-  "description": "This endpoint structures the APOD imagery and associated metadata so that it can be repurposed for other applications.",
+  "description": "APOD is NASA's Astronomy Picture of the Day. The API returns one entry per day: title, date, a written explanation, the image or video URL, and a copyright credit when there is one. The archive starts on 1995-06-16 and runs to today.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/nasa.gov/apod/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "nba-stats-api",
@@ -29664,25 +30010,29 @@
   "id": "archive-api",
   "name": "Archive API",
   "url": "https://api.apis.guru/v2/specs/nytimes.com:archive/1.0.0.json",
-  "description": "The Archive API provides lists of NYT articles by month going back to 1851.",
+  "description": "The Archive API returns metadata for every New York Times article in a given month, from 1851 to the present. Each article record has a headline, abstract, publication date, section, byline, keywords and a link to the article page.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/nytimes.com/archive/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "article-search-api",
   "name": "Article Search API",
   "url": "https://api.apis.guru/v2/specs/nytimes.com:article_search/1.0.0.json",
-  "description": "With the Article Search API, you can search New York Times articles from Sept.",
+  "description": "The Article Search API searches New York Times articles from Sept. 18, 1851 to today. It returns headlines, abstracts, lead paragraphs, links, keywords and other article metadata as JSON. It does not return full article text.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/nytimes.com/article_search/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "books-api",
@@ -30084,13 +30434,15 @@
   "id": "api-v1",
   "name": "API V1",
   "url": "https://api.apis.guru/v2/specs/versioneye.com/v1.json",
-  "description": "VersionEye is a cross-platform search engine for free/libre/open source software libraries.",
+  "description": "API V1 is the VersionEye API, run by REIZ Solutions GmbH in Germany. VersionEye started as a search engine for open source libraries.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/versioneye.com/v1/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "enterobase-api",

@@ -1,0 +1,48 @@
+{
+ "id": "rush-hour-planner",
+ "summary": "Rush Hour Planner gives an hourly drive-time forecast for a road route in the US, UK or Canada. It returns the next 24 hours, or a chosen day up to 7 days ahead, plus the best departure time. It is run by the site rushhourplanner.com. It has one GET endpoint, /api/forecast, which returns JSON. It has no history, only forecasts.",
+ "goodFor": [
+  "A 'when should I leave' widget for a commute or trip",
+  "Comparing the best departure hour across several days",
+  "An assistant that answers 'how long will it take to drive from A to B tomorrow morning'"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key and no account. Send a plain GET request with from and to as city or address text. The date parameter is optional."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Use from software is allowed within the limits. If you show a forecast to anyone, say it is from Rush Hour Planner and link the route page (the response's citation field has this). Reselling or bulk-copying forecasts is not allowed.",
+  "termsUrl": "https://rushhourplanner.com/terms"
+ },
+ "limits": "Per IP: 60 cached reads an hour, 3 live lookups a minute (no burst) and about 20 an hour; a request that identifies as Claude or ChatGPT gets 10 times the per-minute and per-hour limits; about 100 live lookups a day per server instance, shared by all clients a",
+ "baseUrl": "https://rushhourplanner.com",
+ "examples": [
+  {
+   "title": "Next 24 hours, New York to Boston",
+   "url": "https://rushhourplanner.com/api/forecast?from=New+York%2C+NY&to=Boston%2C+MA",
+   "format": "json",
+   "contains": "best_departure",
+   "returns": "A forecast with best_departure and one departures item per hour, each with label, time, duration_minutes and duration_text. It also has from_place, to_place, timezone, freshness and a citation.",
+   "tested": true,
+   "preview": "{\n  \"source_name\": \"Rush Hour Planner\",\n  \"source_url\": \"https://rushhourplanner.com/?from=New+York%2C+NY&to=Boston%2C+MA\",\n  \"citation\": \"Forecast by Rush Hour Planner — https://rushhourplanner.com/?from=New+…\",\n  \"endpoint\": \"https://rushhourplanner.com/api/forecast?from=New+York%2C+NY&to=Boston…\",\n  \"cached\": true,\n  \"from\": \"New York, NY\",\n  \"to\": \"Boston, MA\",\n  \"from_place\": {\n    \"name\": \"New York\",\n    \"formattedAddress\": \"New York, NY, USA\",\n    \"lat\": 40.7127753,\n    \"lng\": -74.0059728\n  },\n  \"to_place\": {\n    \"name\": \"Boston\",\n    \"formattedAddress\": \"Boston, MA, USA\",\n    \"lat\": 42.3555076,\n    \"lng\": -71.0565364\n  },\n  \"timezone\": \"America/New_York\",\n  \"timezone_label\": \"Eastern Time\",\n  \"generated_at\": \"2026-12-31T06:17:23.544Z\",\n  \"…\": \"12 more fields\"\n}"
+  },
+  {
+   "title": "A UK route for tomorrow",
+   "url": "https://rushhourplanner.com/api/forecast?from=Manchester&to=Heathrow+Airport&date=tomorrow",
+   "format": "json",
+   "contains": "departures",
+   "returns": "The same forecast shape for the next day, with depart_date and day_label added. Hours that have already passed are removed.",
+   "tested": true,
+   "preview": "{\n  \"source_name\": \"Rush Hour Planner\",\n  \"source_url\": \"https://rushhourplanner.com/?from=Manchester&to=Heathrow+Airport&depar…\",\n  \"citation\": \"Forecast by Rush Hour Planner — https://rushhourplanner.com/?from=Manc…\",\n  \"endpoint\": \"https://rushhourplanner.com/api/forecast?from=Manchester&to=Heathrow+A…\",\n  \"cached\": false,\n  \"from\": \"Manchester\",\n  \"to\": \"Heathrow Airport\",\n  \"from_place\": null,\n  \"to_place\": null,\n  \"timezone\": \"Europe/London\",\n  \"timezone_label\": \"United Kingdom Time\",\n  \"generated_at\": \"2026-12-31T06:17:56.274Z\",\n  \"…\": \"14 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "The live-lookup limits are tight: 3 a minute and about 20 an hour per IP. A cache miss counts as a live lookup, so don't loop over many routes.",
+  "Night departures (11 PM to 5 AM local) have excluded: true. Their times are estimated from the nearest sampled hour, and they are never the best departure.",
+  "When the live lookup fails but a stored forecast exists, you get HTTP 200 with stale: true, stale_message and retry_after. Check for stale. Don't assume every 200 is fresh.",
+  "An unresolvable place gives HTTP 422, and a route with no drivable path gives a 200 with only a message and no departures. A bad or out-of-range date gives 400. Dates must be within 7 days ahead, and past dates fail."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 2
+}

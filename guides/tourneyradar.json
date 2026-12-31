@@ -1,0 +1,58 @@
+{
+ "id": "tourneyradar",
+ "summary": "TourneyRadar is a free REST API for over-the-board chess tournaments. It lists tournaments (about 14,600 to 17,000, depending on which README figure you trust) with name, city, country, dates, category (Classical, Rapid, Blitz), FIDE-rated flag, rounds, and map coordinates. The data is scraped weekly from Chess-Results.com and geocoded with Google Maps. It is run by one open-source maintainer, not by a chess federation.",
+ "goodFor": [
+  "A map or calendar of upcoming chess events near a country or city",
+  "A weekly alert for new FIDE-rated tournaments in one country",
+  "Counting tournaments by category or country"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key needed. You can send requests straight away. An optional free key (sent as an Authorization: Bearer or X-API-Key header) raises the rate limit; you get one by asking the maintainer on GitHub.",
+  "signupUrl": "https://github.com/AnayDhawan/tourneyradar-api"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The code is Apache-2.0, but no separate data licence is stated, and the data is scraped from Chess-Results.com, so reuse rights are unclear; check with both sources before commercial use.",
+  "termsUrl": "https://github.com/AnayDhawan/tourneyradar-api"
+ },
+ "limits": "Anonymous: 100 requests per minute; free key: 600; bulk key: 6000. Over the limit you get a 429 with a Retry-After header.",
+ "baseUrl": "https://tourneyradar-api.vercel.app",
+ "examples": [
+  {
+   "title": "Upcoming tournaments in India",
+   "url": "https://tourneyradar-api.vercel.app/v1/tournaments?country=IN&upcoming=true&limit=5",
+   "format": "json",
+   "contains": "country_code",
+   "returns": "A data array of up to 5 tournaments (id, name, city, date, end_date, category, fide_rated, rounds, lat, lng, source_url) plus meta with page, total and hasMore.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": \"cr_1542344\",\n      \"name\": \"Nagercoil***LITTLE CHAMPIONS CHESS ACADEMY  TOURNAMENT (December 31, 2…\",\n      \"location\": \"Little Champion Chess Academy\",\n      \"city\": \"Nagercoil\",\n      \"state\": \"Tamil Nadu\",\n      \"country\": \"India\",\n      \"country_code\": \"IN\",\n      \"lat\": 8.1647265,\n      \"lng\": 77.4227384,\n      \"category\": \"Rapid\",\n      \"date\": \"2026-12-31\",\n      \"end_date\": \"2026-12-31\",\n      \"…\": \"13 more fields\"\n    },\n    {\n      \"id\": \"cr_1566095\",\n      \"name\": \"Trial 1\",\n      \"location\": \"X\",\n      \"city\": \"X\",\n      \"state\": \"India\",\n      \"country\": \"India\",\n      \"country_code\": \"IN\",\n      \"lat\": 10.5782087,\n      \"lng\": 76.572459,\n      \"category\": null,\n      \"date\": \"2026-12-31\",\n      \"end_date\": \"2026-12-31\",\n      \"…\": \"13 more fields\"\n    },\n    \"… 3 more\"\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 5,\n    \"total\": 274,\n  …"
+  },
+  {
+   "title": "Search tournaments by name",
+   "url": "https://tourneyradar-api.vercel.app/v1/search?q=open&limit=2",
+   "format": "json",
+   "contains": "hasMore",
+   "returns": "The first 2 tournaments whose name, organizer or location match 'open', with a meta total.",
+   "tested": true,
+   "preview": "{\n  \"data\": [\n    {\n      \"id\": \"cr_1350779\",\n      \"name\": \"GPOA OPEN 2026 Přebor JmŠS v rapidu HD16, HD18 a HD20\",\n      \"location\": \"Obchodní Akademie  Znojmo\",\n      \"city\": \"Obchodní Akademie  Znojmo\",\n      \"state\": \"Czech Republic\",\n      \"country\": \"Czech Republic\",\n      \"country_code\": \"CZ\",\n      \"lat\": 48.8564399,\n      \"lng\": 16.0461196,\n      \"category\": \"Rapid\",\n      \"date\": \"2026-03-25\",\n      \"end_date\": \"2026-03-25\",\n      \"…\": \"13 more fields\"\n    },\n    {\n      \"id\": \"cr_1308592\",\n      \"name\": \"29. Schloss-Open 2026 A\",\n      \"location\": \"Werther\",\n      \"city\": \"Werther\",\n      \"state\": \"Germany\",\n      \"country\": \"Germany\",\n      \"country_code\": \"DE\",\n      \"lat\": 52.0738784,\n      \"lng\": 8.4147863,\n      \"category\": null,\n      \"date\": \"2026-03-26\",\n      \"end_date\": \"2026-03-29\",\n      \"…\": \"13 more fields\"\n    }\n  ],\n  \"meta\": {\n    \"page\": 1,\n    \"limit\": 2,\n  …"
+  },
+  {
+   "title": "Overall statistics",
+   "url": "https://tourneyradar-api.vercel.app/v1/stats",
+   "format": "json",
+   "contains": "byCategory",
+   "returns": "Totals for all tournaments, upcoming ones, countries, a count per category, and the time of the last scrape.",
+   "tested": true,
+   "preview": "{\n  \"data\": {\n    \"total\": 24524,\n    \"upcoming\": 1849,\n    \"countries\": 137,\n    \"byCategory\": {\n      \"Classical\": 5906,\n      \"Rapid\": 13045,\n      \"Blitz\": 3385\n    },\n    \"lastScrapedAt\": \"2026-12-27T08:45:43.67+00:00\"\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "I could not run live requests in this session. The examples come from the README and the endpoint list at the root URL, not from my own test calls.",
+  "The README's numbers disagree: '17,000+ tournaments in 130+ countries' in the intro, but the stats sample shows 14,603 tournaments in 70 countries. The directory's '140+ federations' claim is not backed by the docs. Call /v1/stats and /v1/countries for the rea",
+  "Parameters are strict. upcoming and fide_rated accept only lowercase true or false. country is a 2-letter code. Repeated, empty or invalid parameters return 400. limit is 1 to 100 for /v1/tournaments but up to 1000 for /v1/search.",
+  "Data is refreshed weekly, so very recent events may be missing. Check lastScrapedAt in /v1/stats. Errors come back as JSON like {\"error\":\"Tournament not found\",\"status\":404}."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

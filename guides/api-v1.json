@@ -1,0 +1,55 @@
+{
+ "id": "api-v1",
+ "summary": "API V1 is the VersionEye API, run by REIZ Solutions GmbH in Germany. VersionEye started as a search engine for open source libraries. The copy of the spec in our list only describes \"scans\": you upload dependency files (package manifests) and read back the results. The spec looks stale and does not match the live homepage, which documents a different call. I could not confirm that the endpoints still answer.",
+ "goodFor": [
+  "Reading back the results of a dependency scan you already ran",
+  "Checking a project's package files for outdated or risky libraries (if the service still runs)",
+  "Studying the old VersionEye OpenAPI spec as an example"
+ ],
+ "access": {
+  "key": "key",
+  "how": "An API key is required. The spec says to send it in a request header named apiKey. The homepage instead shows an Authorization: Bearer header for uploads. Sign up at versioneye.com to get a key. There is no shared demo key.",
+  "signupUrl": "https://www.versioneye.com/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The terms (in German, which is the binding version) cover business customers only and let VersionEye change or end free use at any time. They say nothing about reusing scan data, and the spec has no licence.",
+  "termsUrl": "https://www.versioneye.com/en/terms"
+ },
+ "limits": "No rate limit is published; the free tier is 5 file scans, then 1 € per scan or 50 € a month for 200 scans.",
+ "baseUrl": "https://www.versioneye.com",
+ "examples": [
+  {
+   "title": "List your scans",
+   "url": "https://www.versioneye.com/api/v1/scans?per_page=5",
+   "format": "json",
+   "contains": "id",
+   "returns": "A list of up to 5 of your scans. Send your key in the apiKey header (curl -H 'apiKey: YOUR_KEY'), not in the URL.",
+   "tested": false
+  },
+  {
+   "title": "List scans filtered by name",
+   "url": "https://www.versioneye.com/api/v1/scans?name=my-project&per_page=5",
+   "format": "json",
+   "contains": "name",
+   "returns": "Scans whose name matches my-project, up to 5. Needs the apiKey header.",
+   "tested": false
+  },
+  {
+   "title": "One scan by id",
+   "url": "https://www.versioneye.com/api/v1/scans/YOUR_SCAN_ID",
+   "format": "json",
+   "contains": "id",
+   "returns": "The result of one scan. Replace YOUR_SCAN_ID with an id from the list call. Needs the apiKey header.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "There is no public library search in this spec. The only calls are GET /api/v1/scans, /api/v1/scans/{id} and /api/v1/scans/{id}/files/{file_id}, and you need your own scans first.",
+  "Scans are created by POST with file uploads, which the spec does not list. The homepage shows POST https://api.versioneye.com/v1/scans with an Authorization: Bearer header, so the host and auth in the spec may be out of date.",
+  "I did not call any API endpoint, so I could not confirm that these examples return data today. The homepage loads, but https://www.versioneye.com/api returns 404.",
+  "Free use is not guaranteed. The terms let the operator end it or close free accounts without notice, and the service is for businesses only."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

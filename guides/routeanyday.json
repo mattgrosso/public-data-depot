@@ -1,0 +1,57 @@
+{
+ "id": "routeanyday",
+ "summary": "RouteAnyDay is a travel search API run by RouteAnyDay. It covers flights, hotels, Airbnb stays, tours, restaurants, eSIM plans and a lookup for cities and airports. Almost every search endpoint is a POST with a JSON body. Only the place lookup and the offer-details endpoint are GET. Place data comes from Travelpayouts, and the free tier is for non-commercial use.",
+ "goodFor": [
+  "Turning a city or airport name into an IATA code, place ID and coordinates for a travel app",
+  "Autocomplete for a departure or destination field",
+  "Feeding place IDs into the flight, hotel and tour search endpoints (POST) in a personal AI travel assistant"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for anonymous use. A GET to /v1/places worked with no key in our test. An optional free personal key raises the daily limit. You get it through a device sign-in flow (POST /v1/auth/device, then poll POST /v1/auth/device/token) with a Google or GitHub login. The spec does not say how to send the key, so check /llms.txt or /account.",
+  "signupUrl": "https://routeanyday.com/account"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The free tier is for personal AI assistants, prototyping and non-commercial evaluation, and you must keep RouteAnyDay attribution and handoff links; commercial apps, scheduled price monitoring and higher throughput need a paid plan or credit pack.",
+  "termsUrl": "https://routeanyday.com/terms"
+ },
+ "limits": "Anonymous use is 30 requests a day (stated on the homepage, not in the spec); a free personal key allows 120 searches a day and 1,500 a month; no per-minute limit is published.",
+ "examples": [
+  {
+   "title": "Find a city by name",
+   "url": "https://routeanyday.com/v1/places?q=paris&limit=2",
+   "format": "json",
+   "contains": "places",
+   "returns": "A count and a places list. The test returned Paris (city, PAR) and Paris Orly Airport (ORY), each with id, code, kind, name, country_code, lat and lng.",
+   "tested": true,
+   "preview": "{\n  \"count\": 2,\n  \"places\": [\n    {\n      \"id\": \"PAR\",\n      \"code\": \"PAR\",\n      \"kind\": \"city\",\n      \"name\": \"Paris\",\n      \"name_ru\": \"Париж\",\n      \"country\": \"France\",\n      \"country_ru\": \"Франция\",\n      \"country_code\": \"FR\",\n      \"city_code\": \"PAR\",\n      \"lat\": 48.856714,\n      \"lng\": 2.352197\n    },\n    {\n      \"id\": \"airport:ORY\",\n      \"code\": \"ORY\",\n      \"kind\": \"airport\",\n      \"name\": \"Paris Orly Airport\",\n      \"country\": \"France\",\n      \"country_code\": \"FR\",\n      \"city_code\": \"PAR\",\n      \"lat\": 48.728183,\n      \"lng\": 2.359625\n    }\n  ],\n  \"source\": \"travelpayouts\"\n}"
+  },
+  {
+   "title": "Look up an airport by IATA code",
+   "url": "https://routeanyday.com/v1/places?q=JFK&limit=3",
+   "format": "json",
+   "contains": "places",
+   "returns": "Matching airports and cities for the code, each with code, kind, name, country_code and coordinates. Built from the documented q and limit parameters; not run.",
+   "tested": true,
+   "preview": "{\n  \"count\": 1,\n  \"places\": [\n    {\n      \"id\": \"airport:JFK\",\n      \"code\": \"JFK\",\n      \"kind\": \"airport\",\n      \"name\": \"John F. Kennedy International Airport\",\n      \"country\": \"United States\",\n      \"country_code\": \"US\",\n      \"city_code\": \"NYC\",\n      \"lat\": 40.642235,\n      \"lng\": -73.78822\n    }\n  ],\n  \"source\": \"travelpayouts\"\n}"
+  },
+  {
+   "title": "Search within one country",
+   "url": "https://routeanyday.com/v1/places?q=tokyo&country=JP&limit=3",
+   "format": "json",
+   "contains": "places",
+   "returns": "Tokyo-area cities and airports limited to Japan, using the documented country filter. Not run.",
+   "tested": true,
+   "preview": "{\n  \"count\": 1,\n  \"places\": [\n    {\n      \"id\": \"TYO\",\n      \"code\": \"TYO\",\n      \"kind\": \"city\",\n      \"name\": \"Tokyo\",\n      \"name_ru\": \"Токио\",\n      \"country\": \"Japan\",\n      \"country_ru\": \"Япония\",\n      \"country_code\": \"JP\",\n      \"city_code\": \"TYO\",\n      \"lat\": 35.676092,\n      \"lng\": 139.65029\n    }\n  ],\n  \"source\": \"travelpayouts\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Only GET /v1/places and GET /v1/offers/{offerId} are GET. Flights, hotels, tours, restaurants, eSIM and booking links are all POST with a JSON body.",
+  "GET /v1/offers/{offerId} needs an offer_id from a POST search, so it cannot be called on its own.",
+  "The free tier is non-commercial and requires attribution. A product that earns money needs a paid plan.",
+  "The spec says only 'no API key required' and defines no auth scheme. It does not state the anonymous limit or how to send a key. The 30/day figure comes from the homepage."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

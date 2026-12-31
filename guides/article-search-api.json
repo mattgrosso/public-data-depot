@@ -1,0 +1,55 @@
+{
+ "id": "article-search-api",
+ "summary": "The Article Search API searches New York Times articles from Sept. 18, 1851 to today. It returns headlines, abstracts, lead paragraphs, links, keywords and other article metadata as JSON. It does not return full article text. The New York Times publishes it, and each search returns 10 results per page.",
+ "goodFor": [
+  "Find how often a topic or name appears in NYT headlines over time",
+  "Build a feed of the newest NYT stories on a subject, with links back to nytimes.com",
+  "Look up historic coverage of an event by date range"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up for a free developer account at developer.nytimes.com, register an app and enable the Article Search API to get a key. Send the key as the api-key query parameter. I could not load NYT's own pages, so check the exact signup steps there.",
+  "signupUrl": "https://developer.nytimes.com/signup"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not read NYT's terms of use, so I don't know what is allowed. Assume the articles are copyrighted and read the terms before you store, republish or sell anything.",
+  "termsUrl": "https://developer.nytimes.com/terms"
+ },
+ "limits": "Third-party pages say 500 requests per day and 5 per minute per key, shared across NYT APIs, but I could not confirm this on NYT's own site. Older pages give 4,000 per day and 10 per minute.",
+ "baseUrl": "https://api.nytimes.com/svc/search/v2",
+ "examples": [
+  {
+   "title": "Search articles for a word",
+   "url": "https://api.nytimes.com/svc/search/v2/articlesearch.json?q=election&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "docs",
+   "returns": "A response object with meta (hits, offset) and up to 10 docs, each with web_url, headline.main, abstract, pub_date and byline.",
+   "tested": false
+  },
+  {
+   "title": "Newest articles in a date range, headline fields only",
+   "url": "https://api.nytimes.com/svc/search/v2/articlesearch.json?q=climate&begin_date=20240101&end_date=20240131&sort=newest&fl=headline,web_url,pub_date&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "pub_date",
+   "returns": "Up to 10 January 2024 articles about climate, newest first, with only the headline, web_url and pub_date fields.",
+   "tested": false
+  },
+  {
+   "title": "Count articles by section",
+   "url": "https://api.nytimes.com/svc/search/v2/articlesearch.json?q=hurricane&facet_field=section_name&facet_filter=true&fl=headline&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "facets",
+   "returns": "A small docs list plus a facets block that counts matching articles by section_name.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "There is no demo key. Every request needs your own key, and requests without one are rejected.",
+  "The page parameter runs from 0 to 10, with 10 results per page. You can reach about 110 results per query, so narrow the search with begin_date and end_date to get more.",
+  "Dates use YYYYMMDD with no dashes. Filters go in fq and use Lucene syntax, for example fq=section_name:\"Sports\".",
+  "The APIs.guru spec link only holds a short summary. The full spec is in the nytimes/public_api_specs repository on GitHub. NYT's developer site blocked my fetch, so the limits and terms here come from third-party pages."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

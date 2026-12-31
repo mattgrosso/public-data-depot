@@ -1,0 +1,55 @@
+{
+ "id": "authorized-partner-api-specification",
+ "summary": "This is the OpenAPI spec for India's DigiLocker \"Authorized Partner\" API, published by the DigiLocker team (Government of India). It lets an approved app, with a user's consent, list and download documents from that user's DigiLocker account. It also covers issued documents, e-Aadhaar XML, user details and uploads. It is not an open dataset. Every data call acts on one signed-in user's own account. The spec lists only a beta server (betaapi.digitallocker.gov.in), so check with DigiLocker for the production address.",
+ "goodFor": [
+  "Letting a user connect their DigiLocker account so your app can fetch their issued documents (for example a driving licence or mark sheet) w",
+  "Reading a user's profile and list of issued or self-uploaded documents inside an onboarding or KYC flow",
+  "Pulling a user's e-Aadhaar data as XML after they approve access"
+ ],
+ "access": {
+  "key": "oauth",
+  "how": "You need a client_id and secret issued to you as a DigiLocker partner. The spec does not say how to apply; write to support@digitallocker.gov.in. The user signs in at the authorize URL and you get a code. You swap the code for an access token with POST /oauth2/1/token. You then send the token as an Authorization: Bearer YOUR_TOKEN header. There is no shared demo key.",
+  "signupUrl": "https://ndh.digitallocker.gov.in/"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The spec links to terms of service at https://ndh.digitallocker.gov.in/terms.php and has no licence field. I did not read those terms, so check them before you use this commercially.",
+  "termsUrl": "https://ndh.digitallocker.gov.in/terms.php"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://betaapi.digitallocker.gov.in/public",
+ "examples": [
+  {
+   "title": "Start user authorization (opens the DigiLocker sign-in page)",
+   "url": "https://betaapi.digitallocker.gov.in/public/oauth2/1/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback&state=abc123",
+   "format": "json",
+   "contains": "state",
+   "returns": "Send the user's browser here. After they sign in and approve, DigiLocker redirects to your redirect_uri with a code and your state value. Swap the code for a token at POST /oauth2/1/token.",
+   "tested": false
+  },
+  {
+   "title": "List documents issued to the user",
+   "url": "https://betaapi.digitallocker.gov.in/public/oauth2/1/files/issued",
+   "format": "json",
+   "contains": "details",
+   "returns": "A JSON object with a details section listing issued documents. Needs the header Authorization: Bearer YOUR_TOKEN. Pass a document URI to GET /oauth2/1/file/{uri} to download the file.",
+   "tested": false
+  },
+  {
+   "title": "List the user's self-uploaded documents",
+   "url": "https://betaapi.digitallocker.gov.in/public/oauth2/1/files/",
+   "format": "json",
+   "contains": "items",
+   "returns": "A JSON object with directory and items. Needs the header Authorization: Bearer YOUR_TOKEN.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "No example here works with a bare URL. Every data call needs a user's access token, which needs a partner client_id and a person who signs in and approves.",
+  "The only server in the spec is a beta one (betaapi.digitallocker.gov.in). I could not confirm a production address.",
+  "The spec is thin. It has no scopes, no rate limits and no examples. Some endpoints (such as /oauth2/2/files/issued) list no security. I read part of the spec only as a summary, so treat details as a rough map and ask DigiLocker for the partner docs.",
+  "Many endpoints are POST with form or JSON bodies (token, revoke, pull document, sign-up). Download endpoints return PDF, JPEG, PNG or XML, not JSON."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 0
+}

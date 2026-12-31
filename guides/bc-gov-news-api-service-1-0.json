@@ -1,0 +1,57 @@
+{
+ "id": "bc-gov-news-api-service-1-0",
+ "summary": "News releases, stories and fact sheets from the Government of British Columbia, Canada. It also holds the ministries, ministers, sectors, services, tags, themes, newsletters and homepage slides that organise them. The BC government publishes it. The spec was added to APIs.guru in 2018 and last updated in 2021, but the live service was still returning current data (ministry timestamps in December 2026) when we checked.",
+ "goodFor": [
+  "Show the latest BC government news releases in an app or feed",
+  "List BC ministries with their contacts and social links",
+  "Pull news by ministry, sector or theme"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key. The spec defines no authentication, and a request without one returned 200. Every request must include the query parameter api-version=1.0."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The spec carries an Apache 2.0 licence, but that covers the API description, not the news content, and no data terms were published on the pages we read; check BC government terms before reuse.",
+  "termsUrl": "https://www.apache.org/licenses/LICENSE-2.0"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://news.api.gov.bc.ca",
+ "examples": [
+  {
+   "title": "One ministry by key",
+   "url": "https://news.api.gov.bc.ca/api/Ministries/office-of-the-premier?api-version=1.0",
+   "format": "json",
+   "contains": "name",
+   "returns": "A single Ministry object for the Office of the Premier: key, name, ministerName, contact details, topPostKey and social links.",
+   "tested": true,
+   "preview": "{\n  \"childMinistryKey\": null,\n  \"childMinistryKeys\": [],\n  \"parentMinistryKey\": null,\n  \"ministryUrl\": \"https://gov.bc.ca/prem\",\n  \"displayAdditionalName\": null,\n  \"topicLinks\": [],\n  \"serviceLinks\": [],\n  \"newsletterLinks\": [],\n  \"ministerName\": \"Premier Lorne Doerkson\",\n  \"contactUser\": null,\n  \"secondContactUser\": null,\n  \"weekendContactNumber\": \"\",\n  \"…\": \"11 more fields\"\n}"
+  },
+  {
+   "title": "The three latest news items",
+   "url": "https://news.api.gov.bc.ca/api/Posts/Latest/home/default?api-version=1.0&count=3",
+   "format": "json",
+   "contains": "publishDate",
+   "returns": "An array of up to 3 Post objects with key, kind, publishDate, summary, reference and ministryKeys. This request comes from the spec and we did not run it.",
+   "tested": true,
+   "preview": "[\n  {\n    \"kind\": \"releases\",\n    \"atomId\": \"uuid:558cb948-a4d2-495f-b944-242ec681b660\",\n    \"summary\": \"Olivia remained the most popular name for baby girls in British Columb…\",\n    \"socialMediaSummary\": null,\n    \"socialMediaHeadline\": null,\n    \"keywords\": \"\",\n    \"publishDate\": \"2026-12-30T13:00:00-07:00\",\n    \"leadMinistryKey\": \"citizens-services-and-technology\",\n    \"hasMediaAssets\": false,\n    \"hasTranslations\": false,\n    \"isNewsOnDemand\": true,\n    \"assetUrl\": \"\",\n    \"…\": \"12 more fields\"\n  },\n  {\n    \"kind\": \"releases\",\n    \"atomId\": \"uuid:4aac9c26-4088-44bb-b8fe-26f95f025ae9\",\n    \"summary\": \"Conditions support payments to students while protecting public funds\",\n    \"socialMediaSummary\": \"\",\n    \"socialMediaHeadline\": \"New safeguards protect student-loan funding\",\n    \"keywords\": \"\",\n    \"publishDate\": \"2026-12-30T10:01:00-07:00\",\n  …"
+  },
+  {
+   "title": "All ministries",
+   "url": "https://news.api.gov.bc.ca/api/Ministries?api-version=1.0",
+   "format": "json",
+   "contains": "isActive",
+   "returns": "An array of every Ministry, including archived ones, about 69 KB. Each has key, name, isActive, topPostKey and featurePostKey.",
+   "tested": true,
+   "preview": "[\n  {\n    \"childMinistryKey\": null,\n    \"childMinistryKeys\": [],\n    \"parentMinistryKey\": null,\n    \"ministryUrl\": \"https://gov.bc.ca/prem\",\n    \"displayAdditionalName\": null,\n    \"topicLinks\": [],\n    \"serviceLinks\": [],\n    \"newsletterLinks\": [],\n    \"ministerName\": \"Premier Lorne Doerkson\",\n    \"contactUser\": null,\n    \"secondContactUser\": null,\n    \"weekendContactNumber\": \"\",\n    \"…\": \"11 more fields\"\n  },\n  {\n    \"childMinistryKey\": null,\n    \"childMinistryKeys\": [],\n    \"parentMinistryKey\": null,\n    \"ministryUrl\": \"https://gov.bc.ca/agri\",\n    \"displayAdditionalName\": null,\n    \"topicLinks\": [\n      {\n        \"uri\": \"https://buybc.gov.bc.ca/\",\n        \"key\": \"Buy BC\",\n        \"timestamp\": \"2026-12-07T13:12:00.1836776-07:00\"\n      },\n      {\n        \"uri\": \"https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/growbc…\",\n        \"key\": \"Feed BC\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "api-version=1.0 is required on every call. Leave it out and the request will likely fail.",
+  "Posts are fetched in two steps: list endpoints give post keys or Post objects, and /api/Posts/{key} gets one in full. The full text sits in documents[].detailsHtml, as HTML.",
+  "The ministry list includes archived entries with GUID keys and isActive false. Filter on isActive.",
+  "The documentation is only a generated spec. It has no examples, no error formats, no contact, no rate limits and no data terms. Only the Ministries endpoint was tested."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

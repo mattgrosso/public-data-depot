@@ -1,0 +1,57 @@
+{
+ "id": "toolalize",
+ "summary": "Toolalize is a small web API for converting units (17 categories such as length, weight, temperature, energy and data) and currencies. Unit factors are said to follow NIST SP 811 and BIPM SI. Currency rates come from openexchangerates.org and are USD-based. The site says they refresh every 6 hours, but the rates seen on 2026-12-31 were dated 2026-12-17. The OpenAPI file is the only API documentation. The site has no API docs page.",
+ "goodFor": [
+  "Converting a value between two units (cm to inches, km to miles) inside an app",
+  "Showing an approximate currency conversion with a rate and timestamp",
+  "Building a unit or currency picker from the /api/units list and /api/rates table"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to https://toolalize.com/api/..."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The OpenAPI file says \"Free to use with attribution\" and asks you to credit toolalize.com, but the Terms of Service page has no API or attribution section and says you may not copy or distribute site content without permission.",
+  "termsUrl": "https://toolalize.com/terms"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://toolalize.com",
+ "examples": [
+  {
+   "title": "Convert centimetres to inches",
+   "url": "https://toolalize.com/api/convert?value=10&from=cm&to=in",
+   "format": "json",
+   "contains": "result",
+   "returns": "A small object with result (3.93700787402), factor, formula, category, and from/to objects holding id and symbol.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"value\": 10,\n  \"from\": {\n    \"id\": \"centimeter\",\n    \"symbol\": \"cm\"\n  },\n  \"to\": {\n    \"id\": \"inch\",\n    \"symbol\": \"in\"\n  },\n  \"result\": 3.93700787402,\n  \"factor\": 0.393700787402,\n  \"formula\": \"cm × 0.393700787402 → in\",\n  \"category\": \"length\",\n  \"source\": \"https://toolalize.com/en/cm-to-inches\",\n  \"attribution\": \"toolalize.com\"\n}"
+  },
+  {
+   "title": "Convert US dollars to euros",
+   "url": "https://toolalize.com/api/convert/currency?value=100&from=USD&to=EUR",
+   "format": "json",
+   "contains": "rate",
+   "returns": "An object with result, rate, base, asOf (timestamp of the rate) and ratesSource.",
+   "tested": true,
+   "preview": "{\n  \"ok\": true,\n  \"value\": 100,\n  \"from\": \"USD\",\n  \"to\": \"EUR\",\n  \"result\": 93.6526,\n  \"rate\": 0.936526,\n  \"base\": \"USD\",\n  \"asOf\": \"2026-12-17T06:00:00.000Z\",\n  \"ratesSource\": \"openexchangerates.org\",\n  \"attribution\": \"toolalize.com\"\n}"
+  },
+  {
+   "title": "Current USD-based exchange rates",
+   "url": "https://toolalize.com/api/rates",
+   "format": "json",
+   "contains": "rates",
+   "returns": "A meta object (lastUpdated, base, source) and a rates map of currency code to number, about 2.7 KB.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"lastUpdated\": \"2026-12-17T06:00:00.000Z\",\n    \"base\": \"USD\",\n    \"source\": \"openexchangerates.org\"\n  },\n  \"rates\": {\n    \"AED\": 3.6725,\n    \"AFN\": 66.999997,\n    \"ALL\": 83.64516,\n    \"AMD\": 360.902908,\n    \"ANG\": 1.79,\n    \"AOA\": 915.666667,\n    \"ARS\": 1618.868497,\n    \"AUD\": 1.561728,\n    \"AWG\": 1.8025,\n    \"AZN\": 1.7,\n    \"BAM\": 1.83196,\n    \"BBD\": 2,\n    \"…\": \"160 more fields\"\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Currency rates can be stale. The rates seen on 2026-12-31 were dated 2026-12-17, despite the stated 6-hour refresh. Check asOf before relying on them.",
+  "The OpenAPI file lists no response schemas. The field names here come from live responses. The unit response gives from and to as objects, and the currency response gives them as plain strings.",
+  "Use /api/units to find valid unit ids and symbols. Unknown units, unknown currency codes or mismatched categories return HTTP 400.",
+  "Licence is ambiguous: the OpenAPI file asks for attribution to toolalize.com, but the Terms page says nothing about API use. Rates come from openexchangerates.org, whose terms may also apply. Ask the site owner before using it commercially."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 3
+}

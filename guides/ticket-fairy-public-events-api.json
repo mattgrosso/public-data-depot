@@ -1,0 +1,48 @@
+{
+ "id": "ticket-fairy-public-events-api",
+ "summary": "Live public events from the Ticket Fairy ticketing platform. Each event has a name, start date, timezone, starting price, venue, description and event URL. Ticket Fairy publishes it. It is current data, not an archive, though a past section exists. The listing is one endpoint with filters, and a separate batch endpoint looks up events by link or slug.",
+ "goodFor": [
+  "A feed of upcoming festivals or shows in one country or state",
+  "An events-near-a-date widget using a start and end date window",
+  "Showing starting ticket prices and links to the buy page"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-in. Send a plain GET to the listing endpoint. Keys are needed only for organiser tools on a different host."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I found no licence, attribution or reuse terms for the event data, only a note to read live prices from the API rather than quote a cached copy.",
+  "termsUrl": "https://www.ticketfairy.com/developers"
+ },
+ "limits": "120 requests per minute per client address; going over returns 429 with a Retry-After header.",
+ "baseUrl": "https://www.ticketfairy.com/api/v1",
+ "examples": [
+  {
+   "title": "Upcoming festivals, soonest first",
+   "url": "https://www.ticketfairy.com/api/v1/events/listing?search=festival&section_type=upcoming&sort=start_date&order=asc&size=20",
+   "format": "json",
+   "contains": "displayName",
+   "returns": "Up to 20 events in data.events, each with url, displayName, startDate, timezone, startingPrice and venue.",
+   "tested": true,
+   "preview": "{\n  \"data\": {\n    \"events\": [\n      {\n        \"url\": \"https://www.ticketfairy.com/event/songuara-tulum-december-30th\",\n        \"displayName\": \"SONGUARA TULUM - DECEMBER 30TH\",\n        \"subtitle\": null,\n        \"description\": \"<p>Music, nature and the energy of the night converge at SONGUARA TULU…\",\n        \"shortDescription\": \"Music, nature and the energy of the night converge at SONGUARA TULUM, …\",\n        \"eventTypes\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"minimumAge\": \"18\",\n        \"facebookEvent\": null,\n        \"twitterHashtag\": null,\n        \"currency\": \"…\",\n        \"startingPrice\": \"…\",\n        \"…\": \"11 more fields\"\n      },\n      {\n        \"url\": \"https://www.ticketfairy.com/event/sunrise-wellness-pass\",\n        \"displayName\": \"SUNRISE WELLNESS PASS\",\n        \"subtitle\": null,\n  …"
+  },
+  {
+   "title": "Upcoming events in one country",
+   "url": "https://www.ticketfairy.com/api/v1/events/listing?country=US&section_type=upcoming&sort=start_date&order=asc&size=5",
+   "format": "json",
+   "contains": "startingPrice",
+   "returns": "Five upcoming events in the US, with a data.pagination block for paging.",
+   "tested": true,
+   "preview": "{\n  \"data\": {\n    \"events\": [\n      {\n        \"url\": \"https://www.ticketfairy.com/event/new-year-s-eve-2027-party-with-stone…\",\n        \"displayName\": \"New Year's Eve 2027 Party with Stonestreet & DJ Illspin\",\n        \"subtitle\": null,\n        \"description\": \"<p>Ring in 2027 at Jerk Riley's in Pullman Square! Stonestreet plays l…\",\n        \"shortDescription\": \"Ring in 2027 at Jerk Riley's in Pullman Square! Stonestreet plays live…\",\n        \"eventTypes\": [\n          \"…\"\n        ],\n        \"tags\": [\n          \"…\"\n        ],\n        \"minimumAge\": null,\n        \"facebookEvent\": null,\n        \"twitterHashtag\": null,\n        \"currency\": \"…\",\n        \"startingPrice\": \"…\",\n        \"…\": \"11 more fields\"\n      },\n      {\n        \"url\": \"https://www.ticketfairy.com/event/new-years-eve-gatsbygala-richmond\",\n        \"displayName\": \"New Year's Eve GATSBY GALA (Richmond, VA - Harry's at Hofhemer)\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Responses are large because each event carries a full HTML description. Use a small size, such as 5 to 20. The default is 100 and the maximum is 200.",
+  "Set order yourself. The default is desc, so the newest start dates come first unless you pass order=asc.",
+  "For many pages, use the nextCursor value from data.pagination as the cursor parameter, with the same filters. A null nextCursor means the end. Cursor overrides page and size.",
+  "The documented date filters are from and to, and the brand filter is brandId. Search needs 2 to 120 characters. There is no single-event GET. To look up events by link or slug, POST to /events/batch, up to 25 at a time."
+ ],
+ "writtenAt": "2026-12-31",
+ "proven": 2
+}
