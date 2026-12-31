@@ -141,6 +141,7 @@ TheSportsDB | https://www.thesportsdb.com/documentation | Sports | none | https:
 Frankfurter | https://frankfurter.dev/ | Money & markets | none | https://api.frankfurter.dev/v1/latest?base=USD | rates | Daily currency exchange rates from the European Central Bank, back to 1999. |
 CoinGecko | https://docs.coingecko.com/ | Money & markets | none | https://api.coingecko.com/api/v3/ping | gecko | Cryptocurrency prices, market caps, volumes and history. | Limited use without a key.
 Alpha Vantage | https://www.alphavantage.co/documentation/ | Money & markets | key | | | Stock, currency and commodity prices and company fundamentals. | Free key, 25 requests a day.
+AI K-Stock Data (aikstockdata) | https://aikstockdata.com/en/api | Money & markets | none | https://aikstockdata.com/data/public/s/005930.json | 005930 | South Korean listed companies (KOSPI, KOSDAQ, KONEX): prior-day settled closing prices, DART disclosure receipt times, post-filing price paths, and quarterly and provisional earnings, as JSON and CSV. Also a hosted remote MCP server with 12 tools (https://mcp.aikstockdata.com/mcp). | No key. Free for non-commercial use with attribution; commercial redistribution not permitted. Prices are the prior day's settled close, not real-time. Index and market data from FSC public data under KOGL Type 1. Operated by SB Co., Ltd. (주식회사 에스비).
 
 # --- Transport
 WMATA (Washington Metro) | https://developer.wmata.com/ | Transport | key | | | Washington, DC Metro and bus: live arrivals, positions, alerts, stations and schedules. | Free key.
