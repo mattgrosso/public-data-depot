@@ -1,0 +1,55 @@
+{
+ "id": "betriebsstellen",
+ "summary": "Betriebsstellen are Deutsche Bahn's operating points (stations, halts, junctions and so on), each with an RL100 (DS100) code. The listed REST API no longer works: its host, api.deutschebahn.com, did not resolve when checked in January 2027. You can still get the data as files: DB InfraGO's infrastructure dataset on GovData (data as of November 2026) or older CSV copies of the code list on GitHub (2018 and 2021).",
+ "goodFor": [
+  "Turn an RL100 code such as AA into a station name (Hamburg-Altona).",
+  "Build a station-name search or autocomplete from a downloaded list, allowing for its age.",
+  "Map German rail infrastructure using DB InfraGO's GeoPackage or CSV download."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup is needed for the GovData catalogue requests or the GitHub file below. The old API needed an application login on DB's developer portal, but its address no longer works."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The GovData download files are marked CC BY 4.0, and the GitHub copy's README says the same for DB's list, so credit Deutsche Bahn / DB InfraGO.",
+  "termsUrl": "http://dcat-ap.de/def/licenses/cc-by/4.0"
+ },
+ "limits": "None published for these file and catalogue requests.",
+ "examples": [
+  {
+   "title": "Where to download the current infrastructure data",
+   "url": "https://www.govdata.de/ckan/api/3/action/package_show?id=infrastrukturdaten-der-db-infrago",
+   "format": "json",
+   "contains": "Infrastrukturdaten",
+   "returns": "The dataset record: the data date in notes, and under resources the ZIP download URLs (GeoPackage and CSV) with their licence.",
+   "tested": true,
+   "preview": "{\n  \"help\": \"https://ckan.govdata.de/api/3/action/help_show?name=package_show\",\n  \"success\": true,\n  \"result\": {\n    \"author\": null,\n    \"author_email\": null,\n    \"creator_user_id\": \"f512f73d-bed2-439d-8f6f-3fbc6048b24e\",\n    \"id\": \"ec56f77f-78f3-4696-abd4-02de85a9dd08\",\n    \"isopen\": false,\n    \"license_id\": \"\",\n    \"license_title\": \"\",\n    \"maintainer\": null,\n    \"maintainer_email\": null,\n    \"metadata_created\": \"2025-11-14T14:57:28.193653\",\n    \"metadata_modified\": \"2027-01-01T05:54:53.625265\",\n    \"name\": \"infrastrukturdaten-der-db-infrago\",\n    \"…\": \"17 more fields\"\n  }\n}"
+  },
+  {
+   "title": "Search the German open data catalogue for Betriebsstellen",
+   "url": "https://ckan.govdata.de/api/3/action/package_search?q=Betriebsstellen&rows=2",
+   "format": "json",
+   "contains": "results",
+   "returns": "Matching datasets with title, publisher, last modification and resource links.",
+   "tested": true,
+   "preview": "{\n  \"help\": \"https://ckan.govdata.de/api/3/action/help_show?name=package_search\",\n  \"success\": true,\n  \"result\": {\n    \"count\": 1,\n    \"facets\": {},\n    \"results\": [\n      {\n        \"author\": null,\n        \"author_email\": null,\n        \"creator_user_id\": \"f512f73d-bed2-439d-8f6f-3fbc6048b24e\",\n        \"id\": \"ec56f77f-78f3-4696-abd4-02de85a9dd08\",\n        \"isopen\": false,\n        \"license_id\": \"\",\n        \"license_title\": \"\",\n        \"maintainer\": null,\n        \"maintainer_email\": null,\n        \"metadata_created\": \"2025-11-14T14:57:28.193653\",\n        \"metadata_modified\": \"2027-01-01T05:54:53.625265\",\n        \"name\": \"infrastrukturdaten-der-db-infrago\",\n        \"…\": \"17 more fields\"\n      }\n    ],\n    \"sort\": \"score desc, metadata_modified desc\",\n    \"search_facets\": {}\n  }\n}"
+  },
+  {
+   "title": "The full list of RL100 codes (2021 copy, about 1.9 MB)",
+   "url": "https://raw.githubusercontent.com/capshort/API_for_DB_stations_and_stops/main/DBNetz-Betriebsstellenverzeichnis-Stand2021-10.csv",
+   "format": "csv",
+   "contains": "RL100-Code",
+   "returns": "A semicolon-separated file from a third-party GitHub repository, with code (RL100-Code), long and short name, type, operating status, validity dates and region.",
+   "tested": true
+  }
+ ],
+ "gotchas": [
+  "The old API (/betriebsstellen/v1) and many tutorials and wrappers that use it are out of date. The old dataset page on data.deutschebahn.com returns 404, and download-data.deutschebahn.com did not resolve.",
+  "The GitHub CSV is an unofficial, old copy. Some non-ASCII characters are garbled, and it has no coordinates in its columns.",
+  "The GovData record only links to ZIP files of about 22 to 34 MB. You cannot query single stations, and we did not open the ZIPs to check their columns.",
+  "DB's API Marketplace (developers.deutschebahn.com) returned a 503 error when checked, so we could not confirm whether a replacement API there, such as StaDa station data, covers your need."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

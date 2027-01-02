@@ -1,0 +1,57 @@
+{
+ "id": "canadian-nutrient-file-api",
+ "summary": "The Canadian Nutrient File is Health Canada's bilingual database of nutrient amounts in foods commonly eaten in Canada. Health Canada says the 2026 release covers 5,993 foods and up to 173 nutrients. The API returns foods, nutrients and serving sizes as JSON or XML, but its documentation does not say which release it serves or how far back the data goes.",
+ "goodFor": [
+  "Show the nutrients in a food, such as gouda cheese, in a food diary or recipe app.",
+  "Convert per-100 g values into household servings using the serving size factors.",
+  "Build an English and French food picker with Canadian food names."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send a GET request, with lang=en or fr and type=json or xml."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "Health Canada's 2026 CNF dataset is under the Open Government Licence - Canada, which allows commercial use with attribution; the API documentation itself states no licence, and an archived 2015 CNF notice also said not to modify nutrient values.",
+  "termsUrl": "https://open.canada.ca/en/open-government-licence-canada"
+ },
+ "limits": "None published.",
+ "baseUrl": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/",
+ "examples": [
+  {
+   "title": "The name of one food",
+   "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/food/?id=109&lang=en&type=json",
+   "format": "json",
+   "contains": "food_description",
+   "returns": "One record with food_code 109 and food_description \"Cheese, gouda\".",
+   "tested": true,
+   "preview": "[\n  {\n    \"food_code\": 109,\n    \"food_description\": \"Cheese, gouda\"\n  }\n]"
+  },
+  {
+   "title": "Serving sizes for gouda cheese",
+   "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/servingsize/?id=109&lang=en&type=json",
+   "format": "json",
+   "contains": "conversion_factor_value",
+   "returns": "A few serving measures such as \"50g\", each with a conversion_factor_value to apply to the per-100 g amounts.",
+   "tested": true,
+   "preview": "[\n  {\n    \"conversion_factor_value\": 0.5579,\n    \"food_code\": 109,\n    \"food_description\": \"Cheese, gouda\",\n    \"measure_name\": \"100ml diced\"\n  },\n  {\n    \"conversion_factor_value\": 1.3975,\n    \"food_code\": 109,\n    \"food_description\": \"Cheese, gouda\",\n    \"measure_name\": \"250ml, diced\"\n  },\n  \"… 2 more\"\n]"
+  },
+  {
+   "title": "All nutrient amounts in gouda cheese",
+   "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/nutrientamount/?id=109&lang=en&type=json",
+   "format": "json",
+   "contains": "nutrient_value",
+   "returns": "About 16,000 characters of records with nutrient_web_name, nutrient_value (per 100 g edible portion), nutrient_name_id and nutrient_source_id.",
+   "tested": true,
+   "preview": "[\n  {\n    \"food_code\": 109,\n    \"nutrient_value\": 0,\n    \"standard_error\": 0,\n    \"number_observation\": 0,\n    \"nutrient_name_id\": 401,\n    \"nutrient_web_name\": \"Vitamin C\",\n    \"nutrient_source_id\": 0\n  },\n  {\n    \"food_code\": 109,\n    \"nutrient_value\": 0,\n    \"standard_error\": 0,\n    \"number_observation\": 0,\n    \"nutrient_name_id\": 620,\n    \"nutrient_web_name\": \"20:4\",\n    \"nutrient_source_id\": 4\n  },\n  \"… 97 more\"\n]"
+  }
+ ],
+ "gotchas": [
+  "The documented parameters have no name search. To find a food code, download the whole food list (about 470,000 characters) by leaving out id, then search it yourself.",
+  "The docs describe a \"result\" wrapper, but tested responses have none. Lists come back as bare arrays, and a single nutrient name comes back as a plain object.",
+  "Nutrient amounts do not include units. Look up nutrient_name_id at the nutrientname endpoint to get the unit.",
+  "The documentation has copy-paste errors. Its nutrient amount examples point to /api/drug/ instead of /api/canadian-nutrient-file/."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

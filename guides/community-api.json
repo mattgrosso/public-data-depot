@@ -1,0 +1,54 @@
+{
+ "id": "community-api",
+ "summary": "Reader comments on New York Times articles, published by The New York Times. Do not build on it: the API was already marked deprecated, NYT has stopped new sign-ups, and it starts deleting developer accounts on January 4, 2027, after which their keys stop working. The old documentation covers recent comments and lookups by date, article URL or user ID, and does not say how far back the data goes.",
+ "goodFor": [
+  "Maintaining or retiring old code that calls this API, using the documented request shapes",
+  "Studying how readers responded to one article, only if you already hold a working key and it has not yet been deleted",
+  "Deciding to drop NYT comments from a project plan and look for another source"
+ ],
+ "access": {
+  "key": "key",
+  "how": "You cannot get a new key: NYT's developer portal has stopped accepting registrations. An existing key goes in the api-key query parameter, and stops working once its account is deleted (starting January 4, 2027)."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "Third-party summaries say NYT's free APIs are for non-commercial use, require credit (\"Data provided by The New York Times\") and bar AI training; NYT's own terms page could not be read to confirm this.",
+  "termsUrl": "http://developer.nytimes.com/tou"
+ },
+ "limits": "The old Community API document says 5,000 requests a day; recent third-party sources give 500 a day and 5 a minute for other NYT APIs, and the current figure for this one is unconfirmed.",
+ "baseUrl": "https://api.nytimes.com/svc/community/v3",
+ "examples": [
+  {
+   "title": "The most recent reader comments",
+   "url": "https://api.nytimes.com/svc/community/v3/user-content/recent.json?api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "results",
+   "returns": "A list of recent comments under results, with fields such as commentBody, createDate, userDisplayName and recommendationCount.",
+   "tested": false
+  },
+  {
+   "title": "Comments on one article",
+   "url": "https://api.nytimes.com/svc/community/v3/user-content/url.json?api-key=YOUR_KEY&url=http%3A%2F%2Fwww.nytimes.com%2F2008%2F01%2F02%2Fopinion%2F02diamond.html",
+   "format": "json",
+   "contains": "totalCommentsFound",
+   "returns": "The comments on that article under results, with totalCommentsFound and comment text, replies and editorsSelection.",
+   "tested": false
+  },
+  {
+   "title": "Comments from one day",
+   "url": "https://api.nytimes.com/svc/community/v3/user-content/by-date.json?api-key=YOUR_KEY&date=2008-01-02",
+   "format": "json",
+   "contains": "totalCommentsFound",
+   "returns": "Comments for that date under results, paged 25 at a time with the offset parameter.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The service is closing: new registrations have stopped, and existing accounts are deleted starting January 4, 2027.",
+  "The examples come from NYT's old documentation and were not run. That documentation shows http; they use https here so the key is not sent unencrypted.",
+  "The url value must be URL-encoded.",
+  "For commercial use of Times content, NYT's notice points to licensing at https://nytlicensing.com/contact/."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

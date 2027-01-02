@@ -1,0 +1,56 @@
+{
+ "id": "biolink-api",
+ "summary": "BioLink was the Monarch Initiative's API linking diseases, genes and phenotypes. It has been replaced by the Monarch API v3: the old requests I tried returned 404, and Monarch announced it would shut BioLink down in March 2024. The examples here use v3, which serves Monarch's knowledge graph, built from many outside biomedical sources.",
+ "goodFor": [
+  "A disease lookup that lists its symptoms (phenotypes) and how often they occur.",
+  "Finding which gene is recorded as causing a rare disease, such as FBN1 for Marfan syndrome.",
+  "Turning a typed disease name into a standard ID (MONDO) that other biomedical datasets can use."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to the v3 address; interactive docs are at https://api-v3.monarchinitiative.org/v3/docs."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "I could not read an official data terms page; the website code is BSD-3-Clause, but the data comes from many sources that keep their own licences, so check each source you use."
+ },
+ "limits": "None published that I could find.",
+ "baseUrl": "https://api-v3.monarchinitiative.org/v3/api",
+ "examples": [
+  {
+   "title": "Find the ID for a disease by name",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/search?q=marfan&category=biolink:Disease&limit=2",
+   "format": "json",
+   "contains": "MONDO:0007947",
+   "returns": "The total match count and two diseases in items, each with id, name and category; Marfan syndrome is MONDO:0007947.",
+   "tested": true,
+   "preview": "{\n  \"limit\": 2,\n  \"offset\": 0,\n  \"total\": 24,\n  \"items\": [\n    {\n      \"id\": \"MONDO:0017310\",\n      \"category\": \"biolink:Disease\",\n      \"name\": \"Marfan and Marfan-related disorder\",\n      \"description\": null,\n      \"xref\": [\n        \"GARD:0021129\",\n        \"MEDGEN:1842966\",\n        \"… 2 more\"\n      ],\n      \"synonym\": null,\n      \"exact_synonym\": null,\n      \"broad_synonym\": null,\n      \"narrow_synonym\": null,\n      \"related_synonym\": null,\n      \"deprecated\": null,\n      \"in_taxon\": null,\n      \"…\": \"26 more fields\"\n    },\n    {\n      \"id\": \"MONDO:0007947\",\n      \"category\": \"biolink:Disease\",\n      \"name\": \"Marfan syndrome\",\n      \"description\": \"A disorder of the connective tissue. Connective tissue provides streng…\",\n      \"xref\": [\n        \"DOID:14323\",\n        \"GARD:0016535\",\n        \"… 15 more\"\n      ],\n      \"synonym\": [\n        \"MFS\",\n        \"MFS1\",\n        \"… 4 more\"\n      ],\n  …"
+  },
+  {
+   "title": "Which gene causes Marfan syndrome",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/association?object=MONDO:0007947&category=biolink:CausalGeneToDiseaseAssociation&limit=3",
+   "format": "json",
+   "contains": "FBN1",
+   "returns": "Gene-to-disease records with subject_label (the gene, such as FBN1), predicate, object_label and primary_knowledge_source.",
+   "tested": true,
+   "preview": "{\n  \"limit\": 3,\n  \"offset\": 0,\n  \"total\": 4,\n  \"items\": [\n    {\n      \"id\": \"uuid:a86ae2ac-ed2f-4b32-882e-410e9a63f715\",\n      \"predicate\": \"biolink:causes\",\n      \"category\": \"biolink:CausalGeneToDiseaseAssociation\",\n      \"agent_type\": \"not_provided\",\n      \"aggregator_knowledge_source\": [\n        \"infores:monarchinitiative\"\n      ],\n      \"knowledge_level\": \"not_provided\",\n      \"primary_knowledge_source\": \"infores:omim\",\n      \"file_source\": \"omim_gene_to_disease_edges\",\n      \"provided_by\": \"omim_gene_to_disease_edges\",\n      \"publications\": null,\n      \"qualifiers\": null,\n      \"has_evidence\": null,\n      \"…\": \"62 more fields\"\n    },\n    {\n      \"id\": \"deadf89a-b6e4-437b-8a26-6622da3198be\",\n      \"predicate\": \"biolink:causes\",\n      \"category\": \"biolink:CausalGeneToDiseaseAssociation\",\n      \"agent_type\": \"manual_agent\",\n      \"aggregator_knowledge_source\": [\n  …"
+  },
+  {
+   "title": "Symptoms recorded for Marfan syndrome",
+   "url": "https://api-v3.monarchinitiative.org/v3/api/association?subject=MONDO:0007947&category=biolink:DiseaseToPhenotypicFeatureAssociation&limit=3",
+   "format": "json",
+   "contains": "object_label",
+   "returns": "Three of the matching records (181 when tested), with object_label (the symptom), its HP ID, frequency and onset where known, and the source.",
+   "tested": true,
+   "preview": "{\n  \"limit\": 3,\n  \"offset\": 0,\n  \"total\": 181,\n  \"items\": [\n    {\n      \"id\": \"uuid:8eacf2fc-d8a7-11f1-ae73-e4fade41113c\",\n      \"predicate\": \"biolink:has_phenotype\",\n      \"category\": \"biolink:DiseaseToPhenotypicFeatureAssociation\",\n      \"agent_type\": \"manual_agent\",\n      \"aggregator_knowledge_source\": [\n        \"infores:monarchinitiative\",\n        \"infores:hpo-annotations\"\n      ],\n      \"knowledge_level\": \"knowledge_assertion\",\n      \"primary_knowledge_source\": \"infores:omim\",\n      \"file_source\": \"hpoa_disease_to_phenotype_edges\",\n      \"provided_by\": \"hpoa_disease_to_phenotype_edges\",\n      \"publications\": [\n        \"PMID:8530937\"\n      ],\n      \"qualifiers\": null,\n      \"has_evidence\": [\n        \"ECO:0006017\"\n      ],\n      \"…\": \"62 more fields\"\n    },\n    {\n      \"id\": \"uuid:8eacf30f-d8a7-11f1-ae73-e4fade41113c\",\n      \"predicate\": \"biolink:has_phenotype\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Old BioLink code will not work by just changing the host. Paths such as /api/bioentity/... were replaced by /v3/api/entity, /search and /association.",
+  "The 'subject' and 'object' direction matters: for a disease's causal genes, the disease is the object; for its symptoms, it is the subject.",
+  "Responses can be large. One disease record from /entity was about 87,000 characters, and /autocomplete returned about 370,000 characters and 10 items even with limit=3.",
+  "Biolink is also the name of a data model. The 'biolink:' prefix in v3 category names refers to that model, not the old API."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

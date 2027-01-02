@@ -1,0 +1,54 @@
+{
+ "id": "covid-19-data-api",
+ "summary": "COVID-19 case totals for the world and by country, including reports for a given date. The spec names covid19-api.com, which no longer resolves. The same paths appear to be served by Gramzivi's \"COVID-19 data\" listing on RapidAPI, but the spec has no host, field descriptions or start date, and we could not confirm the data is still updated.",
+ "goodFor": [
+  "Showing worldwide confirmed cases and deaths on a dashboard, with the last update time visible",
+  "Looking up a country's totals by its two-letter or three-letter code",
+  "Fetching one country's figures for a date in 2020 to chart or compare"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Sign up at RapidAPI, subscribe to Gramzivi's \"COVID-19 data\" API, and send your key in the X-RapidAPI-Key header with X-RapidAPI-Host: covid-19-data.p.rapidapi.com. RapidAPI also accepts the key as the rapidapi-key query parameter, as in the examples.",
+  "signupUrl": "https://rapidapi.com/Gramzivi/api/covid-19-data"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "We could not find readable terms or a data licence: the spec has none, and the RapidAPI pages did not load their text for us."
+ },
+ "limits": "We could not read the plan quotas; check the pricing tab on the RapidAPI listing before you build.",
+ "baseUrl": "https://covid-19-data.p.rapidapi.com",
+ "examples": [
+  {
+   "title": "Latest worldwide totals",
+   "url": "https://covid-19-data.p.rapidapi.com/totals?format=json&rapidapi-key=YOUR_KEY",
+   "format": "json",
+   "contains": "confirmed",
+   "returns": "World totals, including confirmed cases and deaths; check the update date before calling them current.",
+   "tested": false
+  },
+  {
+   "title": "Latest totals for Italy",
+   "url": "https://covid-19-data.p.rapidapi.com/country/code?code=it&format=json&rapidapi-key=YOUR_KEY",
+   "format": "json",
+   "contains": "confirmed",
+   "returns": "Italy's latest stored figures, including confirmed cases and deaths.",
+   "tested": false
+  },
+  {
+   "title": "Italy's figures on 1 April 2020",
+   "url": "https://covid-19-data.p.rapidapi.com/report/country/code?code=it&date=2020-04-01&date-format=YYYY-MM-DD&format=json&rapidapi-key=YOUR_KEY",
+   "format": "json",
+   "contains": "confirmed",
+   "returns": "The report for Italy on that date, including confirmed cases and deaths.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The examples are built from the spec and have not been run with a key. The RapidAPI host comes from outside the spec; a request to /totals without a key returned 401.",
+  "covid19-api.com does not resolve. The similarly named api.covid19api.com is a different service that refuses connections and is reported to have ended in May 2023.",
+  "A key in the URL can leak through logs or browser code, and one RapidAPI key covers your whole account. Use the header from a server in real apps.",
+  "For historical data with no key, look at the separate service covid-api.com: https://covid-api.com/api/reports/total?date=2023-03-09 returned world totals when we tried it. Its paths differ from this spec."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

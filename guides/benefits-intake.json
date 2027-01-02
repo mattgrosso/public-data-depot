@@ -1,0 +1,58 @@
+{
+ "id": "benefits-intake",
+ "summary": "This is a US Department of Veterans Affairs API for sending PDF benefit claim documents to the Veterans Benefits Administration and checking what happened to them. It is a submission service, not a dataset: there is no history or records to browse. You can only look up the status of uploads by their ID.",
+ "goodFor": [
+  "A tool for a Veterans Service Organization that uploads claim PDFs and their attachments to VA.",
+  "A status tracker that shows whether each submission is pending, received, processing, successful or in error.",
+  "A pre-submission check that tests whether a PDF meets VA's file rules, using the validate_document POST."
+ ],
+ "access": {
+  "key": "key",
+  "how": "Request a sandbox key on the VA developer site and send it in an HTTP header named apikey. Production needs a separate review by VA, and VA says consumers must be US-based.",
+  "signupUrl": "https://developer.va.gov/explore/api/benefits-intake/sandbox-access"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "We could not read the full terms of service; VA's production access page says it does not allow selling or monetizing Veteran data, and you must follow privacy laws for anything you get through the API.",
+  "termsUrl": "https://developer.va.gov/terms-of-service"
+ },
+ "limits": "VA's general developer pages give 60 requests per minute per consumer, with HTTP 429 when you go over; the Benefits Intake spec itself states no number.",
+ "baseUrl": "https://sandbox-api.va.gov/services/vba_documents/v1",
+ "examples": [
+  {
+   "title": "Is the service up? (no key)",
+   "url": "https://api.va.gov/services/vba_documents/v1/healthcheck",
+   "format": "json",
+   "contains": "status",
+   "returns": "A short health record with description, status (\"pass\" when checked on 2027-01-02) and time.",
+   "tested": true,
+   "preview": "{\n  \"description\": \"VBA Documents API health check\",\n  \"status\": \"pass\",\n  \"time\": \"2027-01-02T06:21:38Z\"\n}"
+  },
+  {
+   "title": "Which API version is current? (no key)",
+   "url": "https://api.va.gov/internal/docs/benefits-intake/metadata.json",
+   "format": "json",
+   "contains": "versions",
+   "returns": "The API name and its versions, showing v1 as the current version, its spec path and the apikey security type.",
+   "tested": true,
+   "preview": "{\n  \"meta\": {\n    \"display_name\": \"Benefits Intake API\",\n    \"display_description\": \"Submit PDF claims\",\n    \"signup_id\": \"benefits\",\n    \"versions\": [\n      {\n        \"version\": \"v1\",\n        \"internal_only\": false,\n        \"status\": \"Current Version\",\n        \"path\": \"/internal/docs/benefits-intake/v1/openapi.json\",\n        \"sf_path\": \"/internal/docs/benefits-intake/v1/openapi.json\",\n        \"healthcheck\": \"https://api.va.gov/services/vba_documents/v1/healthcheck\",\n        \"intended_use\": \"external\",\n        \"security\": [\n          \"…\"\n        ],\n        \"security_api_key\": \"vba_documents\",\n        \"security_oauth\": [\n          \"…\"\n        ],\n        \"public_apply_page\": true\n      }\n    ]\n  }\n}"
+  },
+  {
+   "title": "The full API reference (no key)",
+   "url": "https://api.va.gov/internal/docs/benefits-intake/v1/openapi.json",
+   "format": "json",
+   "contains": "openapi",
+   "returns": "The OpenAPI file with every endpoint, the file and metadata rules, statuses and error codes; it is about 60 KB.",
+   "tested": true,
+   "preview": "{\n  \"openapi\": \"3.0.0\",\n  \"info\": {\n    \"version\": \"1.0.0\",\n    \"title\": \"Benefits Intake\",\n    \"description\": \"The Benefits Intake API enables authorized third-party systems, such a…\",\n    \"contact\": {\n      \"name\": \"va.gov\"\n    }\n  },\n  \"tags\": [\n    {\n      \"name\": [\n        \"VBA Documents\"\n      ],\n      \"description\": \"VA Benefits document upload functionality\"\n    }\n  ],\n  \"servers\": [\n    {\n      \"url\": \"https://sandbox-api.va.gov/services/vba_documents/{version}\",\n      \"description\": \"Sandbox\",\n      \"variables\": {\n        \"version\": \"…\"\n      }\n    },\n    {\n      \"url\": \"https://api.va.gov/services/vba_documents/{version}\",\n      \"description\": \"Production\",\n      \"variables\": {\n        \"version\": \"…\"\n      }\n    }\n  ],\n  \"basePath\": \"/services/vba_documents/v1\",\n  \"consumes\": [\n    \"application/json\"\n  ],\n  \"produces\": [\n    \"application/json\"\n  ],\n  \"paths\": {\n  …"
+  }
+ ],
+ "gotchas": [
+  "The examples here are service and documentation requests. The status request is GET /uploads/{id} with the apikey header, and it needs the ID of an upload you created first with POST /uploads.",
+  "Uploading takes two steps: POST /uploads returns a signed URL, then you PUT a multipart form to it within 15 minutes. The PUT needs no apikey header.",
+  "In the sandbox nothing is sent on to VA, and status stops at \"received\" unless you simulate another one. VA health benefit forms such as 10-10EZ and 10-10d are not allowed.",
+  "The APIs.guru copy of the spec is old (2023). For example, it gives a smaller page size limit than VA's current file, so use the api.va.gov spec."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

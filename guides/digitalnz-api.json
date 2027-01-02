@@ -1,0 +1,58 @@
+{
+ "id": "digitalnz-api",
+ "summary": "DigitalNZ's API searches metadata about New Zealand digital items: images, newspapers, books, audio, archives, research and more, gathered from many organisations. A search for \"health\" matched about 1.5 million records, mostly from the National Library of New Zealand. It is run by New Zealand's Department of Internal Affairs.",
+ "goodFor": [
+  "A search box for historic New Zealand photos, with thumbnails and links back to the holding institution.",
+  "Finding openly licensed or commercially usable New Zealand images on a topic.",
+  "Counting which organisations hold the most material on a subject, using facets."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key is needed for public content. For your own quota, create an account at digitalnz.org, choose \"my API key\" from the account menu, and send the key in the HTTP header Authentication-Token.",
+  "signupUrl": "https://digitalnz.org/developers/getting-started"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "Metadata is for non-commercial use by default; commercial use needs an API key, is limited to records marked is_commercial_use, and must follow each record's rights, and you must link back to the source.",
+  "termsUrl": "https://digitalnz.org/about/terms-of-use/developer-api-terms-of-use"
+ },
+ "limits": "The terms allow 10,000 calls a day per key, or 10,000 a day shared between everyone without a key, and DigitalNZ may change this.",
+ "baseUrl": "https://api.digitalnz.org",
+ "examples": [
+  {
+   "title": "Search for records about kiwi",
+   "url": "https://api.digitalnz.org/v3/records.json?text=kiwi&per_page=2&fields=id,title,content_partner,rights,source_url",
+   "format": "json",
+   "contains": "result_count",
+   "returns": "A search object with result_count and two results, each with id, title, content_partner, rights and source_url.",
+   "tested": true,
+   "preview": "{\n  \"search\": {\n    \"page\": 1,\n    \"per_page\": 2,\n    \"result_count\": 325955,\n    \"request_url\": \"https://api.digitalnz.org/v3/records.json?text=kiwi&per_page=2&fields=…\",\n    \"results\": [\n      {\n        \"id\": 41278482,\n        \"title\": \"John Edward Fowler\",\n        \"content_partner\": [\n          \"…\"\n        ],\n        \"rights\": \"Creative Commons Attribution 4.0 International License\",\n        \"source_url\": \"http://api.digitalnz.org/records/41278482/source\"\n      },\n      {\n        \"id\": 49676548,\n        \"title\": \"small kiokio, Blechnum procerum (G.Forst.) Sw.\",\n        \"content_partner\": [\n          \"…\"\n        ],\n        \"rights\": \"CC BY 4.0\",\n        \"source_url\": \"http://api.digitalnz.org/records/49676548/source\"\n      }\n    ],\n    \"facets\": {}\n  },\n  \"api_terms_of_use\": \"https://api.digitalnz.org/terms-of-use\"\n}"
+  },
+  {
+   "title": "Earthquake images marked for commercial use",
+   "url": "https://api.digitalnz.org/v3/records.json?text=earthquake&and%5Bcategory%5D%5B%5D=Images&and%5Bis_commercial_use%5D=true&per_page=3&fields=id,title,thumbnail_url,rights,source_url",
+   "format": "json",
+   "contains": "thumbnail_url",
+   "returns": "Three image records with title, thumbnail_url, rights and source_url; the flag covers metadata use, and a record's rights can still say \"All rights reserved\".",
+   "tested": true,
+   "preview": "{\n  \"search\": {\n    \"page\": 1,\n    \"per_page\": 3,\n    \"result_count\": 5356,\n    \"request_url\": \"https://api.digitalnz.org/v3/records.json?text=earthquake&and%5Bcatego…\",\n    \"results\": [\n      {\n        \"id\": 39820246,\n        \"title\": \"Earthquake\",\n        \"rights\": \"All rights reserved\",\n        \"thumbnail_url\": \"https://collection.nelsonmuseum.co.nz/records/images/small/95826/7faf7…\",\n        \"source_url\": \"http://api.digitalnz.org/records/39820246/source\"\n      },\n      {\n        \"id\": 39820264,\n        \"title\": \"Earthquake\",\n        \"rights\": \"All rights reserved\",\n        \"thumbnail_url\": \"https://collection.nelsonmuseum.co.nz/records/images/small/95836/1715e…\",\n        \"source_url\": \"http://api.digitalnz.org/records/39820264/source\"\n      },\n      \"… 1 more\"\n    ],\n    \"facets\": {}\n  },\n  \"api_terms_of_use\": \"https://api.digitalnz.org/terms-of-use\"\n}"
+  },
+  {
+   "title": "Which organisations hold the most on health",
+   "url": "https://api.digitalnz.org/v3/records.json?text=health&per_page=0&facets=content_partner&facets_per_page=10",
+   "format": "json",
+   "contains": "content_partner",
+   "returns": "No records, only the total result_count and record counts for ten content partners under search.facets.",
+   "tested": true,
+   "preview": "{\n  \"search\": {\n    \"page\": 1,\n    \"per_page\": 0,\n    \"result_count\": 1549994,\n    \"request_url\": \"https://api.digitalnz.org/v3/records.json?text=health&per_page=0&facet…\",\n    \"results\": [],\n    \"facets\": {\n      \"content_partner\": {\n        \"National Library of New Zealand\": 1377125,\n        \"Radio New Zealand\": 74916,\n        \"University of Otago\": 12225,\n        \"FigShare\": 10316,\n        \"Department of Internal Affairs\": 9636,\n        \"Directory of Open Access Journals\": 9495,\n        \"The University of Auckland Library\": 8743,\n        \"Figure.NZ\": 5793,\n        \"Massey University\": 3992,\n        \"Auckland University of Technology\": 3870\n      }\n    }\n  },\n  \"api_terms_of_use\": \"https://api.digitalnz.org/terms-of-use\"\n}"
+  }
+ ],
+ "gotchas": [
+  "Results are nested under a top-level \"search\" object. The published OpenAPI file shows a flat response, which does not match the live API.",
+  "Send the key in the Authentication-Token header. The OpenAPI file also declares an api_key query parameter, which conflicts with the docs.",
+  "is_commercial_use does not clear the images themselves. Check rights on each record; large thumbnails and the digital objects need the owner's permission.",
+  "per_page tops out at 100 and defaults to 20. sort only accepts date or syndication_date."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

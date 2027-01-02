@@ -1,0 +1,54 @@
+{
+ "id": "books-api",
+ "summary": "This API is being shut down. The New York Times has announced that developer accounts will be deleted starting January 4, 2027, and keys will then stop working, so don't build anything new on it. It served NYT bestseller lists, which an older NYT document dates back to June 2008, and its published spec also covers book reviews.",
+ "goodFor": [
+  "If you already have a key: check what ranked on a bestseller list on a past date, before the shutdown.",
+  "If you already have an app using it: find the calls you need to replace or remove.",
+  "Before January 4, 2027: confirm which response fields your code depends on, such as title, author, ISBN, rank and weeks on list."
+ ],
+ "access": {
+  "key": "key",
+  "how": "Only an existing NYT developer key is any use, sent as the api-key query parameter, and only until the shutdown begins on January 4, 2027. A third-party code project reports that NYT stopped issuing new keys in December 2026."
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "A secondhand quote of NYT's API terms bars any commercial purpose; the official terms page could not be read, so check it before reusing any data you saved.",
+  "termsUrl": "https://developer.nytimes.com/terms"
+ },
+ "limits": "Third-party sources report 500 requests per day and 5 per minute; an older NYT document says 1,000 per day, and the current official figure could not be checked.",
+ "baseUrl": "https://api.nytimes.com/svc/books/v3",
+ "examples": [
+  {
+   "title": "The names of the bestseller lists",
+   "url": "https://api.nytimes.com/svc/books/v3/lists/names.json?api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "list_name_encoded",
+   "returns": "Each list's display_name, the list_name_encoded value used in other requests, and its oldest and newest published dates.",
+   "tested": false
+  },
+  {
+   "title": "The hardcover fiction list for a past date",
+   "url": "https://api.nytimes.com/svc/books/v3/lists/2019-01-20/hardcover-fiction.json?api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "weeks_on_list",
+   "returns": "The books on that list under results.books, with rank, title, author, ISBNs and weeks_on_list.",
+   "tested": false
+  },
+  {
+   "title": "All the lists for one week",
+   "url": "https://api.nytimes.com/svc/books/v3/lists/overview.json?published_date=2019-01-20&api-key=YOUR_KEY",
+   "format": "json",
+   "contains": "bestsellers_date",
+   "returns": "The lists for that week under results.lists, each with its top books, including title, author, rank and ISBNs.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Shutdown: keys stop working from January 4, 2027. A NYT spokesperson told Publishers Lunch the API program is being ended to protect the company's intellectual property. No official replacement was found.",
+  "The examples follow NYT's published spec, last changed in 2019, and were not run with a key. The spec also lists review and history endpoints, which may already be switched off.",
+  "The date parameter is spelled published_date on the overview request, but published-date on some other list requests.",
+  "The link in our list is only an index entry with no endpoints. The fuller spec is in the nytimes/public_api_specs repository on GitHub, under books_api."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

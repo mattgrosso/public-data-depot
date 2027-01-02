@@ -1,0 +1,48 @@
+{
+ "id": "bikewise-api-v2",
+ "summary": "BikeWise collected reports of bike crashes, hazards and thefts, and has been run by Bike Index since 2014. The v2 API did not respond when checked on 2 January 2027 (HTTP 522 errors), and Bike Index says the project has stalled. What you can still get is a frozen GeoJSON export on GitHub, last updated in September 2019.",
+ "goodFor": [
+  "A map of past bike thefts and hazards, using the archived GeoJSON points.",
+  "A prototype or class project that needs sample point data with a type and a time.",
+  "A look at where and when incidents were reported up to 2019, clearly labelled as historical."
+ ],
+ "access": {
+  "key": "none",
+  "how": "The GitHub files need no key or account. The BikeWise API itself was not responding, so it could not be tested."
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No licence for the incident data was found; the repository's AGPL-3.0 licence file does not clearly cover the data, and Bike Index's terms do not grant data reuse.",
+  "termsUrl": "https://bikeindex.org/terms"
+ },
+ "limits": "None published for BikeWise; Bike Index says its own API limits requests without a token more tightly, but gives no number.",
+ "baseUrl": "https://bikewise.org/api/v2",
+ "examples": [
+  {
+   "title": "The last batch of recent incidents (archived, 2019)",
+   "url": "https://raw.githubusercontent.com/bikeindex/bikewise/main/geojson_data/recent%20incidents.geojson",
+   "format": "json",
+   "contains": "FeatureCollection",
+   "returns": "A GeoJSON file of about 230 KB; each point has id, type (such as Theft or Hazard), occurred_at in Unix seconds, and coordinates as longitude then latitude.",
+   "tested": true,
+   "preview": "{\n  \"type\": \"FeatureCollection\",\n  \"features\": [\n    {\n      \"type\": \"Feature\",\n      \"properties\": {\n        \"id\": 91190,\n        \"type\": \"Theft\",\n        \"occurred_at\": 1568641481\n      },\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      }\n    },\n    {\n      \"type\": \"Feature\",\n      \"properties\": {\n        \"id\": 107346,\n        \"type\": \"Theft\",\n        \"occurred_at\": 1568578233\n      },\n      \"geometry\": {\n        \"type\": \"Point\",\n        \"coordinates\": [\n          \"…\"\n        ]\n      }\n    },\n    \"… 1452 more\"\n  ]\n}"
+  },
+  {
+   "title": "Current stolen bike count near Portland (Bike Index API, not BikeWise)",
+   "url": "https://bikeindex.org/api/v3/search/count?location=Portland%2C+OR&distance=5&stolenness=proximity",
+   "format": "json",
+   "contains": "stolen",
+   "returns": "A tiny JSON object with the counts stolen, non, proximity and for_sale; it covers Bike Index registrations, not BikeWise crash or hazard reports.",
+   "tested": true,
+   "preview": "{\n  \"non\": 11000,\n  \"stolen\": 11000,\n  \"proximity\": 11000,\n  \"for_sale\": 740\n}"
+  }
+ ],
+ "gotchas": [
+  "The BikeWise API and its documentation page returned HTTP 522 on two tries each. Do not build on it unless you see it respond.",
+  "The GitHub repository was archived in July 2022. Its README says the export is daily, but the last data commit was 18 September 2019.",
+  "The full export, geojson_data/all.geojson in the same repository, is about 14.5 MB.",
+  "Bike Index's API is a different service. It is useful for theft data but does not replace BikeWise's crash and hazard reports."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 2
+}

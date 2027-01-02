@@ -1,0 +1,57 @@
+{
+ "id": "bc-laws",
+ "summary": "BC Laws holds the statutes and regulations of British Columbia, and is published by the province's King's Printer. Its CiviX Server API lets you list the collections, search them and fetch documents or parts of documents by URL. Answers are mostly XML, and documents come as HTML unless you add /xml.",
+ "goodFor": [
+  "A keyword search over BC laws that links each hit to the Act or regulation.",
+  "A definition lookup that pulls a term such as \"local government\" straight from a named Act.",
+  "A reader that walks the statute and regulation folders and shows the text of each document."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests to the URLs under https://www.bclaws.gov.bc.ca/civix/."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The King's Printer Licence allows commercial and non-commercial use, but you must show its attribution statement (which says the materials are not an official version) and must take care to keep the information accurate and current.",
+  "termsUrl": "https://www.bclaws.gov.bc.ca/standards/Licence.html"
+ },
+ "limits": "No numeric rate limit is published, though the province's API terms say it may impose limits without notice.",
+ "baseUrl": "https://www.bclaws.gov.bc.ca/civix/",
+ "examples": [
+  {
+   "title": "What collections are there?",
+   "url": "https://www.bclaws.gov.bc.ca/civix/content/complete/",
+   "format": "xml",
+   "contains": "CIVIX_DOCUMENT_ID",
+   "returns": "The top-level collections, with each one's title (CIVIX_DOCUMENT_TITLE) and ID (CIVIX_DOCUMENT_ID), such as statreg and psl.",
+   "tested": true,
+   "preview": "<?xml version=\"1.0\"?><!-- This information is licensed under the Queen's Printer License of British Columbia found: www.bclaws.ca/standards/…"
+  },
+  {
+   "title": "Which documents mention water?",
+   "url": "https://www.bclaws.gov.bc.ca/civix/search/complete/fullsearch?q=water&s=0&e=5&nFrag=1&lFrag=100",
+   "format": "xml",
+   "contains": "allHits",
+   "returns": "The total hit count (allHits) and the first few matches, each with its title, CIVIX_DOCUMENT_ID, CIVIX_INDEX_ID, status and a highlighted snippet (frag).",
+   "tested": true,
+   "preview": "<?xml version=\"1.0\"?><!-- This information is licensed under the Queen's Printer License of British Columbia found: www.bclaws.ca/standards/…"
+  },
+  {
+   "title": "How does one Act define \"local government\"?",
+   "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/01009_01/xml/xpath///bcl:definition%5Bbcl:text/in:term=%27local%20government%27%5D",
+   "format": "xml",
+   "contains": "local government",
+   "returns": "Just the bcl:definition element from the Drinking Water Protection Act, with its lettered paragraphs.",
+   "tested": true,
+   "preview": "<?xml version=\"1.0\"?><!-- This information is licensed under the Queen's Printer License of British Columbia found: www.bclaws.ca/standards/…\n          <bcl:text>\n            <in:term>local government</in:term> means</bcl:text>\n          <bcl:paragraph id=\"d2e399\">\n            <bcl:num>a</bcl:num>\n            <bcl:text>the council of a municipality,</bcl:text>\n          </bcl:paragraph>\n          <bcl:paragraph id=\"d2e408\">\n            <bcl:num>b</bcl:num>\n            <bcl:text>the board of a regional district, and</bcl:text>\n          </bcl:paragraph>\n          <bcl:paragraph id=\"d2e418\">"
+  }
+ ],
+ "gotchas": [
+  "The apis.guru file has no endpoints, and its documentation link is broken. Use https://www.bclaws.gov.bc.ca/civix/template/complete/api/index.html instead.",
+  "Old bclaws.ca links redirect to bclaws.gov.bc.ca, and the Queen's Printer licence named in the spec and in XML comments has been replaced by the King's Printer Licence.",
+  "A whole Act can be large (the Drinking Water Protection Act is about 150,000 characters of XML). Use /xpath/ to fetch only the part you need.",
+  "Search results include more than current Acts and regulations, such as legislative change tables and point-in-time versions, so check the title and status of each hit."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

@@ -1,0 +1,55 @@
+{
+ "id": "college-football-data-api",
+ "summary": "College football data from CollegeFootballData.com: games, team records, rankings, team stats, betting lines, recruiting and advanced metrics. Games and records go back to 1869, AP rankings to 1936, box-score team stats to 2004 and betting lines to 2013. A key is now required, and there is a free tier.",
+ "goodFor": [
+  "A team history page showing each season's wins and losses, home and away.",
+  "A weekly scoreboard that shows poll rankings next to each game.",
+  "A prediction model using past scores, Elo ratings, advanced stats and betting lines."
+ ],
+ "access": {
+  "key": "key",
+  "how": "Enter your email at collegefootballdata.com/key and the key is emailed to you, with no credit card. Send it as the header Authorization: Bearer YOUR_KEY, not in the URL.",
+  "signupUrl": "https://collegefootballdata.com/key"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Commercial use is allowed and credit is appreciated but not required, but you may not resell or republish the data as a standalone dataset or bulk download; this is a custom terms page, not an open licence.",
+  "termsUrl": "https://collegefootballdata.com/terms"
+ },
+ "limits": "The free tier allows 1,000 calls a month (3,000 with an eligible academic email), and paid tiers run from $1 a month for 5,000 calls to $30 a month for 500,000.",
+ "baseUrl": "https://api.collegefootballdata.com",
+ "examples": [
+  {
+   "title": "A team's win-loss record for one season",
+   "url": "https://api.collegefootballdata.com/records?year=2025&team=Michigan",
+   "format": "json",
+   "contains": "conferenceGames",
+   "returns": "One record for Michigan in 2025, with games, wins, losses and ties under total, conferenceGames, homeGames and awayGames. Send the Authorization: Bearer YOUR_KEY header.",
+   "tested": false
+  },
+  {
+   "title": "A team's games and scores for a season",
+   "url": "https://api.collegefootballdata.com/games?year=2025&team=Michigan",
+   "format": "json",
+   "contains": "homeTeam",
+   "returns": "Michigan's 2025 games, with startDate, homeTeam, awayTeam, homePoints, awayPoints and venue. Send the Authorization: Bearer YOUR_KEY header.",
+   "tested": false
+  },
+  {
+   "title": "The polls for one week",
+   "url": "https://api.collegefootballdata.com/rankings?year=2025&week=10&seasonType=regular",
+   "format": "json",
+   "contains": "ranks",
+   "returns": "Week 10 of 2025, with a list of polls, each holding ranks with rank, school, conference, firstPlaceVotes and points. Send the Authorization: Bearer YOUR_KEY header.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The header needs the word Bearer and a space before the key. Leaving it out gives a 401 error.",
+  "The APIs.guru spec (4.4.12, from 2023) is out of date. The current spec is 5.34.4, and responses use camelCase names such as homeTeam, so older code expecting home_team will break.",
+  "The terms say not to put your key in client code, so call the API from your own server.",
+  "Some features need a paid tier, including game weather, the live scoreboard, live play-by-play and GraphQL."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

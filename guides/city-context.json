@@ -1,0 +1,54 @@
+{
+ "id": "city-context",
+ "summary": "City Context was a small API that returned UK open data for a postcode or map point: nearby schools with inspection ratings, parks, crime and population figures. It appears to be shut down: Crunchbase is reported as listing it as closed, and its website failed a security certificate check on 2 January 2027. The history and date range of the data are not documented, so do not plan a new app around it.",
+ "goodFor": [
+  "A \"what is near this postcode\" panel with schools and parks, if the service can be reached",
+  "Comparing school inspection ratings around two UK addresses",
+  "Reading the old response format when repairing or replacing an app that used this API"
+ ],
+ "access": {
+  "key": "key",
+  "how": "A free key was issued at citycontext.com/signup and is sent as the user_key query parameter. The website is not working, so you probably cannot get a new key.",
+  "signupUrl": "https://www.citycontext.com/signup"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "No terms or licence for the API or its data could be found."
+ },
+ "limits": "None published; the spec has a /usage call that reports a monthly count, plan and allowance.",
+ "baseUrl": "http://api.citycontext.com/v1",
+ "examples": [
+  {
+   "title": "Schools, parks, crime and population for a postcode",
+   "url": "http://api.citycontext.com/v1/postcodes/LS15ES?user_key=YOUR_KEY",
+   "format": "json",
+   "contains": "schools",
+   "returns": "Per the spec (not tested live): location, lsoa (area name, crimes, population), parks and schools with distanceMeters and inspection ratings.",
+   "tested": false
+  },
+  {
+   "title": "Schools and parks close to a map point",
+   "url": "http://api.citycontext.com/v1/@53.477860,-2.261099?school_search_radius=500&park_search_radius=500&user_key=YOUR_KEY",
+   "format": "json",
+   "contains": "parks",
+   "returns": "Per the spec (not tested live): the same fields for a latitude and longitude, with search radii in metres.",
+   "tested": false
+  },
+  {
+   "title": "How much of this month's allowance is used",
+   "url": "http://api.citycontext.com/v1/usage?user_key=YOUR_KEY",
+   "format": "json",
+   "contains": "usage",
+   "returns": "Per the spec (not tested live): usage, allowance, plan, period, periodStart and periodEnd.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "None of these requests has been run successfully. They are built from an old spec copy on APIs.guru, and a keyless test of the postcode address failed with a connection security error.",
+  "The spec lists plain HTTP only, so your key would travel unencrypted.",
+  "Some listings mention a v2 address, but the spec documented here is v1.",
+  "One response field is misspelled in the spec: lastInpectionUrl. School ratings run from 1 (outstanding) to 4 (inadequate)."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

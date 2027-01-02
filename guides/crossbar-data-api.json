@@ -1,0 +1,57 @@
+{
+ "id": "crossbar-data-api",
+ "summary": "CROssBAR joins biomedical data on proteins, drugs, compounds, bioactivity measurements, protein interactions and diseases, drawn from sources such as UniProt, ChEMBL, DrugBank, PubChem and IntAct. It is a read-only JSON API hosted by EMBL-EBI and built by the CROssBAR project (CanSyL). The data endpoints answered on 2 January 2027, but the docs do not say how current the data is, and the old web documentation pages return 404.",
+ "goodFor": [
+  "List the measured bioactivities of a compound by its ChEMBL ID, with pChEMBL values and targets.",
+  "Show which proteins interact with a gene such as TP53, with a confidence score and source database.",
+  "Map a UniProt accession to its ChEMBL target IDs to link protein data with drug discovery data."
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or sign-up. Send plain GET requests with query parameters."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "The project's GitHub page says CROssBAR is licensed CC BY 4.0, and EMBL-EBI expects attribution, but data taken from other sources (such as DrugBank) may carry its own restrictions, so check those before commercial use.",
+  "termsUrl": "https://www.ebi.ac.uk/about/terms-of-use"
+ },
+ "limits": "No numeric limit is published, but EMBL-EBI's terms say it will block use heavy enough to disrupt service for others.",
+ "baseUrl": "https://www.ebi.ac.uk/Tools/crossbar",
+ "examples": [
+  {
+   "title": "Basic facts about a molecule (aspirin)",
+   "url": "https://www.ebi.ac.uk/Tools/crossbar/molecules?moleculeChemblId=CHEMBL25",
+   "format": "json",
+   "contains": "ASPIRIN",
+   "returns": "One molecule with pref_name, canonical_smiles, inchi_key, max_phase, molecular weight and PubChem cross-references.",
+   "tested": true,
+   "preview": "{\n  \"molecules\": [\n    {\n      \"molecule_chembl_id\": \"CHEMBL25\",\n      \"pref_name\": \"ASPIRIN\",\n      \"max_phase\": 4,\n      \"parent_chembl_id\": \"CHEMBL25\",\n      \"chirality\": 2,\n      \"molecular_type\": \"Small molecule\",\n      \"prodrug\": 0,\n      \"alogp\": 1.31,\n      \"full_mwt\": 180.16,\n      \"molecular_species\": \"ACID\",\n      \"heavy_atoms_count\": 13,\n      \"canonical_smiles\": \"CC(=O)Oc1ccccc1C(=O)O\",\n      \"…\": \"3 more fields\"\n    }\n  ],\n  \"pageMeta\": {\n    \"currentElements\": 1,\n    \"currentPage\": 0,\n    \"limit\": 10,\n    \"totalElements\": 1,\n    \"totalPages\": 1\n  }\n}"
+  },
+  {
+   "title": "Bioactivity measurements for a compound",
+   "url": "https://www.ebi.ac.uk/Tools/crossbar/activities?moleculeChemblId=CHEMBL465983&limit=2",
+   "format": "json",
+   "contains": "pchembl_value",
+   "returns": "Two activity records with pchembl_value, standard_value, standard_units, assay and target ChEMBL IDs, plus pageMeta with the total count.",
+   "tested": true,
+   "preview": "{\n  \"activities\": [\n    {\n      \"pchembl_value\": null,\n      \"standard_relation\": \"=\",\n      \"standard_units\": \"pmol/min/mg\",\n      \"standard_value\": 1.44,\n      \"standard_flag\": false,\n      \"assay_chembl_id\": \"CHEMBL1000000\",\n      \"target_chembl_id\": \"CHEMBL613658\",\n      \"molecule_chembl_id\": \"CHEMBL465983\",\n      \"data_validity_comment\": null\n    },\n    {\n      \"pchembl_value\": null,\n      \"standard_relation\": \"=\",\n      \"standard_units\": \"pmol/min/mg\",\n      \"standard_value\": 1.3,\n      \"standard_flag\": false,\n      \"assay_chembl_id\": \"CHEMBL1000001\",\n      \"target_chembl_id\": \"CHEMBL613658\",\n      \"molecule_chembl_id\": \"CHEMBL465983\",\n      \"data_validity_comment\": null\n    }\n  ],\n  \"pageMeta\": {\n    \"currentElements\": 2,\n    \"currentPage\": 0,\n    \"limit\": 2,\n    \"totalElements\": 17,\n    \"totalPages\": 9\n  }\n}"
+  },
+  {
+   "title": "Proteins that interact with TP53",
+   "url": "https://www.ebi.ac.uk/Tools/crossbar/intact?gene=TP53&limit=2",
+   "format": "json",
+   "contains": "interactor_a",
+   "returns": "Two interactions with both partners' accession and gene, the method, confidence and source_db, plus pageMeta.",
+   "tested": true,
+   "preview": "{\n  \"interactions\": [\n    {\n      \"interactor_a\": {\n        \"accession\": \"A0A6L8NXZ3\",\n        \"gene\": null\n      },\n      \"interactor_b\": {\n        \"accession\": \"P04637\",\n        \"gene\": \"TP53\"\n      },\n      \"method\": \"two hybrid pooling approach\",\n      \"interaction_ac\": [\n        \"EBI-2828210\"\n      ],\n      \"source_db\": \"IntAct\",\n      \"confidence\": 0.37\n    },\n    {\n      \"interactor_a\": {\n        \"accession\": \"A2A935\",\n        \"gene\": \"Prdm16\"\n      },\n      \"interactor_b\": {\n        \"accession\": \"P04637\",\n        \"gene\": \"TP53\"\n      },\n      \"method\": \"anti tag coimmunoprecipitation\",\n      \"interaction_ac\": [\n        \"EBI-21022882\"\n      ],\n      \"source_db\": \"MINT\",\n      \"confidence\": 0.35\n    }\n  ],\n  \"pageMeta\": {\n    \"currentElements\": 2,\n    \"currentPage\": 0,\n    \"limit\": 2,\n    \"totalElements\": 1588,\n    \"totalPages\": 794\n  }\n}"
+  }
+ ],
+ "gotchas": [
+  "Some responses are very large even with a small limit. One protein (P00533) was about 730,000 characters, and an HPO query with limit=2 was about 330,000, because nested lists are not paged.",
+  "Pages start at 0 and the default limit is usually 10. Repeat a parameter to send several values.",
+  "The Swagger pages at /Tools/crossbar/ return 404. The machine-readable spec is still at https://www.ebi.ac.uk/Tools/crossbar/v2/api-docs, but it gives few parameter explanations or examples.",
+  "The APIs.guru entry linked as documentation holds only metadata, with no endpoints, and was last updated in 2021."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

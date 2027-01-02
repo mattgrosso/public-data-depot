@@ -54,5 +54,33 @@
  "census-ev": {
   "at": "2026-12-30T06:18:26.274Z",
   "reason": "none of its 3 examples answered [dead server error 503] [dead server error 503] [dead server error 503]"
+ },
+ "carbondoomsday": {
+  "at": "2027-01-02T06:24:58.899Z",
+  "reason": "none of its 2 examples answered [broken answer is not a table] [broken answer is not a table]"
+ },
+ "coronavirus-api": {
+  "at": "2027-01-02T06:27:10.455Z",
+  "reason": "none of its 0 examples answered"
+ },
+ "crediwatch-s-covid-apis": {
+  "at": "2027-01-02T06:27:48.829Z",
+  "reason": "none of its 2 examples answered [dead ENOTFOUND] [dead ENOTFOUND]"
+ },
+ "deed-api": {
+  "at": "2027-01-02T06:28:52.505Z",
+  "reason": "no usable examples"
+ },
+ "esg-rating-data": {
+  "at": "2027-01-02T06:29:44.613Z",
+  "reason": "no usable examples"
+ },
+ "enterobase-api": {
+  "at": "2027-01-02T06:30:03.211Z",
+  "reason": "no usable examples"
+ },
+ "eu-bon-utis": {
+  "at": "2027-01-02T06:35:06.105Z",
+  "reason": "none of its 3 examples answered [dead UND_ERR_CONNECT_TIMEOUT] [dead UND_ERR_CONNECT_TIMEOUT] [dead UND_ERR_CONNECT_TIMEOUT]"
  }
 }

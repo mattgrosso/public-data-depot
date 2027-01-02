@@ -4055,17 +4055,32 @@
   "id": "canadian-nutrient-file-api",
   "name": "Canadian Nutrient File API",
   "url": "https://produits-sante.canada.ca/api/documentation/cnf-documentation-en.html",
-  "description": "The Canadian Nutrient File, the standard reference database of nutrient amounts in foods commonly eaten in Canada. Endpoints cover foods, nutrient names, groups, sources, nutrient amounts, serving sizes, refuse amounts and yields, in English or French. The docs page does not name a publisher or a li",
+  "description": "The Canadian Nutrient File is Health Canada's bilingual database of nutrient amounts in foods commonly eaten in Canada. Health Canada says the 2026 release covers 5,993 foods and up to 173 nutrients.",
   "category": "Food & drink",
   "auth": "none",
   "notes": "Found 2026-12-31.",
-  "sample": {
-   "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/food/?lang=en&type=json",
-   "format": "json"
-  },
   "curated": false,
   "origins": [
    "scout"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/food/?id=109&lang=en&type=json",
+    "format": "json",
+    "contains": "food_description"
+   },
+   {
+    "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/servingsize/?id=109&lang=en&type=json",
+    "format": "json",
+    "contains": "conversion_factor_value"
+   },
+   {
+    "url": "https://food-nutrition.canada.ca/api/canadian-nutrient-file/nutrientamount/?id=109&lang=en&type=json",
+    "format": "json",
+    "contains": "nutrient_value"
+   }
   ]
  },
  {
@@ -4089,6 +4104,122 @@
   "category": "Food & drink",
   "auth": "none",
   "notes": "Found 2026-12-31.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "stortinget-open-data-norway",
+  "name": "Stortinget Open Data (Norway)",
+  "url": "https://data.stortinget.no/dokumentasjon-og-hjelp/saker/",
+  "description": "Cases, votes, questions, representatives, meetings and hearings from the Norwegian Parliament, published by Stortinget.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "sample": {
+   "url": "https://data.stortinget.no/eksport/saker?sesjonid=2010-2011",
+   "format": "xml",
+   "contains": "saker_oversikt"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "openparliament-ca-api",
+  "name": "openparliament.ca API",
+  "url": "https://openparliament.ca/api/",
+  "description": "Canadian federal debates, bills, votes, MPs and committees. Run by openparliament.ca, an independent non-government site, using Parliament's data.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "sample": {
+   "url": "http://api.openparliament.ca/votes/?date__lte=2011-01-01",
+   "format": "json",
+   "contains": "votes"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "gov-uk-content-api",
+  "name": "GOV.UK Content API",
+  "url": "https://content-api.publishing.service.gov.uk/",
+  "description": "Read-only access to the content and metadata of supported pages on GOV.UK, the UK government website.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "sample": {
+   "url": "https://www.gov.uk/api/content/take-pet-abroad",
+   "format": "json",
+   "contains": "take-pet-abroad"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "gov-uk-bank-holidays",
+  "name": "GOV.UK Bank Holidays",
+  "url": "https://www.api.gov.uk/gds/bank-holidays/",
+  "description": "Bank holiday dates for England and Wales, Scotland and Northern Ireland, published by the UK Government Digital Service under the Open Government Licence.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "sample": {
+   "url": "https://www.gov.uk/bank-holidays.json",
+   "format": "json",
+   "contains": "england-and-wales"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "comparative-agendas-project",
+  "name": "Comparative Agendas Project",
+  "url": "https://www.comparativeagendas.net/datasets_codebooks",
+  "description": "Downloadable research datasets that code parliamentary, legislative, media and other government activity by policy topic across countries. Published by the Comparative Agendas Project.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "sample": {
+   "url": "https://minio.la.utexas.edu/compagendas/datasetfiles/NYT_Weights.csv",
+   "format": "csv",
+   "contains": "Year"
+  },
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "riksdag-open-data-sweden",
+  "name": "Riksdag Open Data (Sweden)",
+  "url": "https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/",
+  "description": "Documents, members, votes, speeches and calendar data from the Swedish Parliament, free to use without fees or licences. Also offered as XML and CSV.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
+  "curated": false,
+  "origins": [
+   "scout"
+  ]
+ },
+ {
+  "id": "v-dem-dataset",
+  "name": "V-Dem Dataset",
+  "url": "https://v-dem.net/data/the-v-dem-dataset/",
+  "description": "Hundreds of democracy and governance indicators by country, from the Varieties of Democracy project. Version 16 (March 2026) is a free download under CC BY-SA 4.0.",
+  "category": "Government",
+  "auth": "none",
+  "notes": "Found 2027-01-02.",
   "curated": false,
   "origins": [
    "scout"
@@ -20134,13 +20265,32 @@
   "id": "consumersun-recalls",
   "name": "ConsumerSun Recalls",
   "url": "https://consumersun.com/data/recalls.json",
-  "description": "US product, food, drug, device and vehicle recalls from CPSC, FDA and NHTSA",
+  "description": "Recent US recalls from CPSC, FDA, NHTSA and USDA FSIS, copied from official feeds into one JSON format by ConsumerSun, a private site run by Cloudalien Technologies LLC (not a government source). It held 4,714 records on January 2, 2027.",
   "category": "Open data",
   "auth": "none",
   "https": true,
   "cors": true,
   "origins": [
    "public-apis"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://consumersun.com/data/recalls.json?limit=2",
+    "format": "json",
+    "contains": "recalls"
+   },
+   {
+    "url": "https://consumersun.com/data/recalls.json?source=nhtsa&limit=3",
+    "format": "json",
+    "contains": "NHTSA"
+   },
+   {
+    "url": "https://consumersun.com/data/recalls.json?category=food&q=salmonella&limit=3",
+    "format": "json",
+    "contains": "Salmonella"
+   }
   ]
  },
  {
@@ -29205,36 +29355,71 @@
   "id": "bc-laws",
   "name": "BC Laws",
   "url": "https://api.apis.guru/v2/specs/bclaws.ca:bclaws/1.0.0.json",
-  "description": "BC Laws is an electronic library providing free public access to the laws of British Columbia.",
+  "description": "BC Laws holds the statutes and regulations of British Columbia, and is published by the province's King's Printer. Its CiviX Server API lets you list the collections, search them and fetch documents or parts of documents by URL.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/bclaws.ca/bclaws/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.bclaws.gov.bc.ca/civix/content/complete/",
+    "format": "xml",
+    "contains": "CIVIX_DOCUMENT_ID"
+   },
+   {
+    "url": "https://www.bclaws.gov.bc.ca/civix/search/complete/fullsearch?q=water&s=0&e=5&nFrag=1&lFrag=100",
+    "format": "xml",
+    "contains": "allHits"
+   },
+   {
+    "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/01009_01/xml/xpath///bcl:definition%5Bbcl:text/in:term=%27local%20government%27%5D",
+    "format": "xml",
+    "contains": "local government"
+   }
   ]
  },
  {
   "id": "bhagavad-gita-api",
   "name": "Bhagavad Gita API",
   "url": "https://api.apis.guru/v2/specs/bhagavadgita.io/1.0.json",
-  "description": "",
+  "description": "The text of the Bhagavad Gita as JSON: chapters and verses in Sanskrit with transliteration and word meanings, plus translations and commentaries by various authors.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/bhagavadgita.io/1.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "bikewise-api-v2",
   "name": "BikeWise API v2",
   "url": "https://api.apis.guru/v2/specs/bikewise.org/v2.json",
-  "description": "This is an API for accessing information about bicycling related incidents.",
+  "description": "BikeWise collected reports of bike crashes, hazards and thefts, and has been run by Bike Index since 2014. The v2 API did not respond when checked on 2 January 2027 (HTTP 522 errors), and Bike Index says the project has stalled.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/bikewise.org/v2/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://raw.githubusercontent.com/bikeindex/bikewise/main/geojson_data/recent%20incidents.geojson",
+    "format": "json",
+    "contains": "FeatureCollection"
+   },
+   {
+    "url": "https://bikeindex.org/api/v3/search/count?location=Portland%2C+OR&distance=5&stolenness=proximity",
+    "format": "json",
+    "contains": "stolen"
+   }
   ]
  },
  {
@@ -29291,48 +29476,68 @@
   "id": "city-context",
   "name": "City Context",
   "url": "https://api.apis.guru/v2/specs/citycontext.com/1.0.0.json",
-  "description": "City Context provides a straightforward API to access UK Open Data: crime statistics, schools, demographics and more.",
+  "description": "City Context was a small API that returned UK open data for a postcode or map point: nearby schools with inspection ratings, parks, crime and population figures.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/citycontext.com/1.0.0/swagger.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "climate-fieldview-platform-apis",
   "name": "Climate FieldView Platform APIs",
   "url": "https://api.apis.guru/v2/specs/climate.com/4.0.11.json",
-  "description": "**Last Modified**: Wed Jan 4 12:47:29 UTC 2023 All endpoints are only accessible via HTTPS.",
+  "description": "Climate FieldView is a farm data platform from Climate LLC, part of Bayer. Its API gives approved partner apps access to the data of farmers who consent: fields, boundaries, planting, spraying and harvest records, and scouting notes.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "oauth",
   "spec": "https://api.apis.guru/v2/specs/climate.com/4.0.11/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "college-football-data-api",
   "name": "College Football Data API",
   "url": "https://api.apis.guru/v2/specs/collegefootballdata.com/4.4.12.json",
-  "description": "This is an API for accessing all sorts of college football data.",
+  "description": "College football data from CollegeFootballData.com: games, team records, rankings, team stats, betting lines, recruiting and advanced metrics.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/collegefootballdata.com/4.4.12/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "anything"
  },
  {
   "id": "core-api-v2",
   "name": "CORE API v2",
   "url": "https://api.apis.guru/v2/specs/core.ac.uk/2.0.json",
-  "description": "You can use the CORE API to access the resources harvested and enriched by CORE.",
+  "description": "CORE collects open access research papers from repositories and journals around the world, with metadata and, for many, full text. It is run from The Open University in the UK.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/core.ac.uk/2.0/swagger.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.core.ac.uk/v3/search/works?q=climate+change&limit=1",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://api.core.ac.uk/v3/works/267312",
+    "format": "json",
+    "contains": "title"
+   }
   ]
  },
  {
@@ -29351,13 +29556,15 @@
   "id": "covid-19-data-api",
   "name": "COVID-19 data API",
   "url": "https://api.apis.guru/v2/specs/covid19-api.com/1.2.6.json",
-  "description": "",
+  "description": "COVID-19 case totals for the world and by country, including reports for a given date. The spec names covid19-api.com, which no longer resolves.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/covid19-api.com/1.2.6/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "unclear"
  },
  {
   "id": "co-win-certificate-api",
@@ -29411,12 +29618,31 @@
   "id": "betriebsstellen",
   "name": "Betriebsstellen",
   "url": "https://api.apis.guru/v2/specs/deutschebahn.com:betriebsstellen/v1.json",
-  "description": "This REST-API enables you to query station and stop infos",
+  "description": "Betriebsstellen are Deutsche Bahn's operating points (stations, halts, junctions and so on), each with an RL100 (DS100) code. The listed REST API no longer works: its host, api.deutschebahn.com, did not resolve when checked in January 2027.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/deutschebahn.com/betriebsstellen/v1/swagger.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.govdata.de/ckan/api/3/action/package_show?id=infrastrukturdaten-der-db-infrago",
+    "format": "json",
+    "contains": "Infrastrukturdaten"
+   },
+   {
+    "url": "https://ckan.govdata.de/api/3/action/package_search?q=Betriebsstellen&rows=2",
+    "format": "json",
+    "contains": "results"
+   },
+   {
+    "url": "https://raw.githubusercontent.com/capshort/API_for_DB_stations_and_stops/main/DBNetz-Betriebsstellenverzeichnis-Stand2021-10.csv",
+    "format": "csv",
+    "contains": "RL100-Code"
+   }
   ]
  },
  {
@@ -29497,12 +29723,31 @@
   "id": "digitalnz-api",
   "name": "DigitalNZ API",
   "url": "https://api.apis.guru/v2/specs/digitalnz.org/3.json",
-  "description": "OpenAPI specification of DigitalNZ's Record API.",
+  "description": "DigitalNZ's API searches metadata about New Zealand digital items: images, newspapers, books, audio, archives, research and more, gathered from many organisations.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/digitalnz.org/3/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "noncommercial",
+  "samples": [
+   {
+    "url": "https://api.digitalnz.org/v3/records.json?text=kiwi&per_page=2&fields=id,title,content_partner,rights,source_url",
+    "format": "json",
+    "contains": "result_count"
+   },
+   {
+    "url": "https://api.digitalnz.org/v3/records.json?text=earthquake&and%5Bcategory%5D%5B%5D=Images&and%5Bis_commercial_use%5D=true&per_page=3&fields=id,title,thumbnail_url,rights,source_url",
+    "format": "json",
+    "contains": "thumbnail_url"
+   },
+   {
+    "url": "https://api.digitalnz.org/v3/records.json?text=health&per_page=0&facets=content_partner&facets_per_page=10",
+    "format": "json",
+    "contains": "content_partner"
+   }
   ]
  },
  {
@@ -29521,12 +29766,31 @@
   "id": "crossbar-data-api",
   "name": "CROssBAR Data API",
   "url": "https://api.apis.guru/v2/specs/ebi.ac.uk/1.0.json",
-  "description": "# About CROssBAR & data **CROssBAR**: Comprehensive Resource of Biomedical Relations with Deep Learning Applications and Knowledge Graph Representations CROssBAR is a comprehensive system that integrates large-scale biom",
+  "description": "CROssBAR joins biomedical data on proteins, drugs, compounds, bioactivity measurements, protein interactions and diseases, drawn from sources such as UniProt, ChEMBL, DrugBank, PubChem and IntAct.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/ebi.ac.uk/1.0/swagger.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "credit",
+  "samples": [
+   {
+    "url": "https://www.ebi.ac.uk/Tools/crossbar/molecules?moleculeChemblId=CHEMBL25",
+    "format": "json",
+    "contains": "ASPIRIN"
+   },
+   {
+    "url": "https://www.ebi.ac.uk/Tools/crossbar/activities?moleculeChemblId=CHEMBL465983&limit=2",
+    "format": "json",
+    "contains": "pchembl_value"
+   },
+   {
+    "url": "https://www.ebi.ac.uk/Tools/crossbar/intact?gene=TP53&limit=2",
+    "format": "json",
+    "contains": "interactor_a"
+   }
   ]
  },
  {
@@ -29593,13 +29857,15 @@
   "id": "europeana-search-and-record-api",
   "name": "Europeana Search & Record API",
   "url": "https://api.apis.guru/v2/specs/europeana.eu/version unknown.json",
-  "description": "This Swagger API console provides an overview of the Europeana Search & Record API.",
+  "description": "Europeana publishes this API for searching records about cultural heritage items (such as art, books, photos, maps and music) from its partner institutions, and for fetching one record in full.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/europeana.eu/version unknown/swagger.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "anything"
  },
  {
   "id": "openfec",
@@ -29900,12 +30166,31 @@
   "id": "biolink-api",
   "name": "BioLink API",
   "url": "https://api.apis.guru/v2/specs/monarchinitiative.org/1.1.14.json",
-  "description": "API integration layer for linked biological objects.",
+  "description": "BioLink was the Monarch Initiative's API linking diseases, genes and phenotypes. It has been replaced by the Monarch API v3: the old requests I tried returned 404, and Monarch announced it would shut BioLink down in March 2024.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "none",
   "spec": "https://api.apis.guru/v2/specs/monarchinitiative.org/1.1.14/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api-v3.monarchinitiative.org/v3/api/search?q=marfan&category=biolink:Disease&limit=2",
+    "format": "json",
+    "contains": "MONDO:0007947"
+   },
+   {
+    "url": "https://api-v3.monarchinitiative.org/v3/api/association?object=MONDO:0007947&category=biolink:CausalGeneToDiseaseAssociation&limit=3",
+    "format": "json",
+    "contains": "FBN1"
+   },
+   {
+    "url": "https://api-v3.monarchinitiative.org/v3/api/association?subject=MONDO:0007947&category=biolink:DiseaseToPhenotypicFeatureAssociation&limit=3",
+    "format": "json",
+    "contains": "object_label"
+   }
   ]
  },
  {
@@ -30038,25 +30323,29 @@
   "id": "books-api",
   "name": "Books API",
   "url": "https://api.apis.guru/v2/specs/nytimes.com:books_api/3.0.0.json",
-  "description": "The Books API provides information about book reviews and The New York Times bestsellers lists.",
+  "description": "This API is being shut down. The New York Times has announced that developer accounts will be deleted starting January 4, 2027, and keys will then stop working, so don't build anything new on it.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/nytimes.com/books_api/3.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "community-api",
   "name": "Community API",
   "url": "https://api.apis.guru/v2/specs/nytimes.com:community/3.0.0.json",
-  "description": "Get access to comments from registered users on New York Times articles.",
+  "description": "Reader comments on New York Times articles, published by The New York Times.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/nytimes.com/community/3.0.0/openapi.json",
   "origins": [
    "apis-guru"
-  ]
+  ],
+  "guide": true,
+  "use": "noncommercial"
  },
  {
   "id": "geographic-api",
@@ -30410,12 +30699,31 @@
   "id": "benefits-intake",
   "name": "Benefits Intake",
   "url": "https://api.apis.guru/v2/specs/va.gov:benefits/1.0.0.json",
-  "description": "The Benefits Intake API allows authorized third-party systems used by Veteran Service Organizations (VSOs), agencies, and Veterans to digitally submit VA benefits claim documents directly to the Veterans Benefits Adminis",
+  "description": "This is a US Department of Veterans Affairs API for sending PDF benefit claim documents to the Veterans Benefits Administration and checking what happened to them.",
   "category": "Open data",
-  "auth": "unknown",
+  "auth": "key",
   "spec": "https://api.apis.guru/v2/specs/va.gov/benefits/1.0.0/openapi.json",
   "origins": [
    "apis-guru"
+  ],
+  "guide": true,
+  "use": "unclear",
+  "samples": [
+   {
+    "url": "https://api.va.gov/services/vba_documents/v1/healthcheck",
+    "format": "json",
+    "contains": "status"
+   },
+   {
+    "url": "https://api.va.gov/internal/docs/benefits-intake/metadata.json",
+    "format": "json",
+    "contains": "versions"
+   },
+   {
+    "url": "https://api.va.gov/internal/docs/benefits-intake/v1/openapi.json",
+    "format": "json",
+    "contains": "openapi"
+   }
   ]
  },
  {

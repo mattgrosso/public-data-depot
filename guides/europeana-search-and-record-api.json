@@ -1,0 +1,55 @@
+{
+ "id": "europeana-search-and-record-api",
+ "summary": "Europeana publishes this API for searching records about cultural heritage items (such as art, books, photos, maps and music) from its partner institutions, and for fetching one record in full. You get metadata and links to the media, and each item carries its own rights statement. The APIs.guru file in our list is an almost empty stub from 2023, so use Europeana's own documentation.",
+ "goodFor": [
+  "An image search that only returns openly reusable pictures, using reusability=open and media=true.",
+  "A page listing works by a given person, such as Leonardo da Vinci, with thumbnails and links to the holding institution.",
+  "A detail view for one object, such as a Rijksmuseum print, with its title, creator, provider and rights."
+ ],
+ "access": {
+  "key": "key",
+  "how": "Make a free Europeana account and request a personal API key at https://www.europeana.eu/account/api-keys. Send it in the X-Api-Key header; the wskey query parameter used in the examples below is documented as deprecated.",
+  "signupUrl": "https://www.europeana.eu/account/api-keys"
+ },
+ "terms": {
+  "use": "anything",
+  "line": "Europeana's API FAQ says all metadata from its APIs is CC0, but images and other linked media follow the rights statement on each item (edm:rights); the full terms of use page could not be read.",
+  "termsUrl": "https://europeana.atlassian.net/wiki/spaces/EF/pages/2360508417/API+FAQ"
+ },
+ "limits": "No numbers are published: the FAQ says there is no throttling, but other official pages say personal key limits were progressively reduced until April 2026 and require a reasonable number of concurrent requests, and the API lists a 429 (too many requests) erro",
+ "baseUrl": "https://api.europeana.eu/record/v2",
+ "examples": [
+  {
+   "title": "Search for items about Paris",
+   "url": "https://api.europeana.eu/record/v2/search.json?query=Paris&rows=3&wskey=YOUR_KEY",
+   "format": "json",
+   "contains": "totalResults",
+   "returns": "The total number of matches and the first three items, each with an id you can use to fetch the full record.",
+   "tested": false
+  },
+  {
+   "title": "Openly reusable media by Leonardo da Vinci",
+   "url": "https://api.europeana.eu/record/v2/search.json?query=who:(Leonardo%20da%20Vinci)&reusability=open&media=true&rows=3&wskey=YOUR_KEY",
+   "format": "json",
+   "contains": "items",
+   "returns": "Up to three matching items that have media and an open rights statement, listed in items with the total in totalResults.",
+   "tested": false
+  },
+  {
+   "title": "The full record for one object",
+   "url": "https://api.europeana.eu/record/v2/90402/SK_A_3262.json?wskey=YOUR_KEY",
+   "format": "json",
+   "contains": "object",
+   "returns": "One record under object, including title, type, proxies (descriptive metadata) and aggregations (provider, media links and rights).",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "Search returns 12 results by default and at most 100. You cannot page past the first 1,000 with start; use cursor=* and then pass back nextCursor.",
+  "The CC0 licence covers the metadata, not the pictures, audio or video. Check each item's rights before reusing media.",
+  "Many text values are grouped by language code (or def), and they are often lists, so do not expect a plain string.",
+  "Do not put a real key in a public web page or shared link. Send it in the X-Api-Key header, ideally from your own server."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

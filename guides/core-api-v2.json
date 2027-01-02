@@ -1,0 +1,49 @@
+{
+ "id": "core-api-v2",
+ "summary": "CORE collects open access research papers from repositories and journals around the world, with metadata and, for many, full text. It is run from The Open University in the UK. The listed v2 documentation is an old copy from 2019; use API v3 at api.core.ac.uk instead.",
+ "goodFor": [
+  "Search open access papers by topic, title, author or year",
+  "Look up one paper's metadata and find a free copy to read",
+  "See which repositories CORE harvests and details about each one"
+ ],
+ "access": {
+  "key": "none",
+  "how": "Search results say v3 allows limited use with no key. For higher limits, register for a free key through the form linked from the v3 docs and send it in the header Authorization: Bearer YOUR_KEY.",
+  "signupUrl": "https://core.ac.uk/services/api"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "The terms page could not be read; search excerpts suggest free use is meant for individuals and public research bodies with credit to CORE, commercial organisations may need a paid licence, and each paper keeps its own licence.",
+  "termsUrl": "https://core.ac.uk/terms"
+ },
+ "limits": "According to search excerpts of the v3 docs (not read directly): 100 tokens a day and 10 a minute with no key, 1,000 a day and 25 a minute for registered personal users, 5,000 a day and 10 a minute for registered academic users; a simple search costs one token",
+ "baseUrl": "https://api.core.ac.uk/v3",
+ "examples": [
+  {
+   "title": "Search papers about climate change",
+   "url": "https://api.core.ac.uk/v3/search/works?q=climate+change&limit=1",
+   "format": "json",
+   "contains": "results",
+   "returns": "A total hit count and one matching work in results, with fields such as title, authors and DOI.",
+   "tested": true,
+   "preview": "{\n  \"totalHits\": 8051173,\n  \"limit\": 1,\n  \"offset\": 0,\n  \"results\": [\n    {\n      \"acceptedDate\": \"\",\n      \"arxivId\": null,\n      \"authors\": [\n        \"…\"\n      ],\n      \"citationCount\": 0,\n      \"contributors\": [\n        \"Climate Change Science Program and the Subcommittee on Global Change R…\"\n      ],\n      \"outputs\": [\n        \"https://api.core.ac.uk/v3/outputs/216240979\"\n      ],\n      \"createdDate\": \"2018-02-13T09:22:19+00:00\",\n      \"dataProviders\": [\n        \"…\"\n      ],\n      \"depositedDate\": \"2018-02-13T09:22:19+00:00\",\n      \"abstract\": \"Annual report of the U.S. Climate Change Science Program documenting a…\",\n      \"documentType\": null,\n      \"doi\": null,\n      \"…\": \"18 more fields\"\n    }\n  ],\n  \"searchId\": \"a2053df25852e90a5021155bd59956f7\"\n}"
+  },
+  {
+   "title": "One paper by its CORE ID",
+   "url": "https://api.core.ac.uk/v3/works/267312",
+   "format": "json",
+   "contains": "title",
+   "returns": "The metadata for a single work, including its title and authors.",
+   "tested": true,
+   "preview": "{\n  \"acceptedDate\": \"\",\n  \"arxivId\": null,\n  \"authors\": [\n    {\n      \"name\": \"Matthews B\"\n    },\n    {\n      \"name\": \"Wilson MD\"\n    },\n    \"… 1 more\"\n  ],\n  \"citationCount\": 0,\n  \"contributors\": [],\n  \"outputs\": [\n    \"https://api.core.ac.uk/v3/outputs/100103\"\n  ],\n  \"createdDate\": \"2012-06-07T20:14:56+01:00\",\n  \"dataProviders\": [\n    {\n      \"id\": 106,\n      \"name\": \"ePubs: the open archive for STFC research publications\",\n      \"url\": \"https://api.core.ac.uk/v3/data-providers/106\",\n      \"logo\": \"https://api.core.ac.uk/data-providers/106/logo\"\n    }\n  ],\n  \"depositedDate\": \"2004-08-17T01:00:00+01:00\",\n  \"abstract\": \"\",\n  \"documentType\": \"conference paper\",\n  \"doi\": null,\n  \"…\": \"18 more fields\"\n}"
+  }
+ ],
+ "gotchas": [
+  "These examples come from the v3 docs and third-party guides but were not confirmed to return data. One keyless test search got HTTP 429 (rate limited), and the documentation pages refused automated fetching.",
+  "The v2 documentation in our list is out of date. A 2025 report says v2 stopped working, so do not build on it.",
+  "Without a key, full text may be withheld even when metadata is returned.",
+  "Check the x-ratelimit-remaining and x-ratelimit-retry-after response headers, and wait when you are limited."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 2
+}

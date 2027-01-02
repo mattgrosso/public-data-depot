@@ -1,0 +1,57 @@
+{
+ "id": "consumersun-recalls",
+ "summary": "Recent US recalls from CPSC, FDA, NHTSA and USDA FSIS, copied from official feeds into one JSON format by ConsumerSun, a private site run by Cloudalien Technologies LLC (not a government source). It held 4,714 records on January 2, 2027. It is not a long archive: CPSC covers about 2 years, vehicles, food and FSIS about 12 months, and FDA drug and device reports about 120 days.",
+ "goodFor": [
+  "A checker that searches recent recalls for a product name or brand a user owns",
+  "A recall news feed or alert bot filtered to food, pet, baby, vehicle or home items",
+  "A dashboard comparing recent recall counts across CPSC, FDA, NHTSA and FSIS"
+ ],
+ "access": {
+  "key": "none",
+  "how": "No key or signup. Send a plain GET request; the API is read-only."
+ },
+ "terms": {
+  "use": "credit",
+  "line": "CC BY 4.0: you may reuse it if you credit ConsumerSun (with a link where practical) and the issuing agency, link or name the official source, and do not present it as a government publication.",
+  "termsUrl": "https://consumersun.com/terms"
+ },
+ "limits": "No rate limit number is published, though the terms forbid bypassing rate limits or degrading the service; each request returns at most 200 records (default 50).",
+ "baseUrl": "https://consumersun.com/data",
+ "examples": [
+  {
+   "title": "The two newest recalls",
+   "url": "https://consumersun.com/data/recalls.json?limit=2",
+   "format": "json",
+   "contains": "recalls",
+   "returns": "Total count, data_as_of, feed status and two records with agency, date, title, firm, hazard, remedy and agency_url.",
+   "tested": true,
+   "preview": "{\n  \"publisher\": \"ConsumerSun\",\n  \"data_as_of\": \"2027-01-02T06:19:04.358Z\",\n  \"note\": \"Copied from official U.S. agency feeds without changes. The linked age…\",\n  \"total\": 4714,\n  \"limit\": 2,\n  \"offset\": 0,\n  \"next_offset\": 2,\n  \"feeds\": [\n    {\n      \"source\": \"cpsc\",\n      \"label\": \"CPSC Recalls API\",\n      \"ok\": true,\n      \"records\": 1004,\n      \"feed_updated\": null,\n      \"note\": null\n    },\n    {\n      \"source\": \"fda\",\n      \"label\": \"openFDA food enforcement\",\n      \"ok\": true,\n      \"records\": 1261,\n      \"feed_updated\": \"2026-12-16\",\n      \"note\": null\n    },\n    \"… 5 more\"\n  ],\n  \"recalls\": [\n    {\n      \"agency\": \"CPSC\",\n      \"source\": \"cpsc\",\n      \"record_type\": \"recall\",\n      \"recall_id\": \"27162\",\n      \"slug\": \"cpsc-27162-amazon-essentials-unisex-kids-garden-clogs\",\n      \"date\": \"2026-12-31\",\n  …"
+  },
+  {
+   "title": "Recent vehicle-agency (NHTSA) recalls",
+   "url": "https://consumersun.com/data/recalls.json?source=nhtsa&limit=3",
+   "format": "json",
+   "contains": "NHTSA",
+   "returns": "Three NHTSA records, which can include vehicles, tires, equipment and car seats, with title, date, official link and extra details under facts.",
+   "tested": true,
+   "preview": "{\n  \"publisher\": \"ConsumerSun\",\n  \"data_as_of\": \"2027-01-02T06:19:04.358Z\",\n  \"note\": \"Copied from official U.S. agency feeds without changes. The linked age…\",\n  \"total\": 938,\n  \"limit\": 3,\n  \"offset\": 0,\n  \"next_offset\": 3,\n  \"feeds\": [\n    {\n      \"source\": \"cpsc\",\n      \"label\": \"CPSC Recalls API\",\n      \"ok\": true,\n      \"records\": 1004,\n      \"feed_updated\": null,\n      \"note\": null\n    },\n    {\n      \"source\": \"fda\",\n      \"label\": \"openFDA food enforcement\",\n      \"ok\": true,\n      \"records\": 1261,\n      \"feed_updated\": \"2026-12-16\",\n      \"note\": null\n    },\n    \"… 5 more\"\n  ],\n  \"recalls\": [\n    {\n      \"agency\": \"NHTSA\",\n      \"source\": \"nhtsa\",\n      \"record_type\": \"recall\",\n      \"recall_id\": \"26V844000\",\n      \"slug\": \"nhtsa-26v844000-kia-america-inc-instrument-panel-display-failure\",\n      \"date\": \"2026-12-23\",\n  …"
+  },
+  {
+   "title": "Food recalls that mention salmonella",
+   "url": "https://consumersun.com/data/recalls.json?category=food&q=salmonella&limit=3",
+   "format": "json",
+   "contains": "Salmonella",
+   "returns": "Three matching food records with title, hazard, firm, date and agency links; total gives the number of matches.",
+   "tested": true,
+   "preview": "{\n  \"publisher\": \"ConsumerSun\",\n  \"data_as_of\": \"2027-01-02T06:19:04.358Z\",\n  \"note\": \"Copied from official U.S. agency feeds without changes. The linked age…\",\n  \"total\": 220,\n  \"limit\": 3,\n  \"offset\": 0,\n  \"next_offset\": 3,\n  \"feeds\": [\n    {\n      \"source\": \"cpsc\",\n      \"label\": \"CPSC Recalls API\",\n      \"ok\": true,\n      \"records\": 1004,\n      \"feed_updated\": null,\n      \"note\": null\n    },\n    {\n      \"source\": \"fda\",\n      \"label\": \"openFDA food enforcement\",\n      \"ok\": true,\n      \"records\": 1261,\n      \"feed_updated\": \"2026-12-16\",\n      \"note\": null\n    },\n    \"… 5 more\"\n  ],\n  \"recalls\": [\n    {\n      \"agency\": \"FSIS\",\n      \"source\": \"fsis\",\n      \"record_type\": \"public_health_alert\",\n      \"recall_id\": \"PHA-08082026-01\",\n      \"slug\": \"fsis-pha-08082026-01-fsis-issues-public-health-alert-for-various-meat\",\n      \"date\": \"2026-08-08\",\n  …"
+  }
+ ],
+ "gotchas": [
+  "Old recalls drop outside the coverage windows, so no match does not mean a product was never recalled.",
+  "Results are paged: use limit (max 200) and offset, and follow next_offset.",
+  "A search match only means the text mentions your term. Check model numbers, lot codes and dates on the official notice. Fields such as remedy can be null.",
+  "New FDA food recalls can take a few days to appear in openFDA, and the FDA announcements feed has warned that a refresh may be incomplete. Check the feeds block."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 3
+}

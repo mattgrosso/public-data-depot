@@ -1,0 +1,55 @@
+{
+ "id": "bhagavad-gita-api",
+ "summary": "The text of the Bhagavad Gita as JSON: chapters and verses in Sanskrit with transliteration and word meanings, plus translations and commentaries by various authors. The API code is in the gita/bhagavad-gita-api project on GitHub, and bhagavadgita.com (Ved Vyas Foundation) links to it. The old v1 listing on APIs.guru is out of date; the current spec is v2.",
+ "goodFor": [
+  "A verse-a-day app or bot",
+  "A chapter and verse reader showing Sanskrit, transliteration and translations",
+  "A search box that finds verses containing a word or phrase"
+ ],
+ "access": {
+  "key": "key",
+  "how": "Send your key in the X-API-KEY header. The project README says to register on RapidAPI and subscribe to the API there, but I could not confirm that signup still works or that its credentials work on api.bhagavadgita.io.",
+  "signupUrl": "https://rapidapi.com/bhagavad-gita-bhagavad-gita-default/api/bhagavad-gita3"
+ },
+ "terms": {
+  "use": "noncommercial",
+  "line": "The bhagavadgita.com terms allow use in apps and sites only if you do not charge, require credit, and say the material is for non-commercial use; the code's MIT licence should not be read as covering the text.",
+  "termsUrl": "https://bhagavadgita.com/terms-of-service"
+ },
+ "limits": "No numbers are published by the provider; the terms say excessive use can get your access suspended.",
+ "baseUrl": "https://api.bhagavadgita.io/v2",
+ "examples": [
+  {
+   "title": "List the chapters",
+   "url": "https://api.bhagavadgita.io/v2/chapters/?skip=0&limit=18",
+   "format": "json",
+   "contains": "verses_count",
+   "returns": "An array of chapters with chapter_number, name, name_translated, verses_count and chapter_summary (send X-API-KEY: YOUR_KEY).",
+   "tested": false
+  },
+  {
+   "title": "Get chapter 2, verse 47",
+   "url": "https://api.bhagavadgita.io/v2/chapters/2/verses/47/",
+   "format": "json",
+   "contains": "transliteration",
+   "returns": "One verse with text, transliteration, word_meanings, translations and commentaries (send X-API-KEY: YOUR_KEY).",
+   "tested": false
+  },
+  {
+   "title": "Search verses for a word",
+   "url": "https://api.bhagavadgita.io/v2/search?query=karma",
+   "format": "json",
+   "contains": "verse_number",
+   "returns": "Matching verses with chapter_number, verse_number, text and transliteration, without translations (send X-API-KEY: YOUR_KEY).",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The key goes in the X-API-KEY header, not the URL. The examples are built from the spec and not tested with a key; my keyless requests to the chapter list and verse got a 403.",
+  "Old guides use /api/v1 with an access_token parameter and an OAuth token request. The current spec is v2.",
+  "bhagavadgita.io web pages now redirect to bhagavadgita.com, but the API spec is still served from api.bhagavadgita.io.",
+  "Similar keyless APIs, such as vedicscriptures.github.io, are separate projects with different paths and terms."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}

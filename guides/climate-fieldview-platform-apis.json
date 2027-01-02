@@ -1,0 +1,55 @@
+{
+ "id": "climate-fieldview-platform-apis",
+ "summary": "Climate FieldView is a farm data platform from Climate LLC, part of Bayer. Its API gives approved partner apps access to the data of farmers who consent: fields, boundaries, planting, spraying and harvest records, and scouting notes. It is not open public data, and we found no published figure for how far back it goes. The linked APIs.guru file is an old copy with no endpoint list; the current spec is at https://dev.fieldview.com/openapi/platform.yaml.",
+ "goodFor": [
+  "A farm management app that imports a consenting grower's field list and boundaries.",
+  "A report comparing planting and harvest records across a grower's fields.",
+  "A tool for agronomists to review scouting notes and photos from growers who have shared access."
+ ],
+ "access": {
+  "key": "oauth",
+  "how": "You must be an approved partner: Climate staff issue your OAuth client ID, secret and API key, and each farmer must then approve your app. Send the key in the X-Api-Key header and the farmer's token as Authorization: Bearer TOKEN; the join page said on 2 January 2027 that new requests were paused, with a return expected in January 2027.",
+  "signupUrl": "https://dev.fieldview.com/join-us"
+ },
+ "terms": {
+  "use": "unclear",
+  "line": "We found no API or developer licence; the FieldView Terms of Service say customers own their farm data, limit the service to business use, and bar automated access or building competing products without written permission.",
+  "termsUrl": "https://climate.com/en-us/legal/terms-of-service.html"
+ },
+ "limits": "Each API key has its own per-second rate, burst limit and monthly quota, with no numbers published; going over returns HTTP 429.",
+ "baseUrl": "https://platform.climate.com",
+ "examples": [
+  {
+   "title": "The fields a farmer has shared",
+   "url": "https://platform.climate.com/v4/fields",
+   "format": "json",
+   "contains": "results",
+   "returns": "A list of fields under \"results\", up to 100 per page; needs the X-Api-Key and Authorization headers and the fields:read scope.",
+   "tested": false
+  },
+  {
+   "title": "Fields whose name starts with some text",
+   "url": "https://platform.climate.com/v4/fields?fieldName=Back",
+   "format": "json",
+   "contains": "results",
+   "returns": "Only the fields whose names begin with \"Back\"; needs the same two headers, and returns no results if the farmer has no such field.",
+   "tested": false
+  },
+  {
+   "title": "Planting records since a date",
+   "url": "https://platform.climate.com/v4/layers/asPlanted?occurredAfter=2026-01-01T00:00:00Z",
+   "format": "json",
+   "contains": "results",
+   "returns": "Planting activities with id, startTime, endTime and fieldIds; needs both headers and the asPlanted:read scope.",
+   "tested": false
+  }
+ ],
+ "gotchas": [
+  "The examples come from the spec and have not been run, because they need partner credentials and a farmer's token.",
+  "Paging uses headers: send X-Limit (1 to 100), and pass the returned X-Next-Token back to get the next page. HTTP 206 means there is more, and 304 means no results.",
+  "Access tokens expire after 4 hours. Refresh tokens last 30 days or until you exchange them.",
+  "The token URL is on api.climate.com, but data requests go to platform.climate.com. File downloads over 5 MiB must be fetched in ranges of 5 MiB or less."
+ ],
+ "writtenAt": "2027-01-02",
+ "proven": 0
+}
